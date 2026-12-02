@@ -1,0 +1,281 @@
+{
+  "adapter_quarantine_preserved": true,
+  "binding_groups": [
+    {
+      "callsite": "SyntheticEng04ReviewWorker.process_once",
+      "claim_function": "abc.eng04_ci_claim",
+      "db_permission_group": "abc_eng04_worker",
+      "execution_limit": "ISOLATED_SYNTHETIC_WORKER",
+      "fixture_db_identity": "abc_eng04_ci_login",
+      "migrations": [
+        "0023"
+      ],
+      "module": "eng04_review_worker.py",
+      "objects": [
+        "abc.eng04_ci_jobs",
+        "abc.eng04_ci_results"
+      ],
+      "owner": "ENG-04",
+      "roles": [
+        "abc_eng04_worker"
+      ],
+      "worker_module": "eng04_review_worker.py"
+    },
+    {
+      "callsite": "SyntheticEng05ReviewWorker.process_once",
+      "claim_function": "abc.eng19_claim_synthetic",
+      "db_permission_group": "abc_eng05_worker",
+      "execution_limit": "ISOLATED_SYNTHETIC_WORKER_BLOCKED_OUTBOX",
+      "fixture_db_identity": "abc_eng05_ci_login",
+      "legacy_queue_namespace": "eng19_synthetic",
+      "migrations": [
+        "0020",
+        "0022",
+        "0025"
+      ],
+      "module": "eng05_review_worker.py",
+      "objects": [
+        "abc.eng19_synthetic_jobs",
+        "abc.eng19_synthetic_results",
+        "abc.eng19_synthetic_outbox",
+        "abc.eng05_ci_source_receipts"
+      ],
+      "owner": "ENG-05",
+      "roles": [
+        "abc_eng05_worker"
+      ],
+      "worker_module": "eng05_review_worker.py"
+    },
+    {
+      "callsite": "SyntheticEng06ReviewWorker.process_once",
+      "claim_function": "abc.eng06_ci_claim",
+      "db_permission_group": "abc_eng06_review_worker",
+      "execution_limit": "CI_ADMIN_SEEDED_ONLY",
+      "fixture_db_identity": "abc_eng06_ci_login",
+      "ingress": "CI_ADMIN_SEEDED_ONLY",
+      "migrations": [
+        "0021"
+      ],
+      "module": "eng06_review_worker.py",
+      "objects": [
+        "abc.eng06_ci_jobs",
+        "abc.eng06_ci_results"
+      ],
+      "owner": "ENG-06",
+      "roles": [
+        "abc_eng06_review_worker"
+      ],
+      "worker_module": "eng06_review_worker.py"
+    },
+    {
+      "execution_limit": "LEGACY_REVIEW_TRANSPORT_NOT_CANONICAL_ENG19",
+      "fixture_db_identity": "abc_app (broker function, no direct table access)",
+      "ingress": "LOCAL_REVIEW_ONLY",
+      "legacy_queue_namespace": "eng19_review",
+      "migrations": [
+        "0019"
+      ],
+      "module": "eng19_review_transport.py",
+      "objects": [
+        "abc.eng19_review_edges",
+        "abc.eng19_review_inbox"
+      ],
+      "owner": null,
+      "postgres_receipt_callsite": "eng19_review_consumer.py::PostgresReviewInbox.record",
+      "producer_callsite": "eng19_review_producer.py::eng04_synthetic_analysis_candidate",
+      "receiver_callsite": "eng19_review_consumer.py::AuthenticatedReviewConsumer.accept",
+      "roles": []
+    }
+  ],
+  "canonical_v3_runtime_approved": false,
+  "catalog_test_blob_used_in_combined_runs": "6d7d830e01976e8e1c888b727b2e79838dc0abad",
+  "final_catalog_only_regression": {
+    "errors": 0,
+    "failures": 0,
+    "junit_sha256": "4adbc74e5082f8b30118872c215483253e39c9416039274e3acfb2d20ea05d63",
+    "named": 4,
+    "skipped": 0,
+    "subtests": 17
+  },
+  "focused": {
+    "console_sha256": "b2a2385fa4bbd0657457c1527f1efc7e78d65e7eb3088b25e928b9a55f158aba",
+    "counted_subtests": 82,
+    "elapsed_seconds": 67.286,
+    "errors": 0,
+    "failures": 0,
+    "junit_sha256": "f106c457cd984ba9f83cec6a5ca540fc18556221649e3f8c2cc1b5a41c378f5d",
+    "named": 107,
+    "nonpassing_cases": [],
+    "pass_in_named": 107,
+    "skipped": 0,
+    "tests": 189
+  },
+  "formal_architecture_approval": false,
+  "full_local_regression": {
+    "console_sha256": "1b37ddad932719b410da453f43415add5538c8e1b973d230bbd20045d99444f4",
+    "counted_subtests": 678,
+    "elapsed_seconds": 230.343,
+    "errors": 0,
+    "failures": 0,
+    "junit_sha256": "d92df9d97346aee60ffd000d10ff601d954a2c42b4e3c9492cf135f1b40d6854",
+    "named": 831,
+    "nonpassing_cases": [],
+    "pass_in_named": 831,
+    "skipped": 0,
+    "tests": 1509
+  },
+  "non_equivalence": [
+    "The database may be inspected only as the disposable fixture.",
+    "Legacy review transport is infrastructure, not ENG-19 Opportunity Automation.",
+    "No synthetic pass supplies independent acceptance or proves customer-facing runtime."
+  ],
+  "phase03_separate_read_only_check": {
+    "browser_tests_passed": 5,
+    "chromium_console_sha256": "dfba51129d65ca4855bdab9b02ad6cbbff591cbe122dcaac75b751273271fbe4",
+    "console_sha256": "4d672602a58cad6721cb3ec9986f8e293d9ca5717cac3d6685afc1c4489c77b0",
+    "head": "c666aa8bb7f3145e85f55bb7e2c3ad429cae4297",
+    "headless_chromium": "141.0.7390.37",
+    "node_failed": 0,
+    "node_passed": 64,
+    "node_skipped": 0,
+    "physical_device_accessibility_accepted": false,
+    "pr": 100
+  },
+  "release_approved": false,
+  "schema_version": "abc.phase04.a1_catalog_boundary_evidence.v1.review",
+  "scope": "DISPOSABLE_LOCAL_SYNTHETIC_AND_READ_ONLY_CATALOG",
+  "source_parent": "1f276e057c187a7eb55992bca0e9633d2939cae6",
+  "static_validator": {
+    "failed": 0,
+    "named": 5,
+    "optimized_report_byte_equivalent": true
+  },
+  "test_inputs": {
+    "runtime/phase04/tests/test_a1_catalog_binding_acceptance.py": {
+      "git_blob": "05a17bc79e8776e745d4e4dbc9d7672e71816e1d",
+      "sha256": "8b76b862d66835371c87ce7a55f1219888cee92ac078697681ecd0c5499cbdc9"
+    },
+    "scripts/a1_verify_adapter_runtime_bindings.py": {
+      "git_blob": "a463b7aa1fcadd3516640d58db6bdacad1e9c435",
+      "sha256": "473a2cb29c1ca51a9748107ff9d6ce78c75591015716ccfdd3d005583300b0b1"
+    },
+    "scripts/test_a1_verify_adapter_runtime_bindings.py": {
+      "git_blob": "2efa4fc034cba64b6b6411ffd622cc2d3c8ac45a",
+      "sha256": "21f3d5d2d4706cb71ed210ac68b4f08570973e4872eb58b089cb3f1b5a159504"
+    }
+  },
+  "workflow_coverage": [
+    {
+      "boundary_evidence": "SYNTHETIC_CHAIN_ONLY",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-02",
+      "to": "ENG-03"
+    },
+    {
+      "boundary_evidence": "SYNTHETIC_CHAIN_ONLY",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-03",
+      "to": "ENG-04"
+    },
+    {
+      "boundary_evidence": "LEGACY_DURABLE_RECEIPT_ONLY",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-04",
+      "to": "ENG-05"
+    },
+    {
+      "boundary_evidence": "LEGACY_MTLS_DURABLE_REVIEW_RECEIPT_NO_AUTO_DISPATCH",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-05",
+      "to": "ENG-06"
+    },
+    {
+      "boundary_evidence": "CONTRACT_PREFLIGHT_ONLY",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-06",
+      "to": "ENG-07"
+    },
+    {
+      "boundary_evidence": "NO_RUNTIME_WITNESS_INDEXED",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-07",
+      "to": "ENG-08"
+    },
+    {
+      "boundary_evidence": "NO_RUNTIME_WITNESS_INDEXED",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-08",
+      "to": "ENG-09"
+    },
+    {
+      "boundary_evidence": "NO_RUNTIME_WITNESS_INDEXED",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-09",
+      "to": "ENG-10"
+    },
+    {
+      "boundary_evidence": "NO_RUNTIME_WITNESS_INDEXED",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-10",
+      "to": "ENG-11"
+    },
+    {
+      "boundary_evidence": "NO_RUNTIME_WITNESS_INDEXED",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-11",
+      "to": "ENG-12"
+    },
+    {
+      "boundary_evidence": "NO_RUNTIME_WITNESS_INDEXED",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-12",
+      "to": "ENG-13"
+    },
+    {
+      "boundary_evidence": "NO_RUNTIME_WITNESS_INDEXED",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-13",
+      "to": "ENG-15"
+    },
+    {
+      "boundary_evidence": "NO_RUNTIME_WITNESS_INDEXED",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-15",
+      "to": "ENG-16"
+    },
+    {
+      "boundary_evidence": "NO_RUNTIME_WITNESS_INDEXED",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-16",
+      "to": "ENG-17"
+    },
+    {
+      "boundary_evidence": "NO_RUNTIME_WITNESS_INDEXED",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-17",
+      "to": "ENG-18"
+    },
+    {
+      "boundary_evidence": "NO_RUNTIME_WITNESS_INDEXED",
+      "canonical_v3_verified": false,
+      "contract_status": "SPEC_ONLY_UNWIRED",
+      "from": "ENG-18",
+      "to": "ENG-19"
+    }
+  ]
+}

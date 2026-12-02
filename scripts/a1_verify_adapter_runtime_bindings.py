@@ -11,10 +11,20 @@ REGISTRY=ROOT/"governance/abc_v2_to_19_adapters.v0.review.json"
 MIGRATIONS=ROOT/"runtime/phase04/migrations"
 RUNTIME=ROOT/"runtime/phase04/abc_foundation"
 
+def validate_migration_sequence(sql_files):
+    expected = [f"{i:04d}" for i in range(1, len(sql_files) + 1)]
+    found = [path.name.split("_", 1)[0] for path in sql_files]
+    if len(found) < 31 or found != expected:
+        raise ValueError("A1 migration IDs are missing, duplicated, or out of order")
+    if sql_files[30].name != "0031_a1_six_adapter_bridge_quarantine.sql":
+        raise ValueError("A1 migration 0031 quarantine anchor changed")
+
+
 def build():
     registry=json.loads(REGISTRY.read_text())
     sql_files=sorted(MIGRATIONS.glob("*.sql"))
-    # Original A1 baseline is immutable: future numbered migrations are append-only.\n    # Detect gaps, duplicate numbers or historical renumbering without pinning\n    # the whole project to an obsolete exact migration count.\n    numbers=[int(f.name.split('_',1)[0]) for f in sql_files]\n    assert len(sql_files)>=31 and numbers==list(range(1,len(sql_files)+1))
+    # Require contiguous append-only IDs and preserve the 0031 quarantine anchor.
+    validate_migration_sequence(sql_files)
     sources=[*sql_files,*sorted(RUNTIME.rglob("*.py"))]
     records=[]
     for adapter in registry["adapters"]:
@@ -37,25 +47,22 @@ def build():
                         "service_principal":"UNVERIFIED",
                         "wire_schema":"UNVERIFIED",
                         "live_route":False})
-    assert len(records)==6 and len({r["adapter_id"] for r in records})==6
+    if len(records) != 6 or len({r["adapter_id"] for r in records}) != 6:
+        raise ValueError("A1 review requires six distinct adapter IDs")
     # Quarantine storage is never proof of live engine routes.
     bridge_sql=(MIGRATIONS/"0031_a1_six_adapter_bridge_quarantine.sql").read_text()
     for table in ("a1_bridge_registry","a1_bridge_legacy","a1_bridge_shadow"):
-        assert "CREATE TABLE IF NOT EXISTS abc."+table in bridge_sql
+        if "CREATE TABLE IF NOT EXISTS abc." + table not in bridge_sql:
+            raise ValueError(f"missing quarantine table: {table}")
     for forbidden in ("enabled boolean NOT NULL DEFAULT true",
                       "dispatch_authorized boolean NOT NULL DEFAULT true",
                       "customer_release_approved boolean NOT NULL DEFAULT true"):
-        assert forbidden not in bridge_sql
-    # Bridge tables are quarantine storage, never evidence of live engine routes.
-    bridge_sql=(MIGRATIONS/"0031_a1_six_adapter_bridge_quarantine.sql").read_text()
-    for table in ("a1_bridge_registry","a1_bridge_legacy","a1_bridge_shadow"):
-        assert "CREATE TABLE IF NOT EXISTS abc."+table in bridge_sql
-    for forbidden in ("enabled boolean NOT NULL DEFAULT true",
-                      "dispatch_authorized boolean NOT NULL DEFAULT true",
-                      "customer_release_approved boolean NOT NULL DEFAULT true"):
-        assert forbidden not in bridge_sql
-    assert all(not a["runtime_enabled"] for a in registry["adapters"])
-    assert not registry["live_dispatch_enabled"] and not registry["customer_release_approved"]
+        if forbidden in bridge_sql:
+            raise ValueError("quarantine defaults must not enable execution or release")
+    if (any(a.get("runtime_enabled") is not False for a in registry["adapters"])
+            or registry.get("live_dispatch_enabled") is not False
+            or registry.get("customer_release_approved") is not False):
+        raise ValueError("A1 quarantine or release boundary changed")
     return {"classification":"STATIC_SOURCE_ONLY_NOT_RUNTIME_PROOF",
             "migration_count":len(sql_files),"adapters":records,
             "complete_verified_runtime_bindings":0,"a1_closure_authorized":False}

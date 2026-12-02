@@ -1,0 +1,964 @@
+{
+  "canonical_v3_runtime_accepted": false,
+  "case_count": 97,
+  "case_receipts": [
+    {
+      "id": "tests.test_eng02_eng06_five_process_chain.FiveIndependentProcessSyntheticChain::test_01_full_five_process_chain_is_synthetic_only",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng02_eng06_five_process_chain.FiveIndependentProcessSyntheticChain::test_02_unknown_critical_answer_stops_question_and_candidate",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng02_eng06_five_process_chain.FiveIndependentProcessSyntheticChain::test_03_reported_sensitivity_stops_question_and_candidate",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng02_eng06_five_process_chain.FiveIndependentProcessSyntheticChain::test_04_no_professional_knowledge_yields_no_candidate",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng02_eng06_five_process_chain.FiveIndependentProcessSyntheticChain::test_05_wrong_session_evidence_rejected_before_eng05_or_eng06",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng02_eng06_five_process_chain.FiveIndependentProcessSyntheticChain::test_06_forged_professional_source_rejected_before_eng06",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng02_eng06_five_process_chain.FiveIndependentProcessSyntheticChain::test_07_cross_session_analysis_denied_by_eng06",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng02_eng06_five_process_chain.FiveIndependentProcessSyntheticChain::test_08_injected_media_is_denied_before_eng02_storage",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng02_eng06_five_process_chain.FiveIndependentProcessSyntheticChain::test_09_bad_contract_version_denied_by_independent_engine",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng02_eng06_five_process_chain.FiveIndependentProcessSyntheticChain::test_10_wrong_consumer_is_denied_by_independent_schema",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_api_gateway_certificate_cannot_impersonate_engine",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_correct_signed_token_wrong_certificate_thumbprint_denied",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_cross_tenant_request_mismatch_denied",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_deny_ambiguous_cnf_claims",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_deny_malformed_or_non_uuid4_jti",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_deny_multi_audience_token_even_if_expected_audience_included",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_deny_untrusted_token_header_key_locations",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_legacy_per_consumer_spiffe_subject_cannot_impersonate_engine",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_managed_private_client_rejects_public_and_unpinned_dns",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_missing_auth_header_denied_and_no_plain_network_listener",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_private_staging_requires_canonical_edges_and_durable_replay_provider",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_real_mtls_client_adapter_executes_independent_eng05",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_real_render_private_dns_pins_exact_target_engine_and_tls_boundary",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_real_tls13_mutual_certificate_and_bound_jwt",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_remote_client_rejects_unbound_token",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_replay_window_over_capacity_denies_new_tokens_without_eviction",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_same_jti_replay_is_rejected_even_with_valid_mtls",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_three_independent_servers_cannot_start_without_managed_material",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_wrong_caller_engine_and_consumer_denied",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_wrong_single_audience_does_not_authorize_engine",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.ManagedWorkloadMTLSTests::test_wrong_token_lifetime_denied",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_consent_withdrawal_fences_next_jti_at_database",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_database_state_version_fence_rejects_authenticated_stale_handoff",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_eng04_legacy_identity_cannot_assume_eng05_role_or_claim_broker",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_eng05_actual_synthetic_worker_claim_ack_result_and_blocked_eng06_handoff",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_eng05_scoped_role_rejects_unrelated_tenant_and_direct_dml",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_eng05_to_eng06_mtls_review_only_durable_receipt",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_eng06_direct_database_access_and_live_environment_denied",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_eng06_failed_worker_retries_then_dlq",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_eng06_isolated_claim_decide_blocked_ack_without_automatic_dispatch",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_eng06_parallel_claim_single_lease_then_stale_reclaim",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_eng06_physical_login_revocation_fences_ack",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_eng06_revoked_consent_fences_ack",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_eng06_runs_in_distinct_os_process_without_releasing_look",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_eng14_and_session_denial_before_jti_claim",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_external_consent_denial_before_jti_claim",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_final_crashed_lease_is_reconciled_to_dlq",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_fresh_jwt_retry_exactly_idempotent_with_two_tls_listeners",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_independent_worker_role_cannot_read_or_edit_job_tables",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_lost_reply_after_commit_retries_with_new_jwt_and_same_handoff",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_modifying_same_handoff_id_denied_even_new_jti",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_no_hosted_start_or_untrusted_public_endpoint",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_parallel_distinct_signed_jwt_single_durable_record",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_real_bounded_eng04_synthetic_output_over_authenticated_network",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_real_tls13_jwt_consent_and_pg_review_receipt",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_retry_prohibits_reusing_jwt_or_retrying_business_denial",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_review_inbox_direct_dml_is_not_an_application_capability",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_revoked_consent_and_stale_session_fence_worker_ack",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_revoked_physical_eng05_login_binding_fences_ack",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_revoked_worker_binding_forbids_ack",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_same_signed_jti_cannot_replay_across_tls_listeners",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_scope_wrong_engine_and_legacy_contract_denied",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_source_artifact_tamper_is_rejected_before_job_creation",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_worker_claim_lease_fencing_reacquire_and_exactly_one_ack",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_worker_failure_retry_and_dlq_after_three_attempts",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_wrong_cert_binding_and_missing_client_cert_denied",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.Eng06PositivePostgresTests::test_concurrent_claim_only_one_wins",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.Eng06PositivePostgresTests::test_expired_lease_reclaim_fences_old_ack",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.Eng06PositivePostgresTests::test_real_claim_ack_persist_and_replay_denied",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.Eng06PositivePostgresTests::test_revoked_consent_between_claim_and_ack_denied",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_concurrent_claim_only_one_wins",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_expired_lease_reclaim_fences_old_ack",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_01_durable_claim_is_fenced_by_consumer_and_scope",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_02_actual_worker_process_crash_then_fenced_reclaim",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_03_retry_backoff_then_unique_ack",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_04_exhausted_crashed_leases_transition_to_dlq",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_05_real_postgres_connection_outage_fails_closed_then_recovers",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_06_eight_independent_connections_have_one_claim_winner",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_07_revocation_between_fail_retry_prevents_new_claim",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_08_stale_session_version_fences_ack_and_retry",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_09_revoked_physical_worker_binding_fences_claim_and_ack",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_10_ack_rejection_rolls_back_all_side_effects",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_11_durable_sha256_provenance_and_nonrelease",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_12_wrong_worker_lease_token_cannot_fail_or_ack",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_real_claim_ack_persist_and_replay_denied",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_revoked_consent_between_claim_and_ack_denied",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a1_six_adapter_pg_migration.A1BridgePostgresTests::test_bridge_schema_guards_reject_release_and_unknown_versions",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a1_six_adapter_pg_migration.A1BridgePostgresTests::test_runtime_roles_have_no_bridge_table_access",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a1_six_adapter_pg_migration.A1BridgePostgresTests::test_six_adapters_backfill_dual_read_idempotency_and_rollback",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a1_six_adapter_pg_migration.A1BridgePostgresTests::test_uncommitted_bridge_write_disappears_on_connection_loss",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a1_physical_catalog_and_shadow_rollback.A1PhysicalCatalogTests::test_legacy_tables_exist_and_are_rls_protected",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a1_physical_catalog_and_shadow_rollback.A1PhysicalCatalogTests::test_no_direct_eng06_worker_table_grants",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_a1_physical_catalog_and_shadow_rollback.A1PhysicalCatalogTests::test_transactional_shadow_backfill_and_rollback",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_engine_handoff_ownership_review.EngineHandoffOwnershipReviewTests::test_eng07_denies_blocked_review_only_and_version_mutations",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_engine_handoff_ownership_review.EngineHandoffOwnershipReviewTests::test_proposed_owners_and_legacy_bindings_match_registries",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_engine_handoff_ownership_review.EngineHandoffOwnershipReviewTests::test_technical_plan_adapter_is_versioned_review_only",
+      "result": "passed"
+    },
+    {
+      "id": "tests.test_engine_handoff_ownership_review.EngineHandoffOwnershipReviewTests::test_three_declared_edges_pass_preflight_only",
+      "result": "passed"
+    }
+  ],
+  "case_results": {
+    "passed": 97
+  },
+  "console_sha256": "867705fa95d24c71966ac91b7dc306e20f1f271f68ced12e99174922ebc8bc68",
+  "dependencies": {
+    "PyJWT": "2.15.1",
+    "Pygments": "2.21.0",
+    "attrs": "26.1.0",
+    "cffi": "2.1.1",
+    "cryptography": "51.0.0",
+    "fasteners": "0.20",
+    "iniconfig": "2.3.1",
+    "jsonschema": "4.25.1",
+    "jsonschema-specifications": "2025.9.1",
+    "packaging": "26.4",
+    "pgserver": "0.1.4",
+    "pillow": "13.0.0",
+    "pip": "26.2.2",
+    "platformdirs": "4.14.9",
+    "pluggy": "1.7.0",
+    "psutil": "7.2.2",
+    "psycopg": "3.3.6",
+    "psycopg-binary": "3.3.6",
+    "pycparser": "3.12",
+    "pytest": "9.2.0",
+    "pytest-subtests": "0.15.0",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.9.1",
+    "typing_extensions": "4.16.0"
+  },
+  "historical_PR104": {
+    "actual_CI_checkout": "6d1affd16fdc151f6888c4cc3c30234faa8e5a89",
+    "ci_events": [
+      "https://github.com/abc-platform-org/abc-platform/actions/runs/44302271627",
+      "https://github.com/abc-platform-org/abc-platform/actions/runs/44302271428"
+    ],
+    "equal_git_tree": "0c48e40b41c7c88e7528efa4c5b768c995fd27de",
+    "head": "fb70aa39bcc6e5cbd92d989aca6e06b7d4ae8a50"
+  },
+  "junit_sha256": "ff3e033fe861d32494ada6214821fa8133de76689a7f9e6180aae7e8b75d86ec",
+  "junit_suite_counter": 162,
+  "local_evidence_by_subject": [
+    {
+      "historical_foundation_job": "https://github.com/abc-platform-org/abc-platform/actions/runs/44302271627/job/134794749553",
+      "limitation": "SYNTHETIC_CHILD_PROCESSES_NOT_CANONICAL_V3",
+      "local_case_id": "tests.test_eng02_eng06_five_process_chain.FiveIndependentProcessSyntheticChain::test_01_full_five_process_chain_is_synthetic_only",
+      "subject": "ENG-02\u2192ENG-03"
+    },
+    {
+      "historical_foundation_job": "https://github.com/abc-platform-org/abc-platform/actions/runs/44302271627/job/134794749553",
+      "limitation": "SYNTHETIC_CHILD_PROCESSES_NOT_CANONICAL_V3",
+      "local_case_id": "tests.test_eng02_eng06_five_process_chain.FiveIndependentProcessSyntheticChain::test_01_full_five_process_chain_is_synthetic_only",
+      "subject": "ENG-03\u2192ENG-04"
+    },
+    {
+      "historical_foundation_job": "https://github.com/abc-platform-org/abc-platform/actions/runs/44302271627/job/134794749553",
+      "limitation": "LEGACY_MTLS_PG_REVIEW_RECEIPT",
+      "local_case_id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_real_tls13_jwt_consent_and_pg_review_receipt",
+      "subject": "ENG-04\u2192ENG-05"
+    },
+    {
+      "historical_foundation_job": "https://github.com/abc-platform-org/abc-platform/actions/runs/44302271627/job/134794749553",
+      "limitation": "REVIEW_ONLY_PG_RECEIPT_NOT_AUTO_DISPATCH",
+      "local_case_id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_eng05_to_eng06_mtls_review_only_durable_receipt",
+      "subject": "ENG-05\u2192ENG-06"
+    },
+    {
+      "historical_foundation_job": "https://github.com/abc-platform-org/abc-platform/actions/runs/44302271627/job/134794749553",
+      "limitation": "PREFLIGHT_DENY_ONLY",
+      "local_case_id": "tests.test_engine_handoff_ownership_review.EngineHandoffOwnershipReviewTests::test_eng07_denies_blocked_review_only_and_version_mutations",
+      "subject": "ENG-06\u2192ENG-07"
+    },
+    {
+      "historical_foundation_job": "https://github.com/abc-platform-org/abc-platform/actions/runs/44302271627/job/134794749553",
+      "limitation": "ISOLATED_SYNTHETIC_WORKER",
+      "local_case_id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_02_actual_worker_process_crash_then_fenced_reclaim",
+      "subject": "ENG-06 crash/recovery"
+    },
+    {
+      "historical_foundation_job": "https://github.com/abc-platform-org/abc-platform/actions/runs/44302271627/job/134794749553",
+      "limitation": "ISOLATED_SYNTHETIC_WORKER",
+      "local_case_id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_04_exhausted_crashed_leases_transition_to_dlq",
+      "subject": "ENG-06 lease/DLQ"
+    }
+  ],
+  "migrations": [
+    "0001_postgres_core.sql",
+    "0002_checkpoint_audit.sql",
+    "0003_event_delivery.sql",
+    "0004_tenant_subscriptions.sql",
+    "0005_consent_lifecycle.sql",
+    "0006_session_index_projection.sql",
+    "0007_eng01_command_receipts.sql",
+    "0008_engine_workload_eng02_answer_outbox.sql",
+    "0009_answer_consumer_eng14_policy_gate.sql",
+    "0010_eng03_durable_handoff_queue.sql",
+    "0011_eng14_privileged_policy_broker.sql",
+    "0012_eng03_executor_pipeline.sql",
+    "0013_per_consumer_db_workload_identity.sql",
+    "0014_eng14_state_guard.sql",
+    "0015_eng14_session_creation_gate.sql",
+    "0016_eng01_atomic_session_broker.sql",
+    "0017_shared_managed_workload_gate.sql",
+    "0018_eng14_distributed_replay_ledger.sql",
+    "0019_eng19_review_inbox.sql",
+    "0020_eng05_synthetic_work_queue.sql",
+    "0021_eng06_synthetic_review_worker.sql",
+    "0022_eng04_eng05_permission_isolation.sql",
+    "0023_eng04_independent_evidence_worker.sql",
+    "0024_eng04_eng05_same_artifact_review.sql",
+    "0025_eng05_verified_provenance_consumer.sql",
+    "0026_eng05_professional_evidence_governance.sql",
+    "0027_eng05_external_authority_discovery.sql",
+    "0028_eng05_external_document_acceptance_cases.sql",
+    "0029_eng05_official_pdf_byte_receipts.sql",
+    "0030_eng05_trgs530_byte_observations.sql",
+    "0031_a1_six_adapter_bridge_quarantine.sql",
+    "0032_a2_g05_atomic_consent_replay_gate.sql",
+    "0033_a2_g05_synthetic_certificate_revocation.sql",
+    "0034_a2_private_spiffe_atomic_ingress.sql"
+  ],
+  "not_attested": [
+    "managed deployment",
+    "canonical v3 dispatch",
+    "production DB catalog",
+    "security or SRE signoff",
+    "qualified professional release",
+    "customer-data or image authorization",
+    "full regression on PR #105",
+    "end-to-end customer pilot"
+  ],
+  "postgres_catalog": {
+    "postgres_version": "16.2",
+    "roles": [
+      {
+        "bypass_rls": false,
+        "login": true,
+        "role": "abc_answer_worker",
+        "superuser": false
+      },
+      {
+        "bypass_rls": false,
+        "login": true,
+        "role": "abc_app",
+        "superuser": false
+      },
+      {
+        "bypass_rls": false,
+        "login": false,
+        "role": "abc_eng03_worker",
+        "superuser": false
+      },
+      {
+        "bypass_rls": false,
+        "login": true,
+        "role": "abc_eng04_ci_login",
+        "superuser": false
+      },
+      {
+        "bypass_rls": false,
+        "login": false,
+        "role": "abc_eng04_worker",
+        "superuser": false
+      },
+      {
+        "bypass_rls": false,
+        "login": true,
+        "role": "abc_eng05_ci_login",
+        "superuser": false
+      },
+      {
+        "bypass_rls": false,
+        "login": false,
+        "role": "abc_eng05_worker",
+        "superuser": false
+      },
+      {
+        "bypass_rls": false,
+        "login": true,
+        "role": "abc_eng06_ci_login",
+        "superuser": false
+      },
+      {
+        "bypass_rls": false,
+        "login": false,
+        "role": "abc_eng06_review_worker",
+        "superuser": false
+      },
+      {
+        "bypass_rls": false,
+        "login": true,
+        "role": "abc_orchestrator",
+        "superuser": false
+      },
+      {
+        "bypass_rls": false,
+        "login": false,
+        "role": "abc_pipeline_worker",
+        "superuser": false
+      },
+      {
+        "bypass_rls": false,
+        "login": false,
+        "role": "abc_private_ingress_exec",
+        "superuser": false
+      },
+      {
+        "bypass_rls": false,
+        "login": true,
+        "role": "abc_worker",
+        "superuser": false
+      }
+    ],
+    "scope": "DISPOSABLE_LOCAL_SYNTHETIC_ONLY",
+    "tables": [
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "a1_bridge_legacy"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "a1_bridge_registry"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "a1_bridge_shadow"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "a2_private_synthetic_audit"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "a2_private_synthetic_bindings"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "answer_index_projection"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "branches"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "consent_evidence"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "consent_status_audit"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng01_api_login_bindings"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng01_command_receipts"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng01_create_audit"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng02_answers"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng02_command_receipts"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng03_evidence_ledger"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng03_input_jobs"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng03_worker_bindings"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng04_06_jobs"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng04_06_results"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng04_ci_jobs"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng04_ci_results"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng04_ci_worker_bindings"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng05_ci_source_receipts"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng05_external_approval_requests"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng05_external_document_acceptance_cases"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng05_external_issuer_review_packets"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng05_official_pdf_byte_receipts"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng05_official_reference_discovery"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng05_professional_conflict_dossiers"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng05_professional_review_attestations"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng05_professional_source_candidates"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng05_trgs530_byte_observations"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng05_worker_bindings"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng06_ci_jobs"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng06_ci_results"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng06_ci_worker_bindings"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng14_policy_audit"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng14_state_guard_audit"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng14_tenant_workload_mode"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng14_v2_replay_ledger"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": false,
+        "rls": false,
+        "table": "eng19_review_edges"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng19_review_inbox"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng19_synthetic_jobs"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng19_synthetic_outbox"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "eng19_synthetic_results"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "engine_workload_grants"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "event_delivery"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "g05_synthetic_cert_grants"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "idempotency"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "memberships"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "outbox"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "session_index_projection"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "sessions"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "state_audit"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "tenants"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "worker_login_bindings"
+      },
+      {
+        "database_object_owner": "postgres",
+        "force_rls": true,
+        "rls": true,
+        "table": "worker_subscriptions"
+      }
+    ]
+  },
+  "postgres_restart": {
+    "prepare_sha256": "c79ede8cc9d6706a2f416ed1d9958b494b687ada9097fa0fe49e8edd60d6f429",
+    "result": "PASS_DISPOSABLE_A1_PROBE_ONLY",
+    "verify_sha256": "ada4cf34bd53bb8e05221c3618d595ab2e220745eb0ab3231576dd4abfbb0e39"
+  },
+  "release_approved": false,
+  "schema_version": "abc.phase04.synthetic-acceptance.v1.review",
+  "scope": "DISPOSABLE_LOCAL_SYNTHETIC_ONLY",
+  "subtests_passed": 65,
+  "tested_commit": "d910f92681e018800d0979448d273ef93044a150",
+  "tested_tree": "301c70507f38c14438828ed84280339add9b192c"
+}

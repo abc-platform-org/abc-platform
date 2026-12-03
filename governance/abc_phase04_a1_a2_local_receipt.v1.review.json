@@ -1,0 +1,452 @@
+{
+  "console_sha256": "67162f9a32b6f681e040179e6f796359aff340d084e13ff1fdeea91d61f5038c",
+  "elapsed_seconds": 105.856,
+  "errors": 0,
+  "failures": 0,
+  "junit_sha256": "0a14a9a08d439d72872da13db7d3997e268a5a9f3422ba562042b16e433ef2e3",
+  "lab_catalog_sha256": "f1c1e55c1bbb81b86f030bcceec4b524af0c7dcf59b22549d08add5064538e73",
+  "migrations_applied": 34,
+  "named_evidence": {
+    "test_01_full_five_process_chain_is_synthetic_only": {
+      "case_id": "tests.test_eng02_eng06_five_process_chain.FiveIndependentProcessSyntheticChain::test_01_full_five_process_chain_is_synthetic_only",
+      "result": "PASS",
+      "scope": "BOUNDED_LOCAL_SYNTHETIC",
+      "source": "runtime/phase04/tests/test_eng02_eng06_five_process_chain.py",
+      "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+    },
+    "test_atomic_create_receipt_audit_and_replay": {
+      "case_id": "tests.test_eng01_pg_command.AtomicCommandPortTests::test_atomic_create_receipt_audit_and_replay",
+      "result": "PASS",
+      "scope": "BOUNDED_LOCAL_SYNTHETIC",
+      "source": "runtime/phase04/tests/test_eng01_pg_command.py",
+      "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+    },
+    "test_crash_before_completion_and_stale_fencing": {
+      "case_id": "tests.test_eng03_durable_pipeline.ENG03PipelineTests::test_crash_before_completion_and_stale_fencing",
+      "result": "PASS",
+      "scope": "BOUNDED_LOCAL_SYNTHETIC",
+      "source": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+      "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+    },
+    "test_eng04_actual_separate_os_process_from_verified_eng03_ledger": {
+      "case_id": "tests.test_eng03_durable_pipeline.ENG03PipelineTests::test_eng04_actual_separate_os_process_from_verified_eng03_ledger",
+      "result": "PASS",
+      "scope": "BOUNDED_LOCAL_SYNTHETIC",
+      "source": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+      "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+    },
+    "test_eng04_dest_denies_revoked_consent_or_independent_policy": {
+      "case_id": "tests.test_eng03_durable_pipeline.ENG03PipelineTests::test_eng04_dest_denies_revoked_consent_or_independent_policy",
+      "result": "PASS",
+      "scope": "BOUNDED_LOCAL_SYNTHETIC",
+      "source": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+      "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+    },
+    "test_eng05_verified_queue_retries_then_dlq_and_no_eng06_outbox": {
+      "case_id": "tests.test_eng03_durable_pipeline.ENG03PipelineTests::test_eng05_verified_queue_retries_then_dlq_and_no_eng06_outbox",
+      "result": "PASS",
+      "scope": "BOUNDED_LOCAL_SYNTHETIC",
+      "source": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+      "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+    },
+    "test_eng07_denies_blocked_review_only_and_version_mutations": {
+      "case_id": "tests.test_engine_handoff_ownership_review.EngineHandoffOwnershipReviewTests::test_eng07_denies_blocked_review_only_and_version_mutations",
+      "result": "PASS",
+      "scope": "BOUNDED_LOCAL_SYNTHETIC",
+      "source": "runtime/phase04/tests/test_engine_handoff_ownership_review.py",
+      "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+    },
+    "test_full_four_answer_pipeline_conditional_fixture_only": {
+      "case_id": "tests.test_eng03_durable_pipeline.ENG03PipelineTests::test_full_four_answer_pipeline_conditional_fixture_only",
+      "result": "PASS",
+      "scope": "BOUNDED_LOCAL_SYNTHETIC",
+      "source": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+      "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+    },
+    "test_g06_02_actual_worker_process_crash_then_fenced_reclaim": {
+      "case_id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_02_actual_worker_process_crash_then_fenced_reclaim",
+      "result": "PASS",
+      "scope": "BOUNDED_LOCAL_SYNTHETIC",
+      "source": "runtime/phase04/tests/test_a2_g06_durable_resilience.py",
+      "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+    },
+    "test_lost_reply_after_commit_retries_with_new_jwt_and_same_handoff": {
+      "case_id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_lost_reply_after_commit_retries_with_new_jwt_and_same_handoff",
+      "result": "PASS",
+      "scope": "BOUNDED_LOCAL_SYNTHETIC",
+      "source": "runtime/phase04/tests/test_eng19_actual_mtls_handoff_pg.py",
+      "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+    },
+    "test_one_transaction_answer_event_version_and_receipt": {
+      "case_id": "tests.test_eng02_signed_pg.ENG02PostgresIntegration::test_one_transaction_answer_event_version_and_receipt",
+      "result": "PASS",
+      "scope": "BOUNDED_LOCAL_SYNTHETIC",
+      "source": "runtime/phase04/tests/test_eng02_signed_pg.py",
+      "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+    },
+    "test_real_tls13_jwt_consent_and_pg_review_receipt": {
+      "case_id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_real_tls13_jwt_consent_and_pg_review_receipt",
+      "result": "PASS",
+      "scope": "BOUNDED_LOCAL_SYNTHETIC",
+      "source": "runtime/phase04/tests/test_eng19_actual_mtls_handoff_pg.py",
+      "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+    },
+    "test_revoked_human_membership_denied_even_on_replay": {
+      "case_id": "tests.test_eng02_signed_pg.ENG02PostgresIntegration::test_revoked_human_membership_denied_even_on_replay",
+      "result": "PASS",
+      "scope": "BOUNDED_LOCAL_SYNTHETIC",
+      "source": "runtime/phase04/tests/test_eng02_signed_pg.py",
+      "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+    }
+  },
+  "named_tests": 174,
+  "postgres_version": "16.2",
+  "scope": "BOUNDED_LOCAL_DISPOSABLE",
+  "skips": 0,
+  "subtests": 100,
+  "tables": [
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "a1_bridge_legacy"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "a1_bridge_registry"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "a1_bridge_shadow"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "a2_private_synthetic_audit"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "a2_private_synthetic_bindings"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "answer_index_projection"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "branches"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "consent_evidence"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "consent_status_audit"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng01_api_login_bindings"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng01_command_receipts"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng01_create_audit"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng02_answers"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng02_command_receipts"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng03_evidence_ledger"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng03_input_jobs"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng03_worker_bindings"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng04_06_jobs"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng04_06_results"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng04_ci_jobs"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng04_ci_results"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng04_ci_worker_bindings"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng05_ci_source_receipts"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng05_external_approval_requests"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng05_external_document_acceptance_cases"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng05_external_issuer_review_packets"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng05_official_pdf_byte_receipts"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng05_official_reference_discovery"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng05_professional_conflict_dossiers"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng05_professional_review_attestations"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng05_professional_source_candidates"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng05_trgs530_byte_observations"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng05_worker_bindings"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng06_ci_jobs"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng06_ci_results"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng06_ci_worker_bindings"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng14_policy_audit"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng14_state_guard_audit"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng14_tenant_workload_mode"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng14_v2_replay_ledger"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": false,
+      "rls": false,
+      "table": "eng19_review_edges"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng19_review_inbox"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng19_synthetic_jobs"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng19_synthetic_outbox"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "eng19_synthetic_results"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "engine_workload_grants"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "event_delivery"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "g05_synthetic_cert_grants"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "idempotency"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "memberships"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "outbox"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "session_index_projection"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "sessions"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "state_audit"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "tenants"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "worker_login_bindings"
+    },
+    {
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "rls": true,
+      "table": "worker_subscriptions"
+    }
+  ],
+  "tested_commit": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+}

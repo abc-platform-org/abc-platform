@@ -95,9 +95,9 @@ class ENG03PipelineTests(unittest.TestCase):
                 dsn_pairs.append(make_conninfo(base,user=login,password=password))
         return (*dsn_pairs,name_eng03,name_pipeline)
 
-    def answer(self,qid="synthetic:prior-treatment",value="NO",version=0):
+    def answer(self,qid="synthetic:prior-treatment",value="NO",version=0,*,correlation_id=None):
         command={
-          "command_id":str(uuid.uuid4()),"correlation_id":str(uuid.uuid4()),
+          "command_id":str(uuid.uuid4()),"correlation_id":correlation_id or str(uuid.uuid4()),
           "session_id":self.sid,"tenant_id":self.tenant,"branch_id":self.branch,
           "engine_id":"ENG-02","contract_version":"1.0.0-draft",
           "profile_version":"synthetic-1.0.0","question_id":qid,"value":value,
@@ -105,8 +105,8 @@ class ENG03PipelineTests(unittest.TestCase):
           "requested_at":datetime.now(timezone.utc).isoformat()}
         return self.writer.record_synthetic_answer(self.human,self.workload,command)
 
-    def arrive(self,qid="synthetic:prior-treatment",value="NO",version=0):
-        receipt=self.answer(qid,value,version)
+    def arrive(self,qid="synthetic:prior-treatment",value="NO",version=0,*,correlation_id=None):
+        receipt=self.answer(qid,value,version,correlation_id=correlation_id)
         self.assertEqual(self.answer_worker.run_once(),"PROJECTED")
         return receipt
 
@@ -267,7 +267,7 @@ class ENG03PipelineTests(unittest.TestCase):
         self.assertEqual(row[1]["retrieval_sources"],[])
         self.assertEqual(row[2]["candidates"],[])
 
-    def _eng04_real_ledger_fixture(self):
+    def _eng04_real_ledger_fixture(self,*,correlation_id=None):
         """Actual ENG02→ENG03 event/answer→ledger; no fabricated source."""
         from abc_foundation.eng04_review_worker import SyntheticEng04ReviewWorker
         from abc_foundation.pg_store import PostgresStore
@@ -279,7 +279,7 @@ class ENG03PipelineTests(unittest.TestCase):
              "synthetic:desired-goal","synthetic:maintenance")
         vals=("NO","NO","SUBTLE","LOW")
         for i,(qid,val) in enumerate(zip(ids,vals)):
-            self.arrive(qid,val,i)
+            self.arrive(qid,val,i,correlation_id=correlation_id)
             self.assertEqual(self.worker.run_once(),"ACKED")
         with psycopg.connect(ADMIN) as con:
             version=con.execute("SELECT state_version FROM abc.sessions WHERE session_id=%s",
@@ -313,7 +313,7 @@ class ENG03PipelineTests(unittest.TestCase):
             consumer_id=self.consumer)
         return worker,str(job),str(proof)
 
-    def _eng04_same_artifact_authenticated_receiver(self):
+    def _eng04_same_artifact_authenticated_receiver(self,*,correlation_id=None,separate_process=False):
         """Only synthetic, loopback identity issuer + independent DB gates.
 
         Starts with four actual ENG03 ACKed evidence rows. No fake SQL source
@@ -327,11 +327,23 @@ class ENG03PipelineTests(unittest.TestCase):
         from abc_foundation.pg_store import PostgresStore
         from test_private_engine_mtls import ManagedWorkloadMTLSTests
 
-        worker,job,consent=self._eng04_real_ledger_fixture()
-        processed=worker.process_once()
+        worker,job,consent=self._eng04_real_ledger_fixture(correlation_id=correlation_id)
+        if separate_process:
+            import subprocess
+            import sys
+            proc=subprocess.run(
+                [sys.executable,"-m","abc_foundation.eng04_review_worker"],
+                env={**os.environ,"ABC_ENG04_CI_CONSUMER":self.consumer},
+                capture_output=True,text=True,timeout=15)
+            self.assertEqual(proc.returncode,0,proc.stderr)
+            processed=json.loads(proc.stdout)
+            self.assertEqual(processed["engine_id"],"ENG-04")
+            self.assertFalse(processed["downstream_dispatched"])
+        else:
+            processed=worker.process_once()
         self.assertEqual(processed["status"],"ACKED_REVIEW_ONLY")
         original=worker.review_candidate(job,
-            correlation_id=str(uuid.uuid4()),handoff_id=str(uuid.uuid4()))
+            correlation_id=correlation_id or str(uuid.uuid4()),handoff_id=str(uuid.uuid4()))
         with psycopg.connect(ADMIN) as con:
             stored=con.execute("""SELECT output_bytes,output_sha256,
               source_manifest_sha256 FROM abc.eng04_ci_results
@@ -401,10 +413,11 @@ class ENG03PipelineTests(unittest.TestCase):
             client_cert=fixture.client_cert,client_key=fixture.client_key,
             server_ca=fixture.ca_path)
 
-    def _verified_eng05_queue(self):
+    def _verified_eng05_queue(self,*,correlation_id=None,separate_process=False):
         from abc_foundation.eng05_review_worker import SyntheticEng05ReviewWorker
         from abc_foundation.pg_store import PostgresStore
-        link=self._eng04_same_artifact_authenticated_receiver()
+        link=self._eng04_same_artifact_authenticated_receiver(
+            correlation_id=correlation_id,separate_process=separate_process)
         admitted=self._deliver_saved_eng04(link)
         self.assertEqual(admitted["status"],"RECORDED_REVIEW_ONLY")
         with psycopg.connect(ADMIN) as con:
@@ -416,6 +429,94 @@ class ENG03PipelineTests(unittest.TestCase):
             store=PostgresStore(os.environ["ABC_TEST_PG_ENG05_LOGIN_DSN"]),
             consumer_id=self.consumer)
         return link,worker
+
+    def test_issue82_one_correlated_review_lane_and_eng06_hold(self):
+        """One immutable trail, not full v3 authorization or an ENG06 execution."""
+        import hashlib
+        import subprocess
+        import sys
+        from abc_foundation.eng03_executor import _json_digest
+        from abc_foundation.eng19_review_consumer import _canonical_sha
+        from abc_foundation.engine19_handoff_preflight import preflight_candidate_handoff
+
+        correlation = str(uuid.uuid4())
+        link, worker = self._verified_eng05_queue(correlation_id=correlation, separate_process=True)
+        message = link["candidate"]["message"]
+        handoff = message["handoff_id"]
+        proc = subprocess.run(
+            [sys.executable,"-m","abc_foundation.eng05_review_worker"],
+            env={**os.environ,"ABC_ENG05_CI_CONSUMER":self.consumer},
+            capture_output=True,text=True,timeout=20)
+        self.assertEqual(proc.returncode,0,proc.stderr)
+        result = json.loads(proc.stdout)
+        self.assertEqual((result["engine_id"],result["status"]),("ENG-05","ACKED_REVIEW_ONLY"))
+        self.assertFalse(result["eng05_to_eng06_dispatched"])
+        self.assertIsNone(worker.process_once())
+        with psycopg.connect(ADMIN) as con:
+            rows = con.execute("""SELECT e.evidence_id,e.evidence_json,trim(e.evidence_digest),
+                e.aggregate_version,o.event_json,a.answer_id,p.decision_id
+                FROM abc.eng03_evidence_ledger e
+                JOIN abc.eng03_input_jobs j ON j.job_id=e.source_job_id
+                  AND j.status='ACKED' AND j.source_event_id=e.source_event_id
+                  AND j.consumer_id=e.consumer_id AND j.tenant_id=e.tenant_id
+                  AND j.session_id=e.session_id AND j.aggregate_version=e.aggregate_version
+                JOIN abc.outbox o ON o.event_id=e.source_event_id
+                  AND o.aggregate_id=e.session_id AND o.aggregate_version=e.aggregate_version
+                JOIN abc.eng02_answers a ON a.answer_id=e.source_answer_id
+                  AND a.session_id=e.session_id AND a.aggregate_version=e.aggregate_version
+                  AND a.policy_decision_id=e.policy_decision_id
+                JOIN abc.eng14_policy_audit p ON p.decision_id=e.policy_decision_id
+                  AND p.decision='ALLOW' AND p.scope='QUESTION'
+                  AND p.session_id=e.session_id AND p.tenant_id=e.tenant_id
+                  AND p.branch_id=e.branch_id AND p.aggregate_version=e.aggregate_version
+                WHERE e.session_id=%s AND e.tenant_id=%s AND e.branch_id=%s
+                 AND e.consumer_id=%s ORDER BY e.evidence_id""",
+                 (self.sid,self.tenant,self.branch,self.consumer)).fetchall()
+            inbox = con.execute("""SELECT session_id::text,correlation_id::text,state_version,
+                 from_engine,to_engine,message_sha256 FROM abc.eng19_review_inbox
+                 WHERE handoff_id=%s""",(handoff,)).fetchone()
+            lineage = con.execute("""SELECT r.eng04_job_id::text,r.eng03_manifest_sha256,
+                 r.eng04_artifact_sha256,r.eng05_result_sha256,r.status,
+                 e4.output_bytes,e5.output_bytes,h.target_handoff_id::text,
+                 h.from_engine,h.to_engine,h.artifact_kind,h.artifact_sha256,h.status
+                 FROM abc.eng05_ci_source_receipts r
+                 JOIN abc.eng04_ci_results e4 ON e4.job_id=r.eng04_job_id
+                 JOIN abc.eng19_synthetic_results e5 ON e5.handoff_id=r.handoff_id
+                 JOIN abc.eng19_synthetic_outbox h ON h.handoff_id=r.handoff_id
+                 WHERE r.handoff_id=%s""",(handoff,)).fetchone()
+            self.assertEqual(con.execute("""SELECT count(*) FROM abc.eng06_ci_jobs
+                 WHERE session_id=%s""",(self.sid,)).fetchone()[0],0)
+            self.assertEqual(con.execute("""SELECT count(*) FROM abc.eng19_review_inbox
+                 WHERE session_id=%s AND to_engine='ENG-06'""",(self.sid,)).fetchone()[0],0)
+
+        self.assertEqual(len(rows),4)
+        self.assertEqual({row[3] for row in rows},{1,2,3,4})
+        self.assertEqual(len({row[6] for row in rows}),4)
+        for evid, artifact, digest, version, source, answer_id, _ in rows:
+            self.assertEqual(_json_digest(artifact),digest)
+            self.assertEqual(artifact["evidence_id"],str(evid))
+            self.assertEqual(artifact["session_id"],self.sid)
+            self.assertEqual(source["event_type"],"ANSWER_RECORDED")
+            self.assertEqual((source["tenant_id"],source["branch_id"],source["session_id"]),
+                             (self.tenant,self.branch,self.sid))
+            self.assertEqual(source["producer_engine_id"],"ENG-02")
+            self.assertEqual(source["correlation_id"],correlation)
+            self.assertEqual(source["payload"]["answer_id"],str(answer_id))
+            self.assertEqual(source["aggregate_version"],version)
+        manifest = hashlib.sha256("|".join(f"{row[0]}:{row[2]}" for row in rows).encode()).hexdigest()
+        job, manifest_digest, e4_hash, e5_hash, decision, e4, e5, target, producer, consumer, kind, digest, state = lineage
+        self.assertEqual((job,manifest_digest),(link["job"],manifest))
+        self.assertEqual(inbox,(self.sid,correlation,4,"ENG-04","ENG-05",_canonical_sha(message)))
+        self.assertEqual(hashlib.sha256(e4).hexdigest(),e4_hash)
+        self.assertEqual(hashlib.sha256(e5).hexdigest(),e5_hash)
+        self.assertEqual(digest,e5_hash)
+        self.assertEqual((decision,state),("BLOCKED_PENDING_AUTHORITY","BLOCKED_PENDING_AUTHORITY"))
+        self.assertEqual(json.loads(e5)["unknowns"],["SOURCE_UNVERIFIED"])
+        next_candidate = {**message,"handoff_id":target,"from_engine":producer,"to_engine":consumer,
+                         "artifact_kind":kind,"artifact_sha256":digest,"policy_proof_ref":None}
+        with self.assertRaises(DomainError) as denied:
+            preflight_candidate_handoff(next_candidate)
+        self.assertEqual(denied.exception.code,"canonical19_policy_proof_reference_required")
 
     def test_verified_eng05_processes_real_eng04_source_in_separate_os_process(self):
         import subprocess

@@ -1,0 +1,41 @@
+{
+    "checked_at_utc": "2026-12-03T15:34:13Z",
+    "compared_sources": {
+        "BAUA": {
+            "fetch_status": "PDF_BYTES_VERIFIED",
+            "matches_historical_bgw_sha256": true,
+            "pdf_identity_checked": true,
+            "pdf_pages": 15,
+            "publisher": "BAUA",
+            "requested_url": "https://www.baua.de/DE/Angebote/Regelwerk/TRGS/pdf/TRGS-530.pdf?__blob=publicationFile",
+            "resolved_url": "https://www.baua.de/DE/Angebote/Regelwerk/TRGS/pdf/TRGS-530.pdf?__blob=publicationFile",
+            "source_bytes": 741429,
+            "source_bytes_verified": true,
+            "source_document_sha256": "356fc7d7ef4d4dc56ae687c72dfbf00d156b65ae494553f15f0060d7b46b5628",
+            "source_edition": "TRGS530_FASSUNG_20_04_2023"
+        },
+        "BGW": {
+            "fetch_status": "PDF_BYTES_VERIFIED",
+            "matches_historical_bgw_sha256": true,
+            "pdf_identity_checked": true,
+            "pdf_pages": 15,
+            "publisher": "BGW",
+            "requested_url": "https://www.bgw-online.de/resource/blob/20628/5f65bd1bb394e88d7ba969b57d2d26e5/trgs530-gefahrstoffe-friseurhandwerk-data.pdf",
+            "resolved_url": "https://www.bgw-online.de/resource/blob/20628/5f65bd1bb394e88d7ba969b57d2d26e5/trgs530-gefahrstoffe-friseurhandwerk-data.pdf",
+            "source_bytes": 741429,
+            "source_bytes_verified": true,
+            "source_document_sha256": "356fc7d7ef4d4dc56ae687c72dfbf00d156b65ae494553f15f0060d7b46b5628",
+            "source_edition": "TRGS530_FASSUNG_20_04_2023"
+        }
+    },
+    "contract": "abc.eng05.trgs530-independent-publisher-compare.v1.review",
+    "customer_release_approved": false,
+    "eng05_knowledge_ingestion_authorized": false,
+    "eng05_to_eng06_dispatch_authorized": false,
+    "historical_bgw_sha256": "356fc7d7ef4d4dc56ae687c72dfbf00d156b65ae494553f15f0060d7b46b5628",
+    "legal_currentness_or_reuse_authority_verified": false,
+    "publisher_byte_relation": "BYTE_IDENTICAL",
+    "publisher_signed_checksum_verified": false,
+    "specialist_review_verified": false,
+    "verified_publisher_count": 2
+}

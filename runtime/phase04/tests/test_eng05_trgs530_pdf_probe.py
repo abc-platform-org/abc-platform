@@ -100,6 +100,58 @@ class Trgs530ByteProbeTests(unittest.TestCase):
         self.assertEqual(len(result["attempts"]),2)
         self.assertFalse(result["eng05_to_eng06_dispatch_authorized"])
 
+    def test_cross_publisher_resolution_cannot_impersonate_two_sources(self):
+        with self.assertRaisesRegex(probe.SourceFetchError,"cross_publisher_redirect"):
+            probe.verify_pdf_bytes(synthetic_pdf(),
+               requested_url=probe.CURRENT_OFFICIAL["BGW"],
+               resolved_url=probe.CURRENT_OFFICIAL["BAUA"])
+
+    def test_exact_publisher_aliases_survive_relocation_but_unlisted_paths_do_not(self):
+        data=synthetic_pdf()
+        receipt=probe.verify_pdf_bytes(data,requested_url=probe.OFFICIAL["BAUA"],
+                                      resolved_url=probe.CURRENT_OFFICIAL["BAUA"])
+        self.assertEqual(receipt["publisher"],"BAUA")
+        with self.assertRaisesRegex(probe.SourceFetchError,"non_pinned_url"):
+            probe.verify_pdf_bytes(data,requested_url=probe.CURRENT_OFFICIAL["BAUA"],
+                                   resolved_url=probe.CURRENT_OFFICIAL["BAUA"]+"&other=true")
+
+    def test_byte_agreement_and_drift_never_grant_professional_authority(self):
+        from hashlib import sha256
+        base=synthetic_pdf()
+        changed=bytearray(base)
+        marker=base.index(b"X"*20)
+        changed[marker]=ord("Y")
+        for other,expected in ((base,"BYTE_IDENTICAL"),
+                         (bytes(changed),"DIFFERENT_BYTES_SAME_EDITION_LABEL")):
+            with self.subTest(relation=expected):
+                def lookup(url):
+                    blob=base if url==probe.CURRENT_OFFICIAL["BGW"] else other
+                    return probe.verify_pdf_bytes(blob,requested_url=url,resolved_url=url)
+                with patch.object(probe,"download_one",side_effect=lookup):
+                    result=probe.compare_current_official()
+                self.assertEqual(result["publisher_byte_relation"],expected)
+                self.assertEqual(result["verified_publisher_count"],2)
+                self.assertEqual(result["compared_sources"]["BGW"]["source_document_sha256"],
+                                 sha256(base).hexdigest())
+                self.assertFalse(result["compared_sources"]["BGW"]["matches_historical_bgw_sha256"])
+                self.assertEqual(result["historical_bgw_sha256"],probe.HISTORICAL_BGWSHA)
+                for gate in ("publisher_signed_checksum_verified","eng05_knowledge_ingestion_authorized",
+                             "specialist_review_verified","eng05_to_eng06_dispatch_authorized",
+                             "customer_release_approved","legal_currentness_or_reuse_authority_verified"):
+                    self.assertIs(result[gate],False)
+
+    def test_only_one_verified_publisher_is_not_a_comparison(self):
+        def lookup(url):
+            if url==probe.CURRENT_OFFICIAL["BAUA"]:
+                raise probe.SourceFetchError("official_source_transport_unavailable")
+            return probe.verify_pdf_bytes(synthetic_pdf(),requested_url=url,resolved_url=url)
+        with patch.object(probe,"download_one",side_effect=lookup):
+            result=probe.compare_current_official()
+        self.assertEqual(result["verified_publisher_count"],1)
+        self.assertEqual(result["publisher_byte_relation"],"INSUFFICIENT_VERIFIED_PUBLISHERS")
+        self.assertNotIn("source_document_sha256",result["compared_sources"]["BAUA"])
+        self.assertIs(result["eng05_to_eng06_dispatch_authorized"],False)
+
 
 if __name__=="__main__":
     unittest.main()

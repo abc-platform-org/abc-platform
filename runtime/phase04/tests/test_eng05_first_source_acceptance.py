@@ -126,8 +126,13 @@ class FirstSourcePostgresTests(unittest.TestCase):
                 source_metadata_bytes,source_metadata_sha256)
                 VALUES(%s,'DE','HAIR_COLOR',
                 'SALON_EMPLOYEE_OCCUPATIONAL_CHEMICAL_SAFETY',
-                'TRGS 530','2023-04-20',%s,%s,%s)""",
+                'TRGS 530','2023-04-20',%s,%s,%s)
+                ON CONFLICT(case_id) DO NOTHING""",
                 (case_id,SOURCE["primary_url"],raw,hashlib.sha256(raw).hexdigest()))
+            case=con.execute("""SELECT official_url,source_metadata_bytes,source_metadata_sha256
+                FROM abc.eng05_external_document_acceptance_cases WHERE case_id=%s""",
+                (case_id,)).fetchone()
+            self.assertEqual(case,(SOURCE["primary_url"],raw,hashlib.sha256(raw).hexdigest()))
             status=con.execute("""SELECT review_state,source_document_sha256,
                   redistribution_rights_cleared,individual_specialist_license_verified,
                   human_professional_release_authorized,eng06_dispatch_authorized
@@ -142,12 +147,15 @@ class FirstSourcePostgresTests(unittest.TestCase):
                 con.execute("""INSERT INTO abc.eng05_external_approval_requests(
                    request_id,case_id,approval_domain,request_metadata_bytes,
                    request_metadata_sha256)
-                   VALUES(%s,%s,%s,%s,%s)""",
+                   VALUES(%s,%s,%s,%s,%s)
+                   ON CONFLICT(case_id,approval_domain,request_metadata_sha256) DO NOTHING""",
                    (uuid.uuid4(),case_id,request["approval_domain"],
                     data,hashlib.sha256(data).hexdigest()))
-            self.assertEqual(con.execute("""SELECT count(*) FROM
-                abc.eng05_external_approval_requests WHERE case_id=%s""",
-                (case_id,)).fetchone()[0],6)
+            recorded=con.execute("""SELECT approval_domain,request_metadata_bytes,request_metadata_sha256
+                 FROM abc.eng05_external_approval_requests WHERE case_id=%s""",
+                 (case_id,)).fetchall()
+            self.assertCountEqual(recorded,[(r["approval_domain"],canonical(r),
+                        hashlib.sha256(canonical(r)).hexdigest()) for r in requests])
             with self.assertRaises(errors.InsufficientPrivilege):
                 with con.transaction():
                     con.execute("""UPDATE abc.eng05_external_document_acceptance_cases

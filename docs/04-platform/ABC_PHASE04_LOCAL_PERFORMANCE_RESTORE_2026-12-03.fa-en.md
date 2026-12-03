@@ -49,3 +49,43 @@ open. Before Phase 04 can pass, use the separately approved managed topology
 and conduct independently reviewed PostgreSQL restore/failure, alerts,
 rollback and SLO runs; secure #80 architecture approval and #82 canonical
 transition evidence. No mutation of production resume or dispatch was made.
+
+## بازیابی PostgreSQL واقعی، آزمایشی و جدا از استقرار / Disposable PostgreSQL
+
+همین مسیر را روی PostgreSQL 16.2 واقعی نیز آزمایش کردیم. همهٔ ۳۴ مهاجرت
+اعمال شد، یک جلسه با هویت محلیِ امضاشده ایجاد و متوقف شد، بکاپ در یک
+دیتابیس جدا بازیابی شد و هر شش بررسی HTTP روی دیتابیس بازیابی‌شده گذشت.
+
+The finalized fixture run used a separately started loopback-only disposable
+cluster and separate source and restore databases in that one cluster. A
+custom-format `pg_dump` plus transactional `pg_restore` completed. The
+restored least-privilege API returned the original paused session and both
+original create/pause receipts, denied an anonymous read (401), denied a
+cross-tenant read (404), and denied a cross-tenant replay (404). Both sides
+had exactly one session, one create outbox event, one pause audit at version 1,
+and two idempotency records. The two existing PG-only regression modules
+also passed (11 tests, 30 subtests).
+
+| PostgreSQL measurement | Observed |
+| --- | ---: |
+| Dump archive | 345,975 bytes |
+| Dump command elapsed | 114.186 ms |
+| Restore command elapsed | 216.231 ms |
+| Audit SHA-256 | `2ed08f310c572ea01b07dffe981b5c2b20acf932c3f51c5735ec2f833c93e3ae` |
+
+The hash identifies this run's disposable archive; random fixture identifiers
+mean a fresh run has a different hash. The archive is not retained. This
+compares runnable local PostgreSQL, but does not verify PITR, separate cluster
+failover, certificate-authenticated managed deployment, alert delivery, SLO,
+or production readiness. Time is command elapsed, not service RTO.
+
+Reproduce separately in a non-root disposable Linux/Python 3.12 environment.
+The experiment uses local loopback trust solely inside its throwaway cluster.
+Never point it at another PostgreSQL server or carry real data into it.
+
+```sh
+cd runtime/phase04
+python -m pip install -r requirements.txt
+python -m pip install pgserver==0.1.4 pytest
+python -m experiments.postgres_logical_restore
+```

@@ -1,0 +1,74 @@
+{
+  "all_formal_gates_retained": true,
+  "canonical_v3_end_to_end_accepted": false,
+  "exact_case_links": [
+    {
+      "attestation": "FRESH_PG16_2_DISPOSABLE",
+      "case_id": "tests.test_answer_consumer_eng14.AnswerConsumerIntegration::test_real_outbox_to_dedicated_worker_and_projection",
+      "line": 73,
+      "result": "PASS",
+      "source": "runtime/phase04/tests/test_answer_consumer_eng14.py",
+      "tested_sha": "c427d7b6285ee915d3f8fd044492762a5273a780"
+    },
+    {
+      "attestation": "FRESH_PG16_2_DISPOSABLE",
+      "case_id": "tests.test_eng03_durable_pipeline.ENG03PipelineTests::test_eng04_actual_persisted_bytes_to_eng05_tls13_jwt_and_durable_receipt",
+      "line": 587,
+      "result": "PASS",
+      "source": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+      "tested_sha": "c427d7b6285ee915d3f8fd044492762a5273a780"
+    },
+    {
+      "attestation": "FRESH_PG16_2_DISPOSABLE",
+      "case_id": "tests.test_eng03_durable_pipeline.ENG03PipelineTests::test_eng04_actual_separate_os_process_from_verified_eng03_ledger",
+      "line": 754,
+      "result": "PASS",
+      "source": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+      "tested_sha": "c427d7b6285ee915d3f8fd044492762a5273a780"
+    },
+    {
+      "attestation": "EXISTING_PR106_NOT_RERUN_IN_THIS_SUBSET",
+      "case_id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_eng05_to_eng06_mtls_review_only_durable_receipt",
+      "line": 694,
+      "result": "PASS",
+      "source": "runtime/phase04/tests/test_eng19_actual_mtls_handoff_pg.py",
+      "tested_sha": "d910f92681e018800d0979448d273ef93044a150"
+    },
+    {
+      "attestation": "FRESH_PG16_2_DISPOSABLE",
+      "case_id": "tests.test_engine_handoff_ownership_review.EngineHandoffOwnershipReviewTests::test_eng07_denies_blocked_review_only_and_version_mutations",
+      "line": 92,
+      "result": "PASS",
+      "source": "runtime/phase04/tests/test_engine_handoff_ownership_review.py",
+      "tested_sha": "c427d7b6285ee915d3f8fd044492762a5273a780"
+    },
+    {
+      "attestation": "FRESH_PG16_2_DISPOSABLE",
+      "case_id": "tests.test_pg_outbox.OutboxIntegrationTests::test_independent_session_index_consumer_projects_once",
+      "line": 45,
+      "result": "PASS",
+      "source": "runtime/phase04/tests/test_pg_outbox.py",
+      "tested_sha": "c427d7b6285ee915d3f8fd044492762a5273a780"
+    }
+  ],
+  "fresh": {
+    "console_sha256": "da9929ba1be9b8b92705275227588c34198ddf07885ab254f42010326ea44082",
+    "duration_seconds": 37.698,
+    "errors": 0,
+    "failures": 0,
+    "junit_sha256": "cb713e9c4ad43d53bd121b1f0bbe46672c3d6001fe36b91871f937f2c05d9598",
+    "named_tests": 122,
+    "skips": 0,
+    "subtests": 76
+  },
+  "issue": [
+    80,
+    81,
+    82
+  ],
+  "migrations_applied": 34,
+  "release_approved": false,
+  "runtime_production_files_changed": false,
+  "scope": "LOCAL_SYNTHETIC_DISPOSABLE_PG16.2",
+  "tested_runtime_commit": "c427d7b6285ee915d3f8fd044492762a5273a780"
+}

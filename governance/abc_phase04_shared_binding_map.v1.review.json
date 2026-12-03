@@ -1,0 +1,2557 @@
+{
+  "base_commit": "c427d7b6285ee915d3f8fd044492762a5273a780",
+  "base_tree": "2e5a399d17b03841b55d0eb8d98d2cb2aab0a0c5",
+  "canonical_v3_execution_proven": false,
+  "disposable_pg_catalog": [
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0031_a1_six_adapter_bridge_quarantine.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "a1_bridge_legacy"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0031_a1_six_adapter_bridge_quarantine.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "a1_bridge_registry"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0031_a1_six_adapter_bridge_quarantine.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "a1_bridge_shadow"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0034_a2_private_spiffe_atomic_ingress.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "a2_private_synthetic_audit"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0034_a2_private_spiffe_atomic_ingress.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "a2_private_synthetic_bindings"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0009_answer_consumer_eng14_policy_gate.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "PROVISIONAL_SHARED_SOURCE_BINDING",
+      "ownership_witness": "ENG-02_READ_MODEL",
+      "rls": true,
+      "source_callsite": {
+        "line": 81,
+        "path": "runtime/phase04/abc_foundation/answer_index_consumer.py"
+      },
+      "table": "answer_index_projection"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0001_postgres_core.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "branches"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0001_postgres_core.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "consent_evidence"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0005_consent_lifecycle.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "consent_status_audit"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0016_eng01_atomic_session_broker.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng01_api_login_bindings"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0007_eng01_command_receipts.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng01_command_receipts"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0016_eng01_atomic_session_broker.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng01_create_audit"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0008_engine_workload_eng02_answer_outbox.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng02_answers"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0008_engine_workload_eng02_answer_outbox.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng02_command_receipts"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng03_evidence_ledger"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0010_eng03_durable_handoff_queue.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng03_input_jobs"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng03_worker_bindings"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng04_06_jobs"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng04_06_results"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0023_eng04_independent_evidence_worker.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "SCOPED_PG_FIXTURE_BINDING",
+      "ownership_witness": "ENG-04",
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng04_ci_jobs"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0023_eng04_independent_evidence_worker.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "SCOPED_PG_FIXTURE_BINDING",
+      "ownership_witness": "ENG-04",
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng04_ci_results"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0023_eng04_independent_evidence_worker.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng04_ci_worker_bindings"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0025_eng05_verified_provenance_consumer.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "SCOPED_PG_FIXTURE_BINDING",
+      "ownership_witness": "ENG-05",
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng05_ci_source_receipts"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0028_eng05_external_document_acceptance_cases.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng05_external_approval_requests"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0028_eng05_external_document_acceptance_cases.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng05_external_document_acceptance_cases"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0027_eng05_external_authority_discovery.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng05_external_issuer_review_packets"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0029_eng05_official_pdf_byte_receipts.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng05_official_pdf_byte_receipts"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0027_eng05_external_authority_discovery.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng05_official_reference_discovery"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0026_eng05_professional_evidence_governance.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng05_professional_conflict_dossiers"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0026_eng05_professional_evidence_governance.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng05_professional_review_attestations"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0026_eng05_professional_evidence_governance.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng05_professional_source_candidates"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0030_eng05_trgs530_byte_observations.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng05_trgs530_byte_observations"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0022_eng04_eng05_permission_isolation.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng05_worker_bindings"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0021_eng06_synthetic_review_worker.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "SCOPED_PG_FIXTURE_BINDING",
+      "ownership_witness": "ENG-06",
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng06_ci_jobs"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0021_eng06_synthetic_review_worker.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "SCOPED_PG_FIXTURE_BINDING",
+      "ownership_witness": "ENG-06",
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng06_ci_results"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0021_eng06_synthetic_review_worker.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng06_ci_worker_bindings"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0009_answer_consumer_eng14_policy_gate.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng14_policy_audit"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0014_eng14_state_guard.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng14_state_guard_audit"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0017_shared_managed_workload_gate.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng14_tenant_workload_mode"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0018_eng14_distributed_replay_ledger.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng14_v2_replay_ledger"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0019_eng19_review_inbox.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": false,
+      "owner_status": "SCOPED_PG_FIXTURE_BINDING",
+      "ownership_witness": "FOUNDATION_LEGACY_REVIEW_TRANSPORT",
+      "rls": false,
+      "source_callsite": null,
+      "table": "eng19_review_edges"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0019_eng19_review_inbox.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "SCOPED_PG_FIXTURE_BINDING",
+      "ownership_witness": "FOUNDATION_LEGACY_REVIEW_TRANSPORT",
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng19_review_inbox"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0020_eng05_synthetic_work_queue.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "SCOPED_PG_FIXTURE_BINDING",
+      "ownership_witness": "ENG-05",
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng19_synthetic_jobs"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0020_eng05_synthetic_work_queue.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "SCOPED_PG_FIXTURE_BINDING",
+      "ownership_witness": "ENG-05",
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng19_synthetic_outbox"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0020_eng05_synthetic_work_queue.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "SCOPED_PG_FIXTURE_BINDING",
+      "ownership_witness": "ENG-05",
+      "rls": true,
+      "source_callsite": null,
+      "table": "eng19_synthetic_results"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0008_engine_workload_eng02_answer_outbox.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "engine_workload_grants"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0003_event_delivery.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "PROVISIONAL_SHARED_SOURCE_BINDING",
+      "ownership_witness": "FOUNDATION_OUTBOX",
+      "rls": true,
+      "source_callsite": {
+        "line": 47,
+        "path": "runtime/phase04/abc_foundation/pg_outbox.py"
+      },
+      "table": "event_delivery"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0033_a2_g05_synthetic_certificate_revocation.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "g05_synthetic_cert_grants"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0001_postgres_core.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "idempotency"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0001_postgres_core.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "memberships"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0001_postgres_core.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "PROVISIONAL_SHARED_SOURCE_BINDING",
+      "ownership_witness": "FOUNDATION_OUTBOX",
+      "rls": true,
+      "source_callsite": {
+        "line": 48,
+        "path": "runtime/phase04/abc_foundation/pg_outbox.py"
+      },
+      "table": "outbox"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0006_session_index_projection.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "PROVISIONAL_SHARED_SOURCE_BINDING",
+      "ownership_witness": "ENG-01_READ_MODEL",
+      "rls": true,
+      "source_callsite": {
+        "line": 53,
+        "path": "runtime/phase04/abc_foundation/session_index_consumer.py"
+      },
+      "table": "session_index_projection"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0001_postgres_core.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "PROVISIONAL_SHARED_SOURCE_BINDING",
+      "ownership_witness": "FOUNDATION_CONSULTATION",
+      "rls": true,
+      "source_callsite": {
+        "line": 118,
+        "path": "runtime/phase04/abc_foundation/pg_store.py"
+      },
+      "table": "sessions"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0002_checkpoint_audit.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "state_audit"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0001_postgres_core.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "tenants"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0013_per_consumer_db_workload_identity.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "REVIEW_REQUIRED_NOT_ASSIGNED_BY_PREFIX",
+      "ownership_witness": null,
+      "rls": true,
+      "source_callsite": null,
+      "table": "worker_login_bindings"
+    },
+    {
+      "creation_migrations": [
+        "runtime/phase04/migrations/0004_tenant_subscriptions.sql"
+      ],
+      "database_object_owner": "postgres",
+      "force_rls": true,
+      "owner_status": "PROVISIONAL_SHARED_SOURCE_BINDING",
+      "ownership_witness": "FOUNDATION_OUTBOX",
+      "rls": true,
+      "source_callsite": {
+        "line": 41,
+        "path": "runtime/phase04/abc_foundation/pg_outbox.py"
+      },
+      "table": "worker_subscriptions"
+    }
+  ],
+  "disposable_pg_roles": [
+    {
+      "bypass_rls": false,
+      "login": true,
+      "role": "abc_answer_worker",
+      "superuser": false
+    },
+    {
+      "bypass_rls": false,
+      "login": true,
+      "role": "abc_app",
+      "superuser": false
+    },
+    {
+      "bypass_rls": false,
+      "login": false,
+      "role": "abc_eng03_worker",
+      "superuser": false
+    },
+    {
+      "bypass_rls": false,
+      "login": true,
+      "role": "abc_eng04_ci_login",
+      "superuser": false
+    },
+    {
+      "bypass_rls": false,
+      "login": false,
+      "role": "abc_eng04_worker",
+      "superuser": false
+    },
+    {
+      "bypass_rls": false,
+      "login": true,
+      "role": "abc_eng05_ci_login",
+      "superuser": false
+    },
+    {
+      "bypass_rls": false,
+      "login": false,
+      "role": "abc_eng05_worker",
+      "superuser": false
+    },
+    {
+      "bypass_rls": false,
+      "login": true,
+      "role": "abc_eng06_ci_login",
+      "superuser": false
+    },
+    {
+      "bypass_rls": false,
+      "login": false,
+      "role": "abc_eng06_review_worker",
+      "superuser": false
+    },
+    {
+      "bypass_rls": false,
+      "login": true,
+      "role": "abc_orchestrator",
+      "superuser": false
+    },
+    {
+      "bypass_rls": false,
+      "login": false,
+      "role": "abc_pipeline_worker",
+      "superuser": false
+    },
+    {
+      "bypass_rls": false,
+      "login": false,
+      "role": "abc_private_ingress_exec",
+      "superuser": false
+    },
+    {
+      "bypass_rls": false,
+      "login": true,
+      "role": "abc_worker",
+      "superuser": false
+    }
+  ],
+  "events": [
+    {
+      "canonical_v3": false,
+      "consumer": {
+        "line": 20,
+        "path": "runtime/phase04/abc_foundation/session_index_consumer.py"
+      },
+      "design_producer": "ENG-01",
+      "design_version": "1.0.0-draft",
+      "disposition": "LOCAL_DISPOSABLE_POSTGRES_SYNTHETIC",
+      "event_type": "SESSION_CREATED",
+      "fixture_db_role": "abc_worker",
+      "payload_reference_schema": "schemas/session.schema.json",
+      "postgres_producer_sources": [
+        {
+          "line": 90,
+          "path": "runtime/phase04/abc_foundation/pg_store.py"
+        },
+        {
+          "line": 134,
+          "path": "runtime/phase04/migrations/0016_eng01_atomic_session_broker.sql"
+        },
+        {
+          "line": 240,
+          "path": "runtime/phase04/migrations/0017_shared_managed_workload_gate.sql"
+        }
+      ],
+      "producer": {
+        "line": 145,
+        "path": "runtime/phase04/abc_foundation/store.py"
+      },
+      "regression": {
+        "case": "test_independent_session_index_consumer_projects_once",
+        "line": 45,
+        "path": "runtime/phase04/tests/test_pg_outbox.py"
+      },
+      "tables": [
+        "outbox",
+        "event_delivery",
+        "worker_subscriptions",
+        "session_index_projection"
+      ]
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-01",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "CONSENT_RECORDED",
+      "payload_reference_schema": "schemas/consent.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-02",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "INTENT_SET",
+      "payload_reference_schema": "schemas/session.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-02",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "QUESTION_ASKED",
+      "payload_reference_schema": "schemas/question.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "consumer": {
+        "line": 46,
+        "path": "runtime/phase04/abc_foundation/answer_index_consumer.py"
+      },
+      "design_producer": "ENG-02",
+      "design_version": "1.0.0-draft",
+      "disposition": "LOCAL_DISPOSABLE_POSTGRES_SYNTHETIC",
+      "event_type": "ANSWER_RECORDED",
+      "fixture_db_role": "abc_answer_worker",
+      "payload_reference_schema": "schemas/question.schema.json",
+      "producer": {
+        "line": 195,
+        "path": "runtime/phase04/abc_foundation/eng02_pg_outbox.py"
+      },
+      "regression": {
+        "case": "test_real_outbox_to_dedicated_worker_and_projection",
+        "line": 73,
+        "path": "runtime/phase04/tests/test_answer_consumer_eng14.py"
+      },
+      "tables": [
+        "outbox",
+        "event_delivery",
+        "worker_subscriptions",
+        "answer_index_projection",
+        "eng03_input_jobs"
+      ]
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-03",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "INPUT_QA_COMPLETED",
+      "payload_reference_schema": "schemas/media.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-04",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "ANALYSIS_READY",
+      "payload_reference_schema": "schemas/analysis.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-05",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "KNOWLEDGE_RESOLVED",
+      "payload_reference_schema": "schemas/knowledge.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-06",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "RECOMMENDATIONS_READY",
+      "payload_reference_schema": "schemas/recommendation.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-07",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "LOOK_SPEC_VERSIONED",
+      "payload_reference_schema": "schemas/look.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-08",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "MASKS_READY",
+      "payload_reference_schema": "schemas/visual-mask.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-09",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "VISUAL_JOB_CREATED",
+      "payload_reference_schema": "schemas/visual-job.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-10",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "COMPOSITE_READY",
+      "payload_reference_schema": "schemas/media.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-11",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "PREVIEW_QA_COMPLETED",
+      "payload_reference_schema": "schemas/visual-qa.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-12",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "LOOK_SELECTED",
+      "payload_reference_schema": "schemas/look.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-13",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "FEASIBILITY_REVIEWED",
+      "payload_reference_schema": "schemas/feasibility.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-14",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "POLICY_BLOCKED",
+      "payload_reference_schema": "schemas/policy-decision.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-15",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "PLAN_DRAFTED",
+      "payload_reference_schema": "schemas/technical-plan.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-16",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "PLAN_VALIDATED",
+      "payload_reference_schema": "schemas/specialist-validation.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-16",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "VALIDATION_INVALIDATED",
+      "payload_reference_schema": "schemas/specialist-validation.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-17",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "HANDOFF_CREATED",
+      "payload_reference_schema": "schemas/handoff.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-18",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "BUSINESS_INSIGHT_READY",
+      "payload_reference_schema": "schemas/business-insight.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-19",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "ACTION_APPROVAL_REQUESTED",
+      "payload_reference_schema": "schemas/business-action.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-19",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "ACTION_CONFIRMED",
+      "payload_reference_schema": "schemas/business-action.schema.json"
+    },
+    {
+      "canonical_v3": false,
+      "design_producer": "ENG-01",
+      "design_version": "1.0.0-draft",
+      "disposition": "NO_RUNTIME_WITNESS_INDEXED",
+      "event_type": "SESSION_CLOSED",
+      "payload_reference_schema": "schemas/session.schema.json"
+    }
+  ],
+  "not_attested": [
+    "full formal ownership ratification",
+    "deployed queue routes and managed service identities",
+    "one integrated canonical v3 workflow",
+    "customer authorization or professional release"
+  ],
+  "other_http_surfaces": [
+    {
+      "line": 80,
+      "path": "runtime/phase04/abc_foundation/http_api.py",
+      "scope": "LOCAL_DIAGNOSTIC",
+      "surface": "GET /healthz"
+    },
+    {
+      "line": 11,
+      "path": "runtime/phase04/abc_foundation/http_api.py",
+      "scope": "INTERNAL_CHECKPOINT_ONLY",
+      "surface": "POST /_foundation/v0/consultations/{id}/pause|resume"
+    },
+    {
+      "line": 12,
+      "path": "runtime/phase04/abc_foundation/http_api.py",
+      "scope": "DENY_ONLY_NO_MEDIA_INGEST",
+      "surface": "POST /v1/consultations/{session_id}/media"
+    },
+    {
+      "line": 14,
+      "path": "runtime/phase04/abc_foundation/eng01_internal_http.py",
+      "scope": "DUAL_IDENTITY_LOOPBACK_PROOF",
+      "surface": "POST /_internal/eng01/v0/eng02/answers"
+    },
+    {
+      "line": 10,
+      "path": "runtime/phase04/studio_preview/questions.py",
+      "scope": "LOOPBACK_STUDIO_FIXTURE",
+      "surface": "GET/POST /_studio/consultations/{id}/…"
+    }
+  ],
+  "public_api": [
+    {
+      "design_tags_not_runtime_owner": [
+        "Salon OS"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "ackNotification",
+      "path": "/v1/notifications/{notification_id}/acknowledge",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Business"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "approveBusinessAction",
+      "path": "/v1/business-actions/{action_id}/approve",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Salon OS"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "createAppointment",
+      "path": "/v1/appointments",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Salon OS"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "createClient",
+      "path": "/v1/clients",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Consultations"
+      ],
+      "implementation": "LOCAL_HARNESS_ONLY",
+      "method": "POST",
+      "operation_id": "createConsultation",
+      "path": "/v1/consultations",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": {
+        "capability": "ENG-01",
+        "handler": {
+          "line": 99,
+          "path": "runtime/phase04/abc_foundation/http_api.py"
+        }
+      }
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Operations"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "createInternalHandoff",
+      "path": "/v1/consultations/{session_id}/handoffs",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Consultations"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "createLookVersion",
+      "path": "/v1/consultations/{session_id}/looks",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Professional"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "draftTechnicalPlan",
+      "path": "/v1/consultations/{session_id}/technical-plans",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Business"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "executeBusinessAction",
+      "path": "/v1/business-actions/{action_id}/execute",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Salon OS"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "getAppointment",
+      "path": "/v1/appointments/{appointment_id}",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Salon OS"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "getBranch",
+      "path": "/v1/branches/{branch_id}",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Business"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "getBusinessInsights",
+      "path": "/v1/business-insights",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Salon OS"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "getClient",
+      "path": "/v1/clients/{client_id}",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Consultations"
+      ],
+      "implementation": "LOCAL_HARNESS_ONLY",
+      "method": "GET",
+      "operation_id": "getConsultation",
+      "path": "/v1/consultations/{session_id}",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": {
+        "capability": "ENG-01",
+        "handler": {
+          "line": 86,
+          "path": "runtime/phase04/abc_foundation/http_api.py"
+        }
+      }
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "AI Studio"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "getLookVersion",
+      "path": "/v1/looks/{look_version_id}",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "AI Studio"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "getMediaReadIntent",
+      "path": "/v1/media/{asset_id}/read-intent",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "AI Studio"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "getPreviewQualityReport",
+      "path": "/v1/visual-qa/{qa_report_id}",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "AI Studio"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "getPrivilegedTechnicalPlan",
+      "path": "/v1/technical-plans/{plan_id}",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Salon OS"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "getSalonConfig",
+      "path": "/v1/salon-config",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Catalog"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "getServicePack",
+      "path": "/v1/service-packs/{service_id}",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Visual"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "getVisualJob",
+      "path": "/v1/visual-jobs/{job_id}",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Salon OS"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "listBranchStaff",
+      "path": "/v1/staff",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "AI Studio"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "listConsultationQuestions",
+      "path": "/v1/consultations/{session_id}/questions",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Salon OS"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "listNotifications",
+      "path": "/v1/notifications",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Salon OS"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "listServices",
+      "path": "/v1/services",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "AI Studio"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "listSessionLookVersions",
+      "path": "/v1/consultations/{session_id}/looks",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Consultations"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "nextConsultationQuestion",
+      "path": "/v1/consultations/{session_id}/questions/next",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Business"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "proposeBusinessAction",
+      "path": "/v1/business-actions",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Consultations"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "recordConsent",
+      "path": "/v1/consultations/{session_id}/consents",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Consultations"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "recordConsultationAnswer",
+      "path": "/v1/consultations/{session_id}/answers",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "AI Studio"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "recordLookPreference",
+      "path": "/v1/consultations/{session_id}/shortlist",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Consultations"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "requestBeautyAnalysis",
+      "path": "/v1/consultations/{session_id}/analysis-requests",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Professional"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "requestFeasibilityReview",
+      "path": "/v1/consultations/{session_id}/feasibility",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Consultations"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "requestMediaUpload",
+      "path": "/v1/consultations/{session_id}/media-upload-intents",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Consultations"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "requestRecommendations",
+      "path": "/v1/consultations/{session_id}/recommendations",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Visual"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "requestVisualPreview",
+      "path": "/v1/looks/{look_version_id}/visual-jobs",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Salon OS"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "rescheduleAppointment",
+      "path": "/v1/appointments/{appointment_id}/reschedule",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Salon OS"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "GET",
+      "operation_id": "searchSalonRecords",
+      "path": "/v1/search",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Consultations"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "selectLookVersion",
+      "path": "/v1/consultations/{session_id}/selected-looks",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Salon OS"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "updateSalonConfig",
+      "path": "/v1/salon-config",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    },
+    {
+      "design_tags_not_runtime_owner": [
+        "Professional"
+      ],
+      "implementation": "NOT_IMPLEMENTED",
+      "method": "POST",
+      "operation_id": "validateTechnicalPlan",
+      "path": "/v1/technical-plans/{plan_id}/validations",
+      "release": "NOT_RELEASED",
+      "runtime_owner_evidence": null
+    }
+  ],
+  "release_approved": false,
+  "runtime_modules": [
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "PACKAGE_MARKER_NO_CAPABILITY",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/__init__.py",
+      "shared_group": null
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/answer_index_consumer.py",
+      "shared_group": "delivery_and_read_models"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/auth.py",
+      "shared_group": "consultation_http"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/consultation_workflow.py",
+      "shared_group": "consultation_http"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/distributed_replay.py",
+      "shared_group": "transport_trust"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-01",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng01_gateway.py",
+      "shared_group": "consultation_http"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-01",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng01_internal_http.py",
+      "shared_group": "delivery_and_read_models"
+    },
+    {
+      "canonical_registry_bindings": [
+        "ENG-01"
+      ],
+      "disposition": "CANONICAL_REFERENCE_ONLY",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng01_orchestrator.py",
+      "shared_group": null
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-01",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng01_pg.py",
+      "shared_group": "consultation_http"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-01",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng01_service_identity.py",
+      "shared_group": "transport_trust"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-01",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng01_v2_authenticated_ingress.py",
+      "shared_group": "transport_trust"
+    },
+    {
+      "canonical_registry_bindings": [
+        "ENG-02"
+      ],
+      "disposition": "CANONICAL_REFERENCE_ONLY",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng02_consultation.py",
+      "shared_group": null
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-02",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng02_pg_outbox.py",
+      "shared_group": "delivery_and_read_models"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-03",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng03_evidence.py",
+      "shared_group": "bounded_evidence"
+    },
+    {
+      "canonical_registry_bindings": [
+        "ENG-03"
+      ],
+      "disposition": "CANONICAL_REFERENCE_ONLY",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng03_executor.py",
+      "shared_group": null
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-04",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng04_06_pipeline.py",
+      "shared_group": "isolated_execution"
+    },
+    {
+      "canonical_registry_bindings": [
+        "ENG-04"
+      ],
+      "disposition": "CANONICAL_REFERENCE_ONLY",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng04_analysis.py",
+      "shared_group": null
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "LEGACY_COMPATIBILITY_REFERENCE",
+      "filename_is_not_proof": null,
+      "historical_binding": {
+        "adapter": "A04_TO_06_DECISION_INPUT",
+        "canonical_owner": "ENG-06",
+        "historical_engine": "ENG-04",
+        "historical_role": "RECOMMENDATION_INTELLIGENCE",
+        "migration_status": "UNMIGRATED",
+        "module": "eng04_recommendation_v2.py"
+      },
+      "path": "runtime/phase04/abc_foundation/eng04_recommendation_v2.py",
+      "shared_group": null
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-04",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng04_review_worker.py",
+      "shared_group": "isolated_execution"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-04",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng04_scoped_visual.py",
+      "shared_group": "bounded_evidence"
+    },
+    {
+      "canonical_registry_bindings": [
+        "ENG-11"
+      ],
+      "disposition": "CANONICAL_REFERENCE_ONLY",
+      "filename_is_not_proof": null,
+      "historical_binding": {
+        "adapter": "A04_PIXEL_TO_11_QA_EVIDENCE",
+        "canonical_owner": "ENG-11",
+        "historical_engine": "ENG-04",
+        "historical_role": "EMBEDDED_PIXEL_QA",
+        "migration_status": "UNMIGRATED",
+        "module": "eng04_visual_qa.py"
+      },
+      "path": "runtime/phase04/abc_foundation/eng04_visual_qa.py",
+      "shared_group": null
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "LEGACY_COMPATIBILITY_REFERENCE",
+      "filename_is_not_proof": null,
+      "historical_binding": {
+        "adapter": "A05_TO_06_DECISION_EVIDENCE",
+        "canonical_owner": "ENG-06",
+        "historical_engine": "ENG-05",
+        "historical_role": "DECISION_INTELLIGENCE",
+        "migration_status": "UNMIGRATED",
+        "module": "eng05_decision_v2.py"
+      },
+      "path": "runtime/phase04/abc_foundation/eng05_decision_v2.py",
+      "shared_group": null
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-05",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng05_external_authority.py",
+      "shared_group": "professional_source_review"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-05",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng05_external_authority_gate.py",
+      "shared_group": "professional_source_review"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-05",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng05_first_source_acceptance.py",
+      "shared_group": "professional_source_review"
+    },
+    {
+      "canonical_registry_bindings": [
+        "ENG-05"
+      ],
+      "disposition": "CANONICAL_REFERENCE_ONLY",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng05_knowledge.py",
+      "shared_group": null
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-05",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng05_professional_sources.py",
+      "shared_group": "professional_source_review"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-05",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng05_review_worker.py",
+      "shared_group": "isolated_execution"
+    },
+    {
+      "canonical_registry_bindings": [
+        "ENG-06"
+      ],
+      "disposition": "CANONICAL_REFERENCE_ONLY",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng06_decision.py",
+      "shared_group": null
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-06",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng06_review_worker.py",
+      "shared_group": "isolated_execution"
+    },
+    {
+      "canonical_registry_bindings": [
+        "ENG-15"
+      ],
+      "disposition": "CANONICAL_REFERENCE_ONLY",
+      "filename_is_not_proof": null,
+      "historical_binding": {
+        "adapter": "A06_TO_15_PLAN_CANDIDATE",
+        "canonical_owner": "ENG-15",
+        "historical_engine": "ENG-06",
+        "historical_role": "TECHNICAL_PLANNING_INTELLIGENCE",
+        "migration_status": "UNMIGRATED",
+        "module": "eng06_technical_plan_v2.py"
+      },
+      "path": "runtime/phase04/abc_foundation/eng06_technical_plan_v2.py",
+      "shared_group": null
+    },
+    {
+      "canonical_registry_bindings": [
+        "ENG-14"
+      ],
+      "disposition": "CANONICAL_REFERENCE_ONLY",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng14_policy.py",
+      "shared_group": null
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-14",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng14_professional_gate.py",
+      "shared_group": "professional_source_review"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": "ENG-14",
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/eng14_transition_policy.py",
+      "shared_group": "consultation_http"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": {
+        "adapter": null,
+        "canonical_owner": null,
+        "historical_engine": "ENG-19",
+        "historical_role": "REVIEW_TRANSPORT",
+        "migration_status": "LEGACY_TRANSPORT_ONLY",
+        "module": "eng19_review_consumer.py"
+      },
+      "path": "runtime/phase04/abc_foundation/eng19_review_consumer.py",
+      "shared_group": "legacy_review_transport"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": {
+        "adapter": null,
+        "canonical_owner": null,
+        "historical_engine": "ENG-19",
+        "historical_role": "REVIEW_TRANSPORT",
+        "migration_status": "LEGACY_TRANSPORT_ONLY",
+        "module": "eng19_review_producer.py"
+      },
+      "path": "runtime/phase04/abc_foundation/eng19_review_producer.py",
+      "shared_group": "legacy_review_transport"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": {
+        "adapter": null,
+        "canonical_owner": null,
+        "historical_engine": "ENG-19",
+        "historical_role": "REVIEW_TRANSPORT",
+        "migration_status": "LEGACY_TRANSPORT_ONLY",
+        "module": "eng19_review_transport.py"
+      },
+      "path": "runtime/phase04/abc_foundation/eng19_review_transport.py",
+      "shared_group": "legacy_review_transport"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/engine19_handoff_preflight.py",
+      "shared_group": "legacy_review_transport"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/engine_quality_evaluator.py",
+      "shared_group": "quality_signoff"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/engine_quality_signatures.py",
+      "shared_group": "quality_signoff"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/engine_v2_contracts.py",
+      "shared_group": "isolated_execution"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/engine_v2_runtime.py",
+      "shared_group": "isolated_execution"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/engine_v2_worker.py",
+      "shared_group": "isolated_execution"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/g05_postgres_admission.py",
+      "shared_group": "transport_trust"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/http_api.py",
+      "shared_group": "consultation_http"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/independent_signoff_gate.py",
+      "shared_group": "quality_signoff"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/isolated_engine_runner.py",
+      "shared_group": "isolated_execution"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/isolated_engine_service.py",
+      "shared_group": "isolated_execution"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/managed_db_identity.py",
+      "shared_group": "transport_trust"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/managed_engine_client.py",
+      "shared_group": "transport_trust"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/managed_pg_store.py",
+      "shared_group": "transport_trust"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/oidc.py",
+      "shared_group": "consultation_http"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/pg_outbox.py",
+      "shared_group": "delivery_and_read_models"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/pg_store.py",
+      "shared_group": "consultation_http"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/private_api_mtls.py",
+      "shared_group": "transport_trust"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/private_engine_service_server.py",
+      "shared_group": "held_launchers"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/private_engine_transport.py",
+      "shared_group": "transport_trust"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/private_pg_atomic_admission.py",
+      "shared_group": "transport_trust"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/private_v2_engine_transport.py",
+      "shared_group": "transport_trust"
+    },
+    {
+      "canonical_registry_bindings": [
+        "ENG-16"
+      ],
+      "disposition": "CANONICAL_REFERENCE_ONLY",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/professional_sources_v2.py",
+      "shared_group": null
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/server.py",
+      "shared_group": "consultation_http"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/server_oidc.py",
+      "shared_group": "consultation_http"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/service_mesh_identity.py",
+      "shared_group": "transport_trust"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/service_session_index.py",
+      "shared_group": "delivery_and_read_models"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/session_index_consumer.py",
+      "shared_group": "delivery_and_read_models"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/staging_answer_worker.py",
+      "shared_group": "delivery_and_read_models"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/staging_api.py",
+      "shared_group": "held_launchers"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/staging_engine_workers.py",
+      "shared_group": "held_launchers"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/staging_migrate.py",
+      "shared_group": "held_launchers"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/staging_mtls_smoke.py",
+      "shared_group": "held_launchers"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/staging_smoke.py",
+      "shared_group": "held_launchers"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/staging_worker.py",
+      "shared_group": "delivery_and_read_models"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/store.py",
+      "shared_group": "consultation_http"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/v2_to_19_pixel_projection.py",
+      "shared_group": "review_projection"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/v2_to_19_projection.py",
+      "shared_group": "review_projection"
+    },
+    {
+      "canonical_registry_bindings": [],
+      "disposition": "SHARED_SOURCE_MAPPED",
+      "filename_is_not_proof": null,
+      "historical_binding": null,
+      "path": "runtime/phase04/abc_foundation/v2_to_19_source_projection.py",
+      "shared_group": "review_projection"
+    }
+  ],
+  "schema_version": "abc.phase04.shared_binding_map.v1.review",
+  "shared_capabilities": [
+    {
+      "associated_engines_not_deployed_identity": [
+        "ENG-01"
+      ],
+      "id": "consultation_http",
+      "regression_suites": [
+        "test_oidc_pg_http.py"
+      ],
+      "responsibility": "FOUNDATION_API",
+      "scope": "LOCAL_HARNESS"
+    },
+    {
+      "associated_engines_not_deployed_identity": [
+        "ENG-01",
+        "ENG-02",
+        "ENG-03",
+        "ENG-14"
+      ],
+      "id": "delivery_and_read_models",
+      "regression_suites": [
+        "test_pg_outbox.py",
+        "test_eng02_signed_pg.py",
+        "test_answer_consumer_eng14.py",
+        "test_eng03_durable_pipeline.py"
+      ],
+      "responsibility": "FOUNDATION_OUTBOX",
+      "scope": "LOCAL_DISPOSABLE_POSTGRES_SYNTHETIC"
+    },
+    {
+      "associated_engines_not_deployed_identity": [
+        "ENG-01",
+        "ENG-03",
+        "ENG-04",
+        "ENG-05",
+        "ENG-06",
+        "ENG-14"
+      ],
+      "id": "transport_trust",
+      "regression_suites": [
+        "test_private_v2_mtls_pg_e2e.py"
+      ],
+      "responsibility": "FOUNDATION_TRUST_TRANSPORT",
+      "scope": "ISOLATED_PRIVATE_TRANSPORT_REHEARSAL"
+    },
+    {
+      "associated_engines_not_deployed_identity": [
+        "ENG-03",
+        "ENG-04",
+        "ENG-05",
+        "ENG-06"
+      ],
+      "id": "isolated_execution",
+      "regression_suites": [
+        "test_eng03_durable_pipeline.py",
+        "test_a2_process_boundary.py"
+      ],
+      "responsibility": "FOUNDATION_EXECUTION",
+      "scope": "ISOLATED_CI_NOT_A_CANONICAL_ROUTER"
+    },
+    {
+      "associated_engines_not_deployed_identity": [
+        "ENG-04",
+        "ENG-05",
+        "ENG-06"
+      ],
+      "id": "legacy_review_transport",
+      "regression_suites": [
+        "test_eng19_actual_mtls_handoff_pg.py",
+        "test_engine_handoff_ownership_review.py"
+      ],
+      "responsibility": "FOUNDATION_LEGACY_REVIEW_TRANSPORT",
+      "scope": "LOCAL_REVIEW_ONLY"
+    },
+    {
+      "associated_engines_not_deployed_identity": [
+        "ENG-06",
+        "ENG-07",
+        "ENG-11",
+        "ENG-15",
+        "ENG-16"
+      ],
+      "id": "review_projection",
+      "regression_suites": [
+        "test_a1_catalog_binding_acceptance.py",
+        "test_v2_to_19_offline_contract_chain.py"
+      ],
+      "responsibility": "FOUNDATION_QUARANTINED_ADAPTERS",
+      "scope": "UNMIGRATED_NO_AUTOMATIC_ROUTING"
+    },
+    {
+      "associated_engines_not_deployed_identity": [],
+      "id": "held_launchers",
+      "regression_suites": [
+        "test_a2_staging_api_owner_hold.py",
+        "test_phase04_readiness_policy.py"
+      ],
+      "responsibility": "FOUNDATION_PLATFORM",
+      "scope": "NO_APPROVED_DEPLOYMENT"
+    },
+    {
+      "associated_engines_not_deployed_identity": [
+        "ENG-05",
+        "ENG-14",
+        "ENG-16"
+      ],
+      "id": "professional_source_review",
+      "regression_suites": [
+        "test_eng05_external_authority_gate.py",
+        "test_eng14_professional_gate.py"
+      ],
+      "responsibility": "FOUNDATION_PROFESSIONAL_SOURCE_REVIEW",
+      "scope": "REVIEW_ONLY_AUTHORITY_NOT_GRANTED"
+    },
+    {
+      "associated_engines_not_deployed_identity": [
+        "ENG-03",
+        "ENG-04",
+        "ENG-11"
+      ],
+      "id": "bounded_evidence",
+      "regression_suites": [
+        "test_eng03_durable_pipeline.py",
+        "test_eng04_scoped_real_visual.py"
+      ],
+      "responsibility": "FOUNDATION_SYNTHETIC_EVIDENCE",
+      "scope": "LOCAL_FIXTURES_NO_CUSTOMER_RELEASE"
+    },
+    {
+      "associated_engines_not_deployed_identity": [],
+      "id": "quality_signoff",
+      "regression_suites": [
+        "test_engine_quality_governance.py",
+        "test_phase04_readiness_policy.py"
+      ],
+      "responsibility": "FOUNDATION_EVIDENCE_GOVERNANCE",
+      "scope": "FORMAL_ACCEPTANCE_OPEN"
+    }
+  ],
+  "source_and_disposable_fixture_only": true,
+  "workflow_edges": [
+    {
+      "artifact": "PURPOSE_BOUND_CONSULTATION_EVIDENCE",
+      "bounded_witness": {
+        "case": "test_real_outbox_to_dedicated_worker_and_projection",
+        "line": 73,
+        "path": "runtime/phase04/tests/test_answer_consumer_eng14.py",
+        "scope": "LEGACY_V1_DURABLE_QUEUE_NOT_CANONICAL_V3"
+      },
+      "canonical_execution_verified": false,
+      "from": "ENG-02",
+      "previous_evidence_scope": "SYNTHETIC_CHAIN_ONLY",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-03",
+      "version": "abc.internal.capability.v3.review"
+    },
+    {
+      "artifact": "TRACEABLE_EVIDENCE_PACKAGE",
+      "bounded_witness": {
+        "case": "test_eng04_actual_separate_os_process_from_verified_eng03_ledger",
+        "line": 754,
+        "path": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+        "scope": "LEGACY_DISPOSABLE_PG_DISTINCT_WORKER"
+      },
+      "canonical_execution_verified": false,
+      "from": "ENG-03",
+      "previous_evidence_scope": "SYNTHETIC_CHAIN_ONLY",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-04",
+      "version": "abc.internal.capability.v3.review"
+    },
+    {
+      "artifact": "BEAUTY_ANALYSIS_REPORT",
+      "bounded_witness": {
+        "case": "test_eng04_actual_persisted_bytes_to_eng05_tls13_jwt_and_durable_receipt",
+        "line": 587,
+        "path": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+        "scope": "LEGACY_REVIEW_RECEIPT_NOT_CANONICAL_DISPATCH"
+      },
+      "canonical_execution_verified": false,
+      "from": "ENG-04",
+      "previous_evidence_scope": "LEGACY_DURABLE_RECEIPT_ONLY",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-05",
+      "version": "abc.internal.capability.v3.review"
+    },
+    {
+      "artifact": "PROFESSIONAL_KNOWLEDGE_BUNDLE",
+      "bounded_witness": {
+        "case": "test_eng05_to_eng06_mtls_review_only_durable_receipt",
+        "line": 694,
+        "path": "runtime/phase04/tests/test_eng19_actual_mtls_handoff_pg.py",
+        "scope": "REVIEW_RECEIPT_ONLY_NO_AUTOMATIC_DISPATCH"
+      },
+      "canonical_execution_verified": false,
+      "from": "ENG-05",
+      "previous_evidence_scope": "LEGACY_MTLS_DURABLE_REVIEW_RECEIPT_NO_AUTO_DISPATCH",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-06",
+      "version": "abc.internal.capability.v3.review"
+    },
+    {
+      "artifact": "AUDITABLE_RECOMMENDATION_DECISION",
+      "bounded_witness": {
+        "case": "test_eng07_denies_blocked_review_only_and_version_mutations",
+        "line": 92,
+        "path": "runtime/phase04/tests/test_engine_handoff_ownership_review.py",
+        "scope": "PREFLIGHT_DENIAL_ONLY"
+      },
+      "canonical_execution_verified": false,
+      "from": "ENG-06",
+      "previous_evidence_scope": "CONTRACT_PREFLIGHT_ONLY",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-07",
+      "version": "abc.internal.capability.v3.review"
+    },
+    {
+      "artifact": "VERSIONED_LOOK_SPECIFICATION",
+      "bounded_witness": null,
+      "canonical_execution_verified": false,
+      "from": "ENG-07",
+      "previous_evidence_scope": "NO_RUNTIME_WITNESS_INDEXED",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-08",
+      "version": "abc.internal.capability.v3.review"
+    },
+    {
+      "artifact": "AUTHORIZED_REGION_MASK_SET",
+      "bounded_witness": null,
+      "canonical_execution_verified": false,
+      "from": "ENG-08",
+      "previous_evidence_scope": "NO_RUNTIME_WITNESS_INDEXED",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-09",
+      "version": "abc.internal.capability.v3.review"
+    },
+    {
+      "artifact": "DRAFT_VISUAL_VARIANT",
+      "bounded_witness": null,
+      "canonical_execution_verified": false,
+      "from": "ENG-09",
+      "previous_evidence_scope": "NO_RUNTIME_WITNESS_INDEXED",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-10",
+      "version": "abc.internal.capability.v3.review"
+    },
+    {
+      "artifact": "COMPOSITED_PREVIEW",
+      "bounded_witness": null,
+      "canonical_execution_verified": false,
+      "from": "ENG-10",
+      "previous_evidence_scope": "NO_RUNTIME_WITNESS_INDEXED",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-11",
+      "version": "abc.internal.capability.v3.review"
+    },
+    {
+      "artifact": "MASKED_VISUAL_QA_REPORT",
+      "bounded_witness": null,
+      "canonical_execution_verified": false,
+      "from": "ENG-11",
+      "previous_evidence_scope": "NO_RUNTIME_WITNESS_INDEXED",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-12",
+      "version": "abc.internal.capability.v3.review"
+    },
+    {
+      "artifact": "IMMUTABLE_LOOK_VERSION_AND_LOCK",
+      "bounded_witness": null,
+      "canonical_execution_verified": false,
+      "from": "ENG-12",
+      "previous_evidence_scope": "NO_RUNTIME_WITNESS_INDEXED",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-13",
+      "version": "abc.internal.capability.v3.review"
+    },
+    {
+      "artifact": "EVIDENCE_GATED_FEASIBILITY_REPORT",
+      "bounded_witness": null,
+      "canonical_execution_verified": false,
+      "from": "ENG-13",
+      "previous_evidence_scope": "NO_RUNTIME_WITNESS_INDEXED",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-15",
+      "version": "abc.internal.capability.v3.review"
+    },
+    {
+      "artifact": "SPECIALIST_REVIEWABLE_TECHNICAL_PLAN",
+      "bounded_witness": null,
+      "canonical_execution_verified": false,
+      "from": "ENG-15",
+      "previous_evidence_scope": "NO_RUNTIME_WITNESS_INDEXED",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-16",
+      "version": "abc.internal.capability.v3.review"
+    },
+    {
+      "artifact": "SIGNED_SPECIALIST_VALIDATION",
+      "bounded_witness": null,
+      "canonical_execution_verified": false,
+      "from": "ENG-16",
+      "previous_evidence_scope": "NO_RUNTIME_WITNESS_INDEXED",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-17",
+      "version": "abc.internal.capability.v3.review"
+    },
+    {
+      "artifact": "AUTHORIZED_OPERATIONAL_HANDOFF",
+      "bounded_witness": null,
+      "canonical_execution_verified": false,
+      "from": "ENG-17",
+      "previous_evidence_scope": "NO_RUNTIME_WITNESS_INDEXED",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-18",
+      "version": "abc.internal.capability.v3.review"
+    },
+    {
+      "artifact": "AUDITABLE_SALON_KPI_FACTS",
+      "bounded_witness": null,
+      "canonical_execution_verified": false,
+      "from": "ENG-18",
+      "previous_evidence_scope": "NO_RUNTIME_WITNESS_INDEXED",
+      "status": "SPEC_ONLY_UNWIRED",
+      "to": "ENG-19",
+      "version": "abc.internal.capability.v3.review"
+    }
+  ]
+}

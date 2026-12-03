@@ -1,0 +1,3376 @@
+{
+  "a2_gate_rows": [
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Architecture owner",
+      "fresh_bounded_cases": [],
+      "gate": "G01_ARCHITECTURE",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-01",
+      "status": "OPEN",
+      "still_required": "Architecture owner must ratify ADR-ENG-003, adapter ADR-ENG-004 and proposed identity ADR-ENG-005 against exact commit; canonical contract hash freeze."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_atomic_create_receipt_audit_and_replay",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467762",
+          "path": "runtime/phase04/tests/test_eng01_pg_command.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Domain owner and qualified specialist",
+      "fresh_bounded_cases": [
+        {
+          "case_id": "tests.test_eng01_pg_command.AtomicCommandPortTests::test_atomic_create_receipt_audit_and_replay",
+          "result": "PASS",
+          "scope": "BOUNDED_LOCAL_SYNTHETIC",
+          "source": "runtime/phase04/tests/test_eng01_pg_command.py",
+          "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+        }
+      ],
+      "gate": "G02_DOMAIN_CAPABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-01",
+      "status": "OPEN",
+      "still_required": "Domain owner and qualified specialist must approve output scope, positive/negative cases and safety requirements; customer/model/media functionality is not proven."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_same_command_changed_metadata_never_replays",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467762",
+          "path": "runtime/phase04/tests/test_eng01_pg_command.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Architecture / contract steward",
+      "fresh_bounded_cases": [],
+      "gate": "G03_CONTRACTS",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-01",
+      "status": "OPEN",
+      "still_required": "Independent contract owner must inspect precise versioned schema/trace binding and all producer/consumer failure modes; full cross-service compatibility is not verified."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_parallel_single_commit",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467762",
+          "path": "runtime/phase04/tests/test_eng01_pg_command.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Security and SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G04_INDEPENDENCE",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-01",
+      "status": "OPEN",
+      "still_required": "Real provider private services, independent managed credentials, physical PostgreSQL clientcert and network-denial/failure evidence missing; cost hold active."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_worker_cannot_read_engine_command_receipts",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467762",
+          "path": "runtime/phase04/tests/test_eng01_pg_command.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Independent Security and privacy reviewer",
+      "fresh_bounded_cases": [],
+      "gate": "G05_SECURITY_PRIVACY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-01",
+      "status": "OPEN",
+      "still_required": "Security/privacy reviewer must inspect actual PKI/JWT/DB permissions, consent semantics and negative cases on real provider; synthetic client secrets are not managed."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_stale_key_cannot_apply_second_pause",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467762",
+          "path": "runtime/phase04/tests/test_eng01_pg_command.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G06_RELIABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-01",
+      "status": "OPEN",
+      "still_required": "SRE must approve target failure scenarios, distributed transaction semantics and live DB/network recovery/rollback; disposable fault tests are not operational proof."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "SRE and performance owner",
+      "fresh_bounded_cases": [],
+      "gate": "G07_PERFORMANCE",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-01",
+      "status": "OPEN",
+      "still_required": "Only synthetic five-process E2E CI p50/p95/p99 (100 samples, 4 concurrency) measured; no per-engine production SLA or pinned hosted capacity/real model load."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Qualified independent specialist",
+      "fresh_bounded_cases": [],
+      "gate": "G08_PROFESSIONAL_VALIDATION",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-01",
+      "status": "OPEN",
+      "still_required": "Independently qualified specialist must verify sources, licensing, contraindications and stop conditions with exact-scope signed review; none received."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Independent SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G09_OBSERVABILITY_OPERATIONS",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-01",
+      "status": "OPEN",
+      "still_required": "Actual provider tracing, alert routing/on-call ACK, backup/PITR, RPO/RTO and rollback runbook rehearsals not independently verified."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Independent governance board",
+      "fresh_bounded_cases": [],
+      "gate": "G10_INDEPENDENT_SIGNOFF",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-01",
+      "status": "OPEN",
+      "still_required": "No verified independent reviewer identity, credential, exact-sha signed decision or expiry/revocation record. Open issue #58/#84/#85/#79."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Architecture owner",
+      "fresh_bounded_cases": [],
+      "gate": "G01_ARCHITECTURE",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-02",
+      "status": "OPEN",
+      "still_required": "Architecture owner must ratify ADR-ENG-003, adapter ADR-ENG-004 and proposed identity ADR-ENG-005 against exact commit; canonical contract hash freeze."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_05_both_purposes_verified_still_deny_actual_media_upload",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_eng02_capture_pg_gate.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Domain owner and qualified specialist",
+      "fresh_bounded_cases": [],
+      "gate": "G02_DOMAIN_CAPABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-02",
+      "status": "OPEN",
+      "still_required": "Domain owner and qualified specialist must approve output scope, positive/negative cases and safety requirements; customer/model/media functionality is not proven."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_out_of_order_question_and_malicious_answer_type_denied",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467667",
+          "path": "runtime/phase04/tests/test_eng02_signed_pg.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Architecture / contract steward",
+      "fresh_bounded_cases": [
+        {
+          "case_id": "tests.test_eng02_signed_pg.ENG02PostgresIntegration::test_one_transaction_answer_event_version_and_receipt",
+          "result": "PASS",
+          "scope": "BOUNDED_LOCAL_SYNTHETIC",
+          "source": "runtime/phase04/tests/test_eng02_signed_pg.py",
+          "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+        }
+      ],
+      "gate": "G03_CONTRACTS",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-02",
+      "status": "OPEN",
+      "still_required": "Independent contract owner must inspect precise versioned schema/trace binding and all producer/consumer failure modes; full cross-service compatibility is not verified."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_01_full_five_process_chain_is_synthetic_only",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_eng02_eng06_five_process_chain.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Security and SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G04_INDEPENDENCE",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-02",
+      "status": "OPEN",
+      "still_required": "Real provider private services, independent managed credentials, physical PostgreSQL clientcert and network-denial/failure evidence missing; cost hold active."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_10_withdrawn_consent_denied_no_media_persistence",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_eng02_capture_pg_gate.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Independent Security and privacy reviewer",
+      "fresh_bounded_cases": [
+        {
+          "case_id": "tests.test_eng02_signed_pg.ENG02PostgresIntegration::test_revoked_human_membership_denied_even_on_replay",
+          "result": "PASS",
+          "scope": "BOUNDED_LOCAL_SYNTHETIC",
+          "source": "runtime/phase04/tests/test_eng02_signed_pg.py",
+          "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+        }
+      ],
+      "gate": "G05_SECURITY_PRIVACY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-02",
+      "status": "OPEN",
+      "still_required": "Security/privacy reviewer must inspect actual PKI/JWT/DB permissions, consent semantics and negative cases on real provider; synthetic client secrets are not managed."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_02_hard_exit_after_committed_answer_before_ack_has_zero_rpo_and_replay",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_a2_g09_recovery.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G06_RELIABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-02",
+      "status": "OPEN",
+      "still_required": "SRE must approve target failure scenarios, distributed transaction semantics and live DB/network recovery/rollback; disposable fault tests are not operational proof."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "bench",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334598/job/127860468134",
+          "path": "runtime/phase04/tests/a2_g07_five_process_benchmark.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "SRE and performance owner",
+      "fresh_bounded_cases": [],
+      "gate": "G07_PERFORMANCE",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-02",
+      "status": "OPEN",
+      "still_required": "Only synthetic five-process E2E CI p50/p95/p99 (100 samples, 4 concurrency) measured; no per-engine production SLA or pinned hosted capacity/real model load."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_08_membership_without_verified_specialist_qualification_denied",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_eng02_capture_pg_gate.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Qualified independent specialist",
+      "fresh_bounded_cases": [],
+      "gate": "G08_PROFESSIONAL_VALIDATION",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-02",
+      "status": "OPEN",
+      "still_required": "Independently qualified specialist must verify sources, licensing, contraindications and stop conditions with exact-scope signed review; none received."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_04_hung_worker_is_killed_and_replaced_inside_cleanup_budget",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_a2_g09_recovery.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Independent SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G09_OBSERVABILITY_OPERATIONS",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-02",
+      "status": "OPEN",
+      "still_required": "Actual provider tracing, alert routing/on-call ACK, backup/PITR, RPO/RTO and rollback runbook rehearsals not independently verified."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Independent governance board",
+      "fresh_bounded_cases": [],
+      "gate": "G10_INDEPENDENT_SIGNOFF",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-02",
+      "status": "OPEN",
+      "still_required": "No verified independent reviewer identity, credential, exact-sha signed decision or expiry/revocation record. Open issue #58/#84/#85/#79."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Architecture owner",
+      "fresh_bounded_cases": [],
+      "gate": "G01_ARCHITECTURE",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-03",
+      "status": "OPEN",
+      "still_required": "Architecture owner must ratify ADR-ENG-003, adapter ADR-ENG-004 and proposed identity ADR-ENG-005 against exact commit; canonical contract hash freeze."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_01_full_five_process_chain_is_synthetic_only",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_eng02_eng06_five_process_chain.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Domain owner and qualified specialist",
+      "fresh_bounded_cases": [],
+      "gate": "G02_DOMAIN_CAPABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-03",
+      "status": "OPEN",
+      "still_required": "Domain owner and qualified specialist must approve output scope, positive/negative cases and safety requirements; customer/model/media functionality is not proven."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_database_rejects_forged_eng03_source_and_policy",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Architecture / contract steward",
+      "fresh_bounded_cases": [],
+      "gate": "G03_CONTRACTS",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-03",
+      "status": "OPEN",
+      "still_required": "Independent contract owner must inspect precise versioned schema/trace binding and all producer/consumer failure modes; full cross-service compatibility is not verified."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_eng04_actual_separate_os_process_from_verified_eng03_ledger",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Security and SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G04_INDEPENDENCE",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-03",
+      "status": "OPEN",
+      "still_required": "Real provider private services, independent managed credentials, physical PostgreSQL clientcert and network-denial/failure evidence missing; cost hold active."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_revocation_denies_next_claim_and_proof_read",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Independent Security and privacy reviewer",
+      "fresh_bounded_cases": [],
+      "gate": "G05_SECURITY_PRIVACY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-03",
+      "status": "OPEN",
+      "still_required": "Security/privacy reviewer must inspect actual PKI/JWT/DB permissions, consent semantics and negative cases on real provider; synthetic client secrets are not managed."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_crash_before_completion_and_stale_fencing",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "SRE",
+      "fresh_bounded_cases": [
+        {
+          "case_id": "tests.test_eng03_durable_pipeline.ENG03PipelineTests::test_crash_before_completion_and_stale_fencing",
+          "result": "PASS",
+          "scope": "BOUNDED_LOCAL_SYNTHETIC",
+          "source": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+          "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+        }
+      ],
+      "gate": "G06_RELIABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-03",
+      "status": "OPEN",
+      "still_required": "SRE must approve target failure scenarios, distributed transaction semantics and live DB/network recovery/rollback; disposable fault tests are not operational proof."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "bench",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334598/job/127860468134",
+          "path": "runtime/phase04/tests/a2_g07_five_process_benchmark.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "SRE and performance owner",
+      "fresh_bounded_cases": [],
+      "gate": "G07_PERFORMANCE",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-03",
+      "status": "OPEN",
+      "still_required": "Only synthetic five-process E2E CI p50/p95/p99 (100 samples, 4 concurrency) measured; no per-engine production SLA or pinned hosted capacity/real model load."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Qualified independent specialist",
+      "fresh_bounded_cases": [],
+      "gate": "G08_PROFESSIONAL_VALIDATION",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-03",
+      "status": "OPEN",
+      "still_required": "Independently qualified specialist must verify sources, licensing, contraindications and stop conditions with exact-scope signed review; none received."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_01_all_five_engines_restart_after_forced_process_crash",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_a2_g09_recovery.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Independent SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G09_OBSERVABILITY_OPERATIONS",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-03",
+      "status": "OPEN",
+      "still_required": "Actual provider tracing, alert routing/on-call ACK, backup/PITR, RPO/RTO and rollback runbook rehearsals not independently verified."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Independent governance board",
+      "fresh_bounded_cases": [],
+      "gate": "G10_INDEPENDENT_SIGNOFF",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-03",
+      "status": "OPEN",
+      "still_required": "No verified independent reviewer identity, credential, exact-sha signed decision or expiry/revocation record. Open issue #58/#84/#85/#79."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Architecture owner",
+      "fresh_bounded_cases": [],
+      "gate": "G01_ARCHITECTURE",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-04",
+      "status": "OPEN",
+      "still_required": "Architecture owner must ratify ADR-ENG-003, adapter ADR-ENG-004 and proposed identity ADR-ENG-005 against exact commit; canonical contract hash freeze."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_report_deterministic_shape_from_four_verified_sources",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860468314",
+          "path": "runtime/phase04/tests/test_eng04_isolated_worker.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Domain owner and qualified specialist",
+      "fresh_bounded_cases": [],
+      "gate": "G02_DOMAIN_CAPABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-04",
+      "status": "OPEN",
+      "still_required": "Domain owner and qualified specialist must approve output scope, positive/negative cases and safety requirements; customer/model/media functionality is not proven."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_report_schema_rejects_action_authority_and_modified_analysis",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860468314",
+          "path": "runtime/phase04/tests/test_eng04_isolated_worker.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Architecture / contract steward",
+      "fresh_bounded_cases": [],
+      "gate": "G03_CONTRACTS",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-04",
+      "status": "OPEN",
+      "still_required": "Independent contract owner must inspect precise versioned schema/trace binding and all producer/consumer failure modes; full cross-service compatibility is not verified."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_03_eight_client_processes_three_receiver_processes_one_db_jti",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_a2_private_spiffe_pg_multinstance.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Security and SRE",
+      "fresh_bounded_cases": [
+        {
+          "case_id": "tests.test_eng03_durable_pipeline.ENG03PipelineTests::test_eng04_actual_separate_os_process_from_verified_eng03_ledger",
+          "result": "PASS",
+          "scope": "BOUNDED_LOCAL_SYNTHETIC",
+          "source": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+          "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+        }
+      ],
+      "gate": "G04_INDEPENDENCE",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-04",
+      "status": "OPEN",
+      "still_required": "Real provider private services, independent managed credentials, physical PostgreSQL clientcert and network-denial/failure evidence missing; cost hold active."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_worker_denies_unproven_eng03_source_and_keeps_job_unleased",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860468314",
+          "path": "runtime/phase04/tests/test_eng04_isolated_worker.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Independent Security and privacy reviewer",
+      "fresh_bounded_cases": [],
+      "gate": "G05_SECURITY_PRIVACY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-04",
+      "status": "OPEN",
+      "still_required": "Security/privacy reviewer must inspect actual PKI/JWT/DB permissions, consent semantics and negative cases on real provider; synthetic client secrets are not managed."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_eng04_worker_retry_then_terminal_dlq_without_handoff",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G06_RELIABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-04",
+      "status": "OPEN",
+      "still_required": "SRE must approve target failure scenarios, distributed transaction semantics and live DB/network recovery/rollback; disposable fault tests are not operational proof."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "bench",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334598/job/127860468134",
+          "path": "runtime/phase04/tests/a2_g07_five_process_benchmark.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "SRE and performance owner",
+      "fresh_bounded_cases": [],
+      "gate": "G07_PERFORMANCE",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-04",
+      "status": "OPEN",
+      "still_required": "Only synthetic five-process E2E CI p50/p95/p99 (100 samples, 4 concurrency) measured; no per-engine production SLA or pinned hosted capacity/real model load."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Qualified independent specialist",
+      "fresh_bounded_cases": [],
+      "gate": "G08_PROFESSIONAL_VALIDATION",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-04",
+      "status": "OPEN",
+      "still_required": "Independently qualified specialist must verify sources, licensing, contraindications and stop conditions with exact-scope signed review; none received."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_01_all_five_engines_restart_after_forced_process_crash",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_a2_g09_recovery.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Independent SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G09_OBSERVABILITY_OPERATIONS",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-04",
+      "status": "OPEN",
+      "still_required": "Actual provider tracing, alert routing/on-call ACK, backup/PITR, RPO/RTO and rollback runbook rehearsals not independently verified."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Independent governance board",
+      "fresh_bounded_cases": [],
+      "gate": "G10_INDEPENDENT_SIGNOFF",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-04",
+      "status": "OPEN",
+      "still_required": "No verified independent reviewer identity, credential, exact-sha signed decision or expiry/revocation record. Open issue #58/#84/#85/#79."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Architecture owner",
+      "fresh_bounded_cases": [],
+      "gate": "G01_ARCHITECTURE",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-05",
+      "status": "OPEN",
+      "still_required": "Architecture owner must ratify ADR-ENG-003, adapter ADR-ENG-004 and proposed identity ADR-ENG-005 against exact commit; canonical contract hash freeze."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_conflicting_sources_do_not_rank_or_silently_pick_newest",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467712",
+          "path": "runtime/phase04/tests/test_eng05_professional_sources.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Domain owner and qualified specialist",
+      "fresh_bounded_cases": [],
+      "gate": "G02_DOMAIN_CAPABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-05",
+      "status": "OPEN",
+      "still_required": "Domain owner and qualified specialist must approve output scope, positive/negative cases and safety requirements; customer/model/media functionality is not proven."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_contract_is_versioned_and_hash_stable",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467712",
+          "path": "runtime/phase04/tests/test_eng05_professional_sources.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Architecture / contract steward",
+      "fresh_bounded_cases": [],
+      "gate": "G03_CONTRACTS",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-05",
+      "status": "OPEN",
+      "still_required": "Independent contract owner must inspect precise versioned schema/trace binding and all producer/consumer failure modes; full cross-service compatibility is not verified."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_03_eight_client_processes_three_receiver_processes_one_db_jti",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_a2_private_spiffe_pg_multinstance.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Security and SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G04_INDEPENDENCE",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-05",
+      "status": "OPEN",
+      "still_required": "Real provider private services, independent managed credentials, physical PostgreSQL clientcert and network-denial/failure evidence missing; cost hold active."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_05_revoked_certificate_binding_denied",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_a2_private_spiffe_pg_multinstance.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Independent Security and privacy reviewer",
+      "fresh_bounded_cases": [],
+      "gate": "G05_SECURITY_PRIVACY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-05",
+      "status": "OPEN",
+      "still_required": "Security/privacy reviewer must inspect actual PKI/JWT/DB permissions, consent semantics and negative cases on real provider; synthetic client secrets are not managed."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_eng05_verified_queue_retries_then_dlq_and_no_eng06_outbox",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "SRE",
+      "fresh_bounded_cases": [
+        {
+          "case_id": "tests.test_eng03_durable_pipeline.ENG03PipelineTests::test_eng05_verified_queue_retries_then_dlq_and_no_eng06_outbox",
+          "result": "PASS",
+          "scope": "BOUNDED_LOCAL_SYNTHETIC",
+          "source": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+          "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+        }
+      ],
+      "gate": "G06_RELIABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-05",
+      "status": "OPEN",
+      "still_required": "SRE must approve target failure scenarios, distributed transaction semantics and live DB/network recovery/rollback; disposable fault tests are not operational proof."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "bench",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334598/job/127860468134",
+          "path": "runtime/phase04/tests/a2_g07_five_process_benchmark.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "SRE and performance owner",
+      "fresh_bounded_cases": [],
+      "gate": "G07_PERFORMANCE",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-05",
+      "status": "OPEN",
+      "still_required": "Only synthetic five-process E2E CI p50/p95/p99 (100 samples, 4 concurrency) measured; no per-engine production SLA or pinned hosted capacity/real model load."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_safety_critical_requires_two_distinct_independent_reviews",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467712",
+          "path": "runtime/phase04/tests/test_eng05_professional_sources.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Qualified independent specialist",
+      "fresh_bounded_cases": [],
+      "gate": "G08_PROFESSIONAL_VALIDATION",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-05",
+      "status": "OPEN",
+      "still_required": "Independently qualified specialist must verify sources, licensing, contraindications and stop conditions with exact-scope signed review; none received."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_05_recovered_chain_never_claims_unverified_professional_source",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_a2_g09_recovery.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Independent SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G09_OBSERVABILITY_OPERATIONS",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-05",
+      "status": "OPEN",
+      "still_required": "Actual provider tracing, alert routing/on-call ACK, backup/PITR, RPO/RTO and rollback runbook rehearsals not independently verified."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Independent governance board",
+      "fresh_bounded_cases": [],
+      "gate": "G10_INDEPENDENT_SIGNOFF",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-05",
+      "status": "OPEN",
+      "still_required": "No verified independent reviewer identity, credential, exact-sha signed decision or expiry/revocation record. Open issue #58/#84/#85/#79."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Architecture owner",
+      "fresh_bounded_cases": [],
+      "gate": "G01_ARCHITECTURE",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-06",
+      "status": "OPEN",
+      "still_required": "Architecture owner must ratify ADR-ENG-003, adapter ADR-ENG-004 and proposed identity ADR-ENG-005 against exact commit; canonical contract hash freeze."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_02_unknown_critical_answer_stops_question_and_candidate",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_eng02_eng06_five_process_chain.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Domain owner and qualified specialist",
+      "fresh_bounded_cases": [],
+      "gate": "G02_DOMAIN_CAPABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-06",
+      "status": "OPEN",
+      "still_required": "Domain owner and qualified specialist must approve output scope, positive/negative cases and safety requirements; customer/model/media functionality is not proven."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_07_cross_session_analysis_denied_by_eng06",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_eng02_eng06_five_process_chain.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Architecture / contract steward",
+      "fresh_bounded_cases": [],
+      "gate": "G03_CONTRACTS",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-06",
+      "status": "OPEN",
+      "still_required": "Independent contract owner must inspect precise versioned schema/trace binding and all producer/consumer failure modes; full cross-service compatibility is not verified."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_eng06_runs_in_distinct_os_process_without_releasing_look",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_eng19_actual_mtls_handoff_pg.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Security and SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G04_INDEPENDENCE",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-06",
+      "status": "OPEN",
+      "still_required": "Real provider private services, independent managed credentials, physical PostgreSQL clientcert and network-denial/failure evidence missing; cost hold active."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_g06_09_revoked_physical_worker_binding_fences_claim_and_ack",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334762/job/127860468712",
+          "path": "runtime/phase04/tests/test_a2_g06_durable_resilience.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Independent Security and privacy reviewer",
+      "fresh_bounded_cases": [],
+      "gate": "G05_SECURITY_PRIVACY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-06",
+      "status": "OPEN",
+      "still_required": "Security/privacy reviewer must inspect actual PKI/JWT/DB permissions, consent semantics and negative cases on real provider; synthetic client secrets are not managed."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_g06_02_actual_worker_process_crash_then_fenced_reclaim",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334762/job/127860468712",
+          "path": "runtime/phase04/tests/test_a2_g06_durable_resilience.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "SRE",
+      "fresh_bounded_cases": [
+        {
+          "case_id": "tests.test_a2_g06_durable_resilience.G06DurableRecovery::test_g06_02_actual_worker_process_crash_then_fenced_reclaim",
+          "result": "PASS",
+          "scope": "BOUNDED_LOCAL_SYNTHETIC",
+          "source": "runtime/phase04/tests/test_a2_g06_durable_resilience.py",
+          "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+        }
+      ],
+      "gate": "G06_RELIABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-06",
+      "status": "OPEN",
+      "still_required": "SRE must approve target failure scenarios, distributed transaction semantics and live DB/network recovery/rollback; disposable fault tests are not operational proof."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "bench",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334598/job/127860468134",
+          "path": "runtime/phase04/tests/a2_g07_five_process_benchmark.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "SRE and performance owner",
+      "fresh_bounded_cases": [],
+      "gate": "G07_PERFORMANCE",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-06",
+      "status": "OPEN",
+      "still_required": "Only synthetic five-process E2E CI p50/p95/p99 (100 samples, 4 concurrency) measured; no per-engine production SLA or pinned hosted capacity/real model load."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_04_no_professional_knowledge_yields_no_candidate",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_eng02_eng06_five_process_chain.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Qualified independent specialist",
+      "fresh_bounded_cases": [],
+      "gate": "G08_PROFESSIONAL_VALIDATION",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-06",
+      "status": "OPEN",
+      "still_required": "Independently qualified specialist must verify sources, licensing, contraindications and stop conditions with exact-scope signed review; none received."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_01_all_five_engines_restart_after_forced_process_crash",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334348/job/127860466822",
+          "path": "runtime/phase04/tests/test_a2_g09_recovery.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Independent SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G09_OBSERVABILITY_OPERATIONS",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-06",
+      "status": "OPEN",
+      "still_required": "Actual provider tracing, alert routing/on-call ACK, backup/PITR, RPO/RTO and rollback runbook rehearsals not independently verified."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Independent governance board",
+      "fresh_bounded_cases": [],
+      "gate": "G10_INDEPENDENT_SIGNOFF",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-06",
+      "status": "OPEN",
+      "still_required": "No verified independent reviewer identity, credential, exact-sha signed decision or expiry/revocation record. Open issue #58/#84/#85/#79."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Architecture owner",
+      "fresh_bounded_cases": [],
+      "gate": "G01_ARCHITECTURE",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-14",
+      "status": "OPEN",
+      "still_required": "Architecture owner must ratify ADR-ENG-003, adapter ADR-ENG-004 and proposed identity ADR-ENG-005 against exact commit; canonical contract hash freeze."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_all_102_edges_get_explicit_block_or_allow",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467793",
+          "path": "runtime/phase04/tests/test_eng14_transition_gate.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Domain owner and qualified specialist",
+      "fresh_bounded_cases": [],
+      "gate": "G02_DOMAIN_CAPABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-14",
+      "status": "OPEN",
+      "still_required": "Domain owner and qualified specialist must approve output scope, positive/negative cases and safety requirements; customer/model/media functionality is not proven."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_bogus_policy_receipt_rejected",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467793",
+          "path": "runtime/phase04/tests/test_eng14_transition_gate.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Architecture / contract steward",
+      "fresh_bounded_cases": [],
+      "gate": "G03_CONTRACTS",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-14",
+      "status": "OPEN",
+      "still_required": "Independent contract owner must inspect precise versioned schema/trace binding and all producer/consumer failure modes; full cross-service compatibility is not verified."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_untrusted_direct_state_update_rejected",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467793",
+          "path": "runtime/phase04/tests/test_eng14_transition_gate.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Security and SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G04_INDEPENDENCE",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-14",
+      "status": "OPEN",
+      "still_required": "Real provider private services, independent managed credentials, physical PostgreSQL clientcert and network-denial/failure evidence missing; cost hold active."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_forged_custom_guc_cannot_grant_direct_state_update",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467793",
+          "path": "runtime/phase04/tests/test_eng14_transition_gate.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Independent Security and privacy reviewer",
+      "fresh_bounded_cases": [
+        {
+          "case_id": "tests.test_eng03_durable_pipeline.ENG03PipelineTests::test_eng04_dest_denies_revoked_consent_or_independent_policy",
+          "result": "PASS",
+          "scope": "BOUNDED_LOCAL_SYNTHETIC",
+          "source": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+          "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+        }
+      ],
+      "gate": "G05_SECURITY_PRIVACY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-14",
+      "status": "OPEN",
+      "still_required": "Security/privacy reviewer must inspect actual PKI/JWT/DB permissions, consent semantics and negative cases on real provider; synthetic client secrets are not managed."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_paused_resume_denied_even_with_forged_db_scope",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467793",
+          "path": "runtime/phase04/tests/test_eng14_transition_gate.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G06_RELIABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-14",
+      "status": "OPEN",
+      "still_required": "SRE must approve target failure scenarios, distributed transaction semantics and live DB/network recovery/rollback; disposable fault tests are not operational proof."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "SRE and performance owner",
+      "fresh_bounded_cases": [],
+      "gate": "G07_PERFORMANCE",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-14",
+      "status": "OPEN",
+      "still_required": "Only synthetic five-process E2E CI p50/p95/p99 (100 samples, 4 concurrency) measured; no per-engine production SLA or pinned hosted capacity/real model load."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_immutable_synthetic_s0_scope_cannot_be_promoted_to_release",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467793",
+          "path": "runtime/phase04/tests/test_eng14_transition_gate.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Qualified independent specialist",
+      "fresh_bounded_cases": [],
+      "gate": "G08_PROFESSIONAL_VALIDATION",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "ENG-14",
+      "status": "OPEN",
+      "still_required": "Independently qualified specialist must verify sources, licensing, contraindications and stop conditions with exact-scope signed review; none received."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Independent SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G09_OBSERVABILITY_OPERATIONS",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-14",
+      "status": "OPEN",
+      "still_required": "Actual provider tracing, alert routing/on-call ACK, backup/PITR, RPO/RTO and rollback runbook rehearsals not independently verified."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Independent governance board",
+      "fresh_bounded_cases": [],
+      "gate": "G10_INDEPENDENT_SIGNOFF",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "ENG-14",
+      "status": "OPEN",
+      "still_required": "No verified independent reviewer identity, credential, exact-sha signed decision or expiry/revocation record. Open issue #58/#84/#85/#79."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Architecture owner",
+      "fresh_bounded_cases": [],
+      "gate": "G01_ARCHITECTURE",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "LEGACY_REVIEW_TRANSPORT",
+      "status": "OPEN",
+      "still_required": "Architecture owner must ratify ADR-ENG-003, adapter ADR-ENG-004 and proposed identity ADR-ENG-005 against exact commit; canonical contract hash freeze."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_real_tls13_jwt_consent_and_pg_review_receipt",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467673",
+          "path": "runtime/phase04/tests/test_eng19_actual_mtls_handoff_pg.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Domain owner and qualified specialist",
+      "fresh_bounded_cases": [],
+      "gate": "G02_DOMAIN_CAPABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "LEGACY_REVIEW_TRANSPORT",
+      "status": "OPEN",
+      "still_required": "Domain owner and qualified specialist must approve output scope, positive/negative cases and safety requirements; customer/model/media functionality is not proven."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_scope_wrong_engine_and_legacy_contract_denied",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467673",
+          "path": "runtime/phase04/tests/test_eng19_actual_mtls_handoff_pg.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Architecture / contract steward",
+      "fresh_bounded_cases": [],
+      "gate": "G03_CONTRACTS",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "LEGACY_REVIEW_TRANSPORT",
+      "status": "OPEN",
+      "still_required": "Independent contract owner must inspect precise versioned schema/trace binding and all producer/consumer failure modes; full cross-service compatibility is not verified."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_no_hosted_start_or_untrusted_public_endpoint",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467673",
+          "path": "runtime/phase04/tests/test_eng19_actual_mtls_handoff_pg.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Security and SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G04_INDEPENDENCE",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "LEGACY_REVIEW_TRANSPORT",
+      "status": "OPEN",
+      "still_required": "Real provider private services, independent managed credentials, physical PostgreSQL clientcert and network-denial/failure evidence missing; cost hold active."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_wrong_cert_binding_and_missing_client_cert_denied",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467673",
+          "path": "runtime/phase04/tests/test_eng19_actual_mtls_handoff_pg.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Independent Security and privacy reviewer",
+      "fresh_bounded_cases": [
+        {
+          "case_id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_real_tls13_jwt_consent_and_pg_review_receipt",
+          "result": "PASS",
+          "scope": "BOUNDED_LOCAL_SYNTHETIC",
+          "source": "runtime/phase04/tests/test_eng19_actual_mtls_handoff_pg.py",
+          "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+        }
+      ],
+      "gate": "G05_SECURITY_PRIVACY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "LEGACY_REVIEW_TRANSPORT",
+      "status": "OPEN",
+      "still_required": "Security/privacy reviewer must inspect actual PKI/JWT/DB permissions, consent semantics and negative cases on real provider; synthetic client secrets are not managed."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_worker_claim_lease_fencing_reacquire_and_exactly_one_ack",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467673",
+          "path": "runtime/phase04/tests/test_eng19_actual_mtls_handoff_pg.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "SRE",
+      "fresh_bounded_cases": [
+        {
+          "case_id": "tests.test_eng19_actual_mtls_handoff_pg.RealReviewConsumerE2ETests::test_lost_reply_after_commit_retries_with_new_jwt_and_same_handoff",
+          "result": "PASS",
+          "scope": "BOUNDED_LOCAL_SYNTHETIC",
+          "source": "runtime/phase04/tests/test_eng19_actual_mtls_handoff_pg.py",
+          "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+        }
+      ],
+      "gate": "G06_RELIABILITY",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "LEGACY_REVIEW_TRANSPORT",
+      "status": "OPEN",
+      "still_required": "SRE must approve target failure scenarios, distributed transaction semantics and live DB/network recovery/rollback; disposable fault tests are not operational proof."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "SRE and performance owner",
+      "fresh_bounded_cases": [],
+      "gate": "G07_PERFORMANCE",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "LEGACY_REVIEW_TRANSPORT",
+      "status": "OPEN",
+      "still_required": "Only synthetic five-process E2E CI p50/p95/p99 (100 samples, 4 concurrency) measured; no per-engine production SLA or pinned hosted capacity/real model load."
+    },
+    {
+      "example_historical_cases": [
+        {
+          "assertion": "test_source_artifact_tamper_is_rejected_before_job_creation",
+          "job_url": "https://github.com/saleheebrahimi2029-hub/abc-platform/actions/runs/42208334405/job/127860467673",
+          "path": "runtime/phase04/tests/test_eng19_actual_mtls_handoff_pg.py",
+          "sha": "d8c7698bc060b859f5f4db52d572a00db656a2cd"
+        }
+      ],
+      "expected_reviewer": "Qualified independent specialist",
+      "fresh_bounded_cases": [],
+      "gate": "G08_PROFESSIONAL_VALIDATION",
+      "historical_case_count": 1,
+      "prior_scope": "SYNTHETIC_SUBCRITERION_EVIDENCED",
+      "reviewer_acceptance": null,
+      "scope": "LEGACY_REVIEW_TRANSPORT",
+      "status": "OPEN",
+      "still_required": "Independently qualified specialist must verify sources, licensing, contraindications and stop conditions with exact-scope signed review; none received."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Independent SRE",
+      "fresh_bounded_cases": [],
+      "gate": "G09_OBSERVABILITY_OPERATIONS",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "LEGACY_REVIEW_TRANSPORT",
+      "status": "OPEN",
+      "still_required": "Actual provider tracing, alert routing/on-call ACK, backup/PITR, RPO/RTO and rollback runbook rehearsals not independently verified."
+    },
+    {
+      "example_historical_cases": [],
+      "expected_reviewer": "Independent governance board",
+      "fresh_bounded_cases": [],
+      "gate": "G10_INDEPENDENT_SIGNOFF",
+      "historical_case_count": 0,
+      "prior_scope": "NO_DIRECT_SCOPED_TEST_EVIDENCE",
+      "reviewer_acceptance": null,
+      "scope": "LEGACY_REVIEW_TRANSPORT",
+      "status": "OPEN",
+      "still_required": "No verified independent reviewer identity, credential, exact-sha signed decision or expiry/revocation record. Open issue #58/#84/#85/#79."
+    }
+  ],
+  "a2_historical_ledger": "governance/ABC_A2_G01_G10_EVIDENCE_RECONCILIATION_v1.json",
+  "adapters_quarantined": true,
+  "commit": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947",
+  "issue82": {
+    "legacy_results_must_not_promote_canonical_acceptance": true,
+    "rehearsals": {
+      "held_boundaries": {
+        "case_id": "tests.test_engine_handoff_ownership_review.EngineHandoffOwnershipReviewTests::test_eng07_denies_blocked_review_only_and_version_mutations",
+        "result": "PASS",
+        "scope": "BOUNDED_LOCAL_SYNTHETIC",
+        "source": "runtime/phase04/tests/test_engine_handoff_ownership_review.py",
+        "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+      },
+      "legacy_five_process": {
+        "case_id": "tests.test_eng02_eng06_five_process_chain.FiveIndependentProcessSyntheticChain::test_01_full_five_process_chain_is_synthetic_only",
+        "result": "PASS",
+        "scope": "BOUNDED_LOCAL_SYNTHETIC",
+        "source": "runtime/phase04/tests/test_eng02_eng06_five_process_chain.py",
+        "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+      },
+      "legacy_four_answer_durable_chain": {
+        "case_id": "tests.test_eng03_durable_pipeline.ENG03PipelineTests::test_full_four_answer_pipeline_conditional_fixture_only",
+        "result": "PASS",
+        "scope": "BOUNDED_LOCAL_SYNTHETIC",
+        "source": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+        "tested_sha": "3b33e135fd4f9ac50157cecf9c5af1e9865d9947"
+      }
+    },
+    "status": "BLOCKED_AT_CANONICAL_PREFLIGHT_NOT_RUN",
+    "still_required": [
+      "Single PostgreSQL-backed versioned chain over real isolated stages",
+      "ENG-01 orchestration and independent ENG-14 evidence at all required gates",
+      "Common correlation and persisted receipts across authorized canonical transitions",
+      "Replay, stale version, consent revocation, retry, DLQ/re-drive and crash recovery on that same chain"
+    ],
+    "unverified_canonical_edges": [
+      "ENG-02→ENG-03",
+      "ENG-03→ENG-04",
+      "ENG-04→ENG-05",
+      "ENG-05→ENG-06"
+    ]
+  },
+  "packet_scope": "SOURCE_AND_DISPOSABLE_SYNTHETIC_ONLY",
+  "release_approved": false,
+  "schema_version": "abc.phase04.ownership_gate_packet.v1.review",
+  "tables": [
+    {
+      "associated_engines": [],
+      "candidate_responsibility": "A1_QUARANTINE",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 21,
+          "path": "runtime/phase04/migrations/0031_a1_six_adapter_bridge_quarantine.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 54,
+          "path": "runtime/phase04/migrations/0031_a1_six_adapter_bridge_quarantine.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 55,
+          "path": "runtime/phase04/migrations/0031_a1_six_adapter_bridge_quarantine.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 3,
+      "meaning": "Review-only source/shadow registry, no production owner or dispatch.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "a1_bridge_legacy"
+    },
+    {
+      "associated_engines": [],
+      "candidate_responsibility": "A1_QUARANTINE",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 4,
+          "path": "runtime/phase04/migrations/0031_a1_six_adapter_bridge_quarantine.sql"
+        },
+        {
+          "kind": "write",
+          "line": 16,
+          "path": "runtime/phase04/migrations/0031_a1_six_adapter_bridge_quarantine.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 52,
+          "path": "runtime/phase04/migrations/0031_a1_six_adapter_bridge_quarantine.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 53,
+          "path": "runtime/phase04/migrations/0031_a1_six_adapter_bridge_quarantine.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 58,
+          "path": "runtime/phase04/migrations/0031_a1_six_adapter_bridge_quarantine.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 5,
+      "meaning": "Review-only source/shadow registry, no production owner or dispatch.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "a1_bridge_registry"
+    },
+    {
+      "associated_engines": [],
+      "candidate_responsibility": "A1_QUARANTINE",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 34,
+          "path": "runtime/phase04/migrations/0031_a1_six_adapter_bridge_quarantine.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 56,
+          "path": "runtime/phase04/migrations/0031_a1_six_adapter_bridge_quarantine.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 57,
+          "path": "runtime/phase04/migrations/0031_a1_six_adapter_bridge_quarantine.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 3,
+      "meaning": "Review-only source/shadow registry, no production owner or dispatch.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "a1_bridge_shadow"
+    },
+    {
+      "associated_engines": [
+        "ENG-14"
+      ],
+      "candidate_responsibility": "A2_SYNTHETIC_ADMISSION",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 48,
+          "path": "runtime/phase04/migrations/0034_a2_private_spiffe_atomic_ingress.sql"
+        },
+        {
+          "kind": "write",
+          "line": 171,
+          "path": "runtime/phase04/migrations/0034_a2_private_spiffe_atomic_ingress.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 62,
+          "path": "runtime/phase04/migrations/0034_a2_private_spiffe_atomic_ingress.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 63,
+          "path": "runtime/phase04/migrations/0034_a2_private_spiffe_atomic_ingress.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 64,
+          "path": "runtime/phase04/migrations/0034_a2_private_spiffe_atomic_ingress.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 6,
+      "meaning": "Private synthetic identity binding, certificate grants and audit; no deployment authority.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "a2_private_synthetic_audit"
+    },
+    {
+      "associated_engines": [
+        "ENG-14"
+      ],
+      "candidate_responsibility": "A2_SYNTHETIC_ADMISSION",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 15,
+          "path": "runtime/phase04/migrations/0034_a2_private_spiffe_atomic_ingress.sql"
+        },
+        {
+          "kind": "read",
+          "line": 119,
+          "path": "runtime/phase04/migrations/0034_a2_private_spiffe_atomic_ingress.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 35,
+          "path": "runtime/phase04/migrations/0034_a2_private_spiffe_atomic_ingress.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 36,
+          "path": "runtime/phase04/migrations/0034_a2_private_spiffe_atomic_ingress.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 37,
+          "path": "runtime/phase04/migrations/0034_a2_private_spiffe_atomic_ingress.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 6,
+      "meaning": "Private synthetic identity binding, certificate grants and audit; no deployment authority.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "a2_private_synthetic_bindings"
+    },
+    {
+      "candidate_responsibility": "ENG-02_READ_MODEL",
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": {
+        "line": 81,
+        "path": "runtime/phase04/abc_foundation/answer_index_consumer.py"
+      },
+      "rls": true,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "answer_index_projection"
+    },
+    {
+      "associated_engines": [
+        "ENG-01",
+        "ENG-14"
+      ],
+      "candidate_responsibility": "FOUNDATION_TENANCY",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 12,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 138,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 139,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 140,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 5,
+      "meaning": "Shared actor/tenant scope registry, not an engine store.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "branches"
+    },
+    {
+      "associated_engines": [
+        "ENG-14"
+      ],
+      "candidate_responsibility": "FOUNDATION_CONSENT",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 66,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        },
+        {
+          "kind": "read",
+          "line": 149,
+          "path": "runtime/phase04/abc_foundation/pg_store.py"
+        },
+        {
+          "kind": "read",
+          "line": 194,
+          "path": "runtime/phase04/abc_foundation/pg_store.py"
+        },
+        {
+          "kind": "read",
+          "line": 92,
+          "path": "runtime/phase04/migrations/0019_eng19_review_inbox.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 83,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 122,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 123,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 32,
+      "meaning": "Consent evidence and lifecycle audit consumed by policy, not professional approval.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "consent_evidence"
+    },
+    {
+      "associated_engines": [
+        "ENG-14"
+      ],
+      "candidate_responsibility": "FOUNDATION_CONSENT",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 14,
+          "path": "runtime/phase04/migrations/0005_consent_lifecycle.sql"
+        },
+        {
+          "kind": "write",
+          "line": 85,
+          "path": "runtime/phase04/migrations/0005_consent_lifecycle.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 98,
+          "path": "runtime/phase04/migrations/0005_consent_lifecycle.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 99,
+          "path": "runtime/phase04/migrations/0005_consent_lifecycle.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 100,
+          "path": "runtime/phase04/migrations/0005_consent_lifecycle.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 5,
+      "meaning": "Consent evidence and lifecycle audit consumed by policy, not professional approval.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "consent_status_audit"
+    },
+    {
+      "associated_engines": [
+        "ENG-01"
+      ],
+      "candidate_responsibility": "ENG01_CONSULTATION_SUPPORT",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 23,
+          "path": "runtime/phase04/migrations/0016_eng01_atomic_session_broker.sql"
+        },
+        {
+          "kind": "read",
+          "line": 60,
+          "path": "runtime/phase04/migrations/0016_eng01_atomic_session_broker.sql"
+        },
+        {
+          "kind": "read",
+          "line": 43,
+          "path": "runtime/phase04/migrations/0017_shared_managed_workload_gate.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 33,
+          "path": "runtime/phase04/migrations/0016_eng01_atomic_session_broker.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 34,
+          "path": "runtime/phase04/migrations/0016_eng01_atomic_session_broker.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 35,
+          "path": "runtime/phase04/migrations/0016_eng01_atomic_session_broker.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 8,
+      "meaning": "Session write, checkpoint receipts, audit and replay support.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng01_api_login_bindings"
+    },
+    {
+      "associated_engines": [
+        "ENG-01"
+      ],
+      "candidate_responsibility": "ENG01_CONSULTATION_SUPPORT",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 3,
+          "path": "runtime/phase04/migrations/0007_eng01_command_receipts.sql"
+        },
+        {
+          "kind": "write",
+          "line": 89,
+          "path": "runtime/phase04/abc_foundation/eng01_pg.py"
+        },
+        {
+          "kind": "read",
+          "line": 54,
+          "path": "runtime/phase04/abc_foundation/eng01_pg.py"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 16,
+          "path": "runtime/phase04/migrations/0007_eng01_command_receipts.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 17,
+          "path": "runtime/phase04/migrations/0007_eng01_command_receipts.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 18,
+          "path": "runtime/phase04/migrations/0007_eng01_command_receipts.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 12,
+      "meaning": "Session write, checkpoint receipts, audit and replay support.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng01_command_receipts"
+    },
+    {
+      "associated_engines": [
+        "ENG-01"
+      ],
+      "candidate_responsibility": "ENG01_CONSULTATION_SUPPORT",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 4,
+          "path": "runtime/phase04/migrations/0016_eng01_atomic_session_broker.sql"
+        },
+        {
+          "kind": "write",
+          "line": 146,
+          "path": "runtime/phase04/migrations/0016_eng01_atomic_session_broker.sql"
+        },
+        {
+          "kind": "write",
+          "line": 252,
+          "path": "runtime/phase04/migrations/0017_shared_managed_workload_gate.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 14,
+          "path": "runtime/phase04/migrations/0016_eng01_atomic_session_broker.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 15,
+          "path": "runtime/phase04/migrations/0016_eng01_atomic_session_broker.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 16,
+          "path": "runtime/phase04/migrations/0016_eng01_atomic_session_broker.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 7,
+      "meaning": "Session write, checkpoint receipts, audit and replay support.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng01_create_audit"
+    },
+    {
+      "associated_engines": [
+        "ENG-02"
+      ],
+      "candidate_responsibility": "ENG02_ANSWER_SOURCE",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 68,
+          "path": "runtime/phase04/migrations/0008_engine_workload_eng02_answer_outbox.sql"
+        },
+        {
+          "kind": "write",
+          "line": 187,
+          "path": "runtime/phase04/abc_foundation/eng02_pg_outbox.py"
+        },
+        {
+          "kind": "read",
+          "line": 150,
+          "path": "runtime/phase04/abc_foundation/eng02_pg_outbox.py"
+        },
+        {
+          "kind": "read",
+          "line": 65,
+          "path": "runtime/phase04/migrations/0011_eng14_privileged_policy_broker.sql"
+        },
+        {
+          "kind": "read",
+          "line": 70,
+          "path": "runtime/phase04/migrations/0011_eng14_privileged_policy_broker.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 85,
+          "path": "runtime/phase04/migrations/0008_engine_workload_eng02_answer_outbox.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 86,
+          "path": "runtime/phase04/migrations/0008_engine_workload_eng02_answer_outbox.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 87,
+          "path": "runtime/phase04/migrations/0008_engine_workload_eng02_answer_outbox.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 22,
+      "meaning": "Answer and exact-command receipt persisted by the bounded writer.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng02_answers"
+    },
+    {
+      "associated_engines": [
+        "ENG-02"
+      ],
+      "candidate_responsibility": "ENG02_ANSWER_SOURCE",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 98,
+          "path": "runtime/phase04/migrations/0008_engine_workload_eng02_answer_outbox.sql"
+        },
+        {
+          "kind": "write",
+          "line": 213,
+          "path": "runtime/phase04/abc_foundation/eng02_pg_outbox.py"
+        },
+        {
+          "kind": "read",
+          "line": 140,
+          "path": "runtime/phase04/abc_foundation/eng02_pg_outbox.py"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 113,
+          "path": "runtime/phase04/migrations/0008_engine_workload_eng02_answer_outbox.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 114,
+          "path": "runtime/phase04/migrations/0008_engine_workload_eng02_answer_outbox.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 115,
+          "path": "runtime/phase04/migrations/0008_engine_workload_eng02_answer_outbox.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 9,
+      "meaning": "Answer and exact-command receipt persisted by the bounded writer.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng02_command_receipts"
+    },
+    {
+      "associated_engines": [
+        "ENG-03"
+      ],
+      "candidate_responsibility": "ENG03_INPUT_AND_EVIDENCE",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 50,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "write",
+          "line": 175,
+          "path": "runtime/phase04/abc_foundation/eng03_executor.py"
+        },
+        {
+          "kind": "read",
+          "line": 123,
+          "path": "runtime/phase04/abc_foundation/eng04_06_pipeline.py"
+        },
+        {
+          "kind": "read",
+          "line": 324,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "read",
+          "line": 344,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 73,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 74,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 75,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 25,
+      "meaning": "Durable subject-scoped input and evidence lineage and its worker binding.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng03_evidence_ledger"
+    },
+    {
+      "associated_engines": [
+        "ENG-03"
+      ],
+      "candidate_responsibility": "ENG03_INPUT_AND_EVIDENCE",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 4,
+          "path": "runtime/phase04/migrations/0010_eng03_durable_handoff_queue.sql"
+        },
+        {
+          "kind": "write",
+          "line": 93,
+          "path": "runtime/phase04/abc_foundation/answer_index_consumer.py"
+        },
+        {
+          "kind": "write",
+          "line": 91,
+          "path": "runtime/phase04/abc_foundation/eng03_executor.py"
+        },
+        {
+          "kind": "write",
+          "line": 106,
+          "path": "runtime/phase04/abc_foundation/eng03_executor.py"
+        },
+        {
+          "kind": "read",
+          "line": 99,
+          "path": "runtime/phase04/abc_foundation/eng03_executor.py"
+        },
+        {
+          "kind": "read",
+          "line": 117,
+          "path": "runtime/phase04/abc_foundation/eng03_executor.py"
+        },
+        {
+          "kind": "read",
+          "line": 188,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 24,
+          "path": "runtime/phase04/migrations/0010_eng03_durable_handoff_queue.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 25,
+          "path": "runtime/phase04/migrations/0010_eng03_durable_handoff_queue.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 26,
+          "path": "runtime/phase04/migrations/0010_eng03_durable_handoff_queue.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 31,
+      "meaning": "Durable subject-scoped input and evidence lineage and its worker binding.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng03_input_jobs"
+    },
+    {
+      "associated_engines": [
+        "ENG-03"
+      ],
+      "candidate_responsibility": "ENG03_INPUT_AND_EVIDENCE",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 6,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "read",
+          "line": 68,
+          "path": "runtime/phase04/abc_foundation/eng03_executor.py"
+        },
+        {
+          "kind": "read",
+          "line": 62,
+          "path": "runtime/phase04/abc_foundation/eng04_06_pipeline.py"
+        },
+        {
+          "kind": "read",
+          "line": 43,
+          "path": "runtime/phase04/abc_foundation/staging_engine_workers.py"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 15,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 16,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 17,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 29,
+      "meaning": "Durable subject-scoped input and evidence lineage and its worker binding.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng03_worker_bindings"
+    },
+    {
+      "associated_engines": [
+        "ENG-04",
+        "ENG-05",
+        "ENG-06"
+      ],
+      "candidate_responsibility": "LEGACY_BOUNDED_PIPELINE",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 95,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "write",
+          "line": 186,
+          "path": "runtime/phase04/abc_foundation/eng03_executor.py"
+        },
+        {
+          "kind": "write",
+          "line": 83,
+          "path": "runtime/phase04/abc_foundation/eng04_06_pipeline.py"
+        },
+        {
+          "kind": "write",
+          "line": 97,
+          "path": "runtime/phase04/abc_foundation/eng04_06_pipeline.py"
+        },
+        {
+          "kind": "read",
+          "line": 91,
+          "path": "runtime/phase04/abc_foundation/eng04_06_pipeline.py"
+        },
+        {
+          "kind": "read",
+          "line": 108,
+          "path": "runtime/phase04/abc_foundation/eng04_06_pipeline.py"
+        },
+        {
+          "kind": "read",
+          "line": 320,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 120,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 121,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 122,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 18,
+      "meaning": "Shared job/result pipeline. Do not assign to ENG-04 by prefix.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng04_06_jobs"
+    },
+    {
+      "associated_engines": [
+        "ENG-04",
+        "ENG-05",
+        "ENG-06"
+      ],
+      "candidate_responsibility": "LEGACY_BOUNDED_PIPELINE",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 141,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "write",
+          "line": 193,
+          "path": "runtime/phase04/abc_foundation/eng04_06_pipeline.py"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 158,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 159,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 160,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 8,
+      "meaning": "Shared job/result pipeline. Do not assign to ENG-04 by prefix.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng04_06_results"
+    },
+    {
+      "candidate_responsibility": "ENG-04",
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": null,
+      "rls": true,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "eng04_ci_jobs"
+    },
+    {
+      "candidate_responsibility": "ENG-04",
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": null,
+      "rls": true,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "eng04_ci_results"
+    },
+    {
+      "associated_engines": [
+        "ENG-04"
+      ],
+      "candidate_responsibility": "ENG04_FIXTURE_BINDING",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 5,
+          "path": "runtime/phase04/migrations/0023_eng04_independent_evidence_worker.sql"
+        },
+        {
+          "kind": "read",
+          "line": 66,
+          "path": "runtime/phase04/migrations/0023_eng04_independent_evidence_worker.sql"
+        },
+        {
+          "kind": "read",
+          "line": 73,
+          "path": "runtime/phase04/migrations/0023_eng04_independent_evidence_worker.sql"
+        },
+        {
+          "kind": "read",
+          "line": 77,
+          "path": "runtime/phase04/migrations/0023_eng04_independent_evidence_worker.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 9,
+      "meaning": "Reviewer worker identity for isolated synthetic execution.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng04_ci_worker_bindings"
+    },
+    {
+      "candidate_responsibility": "ENG-05",
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": null,
+      "rls": true,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "eng05_ci_source_receipts"
+    },
+    {
+      "associated_engines": [
+        "ENG-05",
+        "ENG-14"
+      ],
+      "candidate_responsibility": "ENG05_PROFESSIONAL_SOURCE_REVIEW",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 37,
+          "path": "runtime/phase04/migrations/0028_eng05_external_document_acceptance_cases.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 1,
+      "meaning": "Capture and review provisional source metadata; no professional release.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng05_external_approval_requests"
+    },
+    {
+      "associated_engines": [
+        "ENG-05",
+        "ENG-14"
+      ],
+      "candidate_responsibility": "ENG05_PROFESSIONAL_SOURCE_REVIEW",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 4,
+          "path": "runtime/phase04/migrations/0028_eng05_external_document_acceptance_cases.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 1,
+      "meaning": "Capture and review provisional source metadata; no professional release.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng05_external_document_acceptance_cases"
+    },
+    {
+      "associated_engines": [
+        "ENG-05",
+        "ENG-14"
+      ],
+      "candidate_responsibility": "ENG05_PROFESSIONAL_SOURCE_REVIEW",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 28,
+          "path": "runtime/phase04/migrations/0027_eng05_external_authority_discovery.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 1,
+      "meaning": "Capture and review provisional source metadata; no professional release.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng05_external_issuer_review_packets"
+    },
+    {
+      "associated_engines": [
+        "ENG-05",
+        "ENG-14"
+      ],
+      "candidate_responsibility": "ENG05_PROFESSIONAL_SOURCE_REVIEW",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 7,
+          "path": "runtime/phase04/migrations/0029_eng05_official_pdf_byte_receipts.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 35,
+          "path": "runtime/phase04/migrations/0029_eng05_official_pdf_byte_receipts.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 36,
+          "path": "runtime/phase04/migrations/0029_eng05_official_pdf_byte_receipts.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 37,
+          "path": "runtime/phase04/migrations/0029_eng05_official_pdf_byte_receipts.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 6,
+      "meaning": "Capture and review provisional source metadata; no professional release.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng05_official_pdf_byte_receipts"
+    },
+    {
+      "associated_engines": [
+        "ENG-05",
+        "ENG-14"
+      ],
+      "candidate_responsibility": "ENG05_PROFESSIONAL_SOURCE_REVIEW",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 5,
+          "path": "runtime/phase04/migrations/0027_eng05_external_authority_discovery.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 1,
+      "meaning": "Capture and review provisional source metadata; no professional release.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng05_official_reference_discovery"
+    },
+    {
+      "associated_engines": [
+        "ENG-05",
+        "ENG-14"
+      ],
+      "candidate_responsibility": "ENG05_PROFESSIONAL_SOURCE_REVIEW",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 43,
+          "path": "runtime/phase04/migrations/0026_eng05_professional_evidence_governance.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 1,
+      "meaning": "Capture and review provisional source metadata; no professional release.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng05_professional_conflict_dossiers"
+    },
+    {
+      "associated_engines": [
+        "ENG-05",
+        "ENG-14"
+      ],
+      "candidate_responsibility": "ENG05_PROFESSIONAL_SOURCE_REVIEW",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 28,
+          "path": "runtime/phase04/migrations/0026_eng05_professional_evidence_governance.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 1,
+      "meaning": "Capture and review provisional source metadata; no professional release.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng05_professional_review_attestations"
+    },
+    {
+      "associated_engines": [
+        "ENG-05",
+        "ENG-14"
+      ],
+      "candidate_responsibility": "ENG05_PROFESSIONAL_SOURCE_REVIEW",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 5,
+          "path": "runtime/phase04/migrations/0026_eng05_professional_evidence_governance.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 1,
+      "meaning": "Capture and review provisional source metadata; no professional release.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng05_professional_source_candidates"
+    },
+    {
+      "associated_engines": [
+        "ENG-05",
+        "ENG-14"
+      ],
+      "candidate_responsibility": "ENG05_PROFESSIONAL_SOURCE_REVIEW",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 5,
+          "path": "runtime/phase04/migrations/0030_eng05_trgs530_byte_observations.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 42,
+          "path": "runtime/phase04/migrations/0030_eng05_trgs530_byte_observations.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 43,
+          "path": "runtime/phase04/migrations/0030_eng05_trgs530_byte_observations.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 44,
+          "path": "runtime/phase04/migrations/0030_eng05_trgs530_byte_observations.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 6,
+      "meaning": "Capture and review provisional source metadata; no professional release.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng05_trgs530_byte_observations"
+    },
+    {
+      "associated_engines": [
+        "ENG-05"
+      ],
+      "candidate_responsibility": "ENG05_FIXTURE_BINDING",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 19,
+          "path": "runtime/phase04/migrations/0022_eng04_eng05_permission_isolation.sql"
+        },
+        {
+          "kind": "read",
+          "line": 97,
+          "path": "runtime/phase04/migrations/0022_eng04_eng05_permission_isolation.sql"
+        },
+        {
+          "kind": "read",
+          "line": 110,
+          "path": "runtime/phase04/migrations/0022_eng04_eng05_permission_isolation.sql"
+        },
+        {
+          "kind": "read",
+          "line": 114,
+          "path": "runtime/phase04/migrations/0022_eng04_eng05_permission_isolation.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 30,
+          "path": "runtime/phase04/migrations/0022_eng04_eng05_permission_isolation.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 32,
+          "path": "runtime/phase04/migrations/0022_eng04_eng05_permission_isolation.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 33,
+          "path": "runtime/phase04/migrations/0022_eng04_eng05_permission_isolation.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 22,
+      "meaning": "Reviewer worker identity for the legacy-named synthetic queue.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng05_worker_bindings"
+    },
+    {
+      "candidate_responsibility": "ENG-06",
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": null,
+      "rls": true,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "eng06_ci_jobs"
+    },
+    {
+      "candidate_responsibility": "ENG-06",
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": null,
+      "rls": true,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "eng06_ci_results"
+    },
+    {
+      "associated_engines": [
+        "ENG-06"
+      ],
+      "candidate_responsibility": "ENG06_FIXTURE_BINDING",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 12,
+          "path": "runtime/phase04/migrations/0021_eng06_synthetic_review_worker.sql"
+        },
+        {
+          "kind": "read",
+          "line": 70,
+          "path": "runtime/phase04/migrations/0021_eng06_synthetic_review_worker.sql"
+        },
+        {
+          "kind": "read",
+          "line": 78,
+          "path": "runtime/phase04/migrations/0021_eng06_synthetic_review_worker.sql"
+        },
+        {
+          "kind": "read",
+          "line": 82,
+          "path": "runtime/phase04/migrations/0021_eng06_synthetic_review_worker.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 6,
+      "meaning": "Synthetic decision worker binding, not technical planning.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng06_ci_worker_bindings"
+    },
+    {
+      "associated_engines": [
+        "ENG-14"
+      ],
+      "candidate_responsibility": "ENG14_POLICY_AUDIT_AND_REPLAY",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 78,
+          "path": "runtime/phase04/migrations/0009_answer_consumer_eng14_policy_gate.sql"
+        },
+        {
+          "kind": "write",
+          "line": 93,
+          "path": "runtime/phase04/migrations/0011_eng14_privileged_policy_broker.sql"
+        },
+        {
+          "kind": "read",
+          "line": 117,
+          "path": "runtime/phase04/migrations/0009_answer_consumer_eng14_policy_gate.sql"
+        },
+        {
+          "kind": "read",
+          "line": 125,
+          "path": "runtime/phase04/migrations/0011_eng14_privileged_policy_broker.sql"
+        },
+        {
+          "kind": "read",
+          "line": 200,
+          "path": "runtime/phase04/migrations/0012_eng03_executor_pipeline.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 95,
+          "path": "runtime/phase04/migrations/0009_answer_consumer_eng14_policy_gate.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 96,
+          "path": "runtime/phase04/migrations/0009_answer_consumer_eng14_policy_gate.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 97,
+          "path": "runtime/phase04/migrations/0009_answer_consumer_eng14_policy_gate.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 15,
+      "meaning": "Synthetic guard, policy audit, tenant workload mode and replay ledger.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng14_policy_audit"
+    },
+    {
+      "associated_engines": [
+        "ENG-14"
+      ],
+      "candidate_responsibility": "ENG14_POLICY_AUDIT_AND_REPLAY",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 5,
+          "path": "runtime/phase04/migrations/0014_eng14_state_guard.sql"
+        },
+        {
+          "kind": "write",
+          "line": 56,
+          "path": "runtime/phase04/migrations/0014_eng14_state_guard.sql"
+        },
+        {
+          "kind": "write",
+          "line": 102,
+          "path": "runtime/phase04/migrations/0017_shared_managed_workload_gate.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 20,
+          "path": "runtime/phase04/migrations/0014_eng14_state_guard.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 21,
+          "path": "runtime/phase04/migrations/0014_eng14_state_guard.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 22,
+          "path": "runtime/phase04/migrations/0014_eng14_state_guard.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 6,
+      "meaning": "Synthetic guard, policy audit, tenant workload mode and replay ledger.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng14_state_guard_audit"
+    },
+    {
+      "associated_engines": [
+        "ENG-14"
+      ],
+      "candidate_responsibility": "ENG14_POLICY_AUDIT_AND_REPLAY",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 5,
+          "path": "runtime/phase04/migrations/0017_shared_managed_workload_gate.sql"
+        },
+        {
+          "kind": "read",
+          "line": 36,
+          "path": "runtime/phase04/migrations/0017_shared_managed_workload_gate.sql"
+        },
+        {
+          "kind": "read",
+          "line": 111,
+          "path": "runtime/phase04/migrations/0034_a2_private_spiffe_atomic_ingress.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 12,
+          "path": "runtime/phase04/migrations/0017_shared_managed_workload_gate.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 13,
+          "path": "runtime/phase04/migrations/0017_shared_managed_workload_gate.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 14,
+          "path": "runtime/phase04/migrations/0017_shared_managed_workload_gate.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 7,
+      "meaning": "Synthetic guard, policy audit, tenant workload mode and replay ledger.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng14_tenant_workload_mode"
+    },
+    {
+      "associated_engines": [
+        "ENG-14"
+      ],
+      "candidate_responsibility": "ENG14_POLICY_AUDIT_AND_REPLAY",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 7,
+          "path": "runtime/phase04/migrations/0018_eng14_distributed_replay_ledger.sql"
+        },
+        {
+          "kind": "write",
+          "line": 54,
+          "path": "runtime/phase04/migrations/0018_eng14_distributed_replay_ledger.sql"
+        },
+        {
+          "kind": "write",
+          "line": 163,
+          "path": "runtime/phase04/migrations/0034_a2_private_spiffe_atomic_ingress.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 18,
+          "path": "runtime/phase04/migrations/0018_eng14_distributed_replay_ledger.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 19,
+          "path": "runtime/phase04/migrations/0018_eng14_distributed_replay_ledger.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 20,
+          "path": "runtime/phase04/migrations/0018_eng14_distributed_replay_ledger.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 8,
+      "meaning": "Synthetic guard, policy audit, tenant workload mode and replay ledger.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "eng14_v2_replay_ledger"
+    },
+    {
+      "candidate_responsibility": "FOUNDATION_LEGACY_REVIEW_TRANSPORT",
+      "force_rls": false,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": null,
+      "rls": false,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "eng19_review_edges"
+    },
+    {
+      "candidate_responsibility": "FOUNDATION_LEGACY_REVIEW_TRANSPORT",
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": null,
+      "rls": true,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "eng19_review_inbox"
+    },
+    {
+      "candidate_responsibility": "ENG-05",
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": null,
+      "rls": true,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "eng19_synthetic_jobs"
+    },
+    {
+      "candidate_responsibility": "ENG-05",
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": null,
+      "rls": true,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "eng19_synthetic_outbox"
+    },
+    {
+      "candidate_responsibility": "ENG-05",
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": null,
+      "rls": true,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "eng19_synthetic_results"
+    },
+    {
+      "associated_engines": [
+        "ENG-01",
+        "ENG-02",
+        "ENG-03",
+        "ENG-14"
+      ],
+      "candidate_responsibility": "FOUNDATION_IDENTITY_BROKERS",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 46,
+          "path": "runtime/phase04/migrations/0008_engine_workload_eng02_answer_outbox.sql"
+        },
+        {
+          "kind": "read",
+          "line": 118,
+          "path": "runtime/phase04/abc_foundation/eng02_pg_outbox.py"
+        },
+        {
+          "kind": "read",
+          "line": 38,
+          "path": "runtime/phase04/migrations/0011_eng14_privileged_policy_broker.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 58,
+          "path": "runtime/phase04/migrations/0008_engine_workload_eng02_answer_outbox.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 59,
+          "path": "runtime/phase04/migrations/0008_engine_workload_eng02_answer_outbox.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 60,
+          "path": "runtime/phase04/migrations/0008_engine_workload_eng02_answer_outbox.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 10,
+      "meaning": "Shared fixture grants and physical login bindings; not managed identities.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "engine_workload_grants"
+    },
+    {
+      "candidate_responsibility": "FOUNDATION_OUTBOX",
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": {
+        "line": 47,
+        "path": "runtime/phase04/abc_foundation/pg_outbox.py"
+      },
+      "rls": true,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "event_delivery"
+    },
+    {
+      "associated_engines": [
+        "ENG-14"
+      ],
+      "candidate_responsibility": "A2_SYNTHETIC_ADMISSION",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 7,
+          "path": "runtime/phase04/migrations/0033_a2_g05_synthetic_certificate_revocation.sql"
+        },
+        {
+          "kind": "read",
+          "line": 54,
+          "path": "runtime/phase04/migrations/0033_a2_g05_synthetic_certificate_revocation.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 20,
+          "path": "runtime/phase04/migrations/0033_a2_g05_synthetic_certificate_revocation.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 21,
+          "path": "runtime/phase04/migrations/0033_a2_g05_synthetic_certificate_revocation.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 22,
+          "path": "runtime/phase04/migrations/0033_a2_g05_synthetic_certificate_revocation.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 6,
+      "meaning": "Private synthetic identity binding, certificate grants and audit; no deployment authority.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "g05_synthetic_cert_grants"
+    },
+    {
+      "associated_engines": [
+        "ENG-01"
+      ],
+      "candidate_responsibility": "ENG01_CONSULTATION_SUPPORT",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 48,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        },
+        {
+          "kind": "write",
+          "line": 294,
+          "path": "runtime/phase04/abc_foundation/pg_store.py"
+        },
+        {
+          "kind": "write",
+          "line": 144,
+          "path": "runtime/phase04/migrations/0016_eng01_atomic_session_broker.sql"
+        },
+        {
+          "kind": "write",
+          "line": 250,
+          "path": "runtime/phase04/migrations/0017_shared_managed_workload_gate.sql"
+        },
+        {
+          "kind": "read",
+          "line": 259,
+          "path": "runtime/phase04/abc_foundation/pg_store.py"
+        },
+        {
+          "kind": "read",
+          "line": 105,
+          "path": "runtime/phase04/migrations/0016_eng01_atomic_session_broker.sql"
+        },
+        {
+          "kind": "read",
+          "line": 211,
+          "path": "runtime/phase04/migrations/0017_shared_managed_workload_gate.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 106,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 107,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 108,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 14,
+      "meaning": "Session write, checkpoint receipts, audit and replay support.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "idempotency"
+    },
+    {
+      "associated_engines": [
+        "ENG-01",
+        "ENG-14"
+      ],
+      "candidate_responsibility": "FOUNDATION_TENANCY",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 17,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        },
+        {
+          "kind": "read",
+          "line": 125,
+          "path": "runtime/phase04/abc_foundation/eng02_pg_outbox.py"
+        },
+        {
+          "kind": "read",
+          "line": 46,
+          "path": "runtime/phase04/abc_foundation/pg_store.py"
+        },
+        {
+          "kind": "read",
+          "line": 189,
+          "path": "runtime/phase04/abc_foundation/pg_store.py"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 28,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 87,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 88,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 25,
+      "meaning": "Shared actor/tenant scope registry, not an engine store.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "memberships"
+    },
+    {
+      "candidate_responsibility": "FOUNDATION_OUTBOX",
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": {
+        "line": 48,
+        "path": "runtime/phase04/abc_foundation/pg_outbox.py"
+      },
+      "rls": true,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "outbox"
+    },
+    {
+      "candidate_responsibility": "ENG-01_READ_MODEL",
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": {
+        "line": 53,
+        "path": "runtime/phase04/abc_foundation/session_index_consumer.py"
+      },
+      "rls": true,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "session_index_projection"
+    },
+    {
+      "candidate_responsibility": "FOUNDATION_CONSULTATION",
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": {
+        "line": 118,
+        "path": "runtime/phase04/abc_foundation/pg_store.py"
+      },
+      "rls": true,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "sessions"
+    },
+    {
+      "associated_engines": [
+        "ENG-01"
+      ],
+      "candidate_responsibility": "ENG01_CONSULTATION_SUPPORT",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 3,
+          "path": "runtime/phase04/migrations/0002_checkpoint_audit.sql"
+        },
+        {
+          "kind": "write",
+          "line": 76,
+          "path": "runtime/phase04/abc_foundation/eng01_pg.py"
+        },
+        {
+          "kind": "write",
+          "line": 287,
+          "path": "runtime/phase04/abc_foundation/pg_store.py"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 17,
+          "path": "runtime/phase04/migrations/0002_checkpoint_audit.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 18,
+          "path": "runtime/phase04/migrations/0002_checkpoint_audit.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 19,
+          "path": "runtime/phase04/migrations/0002_checkpoint_audit.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 10,
+      "meaning": "Session write, checkpoint receipts, audit and replay support.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "state_audit"
+    },
+    {
+      "associated_engines": [
+        "ENG-01",
+        "ENG-14"
+      ],
+      "candidate_responsibility": "FOUNDATION_TENANCY",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 9,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 133,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 134,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 135,
+          "path": "runtime/phase04/migrations/0001_postgres_core.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 6,
+      "meaning": "Shared actor/tenant scope registry, not an engine store.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "tenants"
+    },
+    {
+      "associated_engines": [
+        "ENG-01",
+        "ENG-02",
+        "ENG-03",
+        "ENG-14"
+      ],
+      "candidate_responsibility": "FOUNDATION_IDENTITY_BROKERS",
+      "evidence": [
+        {
+          "kind": "declare",
+          "line": 8,
+          "path": "runtime/phase04/migrations/0013_per_consumer_db_workload_identity.sql"
+        },
+        {
+          "kind": "read",
+          "line": 62,
+          "path": "runtime/phase04/abc_foundation/eng03_executor.py"
+        },
+        {
+          "kind": "read",
+          "line": 69,
+          "path": "runtime/phase04/abc_foundation/eng03_executor.py"
+        },
+        {
+          "kind": "read",
+          "line": 56,
+          "path": "runtime/phase04/abc_foundation/eng04_06_pipeline.py"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 19,
+          "path": "runtime/phase04/migrations/0013_per_consumer_db_workload_identity.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 20,
+          "path": "runtime/phase04/migrations/0013_per_consumer_db_workload_identity.sql"
+        },
+        {
+          "kind": "grant_or_rls",
+          "line": 21,
+          "path": "runtime/phase04/migrations/0013_per_consumer_db_workload_identity.sql"
+        }
+      ],
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "lexical_reference_count": 24,
+      "meaning": "Shared fixture grants and physical login bindings; not managed identities.",
+      "physical_fixture_owner": "postgres",
+      "rls": true,
+      "status": "PROPOSED_ON_SOURCE_AND_LAB_EVIDENCE",
+      "table": "worker_login_bindings"
+    },
+    {
+      "candidate_responsibility": "FOUNDATION_OUTBOX",
+      "force_rls": true,
+      "formal_owner_approval": false,
+      "physical_fixture_owner": "postgres",
+      "prior_pointer": {
+        "line": 41,
+        "path": "runtime/phase04/abc_foundation/pg_outbox.py"
+      },
+      "rls": true,
+      "status": "CARRIED_FORWARD_FROM_PR108",
+      "table": "worker_subscriptions"
+    }
+  ]
+}

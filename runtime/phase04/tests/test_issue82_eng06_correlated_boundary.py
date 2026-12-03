@@ -1,0 +1,175 @@
+"""Full *review-only* fixture from real answers to ENG06's blocked receipt.
+
+An explicit disposable administrator operation is required between ENG05 and
+ENG06. It is not canonical v3 dispatch, signed professional knowledge, or the
+positive GATE_P2 decision. No production module is changed by this test.
+"""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import unittest
+import uuid
+
+import psycopg
+from psycopg.conninfo import conninfo_to_dict
+from psycopg.rows import dict_row
+
+from abc_foundation.eng06_review_worker import SyntheticEng06ReviewWorker
+from abc_foundation.pg_store import PostgresStore
+from abc_foundation.store import DomainError
+
+import test_eng03_durable_pipeline as upstream
+
+
+WORKER_DSN = os.getenv("ABC_TEST_PG_ENG06_LOGIN_DSN")
+
+
+@unittest.skipUnless(
+    os.getenv("ABC_ENV") == "LOCAL_INTEGRATION_ONLY" and WORKER_DSN
+    and all((upstream.ADMIN, upstream.APP, upstream.ORCH, upstream.ANSWER,
+             upstream.ENG03, upstream.PIPELINE)), "disposable PostgreSQL required")
+class CorrelatedEng06HoldTests(unittest.TestCase):
+    def setUp(self):
+        self.assert_fixture_database(upstream.ADMIN)
+        self.assert_fixture_database(WORKER_DSN)
+        for env in ("ABC_TEST_PG_DSN","ABC_TEST_PG_ORCHESTRATOR_DSN",
+                    "ABC_TEST_PG_ANSWER_WORKER_DSN","ABC_TEST_PG_ENG03_DSN",
+                    "ABC_TEST_PG_PIPELINE_DSN","ABC_TEST_PG_ENG04_LOGIN_DSN",
+                    "ABC_TEST_PG_ENG05_LOGIN_DSN"):
+            self.assert_fixture_database(os.environ[env])
+        self.lane = upstream.ENG03PipelineTests()
+        self.addCleanup(self.lane.doCleanups)
+        self.lane.setUp()
+        self.correlation = str(uuid.uuid4())
+        self.link, _ = self.lane._verified_eng05_queue(
+            correlation_id=self.correlation, separate_process=True)
+        self.handoff = self.link["candidate"]["message"]["handoff_id"]
+        state = self.child("05")
+        self.assertEqual(state["status"],"ACKED_REVIEW_ONLY")
+        self.assertFalse(state["eng05_to_eng06_dispatched"])
+        self.worker = SyntheticEng06ReviewWorker(
+            store=PostgresStore(WORKER_DSN), consumer_id=self.lane.consumer)
+        self.assert_hold(expected_jobs=0,expected_results=0)
+        with psycopg.connect(upstream.ADMIN,connect_timeout=4) as con:
+            con.execute("""INSERT INTO abc.eng06_ci_worker_bindings
+                 (login_name,consumer_id,tenant_id,active)
+                 VALUES('abc_eng06_ci_login',%s,%s,true)
+                 ON CONFLICT(login_name) DO UPDATE SET consumer_id=EXCLUDED.consumer_id,
+                   tenant_id=EXCLUDED.tenant_id,active=true""",
+                 (self.lane.consumer,self.lane.tenant))
+        self.assertEqual(self.child("06")["status"],"NO_REVIEW_JOB")
+
+    def assert_fixture_database(self, dsn):
+        cfg = conninfo_to_dict(dsn)
+        self.assertEqual(cfg.get("dbname"),"abc_phase04_ci")
+        self.assertIn(cfg.get("host"),("localhost","127.0.0.1","::1"))
+
+    def child(self, stage):
+        proc = subprocess.run([sys.executable,"-m",
+            "abc_foundation.eng"+stage+"_review_worker"],
+            env={**os.environ,f"ABC_ENG{stage}_CI_CONSUMER":self.lane.consumer},
+            capture_output=True,text=True,timeout=20)
+        self.assertEqual(proc.returncode,0,proc.stderr)
+        result = json.loads(proc.stdout)
+        self.assertEqual(result["engine_id"],"ENG-"+stage)
+        return result
+
+    def seed_explicit_review(self):
+        with psycopg.connect(upstream.ADMIN,connect_timeout=4) as con:
+            # Seed only the exact immutable artifact from the actual fixture
+            # lane, not a fresh professional source or a fabricated decision.
+            inserted = con.execute("""INSERT INTO abc.eng06_ci_jobs(
+                upstream_handoff,consumer_id,tenant_id,branch_id,session_id,state_version)
+                SELECT s.handoff_id,s.consumer_id,s.tenant_id,s.branch_id,s.session_id,s.state_version
+                FROM abc.eng19_synthetic_jobs s
+                JOIN abc.eng19_review_inbox i ON i.handoff_id=s.handoff_id
+                 AND i.session_id=s.session_id AND i.state_version=s.state_version
+                 AND i.tenant_id=s.tenant_id AND i.branch_id=s.branch_id
+                 AND i.from_engine='ENG-04' AND i.to_engine='ENG-05'
+                JOIN abc.eng05_ci_source_receipts p ON p.handoff_id=s.handoff_id
+                 AND p.tenant_id=s.tenant_id AND p.consumer_id=s.consumer_id
+                JOIN abc.eng19_synthetic_results r ON r.handoff_id=s.handoff_id
+                 AND r.engine_id='ENG-05' AND r.consumer_id=s.consumer_id
+                 AND r.output_sha256=p.eng05_result_sha256 AND r.source_sha256=s.source_sha256
+                JOIN abc.eng04_ci_results a ON a.job_id=p.eng04_job_id
+                 AND a.output_sha256=s.source_sha256 AND a.output_bytes=s.source_bytes
+                 AND a.source_manifest_sha256=p.eng03_manifest_sha256
+                JOIN abc.eng19_synthetic_outbox o ON o.handoff_id=s.handoff_id
+                 AND o.from_engine='ENG-05' AND o.to_engine='ENG-06'
+                 AND o.artifact_sha256=r.output_sha256 AND o.status='BLOCKED_PENDING_AUTHORITY'
+                WHERE s.handoff_id=%s AND s.session_id=%s AND i.correlation_id=%s
+                 AND s.consumer_id=%s AND s.status='ACKED' AND p.status='BLOCKED_PENDING_AUTHORITY'
+                 AND encode(sha256(r.output_bytes),'hex')=r.output_sha256
+                 AND encode(sha256(a.output_bytes),'hex')=a.output_sha256
+                RETURNING upstream_handoff::text""",
+                (self.handoff,self.lane.sid,self.correlation,self.lane.consumer)).fetchone()
+        self.assertEqual(inserted,(self.handoff,))
+
+    def assert_hold(self, *, expected_jobs, expected_results):
+        with psycopg.connect(upstream.ADMIN,connect_timeout=4) as con:
+            row=con.execute("""SELECT o.status,
+                (SELECT count(*) FROM abc.eng06_ci_jobs WHERE upstream_handoff=o.handoff_id),
+                (SELECT count(*) FROM abc.eng06_ci_results WHERE upstream_handoff=o.handoff_id),
+                (SELECT count(*) FROM abc.eng19_review_inbox
+                  WHERE session_id=%s AND to_engine IN ('ENG-06','ENG-07'))
+                FROM abc.eng19_synthetic_outbox o WHERE o.handoff_id=%s""",
+                (self.lane.sid,self.handoff)).fetchone()
+        self.assertEqual(row,("BLOCKED_PENDING_AUTHORITY",expected_jobs,expected_results,0))
+
+    def test_existing_artifact_yields_only_a_blocked_receipt_in_a_separate_process(self):
+        self.seed_explicit_review()
+        receipt = self.child("06")
+        self.assertEqual(receipt["status"],"ACKED_BLOCKED_REVIEW_ONLY")
+        self.assertFalse(receipt["downstream_dispatched"])
+        self.assertFalse(receipt["customer_release_approved"])
+        self.assertEqual(self.child("06")["status"],"NO_REVIEW_JOB")
+        with psycopg.connect(upstream.ADMIN,connect_timeout=4,row_factory=dict_row) as con:
+            row=con.execute("""SELECT j.status AS job_status,j.attempts,j.session_id::text,
+                 j.state_version,r.status,r.analysis_sha256,r.knowledge_sha256,
+                 r.output_sha256,r.output_bytes,i.correlation_id::text,
+                 p.eng04_artifact_sha256,p.eng05_result_sha256
+                 FROM abc.eng06_ci_jobs j JOIN abc.eng06_ci_results r USING(upstream_handoff)
+                 JOIN abc.eng19_review_inbox i ON i.handoff_id=j.upstream_handoff
+                 JOIN abc.eng05_ci_source_receipts p ON p.handoff_id=i.handoff_id
+                 WHERE j.upstream_handoff=%s""",(self.handoff,)).fetchone()
+        self.assertEqual((row["job_status"],row["attempts"],row["status"]),
+                         ("ACKED",1,"BLOCKED_PROFESSIONAL_SOURCE"))
+        self.assertEqual((row["session_id"],row["state_version"],row["correlation_id"]),
+                         (self.lane.sid,4,self.correlation))
+        self.assertEqual(row["analysis_sha256"],row["eng04_artifact_sha256"])
+        self.assertEqual(row["knowledge_sha256"],row["eng05_result_sha256"])
+        self.assertEqual(hashlib.sha256(row["output_bytes"]).hexdigest(),row["output_sha256"])
+        payload=json.loads(row["output_bytes"])
+        self.assertEqual(payload["decision"]["session_id"],self.lane.sid)
+        self.assertEqual(payload["decision"]["candidates"],[])
+        self.assertFalse(payload["downstream_dispatch_authorized"])
+        self.assertFalse(payload["customer_release_approved"])
+        self.assert_hold(expected_jobs=1,expected_results=1)
+
+    def test_same_chain_withdrawal_after_claim_blocks_commit(self):
+        self.seed_explicit_review()
+        claim=self.worker.claim()
+        self.assertIsNotNone(claim)
+        output=self.worker.decide_blocked(claim)
+        with psycopg.connect(upstream.ADMIN,connect_timeout=4) as con:
+            con.execute("""UPDATE abc.consent_evidence SET status='WITHDRAWN',
+                revoked_at=clock_timestamp() WHERE consent_id=%s""",(self.link["consent_id"],))
+        with self.assertRaises(DomainError) as denied:
+            self.worker.ack(claim,output)
+        self.assertEqual(denied.exception.code,"eng06_ack_fenced_or_denied")
+        self.assert_hold(expected_jobs=1,expected_results=0)
+
+    def test_same_chain_new_checkpoint_after_claim_blocks_commit(self):
+        self.seed_explicit_review()
+        claim=self.worker.claim()
+        self.assertIsNotNone(claim)
+        output=self.worker.decide_blocked(claim)
+        checkpoint=PostgresStore(upstream.APP).checkpoint_command(
+            self.lane.human,self.lane.sid,"pause",4,"issue82-new-checkpoint")
+        self.assertEqual((checkpoint["state"],checkpoint["state_version"]),("PAUSED",5))
+        with self.assertRaises(DomainError) as denied:
+            self.worker.ack(claim,output)
+        self.assertEqual(denied.exception.code,"eng06_ack_fenced_or_denied")
+        self.assert_hold(expected_jobs=1,expected_results=0)

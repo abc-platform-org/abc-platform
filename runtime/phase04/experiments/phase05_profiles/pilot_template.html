@@ -41,6 +41,7 @@
       <p id="question"></p>
       <p id="response-source" class="source" hidden></p>
       <div id="answers" class="controls"></div>
+      <button id="download-receipt" class="action" type="button" hidden>دانلود رسید بازبینی آزمایشی</button>
       <button id="reset" class="action" type="button" hidden>شروع دوباره</button>
       <noscript>برای اجرای آفلاین، این فایل را در مرورگری با جاوااسکریپت فعال باز کنید.</noscript>
     </section>
@@ -129,6 +130,7 @@
           }));
         byId("report").disabled=true;
         byId("reset").hidden=key===graph.entry;
+        byId("download-receipt").hidden=!step.review_receipt;
         if (moveFocus) state.focus();
       }
       select.addEventListener("change",()=>{byId("report").disabled=!select.value;});
@@ -137,6 +139,18 @@
         if (target) {key=target;render(true);}
       });
       byId("reset").addEventListener("click",()=>{key=graph.entry;render(true);});
+      byId("download-receipt").addEventListener("click",()=>{
+        const receipt=graph.nodes[key].review_receipt;
+        if (!receipt || receipt.production_release_allowed !== false || receipt.human_review_attested !== false) return;
+        const url=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)+"\n"],{type:"application/json"}));
+        const anchor=document.createElement("a");
+        anchor.download="abc-haircut-synthetic-review.json";
+        anchor.href=url;
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+      });
       byId("version").textContent="نسخهٔ پروفایل: "+graph.version;
       render();
     })();

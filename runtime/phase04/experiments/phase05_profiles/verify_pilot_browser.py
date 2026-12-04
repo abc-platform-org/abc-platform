@@ -4,6 +4,7 @@ import os
 from playwright.sync_api import expect, sync_playwright
 
 from .build_pilot_preview import DEFAULT_OUTPUT
+from .review_packet import read_packet, verify_packet
 
 
 def main():
@@ -22,6 +23,7 @@ def main():
                 status("NEEDS_QUESTION")
                 choose("UNKNOWN")
                 status("SPECIALIST_REVIEW_REQUIRED")
+                expect(page.locator("#download-receipt")).to_be_hidden()
                 expect(page.locator("#answers button")).to_have_count(0)
                 expect(page.locator("#stop-reasons")).to_contain_text("نگرانی اعلام‌شده")
                 page.locator("#reset").click()
@@ -31,6 +33,11 @@ def main():
                 choose("QUICK")
                 choose("VISIBLE")
                 status("REVIEW_INPUTS_COMPLETE")
+                with page.expect_download() as receipt:
+                    page.locator("#download-receipt").click()
+                assert receipt.value.suggested_filename=="abc-haircut-synthetic-review.json"
+                result=verify_packet(read_packet(receipt.value.path()))
+                assert not result["human_review_attested"] and not result["production_release_allowed"]
                 expect(page.locator("#skipped")).to_contain_text("پرسیده نشد")
                 expect(page.locator("#explanation")).to_contain_text("این پیام به معنی مناسب‌بودن خدمت")
                 expect(page.locator("#history")).to_contain_text("گفتهٔ مراجعه‌کنندهٔ فرضی")
@@ -38,6 +45,7 @@ def main():
                 page.locator("#conflict").select_option("style_budget|FLEXIBLE")
                 page.locator("#report").click()
                 status("CONTRADICTION_REVIEW_REQUIRED")
+                expect(page.locator("#download-receipt")).to_be_hidden()
                 expect(page.locator("#history li")).to_have_count(5)
                 expect(page.locator("#stop-reasons")).to_contain_text("زمان رسیدگی روزانه")
                 expect(page.locator("#answers button")).to_have_count(0)
@@ -53,7 +61,7 @@ def main():
                 status("NEEDS_QUESTION")
                 expect(page.locator("#history-card")).to_be_hidden()
                 assert not outbound, outbound
-    print("PASS: local offline mobile viewport: uncertainty, conditional skip, preference and safety conflicts, reset; no HTTP(S).")
+    print("PASS: local offline mobile viewport: uncertainty, conditional skip, preference and safety conflicts, reviewed receipt download, reset; no HTTP(S).")
 
 
 if __name__=="__main__":

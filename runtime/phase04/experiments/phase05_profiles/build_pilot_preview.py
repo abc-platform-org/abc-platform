@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from .planner import load_profiles, plan
+from .review_packet import build_packet
 
 ARCHETYPE = "barber-cut"
 BASE = Path(__file__).parent
@@ -31,6 +32,8 @@ def build_graph():
         record={"stage":stage["status"],"next":field,"skips":stage["skipped_not_relevant"],
                 "reason_fields":stage["reason_fields"],
                 "history":history,"answers":{},"conflicts":{}}
+        if stage["status"]=="REVIEW_INPUTS_COMPLETE":
+            record["review_receipt"]=build_packet(history,registry=registry)
         nodes[key]=record
         if field is not None and with_conflicts:
             for answer in profile[field]["allowed_values"]:

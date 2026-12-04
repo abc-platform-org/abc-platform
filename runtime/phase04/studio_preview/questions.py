@@ -7,7 +7,7 @@ from abc_foundation.eng14_policy import SyntheticQuestionPolicy
 from abc_foundation.oidc import Principal
 from abc_foundation.store import DomainError
 
-QUESTION_ROUTE = re.compile(r"/_studio/consultations/([a-f0-9-]{36})/(questions|next-question|answers|goal-clarification)")
+QUESTION_ROUTE = re.compile(r"/_studio/consultations/([a-f0-9-]{36})/(questions|next-question|answers|goal-clarification|answer-conflict|resolve-conflict)")
 LOCAL_ISSUER = "https://studio-preview.invalid"
 
 
@@ -40,7 +40,7 @@ class StudioQuestions:
         self.policy = SyntheticQuestionPolicy()
 
     def read(self, session_id, operation):
-        result = self.engine.next(self.scope.principal, session_id)
+        result = self.engine.next(self.scope.principal, session_id, include_review=True)
         if operation == "questions":
             return {
                 "profile_version": result["profile_version"],
@@ -68,4 +68,10 @@ class StudioQuestions:
         return self.engine.clarify_goal(
             self.scope.principal,session_id,goal_answer_id=body["goal_answer_id"],
             value=body["value"],reason=body["reason"],operation_key=key,expected_version=version,
+            authorize_version=self.scope.authorize_version,question_policy=self.policy)
+
+    def review(self, session_id, operation, body, version, key):
+        return self.engine.review_answer(
+            self.scope.principal,session_id,operation="report" if operation=="answer-conflict" else "resolve",
+            body=body,operation_key=key,expected_version=version,
             authorize_version=self.scope.authorize_version,question_policy=self.policy)

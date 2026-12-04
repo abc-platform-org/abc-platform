@@ -47,6 +47,16 @@ class SyntheticQuestionPolicy:
             decision["reason_codes"]=["GOAL_CLARIFICATION_PRECONDITIONS"]
         return decision
 
+    def evaluate_answer_conflict_resolution(self, *, answers, question_id, **context):
+        decision=self.evaluate(answers=answers,question_id=question_id,
+                               expected_question=question_id,**context)
+        if (question_id not in {"synthetic:desired-goal","synthetic:maintenance"}
+                or answers.get("synthetic:prior-treatment") not in ("YES","NO")
+                or answers.get("synthetic:sensitivity")!="NO"):
+            decision["decision"]="BLOCK"
+            decision["reason_codes"]=["PREFERENCE_RESOLUTION_PRECONDITIONS"]
+        return decision
+
     def require_allow(self,decision):
         if (not isinstance(decision,dict) or decision.get("scope")!="QUESTION"
             or decision.get("decision")!="ALLOW"

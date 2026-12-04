@@ -5,7 +5,9 @@ import argparse
 import json
 from pathlib import Path
 
-from experiments.phase05_profiles.review_packet import ARCHETYPE, SCHEMA, read_packet, verify_packet
+from experiments.phase05_profiles.review_packet import ARCHETYPE, SCHEMA, build_packet, read_packet, verify_packet
+
+from .haircut_knowledge import CatalogError, audit
 
 
 REPORT_SCHEMA = "abc.phase06.evidence-readiness.v1"
@@ -71,10 +73,18 @@ def evaluate(packet):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("receipt", type=Path, help="Path to a synthetic Phase 05 JSON receipt")
+    parser.add_argument("receipt", nargs="?", type=Path, help="Path to a synthetic Phase 05 JSON receipt")
+    parser.add_argument("--knowledge", action="store_true", help="Include the pinned candidate-source audit")
+    parser.add_argument("--snapshots", type=Path, help="Local originals: st1273.html and shbhcut007.pdf")
+    parser.add_argument("--demo", action="store_true", help="Replay a built-in wholly fictional consultation")
     args = parser.parse_args(argv)
+    if args.demo == (args.receipt is not None):
+        parser.error("provide either a synthetic receipt path or --demo, not both")
     try:
-        packet = read_packet(args.receipt)
+        packet = build_packet([
+            ["scalp_concern", "NOT_REPORTED"], ["observation_review_state", "RECORDED"],
+            ["style_budget", "QUICK"], ["transition", "VISIBLE"],
+        ]) if args.demo else read_packet(args.receipt)
     except FileNotFoundError:
         parser.exit(REJECTED_EXIT, "Rejected: MISSING_RECEIPT\n")
     except (OSError, ValueError, TypeError, RecursionError):
@@ -83,6 +93,11 @@ def main(argv=None):
         report = evaluate(packet)
     except RejectedEvidence as exc:
         parser.exit(REJECTED_EXIT, f"Rejected: {exc}\n")
+    if args.knowledge or args.snapshots is not None:
+        try:
+            report["knowledge_candidates"] = audit(report, args.snapshots)
+        except CatalogError as exc:
+            parser.exit(REJECTED_EXIT, f"Rejected: {exc}\n")
     print(json.dumps(report, indent=2, sort_keys=True))
     return BLOCKED_EXIT
 

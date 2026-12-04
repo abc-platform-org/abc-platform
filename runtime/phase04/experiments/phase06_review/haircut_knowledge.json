@@ -1,0 +1,53 @@
+{
+  "schema": "abc.phase06.haircut-knowledge-candidates.v1",
+  "catalog_version": "2026-12-04.a1",
+  "service": "barber-cut",
+  "scope": "IN_SALON_MENS_NONCHEMICAL_HAIRCUT_CONSULTATION_ONLY",
+  "captured_on": "2026-12-04",
+  "profile_sha256": "c26bd30f60cf7f4858ad4a5f8d9c7d63f15fac497e57ec39d4b22e8241c788f9",
+  "sources": {
+    "GB-ST1273": {
+      "publisher": "Skills England",
+      "jurisdiction": "England",
+      "version": "ST1273 v1.0; occupational map OCC1273",
+      "url": "https://occupational-maps.skillsengland.education.gov.uk/maps/occupation/OCC1273",
+      "filename": "st1273.html",
+      "sha256": "f9d3591619d4aa1f99ad4c8d45edbde8c8c9862b39265d1a3fe1b0543753dbca",
+      "reuse_status": "REFERENCE_ONLY",
+      "rights_note": "Site terms mention OGL for most content with exceptions; project rights for this use not approved.",
+      "rights_reference": "https://occupational-maps.skillsengland.education.gov.uk/terms-conditions/"
+    },
+    "AU-SHBHCUT007": {
+      "publisher": "Australian National Training Register",
+      "jurisdiction": "Australia",
+      "version": "SHBHCUT007 Release 1; PDF generated 2023-05-19",
+      "url": "https://training.gov.au/assets/SHB/SHBHCUT007_R1.pdf",
+      "filename": "shbhcut007.pdf",
+      "sha256": "440df2beb244ca385b8d4e81057f4bb106a500ae867be26148e8b0de5527ebad",
+      "reuse_status": "REFERENCE_ONLY",
+      "rights_note": "Commonwealth copyright notice in PDF; project rights for this use not approved."
+    }
+  },
+  "claims": [
+    {
+      "id": "CONSULTATION_INCLUDES_HUMAN_OBSERVATION",
+      "claim": "Human consultation can include a professional's direct observation of hair and scalp.",
+      "source": "GB-ST1273",
+      "locator": "S13",
+      "fields": ["scalp_concern", "observation_review_state"],
+      "limits": "Does not validate a synthetic observation or establish a local safety, clearance or referral rule."
+    },
+    {
+      "id": "DISCUSS_EXPECTATIONS_AND_UPKEEP",
+      "claim": "Consultation can discuss desired results and personal upkeep factors.",
+      "source": "AU-SHBHCUT007",
+      "locator": "Element 1, criteria 1.2–1.3, PDF page 3",
+      "fields": ["style_budget"],
+      "limits": "Does not validate preference choices, prescribe a result or import image collection."
+    }
+  ],
+  "unsupported_fields": {
+    "transition": "No candidate source validates the pilot's transition options or decision mapping.",
+    "edge_preference": "No candidate source validates the pilot's edge options or decision mapping."
+  }
+}

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/session.css">
   <script src="/questions.js" defer></script>
   <script src="/session.js" defer></script>
+  <script defer src="/answer-review.js"></script>
 </head>
 <body>
   <main>
@@ -35,8 +36,26 @@
           <p id="next-question" lang="en" dir="ltr"></p>
           <label for="answer-value">پاسخ مصنوعی</label>
           <select id="answer-value" aria-describedby="next-question" required></select>
+          <div id="goal-reason-field" hidden>
+            <label for="goal-reason">دلیل روشن‌شدن هدف</label>
+            <select id="goal-reason"></select>
+          </div>
           <button class="primary" id="answer-action" type="submit">ثبت پاسخ</button>
         </form>
+        <section id="answer-review" aria-labelledby="answer-review-title" hidden>
+          <h3 id="answer-review-title">بازبینی پاسخ‌های متناقض</h3>
+          <p id="answer-review-status" role="status"></p>
+          <ul id="answer-review-cases"></ul>
+          <form id="answer-review-form">
+            <label for="review-answer-id">پاسخ ثبت‌شده</label>
+            <select id="review-answer-id" required></select>
+            <label for="review-new-value">پاسخ متفاوت</label>
+            <select id="review-new-value" required></select>
+            <button id="report-answer-conflict" type="submit">ثبت تعارض</button>
+          </form>
+          <button id="retry-review" type="button" hidden>تلاش دوباره برای ثبت بازبینی</button>
+        </section>
+
       </section>
     </section>
     <iframe src="/studio/index.html" title="پیش‌نمایش طراحی AI Studio"></iframe>

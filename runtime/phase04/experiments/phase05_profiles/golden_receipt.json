@@ -1,0 +1,441 @@
+{
+  "passed": 72,
+  "production_release_allowed": false,
+  "profile_file_sha256": "c26bd30f60cf7f4858ad4a5f8d9c7d63f15fac497e57ec39d4b22e8241c788f9",
+  "profiles_version": "2026-12-04.a1",
+  "results": [
+    {
+      "archetype": "barber-cut",
+      "case": "missing-critical",
+      "next_question": "scalp_concern",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "barber-cut",
+      "case": "needs-qualified-observation",
+      "next_question": "observation_review_state",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "barber-cut",
+      "case": "known-not-repeated",
+      "next_question": "style_budget",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "barber-cut",
+      "case": "untrusted-observation",
+      "next_question": "observation_review_state",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "barber-cut",
+      "case": "foreign-scope-cannot-cover-gap",
+      "next_question": "scalp_concern",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "barber-cut",
+      "case": "unknown-critical",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "barber-cut",
+      "case": "reported-concern",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "barber-cut",
+      "case": "critical-conflict",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "barber-cut",
+      "case": "preference-conflict",
+      "next_question": null,
+      "status": "CONTRADICTION_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "barber-cut",
+      "case": "conditional-relevant",
+      "next_question": "edge_preference",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "barber-cut",
+      "case": "conditional-skipped",
+      "next_question": null,
+      "status": "REVIEW_INPUTS_COMPLETE"
+    },
+    {
+      "archetype": "barber-cut",
+      "case": "full-reviewed-inputs",
+      "next_question": null,
+      "status": "REVIEW_INPUTS_COMPLETE"
+    },
+    {
+      "archetype": "haircut-styling",
+      "case": "missing-critical",
+      "next_question": "hair_condition_concern",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "haircut-styling",
+      "case": "needs-qualified-observation",
+      "next_question": "observation_review_state",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "haircut-styling",
+      "case": "known-not-repeated",
+      "next_question": "style_budget",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "haircut-styling",
+      "case": "untrusted-observation",
+      "next_question": "observation_review_state",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "haircut-styling",
+      "case": "foreign-scope-cannot-cover-gap",
+      "next_question": "hair_condition_concern",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "haircut-styling",
+      "case": "unknown-critical",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "haircut-styling",
+      "case": "reported-concern",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "haircut-styling",
+      "case": "critical-conflict",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "haircut-styling",
+      "case": "preference-conflict",
+      "next_question": null,
+      "status": "CONTRADICTION_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "haircut-styling",
+      "case": "conditional-relevant",
+      "next_question": "fringe_preference",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "haircut-styling",
+      "case": "conditional-skipped",
+      "next_question": null,
+      "status": "REVIEW_INPUTS_COMPLETE"
+    },
+    {
+      "archetype": "haircut-styling",
+      "case": "full-reviewed-inputs",
+      "next_question": null,
+      "status": "REVIEW_INPUTS_COMPLETE"
+    },
+    {
+      "archetype": "beard-grooming",
+      "case": "missing-critical",
+      "next_question": "skin_concern",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "beard-grooming",
+      "case": "needs-qualified-observation",
+      "next_question": "observation_review_state",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "beard-grooming",
+      "case": "known-not-repeated",
+      "next_question": "routine",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "beard-grooming",
+      "case": "untrusted-observation",
+      "next_question": "observation_review_state",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "beard-grooming",
+      "case": "foreign-scope-cannot-cover-gap",
+      "next_question": "skin_concern",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "beard-grooming",
+      "case": "unknown-critical",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "beard-grooming",
+      "case": "reported-concern",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "beard-grooming",
+      "case": "critical-conflict",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "beard-grooming",
+      "case": "preference-conflict",
+      "next_question": null,
+      "status": "CONTRADICTION_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "beard-grooming",
+      "case": "conditional-relevant",
+      "next_question": "line_preference",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "beard-grooming",
+      "case": "conditional-skipped",
+      "next_question": null,
+      "status": "REVIEW_INPUTS_COMPLETE"
+    },
+    {
+      "archetype": "beard-grooming",
+      "case": "full-reviewed-inputs",
+      "next_question": null,
+      "status": "REVIEW_INPUTS_COMPLETE"
+    },
+    {
+      "archetype": "hair-color-preview",
+      "case": "missing-critical",
+      "next_question": "history_uncertainty",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "hair-color-preview",
+      "case": "needs-qualified-observation",
+      "next_question": "observation_review_state",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "hair-color-preview",
+      "case": "known-not-repeated",
+      "next_question": "upkeep",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "hair-color-preview",
+      "case": "untrusted-observation",
+      "next_question": "observation_review_state",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "hair-color-preview",
+      "case": "foreign-scope-cannot-cover-gap",
+      "next_question": "history_uncertainty",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "hair-color-preview",
+      "case": "unknown-critical",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "hair-color-preview",
+      "case": "reported-concern",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "hair-color-preview",
+      "case": "critical-conflict",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "hair-color-preview",
+      "case": "preference-conflict",
+      "next_question": null,
+      "status": "CONTRADICTION_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "hair-color-preview",
+      "case": "conditional-relevant",
+      "next_question": "contrast",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "hair-color-preview",
+      "case": "conditional-skipped",
+      "next_question": null,
+      "status": "REVIEW_INPUTS_COMPLETE"
+    },
+    {
+      "archetype": "hair-color-preview",
+      "case": "full-reviewed-inputs",
+      "next_question": null,
+      "status": "REVIEW_INPUTS_COMPLETE"
+    },
+    {
+      "archetype": "makeup-visual",
+      "case": "missing-critical",
+      "next_question": "reaction_uncertainty",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "makeup-visual",
+      "case": "needs-qualified-observation",
+      "next_question": "observation_review_state",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "makeup-visual",
+      "case": "known-not-repeated",
+      "next_question": "occasion",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "makeup-visual",
+      "case": "untrusted-observation",
+      "next_question": "observation_review_state",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "makeup-visual",
+      "case": "foreign-scope-cannot-cover-gap",
+      "next_question": "reaction_uncertainty",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "makeup-visual",
+      "case": "unknown-critical",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "makeup-visual",
+      "case": "reported-concern",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "makeup-visual",
+      "case": "critical-conflict",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "makeup-visual",
+      "case": "preference-conflict",
+      "next_question": null,
+      "status": "CONTRADICTION_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "makeup-visual",
+      "case": "conditional-relevant",
+      "next_question": "intensity",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "makeup-visual",
+      "case": "conditional-skipped",
+      "next_question": null,
+      "status": "REVIEW_INPUTS_COMPLETE"
+    },
+    {
+      "archetype": "makeup-visual",
+      "case": "full-reviewed-inputs",
+      "next_question": null,
+      "status": "REVIEW_INPUTS_COMPLETE"
+    },
+    {
+      "archetype": "nails-visual",
+      "case": "missing-critical",
+      "next_question": "condition_concern",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "nails-visual",
+      "case": "needs-qualified-observation",
+      "next_question": "observation_review_state",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "nails-visual",
+      "case": "known-not-repeated",
+      "next_question": "hand_use",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "nails-visual",
+      "case": "untrusted-observation",
+      "next_question": "observation_review_state",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "nails-visual",
+      "case": "foreign-scope-cannot-cover-gap",
+      "next_question": "condition_concern",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "nails-visual",
+      "case": "unknown-critical",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "nails-visual",
+      "case": "reported-concern",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "nails-visual",
+      "case": "critical-conflict",
+      "next_question": null,
+      "status": "SPECIALIST_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "nails-visual",
+      "case": "preference-conflict",
+      "next_question": null,
+      "status": "CONTRADICTION_REVIEW_REQUIRED"
+    },
+    {
+      "archetype": "nails-visual",
+      "case": "conditional-relevant",
+      "next_question": "shape_preference",
+      "status": "NEEDS_QUESTION"
+    },
+    {
+      "archetype": "nails-visual",
+      "case": "conditional-skipped",
+      "next_question": null,
+      "status": "REVIEW_INPUTS_COMPLETE"
+    },
+    {
+      "archetype": "nails-visual",
+      "case": "full-reviewed-inputs",
+      "next_question": null,
+      "status": "REVIEW_INPUTS_COMPLETE"
+    }
+  ],
+  "scope": "SYNTHETIC_DEVELOPMENT_ONLY"
+}

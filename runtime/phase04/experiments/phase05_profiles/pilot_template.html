@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>ABC | پیش‌نمایش آفلاین پایلوت کوتاهی</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.65 system-ui,sans-serif; background:#0c1424; color:#f7f8ff; }
+    body { margin:0; padding: clamp(16px,5vw,56px); }
+    main { margin:auto; max-width:650px; }
+    h1,h2 { line-height:1.35; margin:.4rem 0; }
+    .brand { font-weight:800; color:#91f2d1; }
+    .card { border:1px solid #50617d; border-radius:1rem; background:#182339; padding:clamp(12px,4vw,26px); margin:1rem 0; }
+    .pill { display:inline-block; color:#10192b; background:#ffd98b; border-radius:.4rem; padding:.12rem .55rem; font-weight:700; }
+    .action, select { border:1px solid #7c92ad; min-height:44px; border-radius:.5rem; padding:.4rem .7rem; color:#fff; background:#253651; font:inherit; }
+    .primary { background:#9bf0d2; color:#102723; font-weight:700; }
+    :focus-visible { outline:3px solid #ffd98b; outline-offset:3px; }
+    ul { overflow-wrap:anywhere; padding-inline-start:1.25rem; }
+    .controls { display:flex; gap:.5rem; flex-wrap:wrap; }
+    select { display:block; width:100%; margin:.5rem 0; }
+    footer { color:#d0dbed; font-size:.9rem; overflow-wrap:anywhere; }
+    #state { scroll-margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="brand" lang="en" dir="ltr">ABC / PHASE 05</span>
+      <h1>مشاورهٔ کوتاهی مردانه</h1>
+      <p><span class="pill">بازبینی با دادهٔ ساختگی</span></p>
+      <p>پیش‌نمایش غیرشیمیایی، بدون عکس یا اطلاعات مشتری. این نمونه توصیه یا مجوز انجام خدمت نمی‌دهد.</p>
+    </header>
+    <section class="card" aria-labelledby="state">
+      <h2 id="state" role="status" tabindex="-1"></h2>
+      <p id="explanation"></p>
+      <p id="question"></p>
+      <div id="answers" class="controls"></div>
+      <button id="reset" class="action" type="button" hidden>شروع دوباره</button>
+      <noscript>برای اجرای آفلاین، این فایل را در مرورگری با جاوااسکریپت فعال باز کنید.</noscript>
+    </section>
+    <section id="history-card" class="card" aria-labelledby="history-title" hidden>
+      <h2 id="history-title">پاسخ‌های آزمایشی ثبت‌شده</h2>
+      <ul id="history"></ul>
+      <p id="skipped"></p>
+      <div id="conflict-box" hidden>
+        <label for="conflict">آزمایش یک پاسخ متناقض</label>
+        <select id="conflict"></select>
+        <button id="report" class="action" type="button">ثبت تعارض آزمایشی</button>
+      </div>
+    </section>
+    <footer>بدون اتصال، آپلود یا ذخیرهٔ داده. با تازه‌سازی، پیش‌نمایش از اول شروع می‌شود. <span id="version"></span></footer>
+  </main>
+  <script id="graph" type="application/json">__ABC_GRAPH__</script>
+  <script>
+    "use strict";
+    (() => {
+      const graph = JSON.parse(document.querySelector("#graph").textContent);
+      const byId = id => document.getElementById(id);
+      const state = byId("state"), answers = byId("answers"), select = byId("conflict");
+      const fieldLabel = {
+        scalp_concern:"نگرانی اعلام‌شده",
+        observation_review_state:"وضعیت مشاهدهٔ متخصص",
+        style_budget:"زمان رسیدگی روزانه",
+        transition:"نوع تغییر در کناره‌ها",
+        edge_preference:"شکل مرز کوتاهی"
+      };
+      const questions = {
+        scalp_concern:"آیا در این مثال ساختگی نگرانی‌ای گزارش شده که نیاز به بازبینی متخصص دارد؟",
+        observation_review_state:"آیا در این مثال، مشاهدهٔ متخصص ثبت شده؟",
+        style_budget:"در مثال ساختگی برای رسیدگی روزانه چقدر وقت در نظر گرفته شده؟",
+        transition:"در این مثال، تغییر کناره‌ها ملایم است یا مشخص؟",
+        edge_preference:"برای مسیر ملایم، مرز کم‌کنتراست انتخاب شده یا مشخص؟"
+      };
+      const values = {REPORTED:"گزارش شده",NOT_REPORTED:"گزارش نشده",UNKNOWN:"نامشخص",
+        RECORDED:"ثبت شده",UNAVAILABLE:"در دسترس نیست",QUICK:"زمان کوتاه",FLEXIBLE:"انعطاف‌پذیر",
+        SOFT:"ملایم",VISIBLE:"مشخص",LOW_CONTRAST:"کم‌کنتراست",DEFINED:"مشخص"};
+      const statuses = {
+        NEEDS_QUESTION:["سؤال بعدی","فقط یک سؤال در هر مرحله نمایش داده می‌شود."],
+        SPECIALIST_REVIEW_REQUIRED:["توقف برای بازبینی متخصص","دادهٔ ضروری نامعلوم، ناقص یا متعارض است. ادامه یا توصیه مجاز نیست."],
+        CONTRADICTION_REVIEW_REQUIRED:["توقف به‌دلیل تعارض پاسخ‌ها","هر دو پاسخ حفظ شدند. این پیش‌نمایش تعارض را به‌جای متخصص حل نمی‌کند."],
+        REVIEW_INPUTS_COMPLETE:["دادهٔ لازم برای بازبینی آماده است","پرسش‌ها تمام شده‌اند. هنوز هیچ توصیه یا مجوز انجام خدمت صادر نشده."]
+      };
+      let key=graph.entry;
+      function render(moveFocus=false) {
+        const step=graph.nodes[key];
+        if (!step) return;
+        const [title,why]=statuses[step.stage];
+        state.textContent=title;
+        state.dataset.status=step.stage;
+        byId("explanation").textContent=why;
+        byId("question").textContent=step.next && Object.keys(step.answers).length ? questions[step.next] : "";
+        answers.replaceChildren(...Object.entries(step.answers).map(([value,target])=>{
+          const button=document.createElement("button");
+          button.type="button";
+          button.className="action primary";
+          button.dataset.value=value;
+          button.textContent=values[value];
+          button.addEventListener("click",()=>{key=target;render(true);});
+          return button;
+        }));
+        byId("history-card").hidden=!step.history.length;
+        byId("history").replaceChildren(...step.history.map(([field,value])=>{
+          const item=document.createElement("li");
+          item.textContent=fieldLabel[field]+" : "+values[value];
+          return item;
+        }));
+        byId("skipped").textContent=step.stage==="REVIEW_INPUTS_COMPLETE" && step.skips.length
+          ? "به‌دلیل مسیر انتخابی پرسیده نشد: "+step.skips.map(f=>fieldLabel[f]).join("، ") : "";
+        byId("conflict-box").hidden=!Object.keys(step.conflicts).length;
+        select.replaceChildren(new Option("انتخاب مثال متناقض",""),
+          ...Object.keys(step.conflicts).map(choice=>{
+            const [field,value]=choice.split("|");
+            return new Option(fieldLabel[field]+" ← "+values[value],choice);
+          }));
+        byId("report").disabled=true;
+        byId("reset").hidden=key===graph.entry;
+        if (moveFocus) state.focus();
+      }
+      select.addEventListener("change",()=>{byId("report").disabled=!select.value;});
+      byId("report").addEventListener("click",()=>{
+        const target=graph.nodes[key].conflicts[select.value];
+        if (target) {key=target;render(true);}
+      });
+      byId("reset").addEventListener("click",()=>{key=graph.entry;render(true);});
+      byId("version").textContent="نسخهٔ پروفایل: "+graph.version;
+      render();
+    })();
+  </script>
+</body>
+</html>

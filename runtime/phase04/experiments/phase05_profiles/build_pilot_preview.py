@@ -29,6 +29,7 @@ def build_graph():
             raise ValueError("walkthrough cannot recommend or authorize any action")
         field=stage["next_question"]
         record={"stage":stage["status"],"next":field,"skips":stage["skipped_not_relevant"],
+                "reason_fields":stage["reason_fields"],
                 "history":history,"answers":{},"conflicts":{}}
         nodes[key]=record
         if field is not None and with_conflicts:
@@ -47,6 +48,7 @@ def build_graph():
 
     root=visit([])
     return {"pilot":ARCHETYPE,"type":"SYNTHETIC_REVIEW_ONLY","version":version,"source_sha256":digest,
+            "field_sources":{field:q["source"] for field,q in profile.items()},
             "entry":root,"nodes":nodes}
 
 

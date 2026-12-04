@@ -1,4 +1,4 @@
-"""Run the six local Issue #82 entry/recovery tests and reject skips."""
+"""Run the nine local Issue #82 entry/recovery tests and reject skips."""
 import os
 import sys
 import unittest
@@ -21,15 +21,17 @@ ROLE_BY_DSN = {
 TEST_MODULES = (
     "test_issue82_eng06_correlated_boundary",
     "test_phase04_public_entry_recovery",
+    "test_issue82_redrive",
 )
 
 
-def main():
+def require_local_dsns():
     if os.environ.get("ABC_ENV") != "LOCAL_INTEGRATION_ONLY":
         raise SystemExit("requires disposable local integration only")
     if os.environ.get("PGHOSTADDR") or os.environ.get("PGSERVICE"):
         raise SystemExit("unset PostgreSQL endpoint environment overrides")
     endpoints = set()
+    supplied = {}
     for suffix, role in ROLE_BY_DSN.items():
         name = "ABC_TEST_PG_" + suffix
         try:
@@ -42,12 +44,18 @@ def main():
                 or not (cfg.get("port") or "").isdigit()):
             raise SystemExit("only an explicit loopback fixture DSN is permitted: "+name)
         endpoints.add((cfg["host"], cfg["port"]))
+        supplied[suffix] = os.environ[name]
     if len(endpoints) != 1:
         raise SystemExit("all fixture roles must use the same local PostgreSQL port")
+    return supplied
+
+
+def main():
+    require_local_dsns()
     suite = unittest.defaultTestLoader.loadTestsFromNames(TEST_MODULES)
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    if result.testsRun != 6 or result.skipped:
-        print("not all six local Issue #82 cases executed", file=sys.stderr)
+    if result.testsRun != 9 or result.skipped:
+        print("not all nine local Issue #82 cases executed", file=sys.stderr)
         return 1
     return 0 if result.wasSuccessful() else 1
 

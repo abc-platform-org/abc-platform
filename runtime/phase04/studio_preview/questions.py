@@ -7,7 +7,7 @@ from abc_foundation.eng14_policy import SyntheticQuestionPolicy
 from abc_foundation.oidc import Principal
 from abc_foundation.store import DomainError
 
-QUESTION_ROUTE = re.compile(r"/_studio/consultations/([a-f0-9-]{36})/(questions|next-question|answers)")
+QUESTION_ROUTE = re.compile(r"/_studio/consultations/([a-f0-9-]{36})/(questions|next-question|answers|goal-clarification)")
 LOCAL_ISSUER = "https://studio-preview.invalid"
 
 
@@ -61,3 +61,11 @@ class StudioQuestions:
             question_id=body["question_id"], value=body["value"], source="SPECIALIST",
             operation_key=key, expected_version=version,
             authorize_version=self.scope.authorize_version, question_policy=self.policy)
+
+    def clarify(self, session_id, body, version, key):
+        if set(body) != {"goal_answer_id","value","reason"}:
+            raise DomainError(400, "invalid_goal_clarification")
+        return self.engine.clarify_goal(
+            self.scope.principal,session_id,goal_answer_id=body["goal_answer_id"],
+            value=body["value"],reason=body["reason"],operation_key=key,expected_version=version,
+            authorize_version=self.scope.authorize_version,question_policy=self.policy)

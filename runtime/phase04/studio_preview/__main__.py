@@ -70,6 +70,8 @@ def create_studio_server(database, port=0):
             session_id, operation = match.groups()
             if operation == "answers":
                 response = questions.answer(session_id, self._body(), self._expected(), self.headers.get("Idempotency-Key"))
+            elif operation == "goal-clarification":
+                response = questions.clarify(session_id, self._body(), self._expected(), self.headers.get("Idempotency-Key"))
             else:
                 response = questions.read(session_id, operation)
             return self._json(200, response)
@@ -80,7 +82,7 @@ def create_studio_server(database, port=0):
             if SESSION_RE.fullmatch(self.path):
                 return super().do_GET()
             match = QUESTION_ROUTE.fullmatch(self.path)
-            if match and match[2] != "answers":
+            if match and match[2] in {"questions","next-question"}:
                 return self._attempt(lambda: self._question_request(match))
             asset = STATIC_FILES.get(self.path)
             if asset is None:
@@ -103,7 +105,7 @@ def create_studio_server(database, port=0):
             if self.path == CREATE_PATH:
                 return super().do_POST()
             match = QUESTION_ROUTE.fullmatch(self.path)
-            if match and match[2] == "answers":
+            if match and match[2] in {"answers","goal-clarification"}:
                 return self._attempt(lambda: self._question_request(match))
             return self._json(404, {"error": "not_found"})
 

@@ -11,9 +11,11 @@ from pathlib import Path
 import sqlite3
 import uuid
 
+from .eng02_conflict_review import SCHEMA, allowed_choices, attach_cases, read_cases
 from .store import DomainError, _nonempty
 
 SYNTHETIC_SERVICE="synthetic:hair-color"
+CLARIFICATION_REASONS=("GOAL_CONFIRMED_IN_CONSULTATION","PREFERENCE_CLARIFIED_BY_SPECIALIST")
 FIXTURE_PATH=Path(__file__).with_name("eng02_synthetic_profiles.json")
 
 
@@ -60,6 +62,16 @@ class ConsultationEngine:
             self.questions[q["question_id"]]=q
         if not self.questions or len({q["field"] for q in self.questions.values()})!=len(self.questions):
             raise ValueError("invalid_question_fields")
+        fields={q["field"]:q for q in self.questions.values()}
+        for field in ("prior_treatment","sensitivity_flag"):
+            q=fields.get(field)
+            if (not q or not q["critical"] or q["reason"]!="SAFETY_NECESSITY"
+                    or set(q["allowed_values"])!={"YES","NO","UNKNOWN"}):
+                raise ValueError("invalid_required_safety_question")
+        goal=fields.get("goal")
+        if not goal or goal["critical"] or set(goal["allowed_values"])!={"SUBTLE","BOLD","UNSURE"}:
+            raise ValueError("invalid_required_synthetic_goal")
+        self.goal_question=goal["question_id"]
         self._initialize()
 
     def _connect(self):
@@ -86,7 +98,17 @@ class ConsultationEngine:
                   fingerprint text NOT NULL, response_json text NOT NULL,
                   PRIMARY KEY (tenant_id,session_id,actor_id,operation_key)
                 );
+                CREATE TABLE IF NOT EXISTS eng02_goal_clarifications (
+                  tenant_id text NOT NULL, branch_id text NOT NULL, session_id text NOT NULL,
+                  profile_version text NOT NULL, goal_answer_id text NOT NULL,
+                  clarification_id text NOT NULL UNIQUE, value text NOT NULL CHECK(value IN ('SUBTLE','BOLD')),
+                  reason text NOT NULL CHECK(reason IN ('GOAL_CONFIRMED_IN_CONSULTATION','PREFERENCE_CLARIFIED_BY_SPECIALIST')),
+                  actor_id text NOT NULL, actor_issuer text NOT NULL, policy_decision_id text NOT NULL,
+                  session_version integer NOT NULL, created_at text NOT NULL,
+                  PRIMARY KEY(tenant_id,branch_id,session_id,profile_version)
+                );
             """)
+            con.executescript(SCHEMA)
 
     def _authorized(self,principal,session_id):
         sub,iss=getattr(principal,"subject",None),getattr(principal,"issuer",None)
@@ -107,49 +129,85 @@ class ConsultationEngine:
         return session
 
     def _read_answers(self,con,s):
-        rows=con.execute("""SELECT question_id,value,source,answer_id FROM eng02_answers
-                 WHERE tenant_id=? AND branch_id=? AND session_id=? AND profile_version=?
-                 ORDER BY question_id""",
-                (s["tenant_id"],s["branch_id"],s["session_id"],self.profile["profile_version"])).fetchall()
-        return {r["question_id"]:dict(r) for r in rows}
+        rows=con.execute("""SELECT a.question_id,COALESCE(c.value,a.value) AS value,a.source,a.answer_id
+                 FROM eng02_answers a LEFT JOIN eng02_goal_clarifications c
+                  ON c.tenant_id=a.tenant_id AND c.branch_id=a.branch_id AND c.session_id=a.session_id
+                  AND c.profile_version=a.profile_version AND c.goal_answer_id=a.answer_id
+                  AND a.question_id=? AND a.value='UNSURE'
+                 WHERE a.tenant_id=? AND a.branch_id=? AND a.session_id=? AND a.profile_version=?
+                 ORDER BY a.question_id""",
+                (self.goal_question,s["tenant_id"],s["branch_id"],s["session_id"],self.profile["profile_version"])).fetchall()
+        return attach_cases({r["question_id"]:dict(r) for r in rows},
+                            read_cases(con,s,self.profile["profile_version"]))
 
-    def next(self,principal,session_id):
-        s=self._authorized(principal,session_id)
-        with self._connect() as con:
-            answers=self._read_answers(con,s)
-        critical_unknown=[q["field"] for q in self.questions.values()
-                          if q["critical"] and q["question_id"] in answers
-                          and answers[q["question_id"]]["value"]=="UNKNOWN"]
-        safety_check=[q["field"] for q in self.questions.values()
-                      if q["critical"] and q["question_id"] in answers
-                      and q["field"]=="sensitivity_flag"
-                      and answers[q["question_id"]]["value"]=="YES"]
-        # Critical unknowns and flagged safety facts are escalated; a model
-        # cannot continue asking its way around a professional review.
-        if critical_unknown or safety_check:
-            return {"engine_id":self.ENGINE_ID,"readiness":"PROFESSIONAL_CHECK_REQUIRED",
-                    "critical_unknown_keys":sorted(critical_unknown+safety_check),
-                    "next_question":None,"stop_reason":"SPECIALIST_REVIEW_REQUIRED",
-                    "session_id":s["session_id"],"profile_version":self.profile["profile_version"]}
-        unanswered=[q for q in self.questions.values() if q["question_id"] not in answers]
-        if unanswered:
-            chosen=sorted(unanswered,key=lambda q:(-q["priority"],q["question_id"]))[0]
-            question={
-                "question_id":chosen["question_id"],
+    def ordered_questions(self):
+        return sorted(self.questions.values(),
+                      key=lambda q:(not q["critical"],-q["priority"],q["question_id"]))
+
+    def _progress(self,s,answers):
+        order=self.ordered_questions()
+        critical_unknowns=sorted(
+            q["field"] for q in order if q["critical"] and q["question_id"] in answers
+            and (answers[q["question_id"]]["value"]=="UNKNOWN"
+                 or (q["field"]=="sensitivity_flag" and answers[q["question_id"]]["value"]=="YES"))
+        )
+        cases=[answers[q["question_id"]]["conflict"] for q in order
+               if q["question_id"] in answers and answers[q["question_id"]].get("conflict")]
+        open_cases=[case for case in cases if case["resolution_id"] is None]
+        pending=[q for q in order if q["question_id"] not in answers]
+        chosen=None
+        stop=None
+        if open_cases:
+            readiness,stop="PROFESSIONAL_CHECK_REQUIRED","ANSWER_CONFLICT_REVIEW_REQUIRED"
+        elif critical_unknowns:
+            readiness,stop="PROFESSIONAL_CHECK_REQUIRED","SPECIALIST_REVIEW_REQUIRED"
+        elif (not any(q["critical"] for q in pending)
+              and answers.get(self.goal_question,{}).get("value")=="UNSURE"):
+            # More preference questions do not resolve an explicitly unclear goal.
+            readiness,stop="PROFESSIONAL_CHECK_REQUIRED","GOAL_CLARIFICATION_REQUIRED"
+        elif pending:
+            q=pending[0]
+            readiness="NEEDS_QUESTIONS"
+            chosen={
+                "question_id":q["question_id"],
                 "profile_version":self.profile["profile_version"],
                 "session_id":s["session_id"],"service_id":SYNTHETIC_SERVICE,
-                "text":chosen["text"],"reason":chosen["reason"],
-                "evidence_gap_keys":[chosen["field"]],"state":"PROPOSED",
+                "text":q["text"],"reason":q["reason"],
+                "evidence_gap_keys":[q["field"]],"state":"PROPOSED",
                 "asked_by":"ABC","priority_reason":"STATIC_SYNTHETIC_REGISTRY"
             }
-            readiness="NEEDS_QUESTIONS"
         else:
-            question=None
-            readiness="READY_FOR_RECOMMENDATION"
-        return {"engine_id":self.ENGINE_ID,"readiness":readiness,
-                "critical_unknown_keys":[],"next_question":question,
+            readiness,stop="READY_FOR_RECOMMENDATION","SYNTHETIC_QUESTION_BUDGET_COMPLETE"
+        result={"engine_id":self.ENGINE_ID,"readiness":readiness,
+                "critical_unknown_keys":critical_unknowns,"next_question":chosen,
                 "session_id":s["session_id"],"profile_version":self.profile["profile_version"],
-                "stop_reason":"SYNTHETIC_QUESTION_BUDGET_COMPLETE" if question is None else None}
+                "stop_reason":stop}
+        if stop=="GOAL_CLARIFICATION_REQUIRED":
+            result["goal_clarification"]={
+                "original_answer_id":answers[self.goal_question]["answer_id"],
+                "allowed_values":["SUBTLE","BOLD"],
+                "reason_codes":list(CLARIFICATION_REASONS),
+            }
+        result["answer_review"]={
+            "reviewable":[{
+                "answer_id":answers[q["question_id"]]["answer_id"],"question_id":q["question_id"],
+                "text":q["text"],"value":answers[q["question_id"]]["value"],
+                "alternatives":[v for v in q["allowed_values"]
+                                if v!=answers[q["question_id"]]["value"]],
+              } for q in order if q["question_id"] in answers and not answers[q["question_id"]].get("conflict")],
+            "cases":[{**case,"question_text":self.questions[case["question_id"]]["text"],
+                       "allowed_choices":allowed_choices(case,answers)} for case in cases],
+        }
+        return result
+
+    def next(self,principal,session_id,*,include_review=False):
+        s=self._authorized(principal,session_id)
+        with self._connect() as con:
+            con.execute("BEGIN")
+            result=self._progress(s,self._read_answers(con,s))
+            if not include_review:
+                result.pop("answer_review",None)
+            return result
 
     def record(self,principal,session_id,*,question_id,value,source,operation_key,
                expected_version=None, authorize_version=None, question_policy=None):
@@ -192,7 +250,8 @@ class ConsultationEngine:
                         raise DomainError(409,"answer_conflict_requires_professional_review")
                     raise DomainError(409,"question_already_answered_use_original_key")
                 # Enforce question order, including critical-first priority.
-                expected=self.next_question_in_transaction(answers)
+                proposed=self._progress(s,answers)["next_question"]
+                expected=proposed["question_id"] if proposed else None
                 if guarded:
                     decision = question_policy.evaluate(
                         command_id=f'{s["tenant_id"]}:{s["session_id"]}:{operation_key}',
@@ -223,22 +282,160 @@ class ConsultationEngine:
                 con.execute("ROLLBACK")
                 raise
 
-    def next_question_in_transaction(self,answers):
-        for q in self.questions.values():
-            if q["critical"] and q["question_id"] in answers and answers[q["question_id"]]["value"]=="UNKNOWN":
-                return None
-            if (q["field"]=="sensitivity_flag" and q["question_id"] in answers
-                    and answers[q["question_id"]]["value"]=="YES"):
-                return None
-        unanswered=sorted((q for q in self.questions.values() if q["question_id"] not in answers),
-                          key=lambda q:(-q["priority"],q["question_id"]))
-        return unanswered[0]["question_id"] if unanswered else None
+    def clarify_goal(self,principal,session_id,*,goal_answer_id,value,reason,operation_key,
+                     expected_version,authorize_version,question_policy):
+        s=self._authorized(principal,session_id)
+        if (value not in ("SUBTLE","BOLD") or reason not in CLARIFICATION_REASONS
+                or type(goal_answer_id) is not str or len(goal_answer_id)!=36
+                or type(expected_version) is not int or expected_version<0
+                or type(operation_key) is not str or not 8<=len(operation_key)<=128):
+            raise DomainError(400,"invalid_goal_clarification")
+        if (not callable(authorize_version)
+                or not callable(getattr(question_policy,"evaluate_goal_clarification",None))):
+            raise DomainError(503,"question_authority_unavailable")
+        profile=self.profile["profile_version"]
+        with self._connect() as con:
+            con.execute("BEGIN IMMEDIATE")
+            try:
+                verified=authorize_version(con,s["session_id"],expected_version)
+                if (verified["state"]!="CREATED" or verified.get("state_version")!=expected_version
+                        or verified.get("service_id")!=SYNTHETIC_SERVICE
+                        or any(verified[k]!=s[k] for k in ("tenant_id","branch_id","session_id","specialist_id"))):
+                    raise DomainError(403,"scope_not_authorized")
+                s=verified
+                key=(s["tenant_id"],s["session_id"],principal.subject,operation_key)
+                fingerprint=_digest({"operation":"GOAL_CLARIFICATION","goal_answer_id":goal_answer_id,
+                    "value":value,"reason":reason,"expected_version":expected_version,
+                    "profile":profile,"issuer":principal.issuer,"branch":s["branch_id"]})
+                prior=con.execute("""SELECT fingerprint,response_json FROM eng02_receipts
+                    WHERE tenant_id=? AND session_id=? AND actor_id=? AND operation_key=?""",key).fetchone()
+                if prior:
+                    if prior["fingerprint"]!=fingerprint:
+                        raise DomainError(409,"idempotency_payload_conflict")
+                    con.execute("COMMIT")
+                    return json.loads(prior["response_json"])
+                answers=self._read_answers(con,s)
+                progress=self._progress(s,answers)
+                if (progress["stop_reason"]!="GOAL_CLARIFICATION_REQUIRED"
+                        or progress["goal_clarification"]["original_answer_id"]!=goal_answer_id):
+                    raise DomainError(409,"goal_clarification_not_allowed")
+                decision=question_policy.evaluate_goal_clarification(
+                    command_id=f'{s["tenant_id"]}:{s["session_id"]}:goal:{operation_key}',
+                    tenant_id=s["tenant_id"],session_id=s["session_id"],service_id=s["service_id"],
+                    state=s["state"],profile_version=profile,
+                    answers={qid: answer["value"] for qid,answer in answers.items()})
+                question_policy.require_allow(decision)
+                cid=str(uuid.uuid4())
+                con.execute("""INSERT INTO eng02_goal_clarifications
+                    (tenant_id,branch_id,session_id,profile_version,goal_answer_id,clarification_id,
+                     value,reason,actor_id,actor_issuer,policy_decision_id,session_version,created_at)
+                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    (s["tenant_id"],s["branch_id"],s["session_id"],profile,goal_answer_id,cid,
+                     value,reason,principal.subject,principal.issuer,decision["policy_decision_id"],
+                     expected_version,_stamp()))
+                reply={"clarification_id":cid,"original_answer_id":goal_answer_id,
+                       "status":"CLARIFIED_SYNTHETIC","session_id":s["session_id"],
+                       "profile_version":profile}
+                con.execute("""INSERT INTO eng02_receipts
+                    (tenant_id,session_id,actor_id,operation_key,fingerprint,response_json)
+                    VALUES (?,?,?,?,?,?)""",(*key,fingerprint,json.dumps(reply)))
+                con.execute("COMMIT")
+                return reply
+            except BaseException:
+                con.execute("ROLLBACK")
+                raise
+
+    def review_answer(self,principal,session_id,*,operation,body,operation_key,
+                      expected_version,authorize_version,question_policy):
+        original=self._authorized(principal,session_id)
+        keys={"report":{"answer_id","submitted_value"},
+              "resolve":{"conflict_id","choice"}}
+        if (operation not in keys or not isinstance(body,dict) or set(body)!=keys[operation]
+                or any(type(v) is not str or not 1<=len(v)<=40 for v in body.values())
+                or type(operation_key) is not str or not 8<=len(operation_key)<=128
+                or type(expected_version) is not int or expected_version<0):
+            raise DomainError(400,"invalid_answer_review")
+        if not callable(authorize_version) or question_policy is None:
+            raise DomainError(503,"question_authority_unavailable")
+        profile=self.profile["profile_version"]
+        with self._connect() as con:
+            con.execute("BEGIN IMMEDIATE")
+            try:
+                s=authorize_version(con,original["session_id"],expected_version)
+                if (s.get("state")!="CREATED" or s.get("state_version")!=expected_version
+                        or s.get("service_id")!=SYNTHETIC_SERVICE
+                        or any(s.get(k)!=original[k] for k in ("tenant_id","branch_id","session_id","specialist_id"))):
+                    raise DomainError(403,"scope_not_authorized")
+                key=(s["tenant_id"],s["session_id"],principal.subject,operation_key)
+                fingerprint=_digest({"operation":"ANSWER_REVIEW:"+operation,
+                    "body":body,"version":expected_version,"profile":profile,
+                    "issuer":principal.issuer,"branch":s["branch_id"]})
+                prior=con.execute("""SELECT fingerprint,response_json FROM eng02_receipts
+                    WHERE tenant_id=? AND session_id=? AND actor_id=? AND operation_key=?""",key).fetchone()
+                if prior:
+                    if prior["fingerprint"]!=fingerprint:
+                        raise DomainError(409,"idempotency_payload_conflict")
+                    con.execute("COMMIT")
+                    return json.loads(prior["response_json"])
+                answers=self._read_answers(con,s)
+                if operation=="report":
+                    match=next(((qid,a) for qid,a in answers.items()
+                                if a["answer_id"]==body["answer_id"]),None)
+                    if not match:
+                        raise DomainError(404,"not_found")
+                    qid,a=match
+                    q=self.questions[qid]
+                    if a.get("conflict"):
+                        raise DomainError(409,"answer_review_already_recorded")
+                    if body["submitted_value"] not in q["allowed_values"] or body["submitted_value"]==a["value"]:
+                        raise DomainError(400,"invalid_new_answer")
+                    cid=str(uuid.uuid4())
+                    con.execute("""INSERT INTO eng02_answer_conflicts
+                        (conflict_id,tenant_id,branch_id,session_id,profile_version,question_id,
+                         answer_id,previous_value,submitted_value,critical,actor_id,actor_issuer,
+                         session_version,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                        (cid,s["tenant_id"],s["branch_id"],s["session_id"],profile,qid,
+                         a["answer_id"],a["value"],body["submitted_value"],int(q["critical"]),
+                         principal.subject,principal.issuer,expected_version,_stamp()))
+                    reply={"status":"ANSWER_CONFLICT_REVIEW_REQUIRED","conflict_id":cid}
+                else:
+                    case=next((a["conflict"] for a in answers.values()
+                               if a.get("conflict",{}).get("conflict_id")==body["conflict_id"]),None)
+                    if not case:
+                        raise DomainError(404,"not_found")
+                    choice=body["choice"]
+                    if choice not in allowed_choices(case,answers):
+                        raise DomainError(409,"answer_resolution_not_allowed")
+                    decision=question_policy.evaluate_answer_conflict_resolution(
+                        command_id=f'{s["tenant_id"]}:{s["session_id"]}:resolve:{operation_key}',
+                        tenant_id=s["tenant_id"],session_id=s["session_id"],service_id=s["service_id"],
+                        state=s["state"],profile_version=profile,question_id=case["question_id"],
+                        answers={qid:a["value"] for qid,a in answers.items()})
+                    question_policy.require_allow(decision)
+                    selected=case["previous_value"] if choice=="KEEP_PREVIOUS" else case["submitted_value"]
+                    rid=str(uuid.uuid4())
+                    con.execute("""INSERT INTO eng02_conflict_resolutions
+                        (conflict_id,resolution_id,selected_value,choice,actor_id,actor_issuer,
+                         session_version,policy_decision_id,created_at) VALUES (?,?,?,?,?,?,?,?,?)""",
+                        (case["conflict_id"],rid,selected,choice,principal.subject,principal.issuer,
+                         expected_version,decision["policy_decision_id"],_stamp()))
+                    reply={"status":"PREFERENCE_CONFLICT_RESOLVED_SYNTHETIC",
+                           "conflict_id":case["conflict_id"],"resolution_id":rid}
+                con.execute("""INSERT INTO eng02_receipts
+                    (tenant_id,session_id,actor_id,operation_key,fingerprint,response_json)
+                    VALUES (?,?,?,?,?,?)""",(*key,fingerprint,json.dumps(reply)))
+                con.execute("COMMIT")
+                return reply
+            except BaseException:
+                con.execute("ROLLBACK")
+                raise
 
     def profile_snapshot(self,principal,session_id):
         s=self._authorized(principal,session_id)
         with self._connect() as con:
+            con.execute("BEGIN")
             answers=self._read_answers(con,s)
-        next_state=self.next(principal,session_id)
+        next_state=self._progress(s,answers)
         return {
             "session_id":s["session_id"],"service_id":SYNTHETIC_SERVICE,
             "question_profile_version":self.profile["profile_version"],

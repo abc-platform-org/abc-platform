@@ -4,24 +4,65 @@ An explicit disposable administrator operation is required between ENG05 and
 ENG06. It is not canonical v3 dispatch, signed professional knowledge, or the
 positive GATE_P2 decision. No production module is changed by this test.
 """
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
 import subprocess
 import sys
+import time
 import unittest
 import uuid
 
 import psycopg
 from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
+from cryptography.hazmat.primitives.asymmetric import rsa
 
 from abc_foundation.eng06_review_worker import SyntheticEng06ReviewWorker
 from abc_foundation.pg_store import PostgresStore
 from abc_foundation.store import DomainError
 
 import test_eng03_durable_pipeline as upstream
+import test_phase04_public_entry_recovery as public
 
+
+ENG06_CHILD_FAULT = """
+import json, os
+from abc_foundation.pg_store import PostgresStore
+from abc_foundation.eng06_review_worker import SyntheticEng06ReviewWorker
+w = SyntheticEng06ReviewWorker(
+    store=PostgresStore(os.environ["ABC_TEST_PG_ENG06_LOGIN_DSN"]),
+    consumer_id=os.environ["ABC_ENG06_CI_CONSUMER"],
+)
+claim = w.claim(seconds=2)
+if not claim:
+    raise RuntimeError("process did not acquire its scoped fixture job")
+# Prepare the review result but terminate the OS process before writing it.
+w.decide_blocked(claim)
+print(json.dumps(claim), flush=True)
+os._exit(27)
+"""
+
+
+def signed_entry_lane():
+    class SignedEntryLane(upstream.ENG03PipelineTests):
+        def _create_fixture_session(self, marker):
+            self.client = public.PublicEntryRecovery()
+            self.client.app = upstream.APP
+            self.client.issuer = upstream.ISS
+            self.client.signer = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+            self.payload = {"branch_id": self.branch, "service_id": "synthetic:hair-color",
+                            "scope": "IN_SALON_SHARED_SCREEN"}
+            self.intent = "issue82-http-" + marker
+            with self.client.serve() as api:
+                status, self.created = self.client.call(
+                    api, public.ENDPOINT, self.subject, body=self.payload, intent=self.intent)
+                self.assertEqual(status, 200)
+                self.assertEqual(self.created["tenant_id"], self.tenant)
+            return self.created["session_id"]
+    return SignedEntryLane()
 
 WORKER_DSN = os.getenv("ABC_TEST_PG_ENG06_LOGIN_DSN")
 
@@ -39,7 +80,7 @@ class CorrelatedEng06HoldTests(unittest.TestCase):
                     "ABC_TEST_PG_PIPELINE_DSN","ABC_TEST_PG_ENG04_LOGIN_DSN",
                     "ABC_TEST_PG_ENG05_LOGIN_DSN"):
             self.assert_fixture_database(os.environ[env])
-        self.lane = upstream.ENG03PipelineTests()
+        self.lane = signed_entry_lane()
         self.addCleanup(self.lane.doCleanups)
         self.lane.setUp()
         self.correlation = str(uuid.uuid4())
@@ -173,3 +214,76 @@ class CorrelatedEng06HoldTests(unittest.TestCase):
             self.worker.ack(claim,output)
         self.assertEqual(denied.exception.code,"eng06_ack_fenced_or_denied")
         self.assert_hold(expected_jobs=1,expected_results=0)
+
+    def crash_before_ack(self):
+        proc = subprocess.run(
+            [sys.executable, "-c", ENG06_CHILD_FAULT],
+            env={**os.environ, "ABC_ENG06_CI_CONSUMER": self.lane.consumer},
+            capture_output=True, text=True, timeout=20)
+        self.assertEqual(proc.returncode, 27, proc.stderr)
+        claim = json.loads(proc.stdout)
+        self.assertEqual(claim["upstream_handoff"], self.handoff)
+        self.assert_hold(expected_jobs=1, expected_results=0)
+        return claim
+
+    def wait_for_real_expiry(self):
+        deadline = time.monotonic() + 8
+        with psycopg.connect(upstream.ADMIN, connect_timeout=4, autocommit=True) as con:
+            while time.monotonic() < deadline:
+                row = con.execute(
+                    """SELECT lease_until < clock_timestamp() FROM abc.eng06_ci_jobs
+                       WHERE upstream_handoff=%s AND status='LEASED'""",
+                    (self.handoff,)).fetchone()
+                if row == (True,):
+                    return
+                time.sleep(0.05)
+        self.fail("fixture lease did not expire naturally")
+
+    def test_signed_entry_worker_crash_and_competing_recovery_commit_exactly_once(self):
+        self.seed_explicit_review()
+        claim = self.crash_before_ack()
+        self.wait_for_real_expiry()
+        # These are independent processes with distinct DB connections.
+        with ThreadPoolExecutor(max_workers=3) as executor:
+            outcomes = list(executor.map(lambda _: self.child("06"), range(3)))
+        self.assertEqual(Counter(result["status"] for result in outcomes),
+                         {"ACKED_BLOCKED_REVIEW_ONLY": 1, "NO_REVIEW_JOB": 2})
+        with self.assertRaises(DomainError) as stale:
+            self.worker.ack(claim, self.worker.decide_blocked(claim))
+        self.assertEqual(stale.exception.code, "eng06_ack_fenced_or_denied")
+        self.assert_hold(expected_jobs=1, expected_results=1)
+        with psycopg.connect(upstream.ADMIN, connect_timeout=4) as con:
+            row = con.execute("""SELECT j.status,j.attempts,r.status,r.output_bytes,r.output_sha256,
+                   i.correlation_id::text FROM abc.eng06_ci_jobs j
+                   JOIN abc.eng06_ci_results r USING(upstream_handoff)
+                   JOIN abc.eng19_review_inbox i ON i.handoff_id=j.upstream_handoff
+                   WHERE j.upstream_handoff=%s AND j.session_id=%s""",
+                   (self.handoff,self.lane.sid)).fetchone()
+        job_status, attempts, decision_status, payload, digest, cid = row
+        self.assertEqual((job_status, attempts, decision_status, cid),
+                         ("ACKED",2,"BLOCKED_PROFESSIONAL_SOURCE",self.correlation))
+        self.assertEqual(hashlib.sha256(payload).hexdigest(), digest)
+        self.assertEqual(json.loads(payload)["decision"]["session_id"], self.lane.sid)
+        path = public.ENDPOINT+"/"+self.lane.sid
+        client = self.lane.client
+        with client.serve() as api:
+            status, snapshot = client.call(api, path, self.lane.subject)
+            self.assertEqual((status,snapshot["session_id"],snapshot["state_version"]),
+                             (200,self.lane.sid,4))
+            self.assertEqual(client.call(api,path,None)[0], 401)
+            self.assertEqual(client.call(api, public.ENDPOINT, self.lane.subject,
+                body=self.lane.payload, intent=self.lane.intent), (200,self.lane.created))
+            self.assertEqual(client.call(api,path,self.lane.subject), (200,snapshot))
+
+    def test_three_process_crashes_dead_letter_without_downstream_or_silent_redrive(self):
+        self.seed_explicit_review()
+        for _ in range(3):
+            self.crash_before_ack()
+            self.wait_for_real_expiry()
+        self.assertEqual(self.child("06")["status"],"NO_REVIEW_JOB")
+        self.assertEqual(self.child("06")["status"],"NO_REVIEW_JOB")
+        self.assert_hold(expected_jobs=1,expected_results=0)
+        with psycopg.connect(upstream.ADMIN,connect_timeout=4) as con:
+            self.assertEqual(con.execute("""SELECT status,attempts,failure_code,lease_token,lease_until
+                FROM abc.eng06_ci_jobs WHERE upstream_handoff=%s""",
+                (self.handoff,)).fetchone(),("DLQ",3,"CI_LEASE_EXHAUSTED",None,None))

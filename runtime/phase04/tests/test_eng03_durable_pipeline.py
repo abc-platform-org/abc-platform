@@ -61,14 +61,17 @@ class ENG03PipelineTests(unittest.TestCase):
                 con.execute("""INSERT INTO abc.eng03_worker_bindings(worker_role,consumer_id,tenant_id,active)
                         VALUES(%s,%s,%s,true)""",(role,self.consumer,self.tenant))
         self.eng03_dsn,self.pipeline_dsn,self.worker_login_eng03,self.worker_login_pipeline=self._provision_scoped_worker_logins(self.consumer)
-        self.sid=PostgresStore(APP).create(self.human,{
-            "branch_id":self.branch,"service_id":"synthetic:hair-color",
-            "scope":"IN_SALON_SHARED_SCREEN"
-        },"eng03-create-"+marker)["session_id"]
+        self.sid=self._create_fixture_session(marker)
         self.writer=PGENG02CommandWriter(ORCH)
         self.answer_worker=AnswerIndexConsumer(ANSWER,self.consumer)
         self.worker=ENG03Executor(self.eng03_dsn,self.consumer)
         self.pipeline=SyntheticAnalysisPipeline(self.pipeline_dsn,self.consumer)
+
+    def _create_fixture_session(self,marker):
+        return PostgresStore(APP).create(self.human,{
+            "branch_id":self.branch,"service_id":"synthetic:hair-color",
+            "scope":"IN_SALON_SHARED_SCREEN"
+        },"eng03-create-"+marker)["session_id"]
 
     def _provision_scoped_worker_logins(self,consumer):
         # Explicit administrator setup, never executed from an application

@@ -165,3 +165,84 @@ class ConsultationTests(unittest.TestCase):
         cfg["profiles"][0]["questions"][0]["priority"]=True
         with self.assertRaises(ValueError):
             ConsultationEngine(self.path,self.scope,cfg)
+
+    def test_critical_questions_precede_even_higher_ranked_optional_questions(self):
+        cfg=json.loads(FIXTURE_PATH.read_text())
+        for q in cfg["profiles"][0]["questions"]:
+            q["priority"]=1 if q["critical"] else 100
+        self.e=ConsultationEngine(self.path,self.scope,cfg)
+        self.assertTrue(self.question()["question_id"] in {
+            "synthetic:prior-treatment","synthetic:sensitivity"})
+        self.record("NO")
+        self.assertTrue(self.question()["question_id"] in {
+            "synthetic:prior-treatment","synthetic:sensitivity"})
+        with self.assertRaises(DomainError) as blocked:
+            self.e.record(self.p,self.sid,question_id="synthetic:maintenance",
+                          value="LOW",source="CLIENT",operation_key="early-upkeep")
+        self.assertEqual(blocked.exception.code,"question_sequence_or_safety_block")
+
+    def test_required_safety_fields_cannot_be_removed_or_downgraded(self):
+        for rule in ("missing","downgraded","unknown-not-an-option"):
+            with self.subTest(rule=rule),self.assertRaises(ValueError):
+                cfg=json.loads(FIXTURE_PATH.read_text())
+                qs=cfg["profiles"][0]["questions"]
+                if rule=="missing":
+                    del qs[1]
+                elif rule=="downgraded":
+                    qs[1]["critical"]=False
+                else:
+                    qs[1]["allowed_values"].remove("UNKNOWN")
+                ConsultationEngine(self.path,self.scope,cfg)
+
+    def test_unclear_goal_stops_optional_question_and_exact_replay_stays_inert(self):
+        for answer in ("NO","NO","UNSURE"):
+            receipt=self.record(answer,key="durable-"+answer+"-"+self.question()["question_id"])
+        resumed=ConsultationEngine(self.path,self.scope)
+        progress=resumed.next(self.p,self.sid)
+        self.assertEqual(progress["stop_reason"],"GOAL_CLARIFICATION_REQUIRED")
+        self.assertEqual(progress["readiness"],"PROFESSIONAL_CHECK_REQUIRED")
+        self.assertIsNone(progress["next_question"])
+        self.assertEqual(progress["critical_unknown_keys"],[])
+        self.assertEqual(resumed.record(self.p,self.sid,question_id="synthetic:desired-goal",
+            value="UNSURE",source="CLIENT",operation_key="durable-UNSURE-synthetic:desired-goal"),receipt)
+        with self.assertRaises(DomainError) as blocked:
+            resumed.record(self.p,self.sid,question_id="synthetic:maintenance",value="LOW",
+                          source="SPECIALIST",operation_key="after-unclear-goal")
+        self.assertEqual(blocked.exception.code,"question_sequence_or_safety_block")
+        self.assertEqual(len(resumed.profile_snapshot(self.p,self.sid)["answer_ids"]),3)
+
+    def test_snapshot_uses_same_answer_set_for_status_and_receipts(self):
+        from unittest.mock import patch
+        self.record("NO")
+        self.record("YES")
+        with patch.object(self.e,"_read_answers",wraps=self.e._read_answers) as read:
+            report=self.e.profile_snapshot(self.p,self.sid)
+        self.assertEqual(read.call_count,1)
+        self.assertEqual(report["readiness"],"PROFESSIONAL_CHECK_REQUIRED")
+        self.assertEqual(len(report["answer_ids"]),2)
+        self.assertEqual(report["critical_unknown_keys"],["sensitivity_flag"])
+
+    def test_golden_matrix_safety_and_goal_branches_without_duplicate_questions(self):
+        for prior in ("YES","NO","UNKNOWN"):
+            for sensitivity in ("YES","NO","UNKNOWN"):
+                for goal in ("SUBTLE","BOLD","UNSURE"):
+                    with self.subTest(prior=prior,sensitivity=sensitivity,goal=goal):
+                        scope=ScopeStore()
+                        engine=ConsultationEngine(self.path,scope)
+                        asked=[]
+                        choices={"synthetic:prior-treatment":prior,
+                                 "synthetic:sensitivity":sensitivity,
+                                 "synthetic:desired-goal":goal,
+                                 "synthetic:maintenance":"LOW"}
+                        while (result:=engine.next(scope.principal,scope.sid))["next_question"]:
+                            q=result["next_question"]["question_id"]
+                            self.assertNotIn(q,asked)
+                            asked.append(q)
+                            engine.record(scope.principal,scope.sid,question_id=q,value=choices[q],
+                                          source="CLIENT",operation_key="golden-"+q)
+                        length=1 if prior=="UNKNOWN" else (
+                               2 if sensitivity in ("YES","UNKNOWN") else (3 if goal=="UNSURE" else 4))
+                        self.assertEqual(asked,list(choices)[:length])
+                        expected={1:"SPECIALIST_REVIEW_REQUIRED",2:"SPECIALIST_REVIEW_REQUIRED",
+                                  3:"GOAL_CLARIFICATION_REQUIRED",4:"SYNTHETIC_QUESTION_BUDGET_COMPLETE"}
+                        self.assertEqual(result["stop_reason"],expected[length])

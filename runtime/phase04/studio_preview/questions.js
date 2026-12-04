@@ -51,6 +51,9 @@ function loadPending(session) {
 function renderQuestion(question) {
   nextQuestion = question;
   form.hidden = !question && !pending;
+  if (!question && !pending) {
+    promptText.textContent = "";
+  }
   if (pending) {
     promptText.textContent = "";
     select.replaceChildren(new Option(labels[pending.value] ?? pending.value, pending.value));
@@ -84,6 +87,8 @@ async function loadQuestions(session, notice = "") {
     if (pending) message.textContent = "ثبت پاسخ قبلی را دوباره امتحان کنید.";
     else if (progress.stop_reason === "SPECIALIST_REVIEW_REQUIRED") {
       message.textContent = "پرسش‌وپاسخ متوقف شد و به بررسی متخصص نیاز دارد.";
+    } else if (progress.stop_reason === "GOAL_CLARIFICATION_REQUIRED") {
+      message.textContent = "هدف هنوز مشخص نیست. پیش از ادامه، هدف را با متخصص روشن کنید.";
     } else if (!progress.next_question) {
       message.textContent = "پرسش‌وپاسخ آزمایشی کامل شد.";
     } else {

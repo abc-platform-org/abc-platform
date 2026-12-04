@@ -22,6 +22,7 @@ STATIC_FILES = {
     "/": (PREVIEW / "index.html", "text/html; charset=utf-8"),
     "/session.js": (PREVIEW / "session.js", "text/javascript; charset=utf-8"),
     "/questions.js": (PREVIEW / "questions.js", "text/javascript; charset=utf-8"),
+    "/answer-review.js": (PREVIEW / "answer-review.js", "text/javascript; charset=utf-8"),
     "/session.css": (PREVIEW / "session.css", "text/css; charset=utf-8"),
     **{
         f"/studio/{file}": (STUDIO_DESIGN / file, content_type)
@@ -72,6 +73,8 @@ def create_studio_server(database, port=0):
                 response = questions.answer(session_id, self._body(), self._expected(), self.headers.get("Idempotency-Key"))
             elif operation == "goal-clarification":
                 response = questions.clarify(session_id, self._body(), self._expected(), self.headers.get("Idempotency-Key"))
+            elif operation in {"answer-conflict","resolve-conflict"}:
+                response = questions.review(session_id,operation,self._body(),self._expected(),self.headers.get("Idempotency-Key"))
             else:
                 response = questions.read(session_id, operation)
             return self._json(200, response)
@@ -105,7 +108,7 @@ def create_studio_server(database, port=0):
             if self.path == CREATE_PATH:
                 return super().do_POST()
             match = QUESTION_ROUTE.fullmatch(self.path)
-            if match and match[2] in {"answers","goal-clarification"}:
+            if match and match[2] in {"answers","goal-clarification","answer-conflict","resolve-conflict"}:
                 return self._attempt(lambda: self._question_request(match))
             return self._json(404, {"error": "not_found"})
 

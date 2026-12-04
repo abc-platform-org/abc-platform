@@ -258,6 +258,76 @@ def verify_goal_clarification(page, database, origin):
     print("PASS: unclear goal stops; specialist clarification survives lost response and preserves original answer.")
 
 
+def verify_answer_conflicts(page,origin,*,critical):
+    page.goto(origin)
+    with page.expect_response(lambda r:r.url==origin+PATH and r.request.method=="POST") as created:
+        page.locator("#session-action").click()
+    sid=created.value.json()["session_id"]
+    root=f"{origin}/_studio/consultations/{sid}"
+    header={"X-ABC-Studio-Preview":"1","Origin":origin,"X-Expected-State-Version":"0"}
+    flow=[("previous chemical hair treatment","NO"),("reported sensitivity","NO")]
+    if not critical:
+        flow.append(("intended style direction","SUBTLE"))
+    for prompt, value in flow:
+        expect(page.locator("#next-question")).to_contain_text(prompt)
+        page.locator("#answer-value").select_option(value)
+        with page.expect_response(lambda r:r.url==root+"/answers") as response:
+            page.locator("#answer-action").click()
+        assert response.value.status==200
+    case_question="synthetic:sensitivity" if critical else "synthetic:desired-goal"
+    expect(page.locator("#answer-review-form")).to_be_visible()
+    snapshot=page.request.get(root+"/next-question",headers=header).json()
+    original=next(a for a in snapshot["answer_review"]["reviewable"] if a["question_id"]==case_question)
+    pending={}
+    url=root+"/answer-conflict"
+
+    def lose_commit(route):
+        response=route.fetch()
+        assert response.status==200
+        pending.update(key=route.request.headers["idempotency-key"],receipt=response.json())
+        route.abort()
+
+    page.route(url,lose_commit,times=1)
+    page.locator("#review-answer-id").select_option(original["answer_id"])
+    page.locator("#review-new-value").select_option("YES" if critical else "BOLD")
+    page.locator("#report-answer-conflict").click()
+    expect(page.locator("#answer-review-status")).to_contain_text("تأیید بازبینی دریافت نشد")
+    page.reload()
+    expect(page.locator("#question-status")).to_contain_text("پاسخ‌ها متعارض‌اند")
+    expect(page.locator("#answer-action")).to_be_hidden()
+    received={}
+
+    def capture_replay(route):
+        response=route.fetch()
+        received.update(receipt=response.json(),key=route.request.headers["idempotency-key"])
+        route.fulfill(response=response)
+
+    page.route(url,capture_replay,times=1)
+    with page.expect_response(lambda r:r.url==url) as replay:
+        page.locator("#retry-review").click()
+    assert replay.value.status==200
+    assert received==pending
+    review=page.locator("#answer-review-cases")
+    expect(review.locator("li")).to_have_count(1)
+    if critical:
+        expect(review).to_contain_text("نیازمند بازبینی تخصصی")
+        assert review.get_by_role("button").count()==0
+        response=page.request.post(root+"/resolve-conflict",headers={
+            **header,"Idempotency-Key":"critical-must-stop"
+        },data={"conflict_id":pending["receipt"]["conflict_id"],"choice":"USE_SUBMITTED"})
+        assert (response.status,response.json()["error"])==(409,"answer_resolution_not_allowed")
+        assert page.request.post(root+"/answers",headers={
+            **header,"Idempotency-Key":"continue-must-stop"
+        },data={"question_id":"synthetic:desired-goal","value":"SUBTLE"}).status==409
+    else:
+        with page.expect_response(lambda r:r.url==root+"/resolve-conflict") as resolution:
+            review.get_by_role("button",name="پذیرش پاسخ جدید").click()
+        assert resolution.value.status==200
+        expect(page.locator("#next-question")).to_contain_text("maintenance preference")
+        expect(review).to_contain_text("تصمیم متخصص")
+    print("PASS: persisted", "critical hold" if critical else "preference resolution", "after lost report response.")
+
+
 def main():
     with TemporaryDirectory(prefix="abc-studio-browser-") as directory:
         database = Path(directory) / "session.sqlite"
@@ -278,6 +348,10 @@ def main():
                             mobile_view = context.new_page()
                             mobile_view.set_viewport_size({"width":390,"height":844})
                             verify_goal_clarification(mobile_view, database, origin)
+                            for critical in (True,False):
+                                conflict_view=context.new_page()
+                                conflict_view.set_viewport_size({"width":390,"height":844})
+                                verify_answer_conflicts(conflict_view,origin,critical=critical)
             finally:
                 server.shutdown()
                 thread.join()

@@ -104,10 +104,15 @@ async function loadQuestions(session, notice = "") {
     }));
     catalog.hidden = false;
     renderQuestion(progress.next_question, progress.goal_clarification);
+    document.dispatchEvent(new CustomEvent("studio:answer-review", {
+      detail:{session,review:progress.answer_review}
+    }));
     if (pending) message.textContent = pending.kind === "goal"
       ? "ثبت هدف قبلی را دوباره امتحان کنید." : "ثبت پاسخ قبلی را دوباره امتحان کنید.";
     else if (progress.stop_reason === "SPECIALIST_REVIEW_REQUIRED") {
       message.textContent = "پرسش‌وپاسخ متوقف شد و به بررسی متخصص نیاز دارد.";
+    } else if (progress.stop_reason === "ANSWER_CONFLICT_REVIEW_REQUIRED") {
+      message.textContent = "پاسخ‌ها متعارض‌اند. تا بازبینی متخصص ادامه نمی‌دهیم.";
     } else if (progress.stop_reason === "GOAL_CLARIFICATION_REQUIRED") {
       message.textContent = "هدف هنوز مشخص نیست. پیش از ادامه، هدف را با متخصص روشن کنید.";
     } else if (!progress.next_question) {
@@ -146,6 +151,10 @@ document.addEventListener("studio:session", ({detail}) => {
     return;
   }
   void loadQuestions(detail);
+});
+
+document.addEventListener("studio:review-written",({detail})=>{
+  if (current && detail.session_id===current.session_id) void loadQuestions(current);
 });
 
 form.addEventListener("submit", async event => {

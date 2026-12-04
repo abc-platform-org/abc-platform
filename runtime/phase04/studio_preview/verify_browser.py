@@ -166,6 +166,13 @@ def verify_questions(page, database, origin):
     assert page.request.post(answers_url, headers={**headers, "Idempotency-Key": "safety-stop"},
                              data={"question_id": "synthetic:desired-goal", "value": "SUBTLE"}).json()["error"] == "eng14_policy_blocked"
 
+    assert page.locator("#goal-reason-field").is_hidden()
+    rejected = page.request.post(root + "/goal-clarification", headers={
+        **headers,"Idempotency-Key":"flagged-cannot-clarify",
+    }, data={"goal_answer_id":"2c09de7e-2156-433c-ae2b-828769d559fa","value":"BOLD",
+             "reason":"GOAL_CONFIRMED_IN_CONSULTATION"})
+    assert (rejected.status,rejected.json()["error"]) == (409,"goal_clarification_not_allowed")
+
     with closing(store.connect()) as connection:
         assert connection.execute("SELECT COUNT(*) FROM eng02_answers WHERE session_id=?", (sid,)).fetchone()[0] == 2
         assert connection.execute("SELECT COUNT(*) FROM eng02_receipts WHERE session_id=?", (sid,)).fetchone()[0] == 2
@@ -195,7 +202,7 @@ def verify_goal_clarification(page, database, origin):
             form.click()
         assert recorded.value.status == 200
     expect(page.locator("#question-status")).to_contain_text("هدف هنوز مشخص نیست")
-    expect(form).to_be_hidden()
+    expect(form).to_have_text("ثبت هدف روشن‌شده")
     page.reload()
     expect(page.locator("#question-status")).to_contain_text("هدف هنوز مشخص نیست")
     progress = page.request.get(root + "/next-question", headers={"X-ABC-Studio-Preview": "1"}).json()
@@ -208,7 +215,47 @@ def verify_goal_clarification(page, database, origin):
     assert result.status == 409 and result.json()["error"] == "eng14_policy_blocked"
     with closing(Store(database).connect()) as connection:
         assert connection.execute("SELECT COUNT(*) FROM eng02_answers WHERE session_id=?", (sid,)).fetchone()[0] == 3
-    print("PASS: unclear goal stops nonessential questions; refresh and server-side write guard preserve stop.")
+    url = root + "/goal-clarification"
+    body = {"goal_answer_id":progress["goal_clarification"]["original_answer_id"],
+            "value":"BOLD","reason":"GOAL_CONFIRMED_IN_CONSULTATION"}
+    headers = {"X-ABC-Studio-Preview":"1","Origin":origin,
+               "X-Expected-State-Version":"0","Idempotency-Key":"negative-clarification"}
+    assert page.request.post(url, headers={**headers,"X-Expected-State-Version":"1"}, data=body).status == 409
+    assert page.request.post(url, headers={**headers,"Origin":"https://untrusted.invalid"}, data=body).status == 403
+    assert page.request.post(url, headers=headers, data={**body,"reason":"arbitrary"}).status == 400
+
+    committed = {}
+
+    def lose_clarification(route):
+        response = route.fetch()
+        assert response.status == 200
+        committed.update(key=route.request.headers["idempotency-key"],receipt=response.json())
+        route.abort()
+
+    page.route(url, lose_clarification, times=1)
+    page.locator("#answer-value").select_option("BOLD")
+    page.locator("#goal-reason").select_option(body["reason"])
+    form.click()
+    expect(page.locator("#question-status")).to_contain_text("تأیید هدف دریافت نشد")
+    page.reload()
+    expect(form).to_have_text("تلاش دوباره برای ثبت هدف")
+    with page.expect_response(lambda r:r.url==url) as retry:
+        form.click()
+    assert retry.value.status == 200
+    assert retry.value.request.headers["idempotency-key"] == committed["key"]
+    assert retry.value.json() == committed["receipt"]
+    expect(prompt).to_contain_text("maintenance preference")
+    assert page.request.post(url, headers=headers, data=body).status == 409
+    with closing(Store(database).connect()) as con:
+        assert con.execute("SELECT value FROM eng02_answers WHERE session_id=? AND question_id=?",
+            (sid,"synthetic:desired-goal")).fetchone()[0] == "UNSURE"
+        assert con.execute("""SELECT goal_answer_id,value,reason FROM eng02_goal_clarifications
+            WHERE session_id=?""",(sid,)).fetchone()[:] == (
+                body["goal_answer_id"],body["value"],body["reason"])
+    page.locator("#answer-value").select_option("LOW")
+    form.click()
+    expect(page.locator("#question-status")).to_contain_text("پرسش‌وپاسخ آزمایشی کامل شد")
+    print("PASS: unclear goal stops; specialist clarification survives lost response and preserves original answer.")
 
 
 def main():

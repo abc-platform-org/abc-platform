@@ -246,3 +246,61 @@ class ConsultationTests(unittest.TestCase):
                         expected={1:"SPECIALIST_REVIEW_REQUIRED",2:"SPECIALIST_REVIEW_REQUIRED",
                                   3:"GOAL_CLARIFICATION_REQUIRED",4:"SYNTHETIC_QUESTION_BUDGET_COMPLETE"}
                         self.assertEqual(result["stop_reason"],expected[length])
+
+    def test_goal_clarification_is_single_audited_intent_under_concurrent_replay(self):
+        from contextlib import closing
+        from abc_foundation.eng14_policy import SyntheticQuestionPolicy
+        for value in ("NO","NO","UNSURE"):
+            self.record(value)
+        origin=self.e.next(self.p,self.sid)["goal_clarification"]["original_answer_id"]
+        policy=SyntheticQuestionPolicy()
+
+        def authority(_,sid,version):
+            return dict(self.scope.get(self.p,sid),state_version=version)
+
+        spec={"goal_answer_id":origin,"value":"BOLD","reason":"PREFERENCE_CLARIFIED_BY_SPECIALIST",
+              "operation_key":"clarify-parallel","expected_version":0,
+              "authorize_version":authority,"question_policy":policy}
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            receipts=list(pool.map(lambda _:self.e.clarify_goal(self.p,self.sid,**spec),range(4)))
+        self.assertTrue(all(receipt==receipts[0] for receipt in receipts))
+        resumed=ConsultationEngine(self.path,self.scope)
+        self.assertEqual(resumed.next(self.p,self.sid)["next_question"]["question_id"],"synthetic:maintenance")
+        for changed,code in (({"value":"SUBTLE"},"idempotency_payload_conflict"),
+                             ({"operation_key":"clarify-again"},"goal_clarification_not_allowed")):
+            with self.subTest(changed=changed),self.assertRaises(DomainError) as denied:
+                resumed.clarify_goal(self.p,self.sid,**(spec|changed))
+            self.assertEqual(denied.exception.code,code)
+        with closing(self.e._connect()) as con:
+            self.assertEqual(con.execute("""SELECT value FROM eng02_answers
+                WHERE answer_id=?""",(origin,)).fetchone()[0],"UNSURE")
+            records=con.execute("""SELECT goal_answer_id,actor_id,actor_issuer,
+                policy_decision_id,session_version FROM eng02_goal_clarifications""").fetchall()
+        self.assertEqual(len(records),1)
+        record=records[0]
+        self.assertEqual(tuple(record)[:3],(origin,self.p.subject,self.p.issuer))
+        uuid.UUID(record["policy_decision_id"])
+        self.assertEqual(record["session_version"],0)
+
+    def test_flagged_or_incomplete_safety_never_allows_clarification(self):
+        from abc_foundation.eng14_policy import SyntheticQuestionPolicy
+        policy=SyntheticQuestionPolicy()
+        ctx={"command_id":"test-goal-clarification","tenant_id":"fixture",
+             "session_id":self.sid,"service_id":SYNTHETIC_SERVICE,
+             "state":"CREATED","profile_version":"synthetic-1.0.0"}
+        for snapshot in ({}, {"synthetic:sensitivity":"YES"},
+                         {"synthetic:sensitivity":"UNKNOWN"},
+                         {"synthetic:sensitivity":"NO","synthetic:prior-treatment":"UNKNOWN"}):
+            with self.subTest(snapshot=snapshot),self.assertRaises(DomainError):
+                policy.require_allow(policy.evaluate_goal_clarification(
+                    **ctx,answers={"synthetic:desired-goal":"UNSURE",**snapshot}))
+        self.record("NO")
+        self.record("YES")
+        self.assertNotIn("goal_clarification",self.e.next(self.p,self.sid))
+        with self.assertRaises(DomainError) as denied:
+            self.e.clarify_goal(self.p,self.sid,goal_answer_id=str(uuid.uuid4()),value="BOLD",
+                reason="GOAL_CONFIRMED_IN_CONSULTATION",operation_key="not-a-bypass",expected_version=0,
+                authorize_version=lambda _,sid,v:dict(self.scope.get(self.p,sid),state_version=v),
+                question_policy=policy)
+        self.assertEqual(denied.exception.code,"goal_clarification_not_allowed")

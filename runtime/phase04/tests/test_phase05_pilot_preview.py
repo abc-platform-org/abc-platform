@@ -41,3 +41,16 @@ class Phase05PilotPreviewTests(unittest.TestCase):
         counts=Counter(n["stage"] for n in nodes.values())
         self.assertEqual(set(counts),{"NEEDS_QUESTION","SPECIALIST_REVIEW_REQUIRED",
                                        "CONTRADICTION_REVIEW_REQUIRED","REVIEW_INPUTS_COMPLETE"})
+
+    def test_reason_and_provenance_are_explicit_in_every_stop(self):
+        graph=build_graph()
+        self.assertEqual(graph["field_sources"]["observation_review_state"],"SPECIALIST_RECORDED")
+        self.assertEqual(graph["field_sources"]["scalp_concern"],"SELF_REPORTED")
+        for node in graph["nodes"].values():
+            if node["stage"].endswith("_REVIEW_REQUIRED"):
+                self.assertTrue(node["reason_fields"])
+                self.assertTrue(set(node["reason_fields"]) <= set(graph["field_sources"]))
+                self.assertFalse(node["answers"])
+            elif node["stage"]=="REVIEW_INPUTS_COMPLETE":
+                self.assertFalse(node["reason_fields"])
+                self.assertFalse(node["answers"])

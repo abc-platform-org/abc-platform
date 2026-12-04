@@ -13,6 +13,7 @@
     h1,h2 { line-height:1.35; margin:.4rem 0; }
     .brand { font-weight:800; color:#91f2d1; }
     .card { border:1px solid #50617d; border-radius:1rem; background:#182339; padding:clamp(12px,4vw,26px); margin:1rem 0; }
+    .source { color:#c8d8f7; font-size:.92rem; margin:.18rem 0; }
     .pill { display:inline-block; color:#10192b; background:#ffd98b; border-radius:.4rem; padding:.12rem .55rem; font-weight:700; }
     .action, select { border:1px solid #7c92ad; min-height:44px; border-radius:.5rem; padding:.4rem .7rem; color:#fff; background:#253651; font:inherit; }
     .primary { background:#9bf0d2; color:#102723; font-weight:700; }
@@ -31,11 +32,14 @@
       <h1>مشاورهٔ کوتاهی مردانه</h1>
       <p><span class="pill">بازبینی با دادهٔ ساختگی</span></p>
       <p>پیش‌نمایش غیرشیمیایی، بدون عکس یا اطلاعات مشتری. این نمونه توصیه یا مجوز انجام خدمت نمی‌دهد.</p>
+      <p class="source">بازبینی آموزشی با نقش شبیه‌سازی‌شدهٔ X؛ هیچ متخصص واقعی در این جلسه احراز هویت نشده است.</p>
     </header>
     <section class="card" aria-labelledby="state">
       <h2 id="state" role="status" tabindex="-1"></h2>
       <p id="explanation"></p>
+      <p id="stop-reasons" hidden></p>
       <p id="question"></p>
+      <p id="response-source" class="source" hidden></p>
       <div id="answers" class="controls"></div>
       <button id="reset" class="action" type="button" hidden>شروع دوباره</button>
       <noscript>برای اجرای آفلاین، این فایل را در مرورگری با جاوااسکریپت فعال باز کنید.</noscript>
@@ -68,7 +72,7 @@
       };
       const questions = {
         scalp_concern:"آیا در این مثال ساختگی نگرانی‌ای گزارش شده که نیاز به بازبینی متخصص دارد؟",
-        observation_review_state:"آیا در این مثال، مشاهدهٔ متخصص ثبت شده؟",
+        observation_review_state:"در این مثال ساختگی، وضعیت ثبت مشاهدهٔ نمونه چیست؟",
         style_budget:"در مثال ساختگی برای رسیدگی روزانه چقدر وقت در نظر گرفته شده؟",
         transition:"در این مثال، تغییر کناره‌ها ملایم است یا مشخص؟",
         edge_preference:"برای مسیر ملایم، مرز کم‌کنتراست انتخاب شده یا مشخص؟"
@@ -76,11 +80,13 @@
       const values = {REPORTED:"گزارش شده",NOT_REPORTED:"گزارش نشده",UNKNOWN:"نامشخص",
         RECORDED:"ثبت شده",UNAVAILABLE:"در دسترس نیست",QUICK:"زمان کوتاه",FLEXIBLE:"انعطاف‌پذیر",
         SOFT:"ملایم",VISIBLE:"مشخص",LOW_CONTRAST:"کم‌کنتراست",DEFINED:"مشخص"};
+      const sourceLabels = {SELF_REPORTED:"گفتهٔ مراجعه‌کنندهٔ فرضی",
+        SPECIALIST_RECORDED:"مشاهدهٔ فرضی ارزیاب؛ نه تأیید متخصص واقعی"};
       const statuses = {
         NEEDS_QUESTION:["سؤال بعدی","فقط یک سؤال در هر مرحله نمایش داده می‌شود."],
-        SPECIALIST_REVIEW_REQUIRED:["توقف برای بازبینی متخصص","دادهٔ ضروری نامعلوم، ناقص یا متعارض است. ادامه یا توصیه مجاز نیست."],
+        SPECIALIST_REVIEW_REQUIRED:["توقف برای بازبینی متخصص","پاسخ ضروری علامت توقف دارد. این نمونه حکم ایمنی نمی‌دهد و ادامه یا توصیه مجاز نیست."],
         CONTRADICTION_REVIEW_REQUIRED:["توقف به‌دلیل تعارض پاسخ‌ها","هر دو پاسخ حفظ شدند. این پیش‌نمایش تعارض را به‌جای متخصص حل نمی‌کند."],
-        REVIEW_INPUTS_COMPLETE:["دادهٔ لازم برای بازبینی آماده است","پرسش‌ها تمام شده‌اند. هنوز هیچ توصیه یا مجوز انجام خدمت صادر نشده."]
+        REVIEW_INPUTS_COMPLETE:["دادهٔ آزمایشی برای بازبینی آماده است","پرسش‌ها تمام شده‌اند. این پیام به معنی مناسب‌بودن خدمت، تأیید متخصص یا اجازهٔ اجرا نیست."]
       };
       let key=graph.entry;
       function render(moveFocus=false) {
@@ -90,7 +96,14 @@
         state.textContent=title;
         state.dataset.status=step.stage;
         byId("explanation").textContent=why;
-        byId("question").textContent=step.next && Object.keys(step.answers).length ? questions[step.next] : "";
+        const hasQuestion = Boolean(step.next && Object.keys(step.answers).length);
+        byId("question").textContent=hasQuestion ? questions[step.next] : "";
+        byId("response-source").hidden=!hasQuestion;
+        byId("response-source").textContent=hasQuestion ? sourceLabels[graph.field_sources[step.next]] : "";
+        const stopped=step.stage==="SPECIALIST_REVIEW_REQUIRED" || step.stage==="CONTRADICTION_REVIEW_REQUIRED";
+        byId("stop-reasons").hidden=!stopped;
+        byId("stop-reasons").textContent=stopped
+          ? "نیازمند بازبینی: "+step.reason_fields.map(field=>fieldLabel[field]).join("، ") : "";
         answers.replaceChildren(...Object.entries(step.answers).map(([value,target])=>{
           const button=document.createElement("button");
           button.type="button";
@@ -103,7 +116,7 @@
         byId("history-card").hidden=!step.history.length;
         byId("history").replaceChildren(...step.history.map(([field,value])=>{
           const item=document.createElement("li");
-          item.textContent=fieldLabel[field]+" : "+values[value];
+          item.textContent=fieldLabel[field]+" : "+values[value]+" · "+sourceLabels[graph.field_sources[field]];
           return item;
         }));
         byId("skipped").textContent=step.stage==="REVIEW_INPUTS_COMPLETE" && step.skips.length

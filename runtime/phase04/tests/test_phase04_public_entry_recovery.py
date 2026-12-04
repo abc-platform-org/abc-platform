@@ -51,6 +51,8 @@ def recover_worker(worker, consumer_id):
 
 @unittest.skipUnless(all(os.getenv(k) for k in KEYS), "requires disposable PostgreSQL")
 class PublicEntryRecovery(unittest.TestCase):
+    issuer = ISSUER
+
     def setUp(self):
         self.assertEqual(os.getenv("ABC_ENV"), "LOCAL_INTEGRATION_ONLY")
         self.admin, self.app, self.worker = (os.environ[k] for k in KEYS)
@@ -69,7 +71,7 @@ class PublicEntryRecovery(unittest.TestCase):
                 con.execute("""INSERT INTO abc.memberships
                     (issuer,subject,tenant_id,branch_id,role,active)
                     VALUES (%s,%s,%s,%s,'SPECIALIST',true)""",
-                    (ISSUER, subject, tenant, branch))
+                    (self.issuer, subject, tenant, branch))
             con.execute("""INSERT INTO abc.worker_subscriptions
                 (consumer_id,tenant_id,event_type,active)
                 VALUES (%s,%s,'SESSION_CREATED',true)""", (self.consumer, self.tenant))
@@ -81,14 +83,14 @@ class PublicEntryRecovery(unittest.TestCase):
 
     def bearer(self, subject):
         now = int(time.time())
-        return jwt.encode({"iss": ISSUER, "aud": "abc-api", "sub": subject,
+        return jwt.encode({"iss": self.issuer, "aud": "abc-api", "sub": subject,
                            "iat": now, "nbf": now, "exp": now+90},
                           self.signer, algorithm="RS256", headers={"kid":"recovery-fixture"})
 
     @contextmanager
     def serve(self):
-        verifier = OIDCVerifier(issuer=ISSUER, audience="abc-api",
-                                jwks_uri=ISSUER+"/keys", jwks_client=self)
+        verifier = OIDCVerifier(issuer=self.issuer, audience="abc-api",
+                                jwks_uri=self.issuer+"/keys", jwks_client=self)
         with create_oidc_pg_http_server(PostgresStore(self.app), verifier) as api:
             thread = threading.Thread(target=api.serve_forever,
                                       kwargs={"poll_interval":0.05}, daemon=True)
@@ -183,7 +185,7 @@ class PublicEntryRecovery(unittest.TestCase):
                              (403,"pre_capture_consent_or_session_denied"))
             with psycopg.connect(self.admin, connect_timeout=4) as con:
                 con.execute("UPDATE abc.memberships SET active=false WHERE issuer=%s AND subject=%s",
-                            (ISSUER,self.subject))
+                            (self.issuer,self.subject))
             self.assertEqual(self.call(api,path,self.subject)[0],404)
             self.assertEqual(self.call(api,ENDPOINT,self.subject,body=body,intent=intent)[0],403)
             self.assertEqual(self.call(api,checkpoint+"/pause",self.subject,body={},

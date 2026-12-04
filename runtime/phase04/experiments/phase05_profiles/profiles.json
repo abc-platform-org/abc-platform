@@ -1,0 +1,504 @@
+{
+  "schema": "abc.p05.scenario-profiles.v1",
+  "profiles_version": "2026-12-04.a1",
+  "profiles": [
+    {
+      "archetype": "barber-cut",
+      "title": "Men's haircut",
+      "activation": "DISABLED_SYNTHETIC_ONLY",
+      "questions": [
+        {
+          "field": "scalp_concern",
+          "prompt": "Does this fictional case report a concern (SCALP) requiring review?",
+          "allowed_values": [
+            "REPORTED",
+            "NOT_REPORTED",
+            "UNKNOWN"
+          ],
+          "priority": 100,
+          "critical": true,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": [
+            "REPORTED",
+            "UNKNOWN"
+          ]
+        },
+        {
+          "field": "observation_review_state",
+          "prompt": "Has the fictional specialist recorded the observation status for this service?",
+          "allowed_values": [
+            "RECORDED",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ],
+          "priority": 90,
+          "critical": true,
+          "source": "SPECIALIST_RECORDED",
+          "when": null,
+          "stop_values": [
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        {
+          "field": "style_budget",
+          "prompt": "Select the fictional style budget.",
+          "allowed_values": [
+            "QUICK",
+            "FLEXIBLE"
+          ],
+          "priority": 50,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": []
+        },
+        {
+          "field": "transition",
+          "prompt": "Select the fictional transition.",
+          "allowed_values": [
+            "SOFT",
+            "VISIBLE"
+          ],
+          "priority": 40,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": []
+        },
+        {
+          "field": "edge_preference",
+          "prompt": "For the chosen direction, select the fictional edge preference.",
+          "allowed_values": [
+            "LOW_CONTRAST",
+            "DEFINED"
+          ],
+          "priority": 20,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": {
+            "field": "transition",
+            "value": "SOFT"
+          },
+          "stop_values": []
+        }
+      ]
+    },
+    {
+      "archetype": "haircut-styling",
+      "title": "Haircut and styling",
+      "activation": "DISABLED_SYNTHETIC_ONLY",
+      "questions": [
+        {
+          "field": "hair_condition_concern",
+          "prompt": "Does this fictional case report a concern (HAIR_CONDITION) requiring review?",
+          "allowed_values": [
+            "REPORTED",
+            "NOT_REPORTED",
+            "UNKNOWN"
+          ],
+          "priority": 100,
+          "critical": true,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": [
+            "REPORTED",
+            "UNKNOWN"
+          ]
+        },
+        {
+          "field": "observation_review_state",
+          "prompt": "Has the fictional specialist recorded the observation status for this service?",
+          "allowed_values": [
+            "RECORDED",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ],
+          "priority": 90,
+          "critical": true,
+          "source": "SPECIALIST_RECORDED",
+          "when": null,
+          "stop_values": [
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        {
+          "field": "style_budget",
+          "prompt": "Select the fictional style budget.",
+          "allowed_values": [
+            "QUICK",
+            "FLEXIBLE"
+          ],
+          "priority": 50,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": []
+        },
+        {
+          "field": "look_direction",
+          "prompt": "Select the fictional look direction.",
+          "allowed_values": [
+            "DIRECTION_SET",
+            "EXPLORE"
+          ],
+          "priority": 40,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": []
+        },
+        {
+          "field": "fringe_preference",
+          "prompt": "For the chosen direction, select the fictional fringe preference.",
+          "allowed_values": [
+            "INCLUDE",
+            "AVOID"
+          ],
+          "priority": 20,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": {
+            "field": "look_direction",
+            "value": "DIRECTION_SET"
+          },
+          "stop_values": []
+        }
+      ]
+    },
+    {
+      "archetype": "beard-grooming",
+      "title": "Beard and grooming",
+      "activation": "DISABLED_SYNTHETIC_ONLY",
+      "questions": [
+        {
+          "field": "skin_concern",
+          "prompt": "Does this fictional case report a concern (SKIN) requiring review?",
+          "allowed_values": [
+            "REPORTED",
+            "NOT_REPORTED",
+            "UNKNOWN"
+          ],
+          "priority": 100,
+          "critical": true,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": [
+            "REPORTED",
+            "UNKNOWN"
+          ]
+        },
+        {
+          "field": "observation_review_state",
+          "prompt": "Has the fictional specialist recorded the observation status for this service?",
+          "allowed_values": [
+            "RECORDED",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ],
+          "priority": 90,
+          "critical": true,
+          "source": "SPECIALIST_RECORDED",
+          "when": null,
+          "stop_values": [
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        {
+          "field": "routine",
+          "prompt": "Select the fictional routine.",
+          "allowed_values": [
+            "SIMPLE",
+            "DETAILED"
+          ],
+          "priority": 50,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": []
+        },
+        {
+          "field": "shape",
+          "prompt": "Select the fictional shape.",
+          "allowed_values": [
+            "DEFINED",
+            "NATURAL"
+          ],
+          "priority": 40,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": []
+        },
+        {
+          "field": "line_preference",
+          "prompt": "For the chosen direction, select the fictional line preference.",
+          "allowed_values": [
+            "SOFT",
+            "SHARP"
+          ],
+          "priority": 20,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": {
+            "field": "shape",
+            "value": "DEFINED"
+          },
+          "stop_values": []
+        }
+      ]
+    },
+    {
+      "archetype": "hair-color-preview",
+      "title": "Hair color visual proof",
+      "activation": "DISABLED_SYNTHETIC_ONLY",
+      "questions": [
+        {
+          "field": "history_uncertainty",
+          "prompt": "Does this fictional case report a concern (COLOR_HISTORY) requiring review?",
+          "allowed_values": [
+            "REPORTED",
+            "NOT_REPORTED",
+            "UNKNOWN"
+          ],
+          "priority": 100,
+          "critical": true,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": [
+            "REPORTED",
+            "UNKNOWN"
+          ]
+        },
+        {
+          "field": "observation_review_state",
+          "prompt": "Has the fictional specialist recorded the observation status for this service?",
+          "allowed_values": [
+            "RECORDED",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ],
+          "priority": 90,
+          "critical": true,
+          "source": "SPECIALIST_RECORDED",
+          "when": null,
+          "stop_values": [
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        {
+          "field": "upkeep",
+          "prompt": "Select the fictional upkeep.",
+          "allowed_values": [
+            "MINIMAL",
+            "FLEXIBLE"
+          ],
+          "priority": 50,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": []
+        },
+        {
+          "field": "tone_direction",
+          "prompt": "Select the fictional tone direction.",
+          "allowed_values": [
+            "DEFINED",
+            "EXPLORE"
+          ],
+          "priority": 40,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": []
+        },
+        {
+          "field": "contrast",
+          "prompt": "For the chosen direction, select the fictional contrast.",
+          "allowed_values": [
+            "SOFT",
+            "DEFINED"
+          ],
+          "priority": 20,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": {
+            "field": "tone_direction",
+            "value": "DEFINED"
+          },
+          "stop_values": []
+        }
+      ]
+    },
+    {
+      "archetype": "makeup-visual",
+      "title": "Makeup and bridal",
+      "activation": "DISABLED_SYNTHETIC_ONLY",
+      "questions": [
+        {
+          "field": "reaction_uncertainty",
+          "prompt": "Does this fictional case report a concern (REACTION_HISTORY) requiring review?",
+          "allowed_values": [
+            "REPORTED",
+            "NOT_REPORTED",
+            "UNKNOWN"
+          ],
+          "priority": 100,
+          "critical": true,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": [
+            "REPORTED",
+            "UNKNOWN"
+          ]
+        },
+        {
+          "field": "observation_review_state",
+          "prompt": "Has the fictional specialist recorded the observation status for this service?",
+          "allowed_values": [
+            "RECORDED",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ],
+          "priority": 90,
+          "critical": true,
+          "source": "SPECIALIST_RECORDED",
+          "when": null,
+          "stop_values": [
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        {
+          "field": "occasion",
+          "prompt": "Select the fictional occasion.",
+          "allowed_values": [
+            "EVERYDAY",
+            "EVENT"
+          ],
+          "priority": 50,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": []
+        },
+        {
+          "field": "finish",
+          "prompt": "Select the fictional finish.",
+          "allowed_values": [
+            "DEFINED",
+            "EXPLORE"
+          ],
+          "priority": 40,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": []
+        },
+        {
+          "field": "intensity",
+          "prompt": "For the chosen direction, select the fictional intensity.",
+          "allowed_values": [
+            "SOFT",
+            "BOLD"
+          ],
+          "priority": 20,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": {
+            "field": "finish",
+            "value": "DEFINED"
+          },
+          "stop_values": []
+        }
+      ]
+    },
+    {
+      "archetype": "nails-visual",
+      "title": "Nails",
+      "activation": "DISABLED_SYNTHETIC_ONLY",
+      "questions": [
+        {
+          "field": "condition_concern",
+          "prompt": "Does this fictional case report a concern (NAIL_CONDITION) requiring review?",
+          "allowed_values": [
+            "REPORTED",
+            "NOT_REPORTED",
+            "UNKNOWN"
+          ],
+          "priority": 100,
+          "critical": true,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": [
+            "REPORTED",
+            "UNKNOWN"
+          ]
+        },
+        {
+          "field": "observation_review_state",
+          "prompt": "Has the fictional specialist recorded the observation status for this service?",
+          "allowed_values": [
+            "RECORDED",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ],
+          "priority": 90,
+          "critical": true,
+          "source": "SPECIALIST_RECORDED",
+          "when": null,
+          "stop_values": [
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        {
+          "field": "hand_use",
+          "prompt": "Select the fictional hand use.",
+          "allowed_values": [
+            "FREQUENT",
+            "TYPICAL"
+          ],
+          "priority": 50,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": []
+        },
+        {
+          "field": "design",
+          "prompt": "Select the fictional design.",
+          "allowed_values": [
+            "DEFINED",
+            "EXPLORE"
+          ],
+          "priority": 40,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": null,
+          "stop_values": []
+        },
+        {
+          "field": "shape_preference",
+          "prompt": "For the chosen direction, select the fictional shape preference.",
+          "allowed_values": [
+            "ROUNDED",
+            "ANGULAR"
+          ],
+          "priority": 20,
+          "critical": false,
+          "source": "SELF_REPORTED",
+          "when": {
+            "field": "design",
+            "value": "DEFINED"
+          },
+          "stop_values": []
+        }
+      ]
+    }
+  ]
+}

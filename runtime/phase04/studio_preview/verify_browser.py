@@ -176,6 +176,41 @@ def verify_questions(page, database, origin):
     print("PASS: ENG-02 question catalog/next/answer, ENG-14 safety stop, refresh/replay, stale version, revoked scope")
 
 
+def verify_goal_clarification(page, database, origin):
+    page.goto(origin)
+    with page.expect_response(lambda r: r.url == origin + PATH and r.request.method == "POST") as created:
+        page.locator("#session-action").click()
+    sid = created.value.json()["session_id"]
+    root = f"{origin}/_studio/consultations/{sid}"
+    form = page.locator("#answer-action")
+    prompt = page.locator("#next-question")
+    for text, selection in [
+        ("previous chemical hair treatment","NO"),
+        ("reported sensitivity","NO"),
+        ("intended style direction","UNSURE"),
+    ]:
+        expect(prompt).to_contain_text(text)
+        page.locator("#answer-value").select_option(selection)
+        with page.expect_response(lambda r: r.url == root + "/answers") as recorded:
+            form.click()
+        assert recorded.value.status == 200
+    expect(page.locator("#question-status")).to_contain_text("هدف هنوز مشخص نیست")
+    expect(form).to_be_hidden()
+    page.reload()
+    expect(page.locator("#question-status")).to_contain_text("هدف هنوز مشخص نیست")
+    progress = page.request.get(root + "/next-question", headers={"X-ABC-Studio-Preview": "1"}).json()
+    assert progress["stop_reason"] == "GOAL_CLARIFICATION_REQUIRED"
+    assert progress["next_question"] is None
+    result = page.request.post(root + "/answers", headers={
+        "X-ABC-Studio-Preview":"1","Origin":origin,
+        "X-Expected-State-Version":"0","Idempotency-Key":"premature-maintenance",
+    }, data={"question_id":"synthetic:maintenance","value":"LOW"})
+    assert result.status == 409 and result.json()["error"] == "eng14_policy_blocked"
+    with closing(Store(database).connect()) as connection:
+        assert connection.execute("SELECT COUNT(*) FROM eng02_answers WHERE session_id=?", (sid,)).fetchone()[0] == 3
+    print("PASS: unclear goal stops nonessential questions; refresh and server-side write guard preserve stop.")
+
+
 def main():
     with TemporaryDirectory(prefix="abc-studio-browser-") as directory:
         database = Path(directory) / "session.sqlite"
@@ -190,8 +225,12 @@ def main():
                     )
                     with browser:
                         origin = f"http://127.0.0.1:{server.server_port}"
-                        verify(browser.new_page(), database, origin)
-                        verify_questions(browser.new_page(), database, origin)
+                        with browser.new_context() as context:
+                            verify(context.new_page(), database, origin)
+                            verify_questions(context.new_page(), database, origin)
+                            mobile_view = context.new_page()
+                            mobile_view.set_viewport_size({"width":390,"height":844})
+                            verify_goal_clarification(mobile_view, database, origin)
             finally:
                 server.shutdown()
                 thread.join()

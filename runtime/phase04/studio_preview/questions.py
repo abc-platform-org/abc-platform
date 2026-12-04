@@ -46,7 +46,7 @@ class StudioQuestions:
                 "profile_version": result["profile_version"],
                 "questions": [
                     {key: question[key] for key in ("question_id", "text")}
-                    for question in sorted(self.engine.questions.values(), key=lambda q: (-q["priority"], q["question_id"]))
+                    for question in self.engine.ordered_questions()
                 ],
             }
         if question := result["next_question"]:

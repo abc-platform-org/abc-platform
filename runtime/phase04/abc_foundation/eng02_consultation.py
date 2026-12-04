@@ -60,6 +60,16 @@ class ConsultationEngine:
             self.questions[q["question_id"]]=q
         if not self.questions or len({q["field"] for q in self.questions.values()})!=len(self.questions):
             raise ValueError("invalid_question_fields")
+        fields={q["field"]:q for q in self.questions.values()}
+        for field in ("prior_treatment","sensitivity_flag"):
+            q=fields.get(field)
+            if (not q or not q["critical"] or q["reason"]!="SAFETY_NECESSITY"
+                    or set(q["allowed_values"])!={"YES","NO","UNKNOWN"}):
+                raise ValueError("invalid_required_safety_question")
+        goal=fields.get("goal")
+        if not goal or goal["critical"] or set(goal["allowed_values"])!={"SUBTLE","BOLD","UNSURE"}:
+            raise ValueError("invalid_required_synthetic_goal")
+        self.goal_question=goal["question_id"]
         self._initialize()
 
     def _connect(self):
@@ -113,43 +123,48 @@ class ConsultationEngine:
                 (s["tenant_id"],s["branch_id"],s["session_id"],self.profile["profile_version"])).fetchall()
         return {r["question_id"]:dict(r) for r in rows}
 
+    def ordered_questions(self):
+        return sorted(self.questions.values(),
+                      key=lambda q:(not q["critical"],-q["priority"],q["question_id"]))
+
+    def _progress(self,s,answers):
+        order=self.ordered_questions()
+        critical_unknowns=sorted(
+            q["field"] for q in order if q["critical"] and q["question_id"] in answers
+            and (answers[q["question_id"]]["value"]=="UNKNOWN"
+                 or (q["field"]=="sensitivity_flag" and answers[q["question_id"]]["value"]=="YES"))
+        )
+        pending=[q for q in order if q["question_id"] not in answers]
+        chosen=None
+        stop=None
+        if critical_unknowns:
+            readiness,stop="PROFESSIONAL_CHECK_REQUIRED","SPECIALIST_REVIEW_REQUIRED"
+        elif (not any(q["critical"] for q in pending)
+              and answers.get(self.goal_question,{}).get("value")=="UNSURE"):
+            # More preference questions do not resolve an explicitly unclear goal.
+            readiness,stop="PROFESSIONAL_CHECK_REQUIRED","GOAL_CLARIFICATION_REQUIRED"
+        elif pending:
+            q=pending[0]
+            readiness="NEEDS_QUESTIONS"
+            chosen={
+                "question_id":q["question_id"],
+                "profile_version":self.profile["profile_version"],
+                "session_id":s["session_id"],"service_id":SYNTHETIC_SERVICE,
+                "text":q["text"],"reason":q["reason"],
+                "evidence_gap_keys":[q["field"]],"state":"PROPOSED",
+                "asked_by":"ABC","priority_reason":"STATIC_SYNTHETIC_REGISTRY"
+            }
+        else:
+            readiness,stop="READY_FOR_RECOMMENDATION","SYNTHETIC_QUESTION_BUDGET_COMPLETE"
+        return {"engine_id":self.ENGINE_ID,"readiness":readiness,
+                "critical_unknown_keys":critical_unknowns,"next_question":chosen,
+                "session_id":s["session_id"],"profile_version":self.profile["profile_version"],
+                "stop_reason":stop}
+
     def next(self,principal,session_id):
         s=self._authorized(principal,session_id)
         with self._connect() as con:
-            answers=self._read_answers(con,s)
-        critical_unknown=[q["field"] for q in self.questions.values()
-                          if q["critical"] and q["question_id"] in answers
-                          and answers[q["question_id"]]["value"]=="UNKNOWN"]
-        safety_check=[q["field"] for q in self.questions.values()
-                      if q["critical"] and q["question_id"] in answers
-                      and q["field"]=="sensitivity_flag"
-                      and answers[q["question_id"]]["value"]=="YES"]
-        # Critical unknowns and flagged safety facts are escalated; a model
-        # cannot continue asking its way around a professional review.
-        if critical_unknown or safety_check:
-            return {"engine_id":self.ENGINE_ID,"readiness":"PROFESSIONAL_CHECK_REQUIRED",
-                    "critical_unknown_keys":sorted(critical_unknown+safety_check),
-                    "next_question":None,"stop_reason":"SPECIALIST_REVIEW_REQUIRED",
-                    "session_id":s["session_id"],"profile_version":self.profile["profile_version"]}
-        unanswered=[q for q in self.questions.values() if q["question_id"] not in answers]
-        if unanswered:
-            chosen=sorted(unanswered,key=lambda q:(-q["priority"],q["question_id"]))[0]
-            question={
-                "question_id":chosen["question_id"],
-                "profile_version":self.profile["profile_version"],
-                "session_id":s["session_id"],"service_id":SYNTHETIC_SERVICE,
-                "text":chosen["text"],"reason":chosen["reason"],
-                "evidence_gap_keys":[chosen["field"]],"state":"PROPOSED",
-                "asked_by":"ABC","priority_reason":"STATIC_SYNTHETIC_REGISTRY"
-            }
-            readiness="NEEDS_QUESTIONS"
-        else:
-            question=None
-            readiness="READY_FOR_RECOMMENDATION"
-        return {"engine_id":self.ENGINE_ID,"readiness":readiness,
-                "critical_unknown_keys":[],"next_question":question,
-                "session_id":s["session_id"],"profile_version":self.profile["profile_version"],
-                "stop_reason":"SYNTHETIC_QUESTION_BUDGET_COMPLETE" if question is None else None}
+            return self._progress(s,self._read_answers(con,s))
 
     def record(self,principal,session_id,*,question_id,value,source,operation_key,
                expected_version=None, authorize_version=None, question_policy=None):
@@ -192,7 +207,8 @@ class ConsultationEngine:
                         raise DomainError(409,"answer_conflict_requires_professional_review")
                     raise DomainError(409,"question_already_answered_use_original_key")
                 # Enforce question order, including critical-first priority.
-                expected=self.next_question_in_transaction(answers)
+                proposed=self._progress(s,answers)["next_question"]
+                expected=proposed["question_id"] if proposed else None
                 if guarded:
                     decision = question_policy.evaluate(
                         command_id=f'{s["tenant_id"]}:{s["session_id"]}:{operation_key}',
@@ -223,22 +239,11 @@ class ConsultationEngine:
                 con.execute("ROLLBACK")
                 raise
 
-    def next_question_in_transaction(self,answers):
-        for q in self.questions.values():
-            if q["critical"] and q["question_id"] in answers and answers[q["question_id"]]["value"]=="UNKNOWN":
-                return None
-            if (q["field"]=="sensitivity_flag" and q["question_id"] in answers
-                    and answers[q["question_id"]]["value"]=="YES"):
-                return None
-        unanswered=sorted((q for q in self.questions.values() if q["question_id"] not in answers),
-                          key=lambda q:(-q["priority"],q["question_id"]))
-        return unanswered[0]["question_id"] if unanswered else None
-
     def profile_snapshot(self,principal,session_id):
         s=self._authorized(principal,session_id)
         with self._connect() as con:
             answers=self._read_answers(con,s)
-        next_state=self.next(principal,session_id)
+        next_state=self._progress(s,answers)
         return {
             "session_id":s["session_id"],"service_id":SYNTHETIC_SERVICE,
             "question_profile_version":self.profile["profile_version"],

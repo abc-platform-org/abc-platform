@@ -6,9 +6,9 @@
   "service": "barber-cut",
   "market": {
     "country_code": "IR",
-    "decision": "OWNER_SELECTED_COUNTRY_ONLY",
-    "province": null,
-    "city": null,
+    "decision": "OWNER_SELECTED_COUNTRY_AND_CITY",
+    "province": "Tehran",
+    "city": "Tehran",
     "venue_ref": null,
     "venue_license_ref": null
   },
@@ -27,7 +27,7 @@
     "GB-ST1273": "REFERENCE_ONLY_CAPTURE_DRIFT_AND_RIGHTS_UNVERIFIED"
   },
   "outstanding": [
-    "PILOT_LOCALITY_AND_VENUE_UNSET",
+    "PILOT_VENUE_UNSET",
     "VENUE_LICENSE_NOT_VERIFIED",
     "INDEPENDENT_SPECIALIST_REVIEW_MISSING",
     "VERSION_BOUND_SOURCE_RIGHTS_MISSING",
@@ -36,5 +36,21 @@
   "customer_data_allowed": false,
   "eng05_ingestion_authorized": false,
   "eng06_dispatch_authorized": false,
-  "customer_release_authorized": false
+  "customer_release_authorized": false,
+  "record_revision": "1.1",
+  "previous_record_commit": "56cef48acfc35cb53249ad20cb0b23bc62e063fa",
+  "local_verification_routes": {
+    "business_license": {
+      "url": "https://qr.mojavez.ir/",
+      "status": "PUBLIC_PORTAL_NOT_REACHABLE_NO_LICENSE_CHECKED"
+    },
+    "trade_union": {
+      "url": "https://t.me/arayeshgaran_th",
+      "status": "INFORMATION_CHANNEL_NOT_LICENSE_EVIDENCE"
+    },
+    "professional_credential": {
+      "url": "https://tehran.irantvto.ir/",
+      "status": "ISSUER_CERTIFICATE_MENU_OBSERVED_NO_CREDENTIAL_CHECKED"
+    }
+  }
 }

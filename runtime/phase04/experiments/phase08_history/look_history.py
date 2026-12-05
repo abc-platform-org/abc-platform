@@ -11,6 +11,7 @@ class Version:
     original_id: str
     preview_id: str
     preview_sha256: str
+    changes: tuple[tuple[str, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -61,6 +62,9 @@ class LookHistory:
             raise Denied("SELECTED_VERSION_LOCKED")
 
     def append(self, expected, preview_id):
+        return self._append(expected, preview_id)
+
+    def _append(self, expected, preview_id, *, changes=()):
         self._write(expected)
         meta = self._metadata(preview_id)
         if meta["derived_from"] != self._original:
@@ -68,7 +72,7 @@ class LookHistory:
         if any(n.preview_id == preview_id for n in self._nodes.values()):
             raise Denied("PREVIEW_ALREADY_VERSIONED")
         version = Version(len(self._nodes) + 1, self._active, self._original,
-                          preview_id, meta["sha256"])
+                          preview_id, meta["sha256"], changes)
         self._nodes[version.id] = version
         self._active = version.id
         self._generation += 1

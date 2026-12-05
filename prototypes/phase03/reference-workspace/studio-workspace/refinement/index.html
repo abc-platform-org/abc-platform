@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ABC | اصلاح و مقایسه</title>
+<link rel="stylesheet" href="refinement.css?v=1">
+<script type="module" src="refinement.mjs?v=1"></script>
+</head>
+<body><main>
+<nav><a href="../?rev=refine1#men">استودیوی ABC</a><button id="lang" lang="en">EN</button></nav>
+<header><p class="eyebrow" data-t="eyebrow">استودیو · پیش‌نمایش ساختگی</p>
+<h1 data-t="title">اصلاح و مقایسه</h1>
+<p data-t="intro">یک سمت مو را تغییر بده، نتیجه را با تصویر اصلی مقایسه کن و نسخه‌ای را که می‌خواهی قفل کن.</p></header>
+<section class="pair" aria-label="مقایسهٔ تصویر" data-label="pair">
+<figure><figcaption data-t="before">تصویر اصلی</figcaption><canvas id="before" role="img" aria-label="تصویر اصلی مدل ساختگی" data-label="beforeImg"></canvas></figure>
+<figure><figcaption><span data-t="after">نسخهٔ فعال</span> <output id="version" dir="ltr">V0</output></figcaption><canvas id="after" role="img" aria-label="نسخهٔ فعال مدل ساختگی" data-label="afterImg"></canvas></figure>
+</section>
+<section class="card" aria-labelledby="controls"><h2 id="controls" data-t="edit">تنظیم رنگ مو</h2>
+<div class="buttons"><button id="left" type="button" data-t="left" disabled>اصلاح سمت چپ تصویر</button><button id="right" type="button" data-t="right" disabled>اصلاح سمت راست تصویر</button></div>
+<div class="chips"><span id="left-state"></span><span id="right-state"></span></div>
+<div class="actions"><button id="cancel" type="button" data-t="cancel" disabled>لغو تغییر</button><button id="lock" type="button" data-t="lock" disabled>قفل نسخهٔ فعال</button><button id="reset" type="button" data-t="reset" disabled>شروع تمرین تازه</button></div>
+<p id="status" role="status" aria-live="polite" aria-atomic="true">در حال دریافت تصویر نمونه…</p></section>
+<p class="foot" data-t="foot">پیش‌نمایش صرفاً تمرین است. عکس یا دادهٔ مشتری دریافت نمی‌شود و قفل نسخه مجوز اجرا نیست.</p>
+</main></body></html>

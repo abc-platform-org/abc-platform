@@ -1,0 +1,272 @@
+[
+  {
+    "customer_release_authorized": false,
+    "downstream_dispatch_authorized": false,
+    "look_spec": null,
+    "profile_version": "2026-12-04.a1",
+    "receipt_sha256": "0a290ba74d0ba28504e419c2ffddf6549787fa656d0a291f856e9dd58d1d85d5",
+    "recommendation": null,
+    "review_manifest_sha256": "803d2f853c6cd369bc34f1b1c64d6aeb6217a40bbd0ff5e04bd60e0555d7941a",
+    "schema": "abc.phase06.offline-decision-trace.v1",
+    "scope": "SYNTHETIC_DEVELOPMENT_ONLY",
+    "service": "barber-cut",
+    "stages": [
+      {
+        "engine": "ENG-03",
+        "sha256": "0a290ba74d0ba28504e419c2ffddf6549787fa656d0a291f856e9dd58d1d85d5",
+        "state": "SYNTHETIC_RECEIPT_REPLAYED"
+      },
+      {
+        "engine": "ENG-04",
+        "human_observation_verified": false,
+        "sha256": "ab41f37d91e4952bff091e92d2f134a9e5051e20bd1aee8a8b94fa8891e81996",
+        "state": "SYNTHETIC_OBSERVATIONS_ONLY"
+      },
+      {
+        "engine": "ENG-05",
+        "sha256": "3e7cc50f80e818761fb6ee6da50021410476c90454895e8e533dcf914296e025",
+        "state": "NO_APPROVED_KNOWLEDGE"
+      },
+      {
+        "engine": "ENG-06",
+        "missing_evidence": [
+          "APPROVED_KNOWLEDGE_SOURCE",
+          "APPROVED_SERVICE_PROFILE",
+          "INDEPENDENT_ACCEPTANCE",
+          "VERIFIED_SPECIALIST_OBSERVATION"
+        ],
+        "state": "ABSTAINED_MISSING_EVIDENCE"
+      },
+      {
+        "engine": "ENG-07",
+        "state": "NOT_DISPATCHED"
+      }
+    ],
+    "trace_sha256": "0ce93306ae815d76c94971995a101de1f169df5987ff2b0a17743663325c1c89"
+  },
+  {
+    "customer_release_authorized": false,
+    "downstream_dispatch_authorized": false,
+    "look_spec": null,
+    "profile_version": "2026-12-04.a1",
+    "receipt_sha256": "2302047afb5bcbc505d53f75647f8e2025a7effea8b65d83649af143a98bd3c9",
+    "recommendation": null,
+    "review_manifest_sha256": "803d2f853c6cd369bc34f1b1c64d6aeb6217a40bbd0ff5e04bd60e0555d7941a",
+    "schema": "abc.phase06.offline-decision-trace.v1",
+    "scope": "SYNTHETIC_DEVELOPMENT_ONLY",
+    "service": "barber-cut",
+    "stages": [
+      {
+        "engine": "ENG-03",
+        "sha256": "2302047afb5bcbc505d53f75647f8e2025a7effea8b65d83649af143a98bd3c9",
+        "state": "SYNTHETIC_RECEIPT_REPLAYED"
+      },
+      {
+        "engine": "ENG-04",
+        "human_observation_verified": false,
+        "sha256": "99e4e01b910c788a05c98f31046894e50cd3f93e4b281c4dbb47715945f89166",
+        "state": "SYNTHETIC_OBSERVATIONS_ONLY"
+      },
+      {
+        "engine": "ENG-05",
+        "sha256": "4a9ddb478cf1c0cb12c0800964cd127855660c59945fbc118051520f26621a60",
+        "state": "NO_APPROVED_KNOWLEDGE"
+      },
+      {
+        "engine": "ENG-06",
+        "missing_evidence": [
+          "APPROVED_KNOWLEDGE_SOURCE",
+          "APPROVED_SERVICE_PROFILE",
+          "INDEPENDENT_ACCEPTANCE",
+          "VERIFIED_SPECIALIST_OBSERVATION"
+        ],
+        "state": "ABSTAINED_MISSING_EVIDENCE"
+      },
+      {
+        "engine": "ENG-07",
+        "state": "NOT_DISPATCHED"
+      }
+    ],
+    "trace_sha256": "186b6bcd38d3d6c3400a5e3c66bcb9a5599d308bc27dc170c672c8745e3cb180"
+  },
+  {
+    "customer_release_authorized": false,
+    "downstream_dispatch_authorized": false,
+    "look_spec": null,
+    "profile_version": "2026-12-04.a1",
+    "receipt_sha256": "838736847132a855f4d7467d0a119f238b851bd5dd8fcaf4e2d670fcf5616390",
+    "recommendation": null,
+    "review_manifest_sha256": "803d2f853c6cd369bc34f1b1c64d6aeb6217a40bbd0ff5e04bd60e0555d7941a",
+    "schema": "abc.phase06.offline-decision-trace.v1",
+    "scope": "SYNTHETIC_DEVELOPMENT_ONLY",
+    "service": "barber-cut",
+    "stages": [
+      {
+        "engine": "ENG-03",
+        "sha256": "838736847132a855f4d7467d0a119f238b851bd5dd8fcaf4e2d670fcf5616390",
+        "state": "SYNTHETIC_RECEIPT_REPLAYED"
+      },
+      {
+        "engine": "ENG-04",
+        "human_observation_verified": false,
+        "sha256": "19484f0a92c2704c6c73ace4950c1c12f9feb816c5a4b7d261ac8bf966455505",
+        "state": "SYNTHETIC_OBSERVATIONS_ONLY"
+      },
+      {
+        "engine": "ENG-05",
+        "sha256": "3e7cc50f80e818761fb6ee6da50021410476c90454895e8e533dcf914296e025",
+        "state": "NO_APPROVED_KNOWLEDGE"
+      },
+      {
+        "engine": "ENG-06",
+        "missing_evidence": [
+          "APPROVED_KNOWLEDGE_SOURCE",
+          "APPROVED_SERVICE_PROFILE",
+          "INDEPENDENT_ACCEPTANCE",
+          "VERIFIED_SPECIALIST_OBSERVATION"
+        ],
+        "state": "ABSTAINED_MISSING_EVIDENCE"
+      },
+      {
+        "engine": "ENG-07",
+        "state": "NOT_DISPATCHED"
+      }
+    ],
+    "trace_sha256": "84d34f194d83fb8c6d78324f4691fd3ae0e60878bb9e49605e2fbc7190123113"
+  },
+  {
+    "customer_release_authorized": false,
+    "downstream_dispatch_authorized": false,
+    "look_spec": null,
+    "profile_version": "2026-12-04.a1",
+    "receipt_sha256": "872423142639a4a332b11e1093b42e74962e619664eef4e65308eef4e1f6da19",
+    "recommendation": null,
+    "review_manifest_sha256": "803d2f853c6cd369bc34f1b1c64d6aeb6217a40bbd0ff5e04bd60e0555d7941a",
+    "schema": "abc.phase06.offline-decision-trace.v1",
+    "scope": "SYNTHETIC_DEVELOPMENT_ONLY",
+    "service": "barber-cut",
+    "stages": [
+      {
+        "engine": "ENG-03",
+        "sha256": "872423142639a4a332b11e1093b42e74962e619664eef4e65308eef4e1f6da19",
+        "state": "SYNTHETIC_RECEIPT_REPLAYED"
+      },
+      {
+        "engine": "ENG-04",
+        "human_observation_verified": false,
+        "sha256": "51adad37d10f1b37c13d0d422a26bf5bfbc3f4e52be0d2355e7bdf8896351dc8",
+        "state": "SYNTHETIC_OBSERVATIONS_ONLY"
+      },
+      {
+        "engine": "ENG-05",
+        "sha256": "4a9ddb478cf1c0cb12c0800964cd127855660c59945fbc118051520f26621a60",
+        "state": "NO_APPROVED_KNOWLEDGE"
+      },
+      {
+        "engine": "ENG-06",
+        "missing_evidence": [
+          "APPROVED_KNOWLEDGE_SOURCE",
+          "APPROVED_SERVICE_PROFILE",
+          "INDEPENDENT_ACCEPTANCE",
+          "VERIFIED_SPECIALIST_OBSERVATION"
+        ],
+        "state": "ABSTAINED_MISSING_EVIDENCE"
+      },
+      {
+        "engine": "ENG-07",
+        "state": "NOT_DISPATCHED"
+      }
+    ],
+    "trace_sha256": "a462c3846da7bfd73595edb4baed6775af89e8063fabf416b4df002ace1ed196"
+  },
+  {
+    "customer_release_authorized": false,
+    "downstream_dispatch_authorized": false,
+    "look_spec": null,
+    "profile_version": "2026-12-04.a1",
+    "receipt_sha256": "cade69d72247ac4fd2dc7c0bf9f245901d9a2e34b8911a5102ca6a17fe997d91",
+    "recommendation": null,
+    "review_manifest_sha256": "803d2f853c6cd369bc34f1b1c64d6aeb6217a40bbd0ff5e04bd60e0555d7941a",
+    "schema": "abc.phase06.offline-decision-trace.v1",
+    "scope": "SYNTHETIC_DEVELOPMENT_ONLY",
+    "service": "barber-cut",
+    "stages": [
+      {
+        "engine": "ENG-03",
+        "sha256": "cade69d72247ac4fd2dc7c0bf9f245901d9a2e34b8911a5102ca6a17fe997d91",
+        "state": "SYNTHETIC_RECEIPT_REPLAYED"
+      },
+      {
+        "engine": "ENG-04",
+        "human_observation_verified": false,
+        "sha256": "286f0e1a73ea74bdbb44d0a6307d3d068565b5a05ece0aec5c1bb9e8f1239908",
+        "state": "SYNTHETIC_OBSERVATIONS_ONLY"
+      },
+      {
+        "engine": "ENG-05",
+        "sha256": "4a9ddb478cf1c0cb12c0800964cd127855660c59945fbc118051520f26621a60",
+        "state": "NO_APPROVED_KNOWLEDGE"
+      },
+      {
+        "engine": "ENG-06",
+        "missing_evidence": [
+          "APPROVED_KNOWLEDGE_SOURCE",
+          "APPROVED_SERVICE_PROFILE",
+          "INDEPENDENT_ACCEPTANCE",
+          "VERIFIED_SPECIALIST_OBSERVATION"
+        ],
+        "state": "ABSTAINED_MISSING_EVIDENCE"
+      },
+      {
+        "engine": "ENG-07",
+        "state": "NOT_DISPATCHED"
+      }
+    ],
+    "trace_sha256": "65b5da90ae9bb278a01f4041e07b2b1235410f0fea621c46de81dc58d981ce59"
+  },
+  {
+    "customer_release_authorized": false,
+    "downstream_dispatch_authorized": false,
+    "look_spec": null,
+    "profile_version": "2026-12-04.a1",
+    "receipt_sha256": "d1ab65924de1fec7a2de2107c1fb970aaf644ad6e250dcd1f59e7c10f637b282",
+    "recommendation": null,
+    "review_manifest_sha256": "803d2f853c6cd369bc34f1b1c64d6aeb6217a40bbd0ff5e04bd60e0555d7941a",
+    "schema": "abc.phase06.offline-decision-trace.v1",
+    "scope": "SYNTHETIC_DEVELOPMENT_ONLY",
+    "service": "barber-cut",
+    "stages": [
+      {
+        "engine": "ENG-03",
+        "sha256": "d1ab65924de1fec7a2de2107c1fb970aaf644ad6e250dcd1f59e7c10f637b282",
+        "state": "SYNTHETIC_RECEIPT_REPLAYED"
+      },
+      {
+        "engine": "ENG-04",
+        "human_observation_verified": false,
+        "sha256": "041bd8a25fcd2c0d97f505ee87ac01d9a441cd2179864bcc6e4e8a2c62549c81",
+        "state": "SYNTHETIC_OBSERVATIONS_ONLY"
+      },
+      {
+        "engine": "ENG-05",
+        "sha256": "4a9ddb478cf1c0cb12c0800964cd127855660c59945fbc118051520f26621a60",
+        "state": "NO_APPROVED_KNOWLEDGE"
+      },
+      {
+        "engine": "ENG-06",
+        "missing_evidence": [
+          "APPROVED_KNOWLEDGE_SOURCE",
+          "APPROVED_SERVICE_PROFILE",
+          "INDEPENDENT_ACCEPTANCE",
+          "VERIFIED_SPECIALIST_OBSERVATION"
+        ],
+        "state": "ABSTAINED_MISSING_EVIDENCE"
+      },
+      {
+        "engine": "ENG-07",
+        "state": "NOT_DISPATCHED"
+      }
+    ],
+    "trace_sha256": "fac4ec5b4d7554696b0d4b8d3bbf07c63ba62a82a4ae8f4bd0234a115eb4cb52"
+  }
+]

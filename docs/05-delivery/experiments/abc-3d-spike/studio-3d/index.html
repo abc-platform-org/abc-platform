@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ABC | بوم سه‌بعدی استودیو</title>
+<link rel="stylesheet" href="studio.css">
+<script src="studio.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="shell brandbar"><h1>استودیوی زیبایی</h1><b dir="ltr" lang="en" class="wordmark">ABC<span aria-hidden="true"> ✦</span></b></div></header>
+<main class="shell">
+<section class="intro"><p class="kicker">آزمایش طراحی · مدل ساختگی</p><h2>فرم مو، از هر زاویه</h2><p>یک مدل سه‌بعدی آزمایشی را بچرخان و جلو و پشت آن را کنار هم ببین. این نمونه از عکس مشتری استفاده نمی‌کند.</p></section>
+<div class="workspace">
+<section class="stage" id="stage" aria-label="بوم نمایش مدل نمونه">
+<div class="stage-tags"><span id="mode">نمای ثابت</span><span id="labels">روبه‌رو</span></div>
+<canvas id="sculpt" aria-hidden="true" hidden></canvas>
+<div id="stills" class="stills"><img id="still-a" src="front.webp" alt="نمای روبه‌رو از تندیس موی آزمایشی" width="500" height="535"><img id="still-b" src="back.webp" alt="نمای پشت از همان تندیس" width="500" height="535" hidden></div>
+</section>
+<section class="controls" aria-label="کنترل زاویه و مقایسه">
+<div class="block"><h3>زاویهٔ نمایش</h3><div class="views" role="group" aria-label="زاویه‌های ثابت">
+<button type="button" data-view="front" aria-pressed="true">روبه‌رو</button>
+<button type="button" data-view="side" aria-pressed="false">نیم‌رخ</button>
+<button type="button" data-view="back" aria-pressed="false">پشت</button>
+</div><p id="help">زاویه را با دکمه‌ها عوض کن. در حالت سه‌بعدی می‌توانی روی بوم هم به چپ و راست بکشی.</p></div>
+<div class="actions"><button type="button" id="compare" class="primary" aria-pressed="false">مقایسه با نمای پشت</button><button type="button" id="switch" hidden aria-pressed="false">نمای ثابت</button></div>
+<p id="feedback" class="status" role="status" aria-live="polite">نمای روبه‌رو آماده است.</p>
+</section>
+</div>
+<noscript><p>برای چرخش و مقایسه، صفحه را در مرورگری که جاوااسکریپت اجرا می‌کند باز کن. تصویر ثابت سه‌بعدی بالاست.</p></noscript>
+<footer>این تندیس برای سنجش رابط است، نه پیش‌بینی نتیجهٔ کوتاهی یا مجوز انجام خدمت.</footer>
+</main>
+</body>
+</html>

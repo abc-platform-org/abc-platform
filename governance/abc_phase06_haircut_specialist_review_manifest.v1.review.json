@@ -1,0 +1,50 @@
+{
+  "candidate_rights_uses": [
+    "commercial_product",
+    "knowledge_ingestion",
+    "redistribution",
+    "translation_or_adaptation"
+  ],
+  "catalog_sha256": "a8478ef5eac02f76b3512786d81be009dcf8f57a0bf539e6c86d6858b865236d",
+  "fixture_receipt_sha256": [
+    "0a290ba74d0ba28504e419c2ffddf6549787fa656d0a291f856e9dd58d1d85d5",
+    "2302047afb5bcbc505d53f75647f8e2025a7effea8b65d83649af143a98bd3c9",
+    "838736847132a855f4d7467d0a119f238b851bd5dd8fcaf4e2d670fcf5616390",
+    "872423142639a4a332b11e1093b42e74962e619664eef4e65308eef4e1f6da19",
+    "cade69d72247ac4fd2dc7c0bf9f245901d9a2e34b8911a5102ca6a17fe997d91",
+    "d1ab65924de1fec7a2de2107c1fb970aaf644ad6e250dcd1f59e7c10f637b282"
+  ],
+  "manifest_sha256": "803d2f853c6cd369bc34f1b1c64d6aeb6217a40bbd0ff5e04bd60e0555d7941a",
+  "pilot_market": null,
+  "profile_sha256": "c26bd30f60cf7f4858ad4a5f8d9c7d63f15fac497e57ec39d4b22e8241c788f9",
+  "profile_version": "2026-12-04.a1",
+  "rights_triage_sha256": "1e6e577ddf7d7af2177808a6f2f05810e7b2452364b278c926af352867c1fd15",
+  "schema": "abc.phase06.haircut-review-manifest.v1",
+  "scope": "IN_SALON_MENS_NONCHEMICAL_HAIRCUT_CONSULTATION_ONLY",
+  "service": "barber-cut",
+  "source_commit": "3083cb1d2436286a95094c2c76e554ea10833928",
+  "sources": {
+    "AU-SHBHCUT007": {
+      "capture": "EXACT_CAPTURE_MATCH",
+      "observed_sha256": "440df2beb244ca385b8d4e81057f4bb106a500ae867be26148e8b0de5527ebad",
+      "pinned_sha256": "440df2beb244ca385b8d4e81057f4bb106a500ae867be26148e8b0de5527ebad",
+      "version": "SHBHCUT007 Release 1; PDF generated 2023-05-19"
+    },
+    "GB-ST1273": {
+      "capture": "SNAPSHOT_DIGEST_MISMATCH",
+      "observed_sha256": "deafb50e8323dfd045bbe59542e759e4768fecb7f9d38ee33106dc7dddc0ba9f",
+      "pinned_sha256": "f9d3591619d4aa1f99ad4c8d45edbde8c8c9862b39265d1a3fe1b0543753dbca",
+      "version": "ST1273 v1.0; occupational map OCC1273"
+    }
+  },
+  "specialist_checklist": [
+    "critical_stop_rules",
+    "human_observation",
+    "qualified_scope",
+    "unsupported_fields_excluded"
+  ],
+  "unsupported_fields": [
+    "edge_preference",
+    "transition"
+  ]
+}

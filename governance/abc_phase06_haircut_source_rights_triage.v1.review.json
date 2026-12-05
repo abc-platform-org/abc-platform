@@ -1,0 +1,59 @@
+{
+  "catalog_sha256": "a8478ef5eac02f76b3512786d81be009dcf8f57a0bf539e6c86d6858b865236d",
+  "customer_release_authorized": false,
+  "date": "2026-12-05",
+  "eng05_ingestion_authorized": false,
+  "eng06_dispatch_authorized": false,
+  "human_specialist_attestation": null,
+  "legal_scope_attestation": null,
+  "pilot_market": null,
+  "raw_material_in_repository": false,
+  "schema": "abc.phase06.haircut-source-rights-triage.v1.review",
+  "scope": "IN_SALON_MENS_NONCHEMICAL_HAIRCUT_CONSULTATION_ONLY",
+  "source_candidate_commit": "448bd5ba0e624cf396c90a63b3c87c6037860b1d",
+  "sources": {
+    "AU-SHBHCUT007": {
+      "bytes": 286523,
+      "capture_disposition": "EXACT_CAPTURE_MATCH",
+      "commercial_product_use_approved": false,
+      "expected_sha256": "440df2beb244ca385b8d4e81057f4bb106a500ae867be26148e8b0de5527ebad",
+      "jurisdiction": "Australia",
+      "observed_sha256": "440df2beb244ca385b8d4e81057f4bb106a500ae867be26148e8b0de5527ebad",
+      "official_rights_references": [
+        "https://training.gov.au/Training/Details/SHBHCUT007",
+        "https://training.gov.au/TrainingComponentFiles/SHB/SHB_R3.0.pdf#page=9",
+        "https://creativecommons.org/licenses/by/4.0/legalcode.en"
+      ],
+      "publisher": "Australian National Training Register",
+      "rights_disposition": "REFERENCE_ONLY_PENDING_INDEPENDENT_CLEARANCE",
+      "runtime_ingestion_approved": false,
+      "source_url": "https://training.gov.au/assets/SHB/SHBHCUT007_R1.pdf",
+      "version": "SHBHCUT007 Release 1; PDF generated 2023-05-19"
+    },
+    "GB-ST1273": {
+      "bytes": 99471,
+      "capture_disposition": "SNAPSHOT_DIGEST_MISMATCH",
+      "commercial_product_use_approved": false,
+      "expected_sha256": "f9d3591619d4aa1f99ad4c8d45edbde8c8c9862b39265d1a3fe1b0543753dbca",
+      "jurisdiction": "England",
+      "observed_sha256": "deafb50e8323dfd045bbe59542e759e4768fecb7f9d38ee33106dc7dddc0ba9f",
+      "official_rights_references": [
+        "https://occupational-maps.skillsengland.education.gov.uk/terms-conditions/",
+        "https://skillsengland.education.gov.uk/apprenticeship-standards/st1273?view=standard",
+        "https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/open-government-licence/"
+      ],
+      "publisher": "Skills England",
+      "rights_disposition": "REFERENCE_ONLY_PENDING_INDEPENDENT_CLEARANCE",
+      "runtime_ingestion_approved": false,
+      "source_url": "https://occupational-maps.skillsengland.education.gov.uk/maps/occupation/OCC1273",
+      "terms_capture_sha256": "41a4eaf417e84c21ab4e25441e704c5085b502e83e6b260c99c9e8d956011f8d",
+      "version": "ST1273 v1.0; occupational map OCC1273"
+    }
+  },
+  "synthetic_replay_exit": 3,
+  "synthetic_replay_status": "BLOCKED_MISSING_EVIDENCE",
+  "unsupported_fields": [
+    "edge_preference",
+    "transition"
+  ]
+}

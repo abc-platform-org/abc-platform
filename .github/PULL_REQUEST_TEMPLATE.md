@@ -2,6 +2,12 @@
 
 ### Scope / reason
 
+### Task intake
+
+- [ ] Reviewed [ABC-OPS-001](https://github.com/abc-platform-org/abc-platform/blob/main/docs/00-governance/ABC_OPERATING_RULES_FA.md) and the relevant [execution plan](https://github.com/abc-platform-org/abc-platform/blob/main/docs/05-delivery/ABC_EXECUTION_PLAN_TO_LAUNCH_FA.md) and contracts.
+- Instructions version / task ID / phase / owner / reviewer:
+- Latest verified evidence / recovery point:
+
 ### Linked work package, feature and PRD IDs
 
 - WP:

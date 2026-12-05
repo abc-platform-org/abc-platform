@@ -104,9 +104,12 @@ class FixtureIntake:
         session.pending.clear()
         session.previews.clear()
 
+    def _capture_pixels(self, fixture):
+        return grid(fixture)
+
     def capture(self, scope, generation, fixture):
         session = self._active(scope, {CAPTURE}, generation)
-        pixels = grid(fixture)
+        pixels = self._capture_pixels(fixture)
         self._invalidate(session)
         reason = quality(pixels)
         if reason:
@@ -125,15 +128,23 @@ class FixtureIntake:
         session.pending[ticket] = original_id
         return ticket
 
+    def _produce(self, source):
+        # Default, cheap synthetic byte-change fixture.
+        return bytes([source.pixels[0] + 1]) + source.pixels[1:]
+
     def finish(self, scope, generation, ticket):
         session = self._active(scope, PURPOSES, generation)
         if ticket not in session.pending:
             raise Denied("NO_CURRENT_TICKET")
         source_id = session.pending.pop(ticket)
         source = session.originals[source_id]
-        # A fixed synthetic byte change, not an image-generation step.
-        derived = Asset(self._id("preview"), bytes([source.pixels[0] + 1]) + source.pixels[1:],
-                        parent=source.id)
+        pixels = self._produce(source)
+        # Revalidate after computation and before saving a preview. This
+        # in-memory sequence is not distributed or transactional enforcement.
+        session = self._active(scope, PURPOSES, generation)
+        if session.current != source_id:
+            raise Denied("NOT_CURRENT_ORIGINAL")
+        derived = Asset(self._id("preview"), pixels, parent=source.id)
         session.previews[derived.id] = derived
         return self.preview_metadata(scope, generation, derived.id)
 

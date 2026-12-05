@@ -1,0 +1,207 @@
+{
+  "cases": [
+    {
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 0,
+      "edited_within_mask": 576,
+      "execution_authorized": false,
+      "failures": [],
+      "identity_verified": false,
+      "output_sha256": "3f3da3f321af66dfda29a8c924ff12fe75797ba5467c402934e10716a7f22b9f",
+      "palette": "dim_grid",
+      "probe": "clean",
+      "qa_status": "REQUIRES_REVIEW",
+      "release_approved": false,
+      "source_sha256": "5305ea9954436b677454be9230ff479cc5ba117918ea04a06772188c58c39c72",
+      "source_unchanged": true
+    },
+    {
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 1,
+      "edited_within_mask": 576,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "output_sha256": "9b4bf445c43167b56e30d5cd40c27e1bf869c9d4b5f29666a54c42bb51c7c85c",
+      "palette": "dim_grid",
+      "probe": "locked_adjacent",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "5305ea9954436b677454be9230ff479cc5ba117918ea04a06772188c58c39c72",
+      "source_unchanged": true
+    },
+    {
+      "changed_in_protected_patch": 1,
+      "changed_outside_mask": 1,
+      "edited_within_mask": 576,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED",
+        "PROTECTED_FACE_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "output_sha256": "932888cc53316e1429e098ebf2558a1228ae87d147214292162e3353f38d2b3f",
+      "palette": "dim_grid",
+      "probe": "protected_patch",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "5305ea9954436b677454be9230ff479cc5ba117918ea04a06772188c58c39c72",
+      "source_unchanged": true
+    },
+    {
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 0,
+      "edited_within_mask": 0,
+      "execution_authorized": false,
+      "failures": [
+        "NO_EDIT_WITHIN_ALLOWED_REGION"
+      ],
+      "identity_verified": false,
+      "output_sha256": "5305ea9954436b677454be9230ff479cc5ba117918ea04a06772188c58c39c72",
+      "palette": "dim_grid",
+      "probe": "no_edit",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "5305ea9954436b677454be9230ff479cc5ba117918ea04a06772188c58c39c72",
+      "source_unchanged": true
+    },
+    {
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 0,
+      "edited_within_mask": 576,
+      "execution_authorized": false,
+      "failures": [],
+      "identity_verified": false,
+      "output_sha256": "7496b18bc5b4fce8bae8375f9b2c49b7cbd529476a781e41efb5fc14c680215b",
+      "palette": "middle_grid",
+      "probe": "clean",
+      "qa_status": "REQUIRES_REVIEW",
+      "release_approved": false,
+      "source_sha256": "356bf72bb42d7af34be70a40eb87efe707ee02b5e3058141e7c71934be5e0b40",
+      "source_unchanged": true
+    },
+    {
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 1,
+      "edited_within_mask": 576,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "output_sha256": "5d31e96168ecf82321963e6d6a53c7214da450ae2e27906f4dcd96397401f744",
+      "palette": "middle_grid",
+      "probe": "locked_adjacent",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "356bf72bb42d7af34be70a40eb87efe707ee02b5e3058141e7c71934be5e0b40",
+      "source_unchanged": true
+    },
+    {
+      "changed_in_protected_patch": 1,
+      "changed_outside_mask": 1,
+      "edited_within_mask": 576,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED",
+        "PROTECTED_FACE_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "output_sha256": "23475ec68f5677b80ab5301476d51cf8d29e5ae669ff82cb743f854e70d5ef30",
+      "palette": "middle_grid",
+      "probe": "protected_patch",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "356bf72bb42d7af34be70a40eb87efe707ee02b5e3058141e7c71934be5e0b40",
+      "source_unchanged": true
+    },
+    {
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 0,
+      "edited_within_mask": 0,
+      "execution_authorized": false,
+      "failures": [
+        "NO_EDIT_WITHIN_ALLOWED_REGION"
+      ],
+      "identity_verified": false,
+      "output_sha256": "356bf72bb42d7af34be70a40eb87efe707ee02b5e3058141e7c71934be5e0b40",
+      "palette": "middle_grid",
+      "probe": "no_edit",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "356bf72bb42d7af34be70a40eb87efe707ee02b5e3058141e7c71934be5e0b40",
+      "source_unchanged": true
+    },
+    {
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 0,
+      "edited_within_mask": 576,
+      "execution_authorized": false,
+      "failures": [],
+      "identity_verified": false,
+      "output_sha256": "fa87188afe11b4b7329d56957d8a60fc04619df59e927b2a6bab3723bbe1ab0b",
+      "palette": "bright_grid",
+      "probe": "clean",
+      "qa_status": "REQUIRES_REVIEW",
+      "release_approved": false,
+      "source_sha256": "8ad76ebcd9af07b268d6694bde6bce8764c5227cce30e285bb6df133f16ee96b",
+      "source_unchanged": true
+    },
+    {
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 1,
+      "edited_within_mask": 576,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "output_sha256": "8c60c22e58cd617f85be505d798161e53b4c1fb23f9314e3d800a706115fdb78",
+      "palette": "bright_grid",
+      "probe": "locked_adjacent",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "8ad76ebcd9af07b268d6694bde6bce8764c5227cce30e285bb6df133f16ee96b",
+      "source_unchanged": true
+    },
+    {
+      "changed_in_protected_patch": 1,
+      "changed_outside_mask": 1,
+      "edited_within_mask": 576,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED",
+        "PROTECTED_FACE_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "output_sha256": "a427ba742ab115430e6832552dadc51144fcd481ec469fabfa809844db88bc1d",
+      "palette": "bright_grid",
+      "probe": "protected_patch",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "8ad76ebcd9af07b268d6694bde6bce8764c5227cce30e285bb6df133f16ee96b",
+      "source_unchanged": true
+    },
+    {
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 0,
+      "edited_within_mask": 0,
+      "execution_authorized": false,
+      "failures": [
+        "NO_EDIT_WITHIN_ALLOWED_REGION"
+      ],
+      "identity_verified": false,
+      "output_sha256": "8ad76ebcd9af07b268d6694bde6bce8764c5227cce30e285bb6df133f16ee96b",
+      "palette": "bright_grid",
+      "probe": "no_edit",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "8ad76ebcd9af07b268d6694bde6bce8764c5227cce30e285bb6df133f16ee96b",
+      "source_unchanged": true
+    }
+  ],
+  "schema": "abc.phase07.locked-pixels.v1.review",
+  "scope": "SYNTHETIC_OFFLINE_ONLY"
+}

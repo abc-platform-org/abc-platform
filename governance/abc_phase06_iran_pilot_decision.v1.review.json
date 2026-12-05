@@ -1,0 +1,40 @@
+{
+  "schema": "abc.phase06.iran-pilot-decision.v1.review",
+  "record_id": "ABC-L06-IR-01",
+  "recorded_on": "2026-12-05",
+  "scope": "IN_SALON_MENS_NONCHEMICAL_HAIRCUT_CONSULTATION_ONLY",
+  "service": "barber-cut",
+  "market": {
+    "country_code": "IR",
+    "decision": "OWNER_SELECTED_COUNTRY_ONLY",
+    "province": null,
+    "city": null,
+    "venue_ref": null,
+    "venue_license_ref": null
+  },
+  "baseline": {
+    "commit": "cd5d14b43c650042fbf26693cd110f3f1c96597a",
+    "review_manifest_sha256": "803d2f853c6cd369bc34f1b1c64d6aeb6217a40bbd0ff5e04bd60e0555d7941a",
+    "profile_sha256": "c26bd30f60cf7f4858ad4a5f8d9c7d63f15fac497e57ec39d4b22e8241c788f9",
+    "catalog_sha256": "a8478ef5eac02f76b3512786d81be009dcf8f57a0bf539e6c86d6858b865236d"
+  },
+  "iranian_professional_source": {
+    "status": "ISSUER_VERSION_AND_RIGHTS_UNVERIFIED",
+    "source_ref": null
+  },
+  "foreign_references": {
+    "AU-SHBHCUT007": "REFERENCE_ONLY_RIGHTS_UNVERIFIED",
+    "GB-ST1273": "REFERENCE_ONLY_CAPTURE_DRIFT_AND_RIGHTS_UNVERIFIED"
+  },
+  "outstanding": [
+    "PILOT_LOCALITY_AND_VENUE_UNSET",
+    "VENUE_LICENSE_NOT_VERIFIED",
+    "INDEPENDENT_SPECIALIST_REVIEW_MISSING",
+    "VERSION_BOUND_SOURCE_RIGHTS_MISSING",
+    "INDEPENDENT_GOVERNANCE_AND_OPERATIONAL_GATES_OPEN"
+  ],
+  "customer_data_allowed": false,
+  "eng05_ingestion_authorized": false,
+  "eng06_dispatch_authorized": false,
+  "customer_release_authorized": false
+}

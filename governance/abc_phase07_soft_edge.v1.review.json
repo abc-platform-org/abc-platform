@@ -1,0 +1,735 @@
+{
+  "cases": [
+    {
+      "alpha_sha256": "8430508df844aea6070c21cf104d9867285f670c69fa5b4996235dc30f08b6fc",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 0,
+      "core_pixels": 480,
+      "edge_pixels": 96,
+      "execution_authorized": false,
+      "failures": [],
+      "identity_verified": false,
+      "levels": [
+        0,
+        127,
+        255
+      ],
+      "output_sha256": "0d3cabc295b44074c6de4dd55a398ef9c3eea908d2bbf3384dd45da7ce6b03b0",
+      "palette": "dim_grid",
+      "probe": "clean",
+      "qa_status": "REQUIRES_REVIEW",
+      "release_approved": false,
+      "source_sha256": "5305ea9954436b677454be9230ff479cc5ba117918ea04a06772188c58c39c72",
+      "source_unchanged": true,
+      "width_px": 1
+    },
+    {
+      "alpha_sha256": "8430508df844aea6070c21cf104d9867285f670c69fa5b4996235dc30f08b6fc",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 1,
+      "core_pixels": 480,
+      "edge_pixels": 96,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        127,
+        255
+      ],
+      "output_sha256": "685c0b4327e0f5cecc66a7a66b748a3ab558c9cd25113db85afd642740e7fd92",
+      "palette": "dim_grid",
+      "probe": "locked_adjacent",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "5305ea9954436b677454be9230ff479cc5ba117918ea04a06772188c58c39c72",
+      "source_unchanged": true,
+      "width_px": 1
+    },
+    {
+      "alpha_sha256": "8430508df844aea6070c21cf104d9867285f670c69fa5b4996235dc30f08b6fc",
+      "changed_in_protected_patch": 1,
+      "changed_outside_mask": 1,
+      "core_pixels": 480,
+      "edge_pixels": 96,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED",
+        "PROTECTED_FACE_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        127,
+        255
+      ],
+      "output_sha256": "9cc2b2482d2768b8ca84612bdcef84b90b8ebbc5787098ee6ac2c125a589b79a",
+      "palette": "dim_grid",
+      "probe": "protected_patch",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "5305ea9954436b677454be9230ff479cc5ba117918ea04a06772188c58c39c72",
+      "source_unchanged": true,
+      "width_px": 1
+    },
+    {
+      "alpha_sha256": "bfc196a1623ff92c7ea94e0c8376a599db4b489cf0eb4c8c6227b683479cfba9",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 0,
+      "core_pixels": 312,
+      "edge_pixels": 264,
+      "execution_authorized": false,
+      "failures": [],
+      "identity_verified": false,
+      "levels": [
+        0,
+        63,
+        127,
+        191,
+        255
+      ],
+      "output_sha256": "3c4106bebd22e139729a8287110033a9de61bc1ae8b7140fedcca1587cef483c",
+      "palette": "dim_grid",
+      "probe": "clean",
+      "qa_status": "REQUIRES_REVIEW",
+      "release_approved": false,
+      "source_sha256": "5305ea9954436b677454be9230ff479cc5ba117918ea04a06772188c58c39c72",
+      "source_unchanged": true,
+      "width_px": 3
+    },
+    {
+      "alpha_sha256": "bfc196a1623ff92c7ea94e0c8376a599db4b489cf0eb4c8c6227b683479cfba9",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 1,
+      "core_pixels": 312,
+      "edge_pixels": 264,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        63,
+        127,
+        191,
+        255
+      ],
+      "output_sha256": "2c52d448f50274dc29495532217c0c2d768a7f74165a1e16f3ff8b99e2597919",
+      "palette": "dim_grid",
+      "probe": "locked_adjacent",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "5305ea9954436b677454be9230ff479cc5ba117918ea04a06772188c58c39c72",
+      "source_unchanged": true,
+      "width_px": 3
+    },
+    {
+      "alpha_sha256": "bfc196a1623ff92c7ea94e0c8376a599db4b489cf0eb4c8c6227b683479cfba9",
+      "changed_in_protected_patch": 1,
+      "changed_outside_mask": 1,
+      "core_pixels": 312,
+      "edge_pixels": 264,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED",
+        "PROTECTED_FACE_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        63,
+        127,
+        191,
+        255
+      ],
+      "output_sha256": "4467a5f0dbb3915bbe8eef63a71aedb28b6a555b851eda3864ecb9f5e000611f",
+      "palette": "dim_grid",
+      "probe": "protected_patch",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "5305ea9954436b677454be9230ff479cc5ba117918ea04a06772188c58c39c72",
+      "source_unchanged": true,
+      "width_px": 3
+    },
+    {
+      "alpha_sha256": "72f2c1363f1339a1a7d4afe0d87d7a5c6d49dde311abb2b91c8009e89b2f4a78",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 0,
+      "core_pixels": 120,
+      "edge_pixels": 456,
+      "execution_authorized": false,
+      "failures": [],
+      "identity_verified": false,
+      "levels": [
+        0,
+        36,
+        72,
+        109,
+        145,
+        182,
+        218,
+        255
+      ],
+      "output_sha256": "c88ff9cb386833f3d5e1c4e631754d6076903a615dff918c52c1e89c64dce985",
+      "palette": "dim_grid",
+      "probe": "clean",
+      "qa_status": "REQUIRES_REVIEW",
+      "release_approved": false,
+      "source_sha256": "5305ea9954436b677454be9230ff479cc5ba117918ea04a06772188c58c39c72",
+      "source_unchanged": true,
+      "width_px": 6
+    },
+    {
+      "alpha_sha256": "72f2c1363f1339a1a7d4afe0d87d7a5c6d49dde311abb2b91c8009e89b2f4a78",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 1,
+      "core_pixels": 120,
+      "edge_pixels": 456,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        36,
+        72,
+        109,
+        145,
+        182,
+        218,
+        255
+      ],
+      "output_sha256": "1ca8c23c7da5d54ce0ee6a9f309182e2b97305302f21fcd44fc59dacda8845b2",
+      "palette": "dim_grid",
+      "probe": "locked_adjacent",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "5305ea9954436b677454be9230ff479cc5ba117918ea04a06772188c58c39c72",
+      "source_unchanged": true,
+      "width_px": 6
+    },
+    {
+      "alpha_sha256": "72f2c1363f1339a1a7d4afe0d87d7a5c6d49dde311abb2b91c8009e89b2f4a78",
+      "changed_in_protected_patch": 1,
+      "changed_outside_mask": 1,
+      "core_pixels": 120,
+      "edge_pixels": 456,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED",
+        "PROTECTED_FACE_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        36,
+        72,
+        109,
+        145,
+        182,
+        218,
+        255
+      ],
+      "output_sha256": "9b2a15e070062dae468add4d332e13aae30cf3598ab1a3d179c6a74601646040",
+      "palette": "dim_grid",
+      "probe": "protected_patch",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "5305ea9954436b677454be9230ff479cc5ba117918ea04a06772188c58c39c72",
+      "source_unchanged": true,
+      "width_px": 6
+    },
+    {
+      "alpha_sha256": "8430508df844aea6070c21cf104d9867285f670c69fa5b4996235dc30f08b6fc",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 0,
+      "core_pixels": 480,
+      "edge_pixels": 96,
+      "execution_authorized": false,
+      "failures": [],
+      "identity_verified": false,
+      "levels": [
+        0,
+        127,
+        255
+      ],
+      "output_sha256": "04e3b9fbcb436040b4eb08641f4347ef0d3d46074725871086450b82e6a233f5",
+      "palette": "middle_grid",
+      "probe": "clean",
+      "qa_status": "REQUIRES_REVIEW",
+      "release_approved": false,
+      "source_sha256": "356bf72bb42d7af34be70a40eb87efe707ee02b5e3058141e7c71934be5e0b40",
+      "source_unchanged": true,
+      "width_px": 1
+    },
+    {
+      "alpha_sha256": "8430508df844aea6070c21cf104d9867285f670c69fa5b4996235dc30f08b6fc",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 1,
+      "core_pixels": 480,
+      "edge_pixels": 96,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        127,
+        255
+      ],
+      "output_sha256": "87784f5ce71ba5f78ff26b9b993d53ad0ee37eddf97985ef954d18ba1d3ce380",
+      "palette": "middle_grid",
+      "probe": "locked_adjacent",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "356bf72bb42d7af34be70a40eb87efe707ee02b5e3058141e7c71934be5e0b40",
+      "source_unchanged": true,
+      "width_px": 1
+    },
+    {
+      "alpha_sha256": "8430508df844aea6070c21cf104d9867285f670c69fa5b4996235dc30f08b6fc",
+      "changed_in_protected_patch": 1,
+      "changed_outside_mask": 1,
+      "core_pixels": 480,
+      "edge_pixels": 96,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED",
+        "PROTECTED_FACE_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        127,
+        255
+      ],
+      "output_sha256": "247916d5a74399dcba4aac95fc1175f33e28d1a79628833709f169f5a6b87b99",
+      "palette": "middle_grid",
+      "probe": "protected_patch",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "356bf72bb42d7af34be70a40eb87efe707ee02b5e3058141e7c71934be5e0b40",
+      "source_unchanged": true,
+      "width_px": 1
+    },
+    {
+      "alpha_sha256": "bfc196a1623ff92c7ea94e0c8376a599db4b489cf0eb4c8c6227b683479cfba9",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 0,
+      "core_pixels": 312,
+      "edge_pixels": 264,
+      "execution_authorized": false,
+      "failures": [],
+      "identity_verified": false,
+      "levels": [
+        0,
+        63,
+        127,
+        191,
+        255
+      ],
+      "output_sha256": "31658f35d5eb6f454d8edca139c6f6a614646faad8b6ee2a21c3480cb2a68041",
+      "palette": "middle_grid",
+      "probe": "clean",
+      "qa_status": "REQUIRES_REVIEW",
+      "release_approved": false,
+      "source_sha256": "356bf72bb42d7af34be70a40eb87efe707ee02b5e3058141e7c71934be5e0b40",
+      "source_unchanged": true,
+      "width_px": 3
+    },
+    {
+      "alpha_sha256": "bfc196a1623ff92c7ea94e0c8376a599db4b489cf0eb4c8c6227b683479cfba9",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 1,
+      "core_pixels": 312,
+      "edge_pixels": 264,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        63,
+        127,
+        191,
+        255
+      ],
+      "output_sha256": "e2740ff97bc9c57cfe0b5aee790099252976ca5de523dcf3cc4f3535bcd81138",
+      "palette": "middle_grid",
+      "probe": "locked_adjacent",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "356bf72bb42d7af34be70a40eb87efe707ee02b5e3058141e7c71934be5e0b40",
+      "source_unchanged": true,
+      "width_px": 3
+    },
+    {
+      "alpha_sha256": "bfc196a1623ff92c7ea94e0c8376a599db4b489cf0eb4c8c6227b683479cfba9",
+      "changed_in_protected_patch": 1,
+      "changed_outside_mask": 1,
+      "core_pixels": 312,
+      "edge_pixels": 264,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED",
+        "PROTECTED_FACE_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        63,
+        127,
+        191,
+        255
+      ],
+      "output_sha256": "3e7a7dfc5952e866504d52150bf17b1c741fb2ac643d7184e73b7c9b26268749",
+      "palette": "middle_grid",
+      "probe": "protected_patch",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "356bf72bb42d7af34be70a40eb87efe707ee02b5e3058141e7c71934be5e0b40",
+      "source_unchanged": true,
+      "width_px": 3
+    },
+    {
+      "alpha_sha256": "72f2c1363f1339a1a7d4afe0d87d7a5c6d49dde311abb2b91c8009e89b2f4a78",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 0,
+      "core_pixels": 120,
+      "edge_pixels": 456,
+      "execution_authorized": false,
+      "failures": [],
+      "identity_verified": false,
+      "levels": [
+        0,
+        36,
+        72,
+        109,
+        145,
+        182,
+        218,
+        255
+      ],
+      "output_sha256": "3a1066dcd7b42a15ec16a208f9af180a620ca74c9cc538f90c642c75fd1790a4",
+      "palette": "middle_grid",
+      "probe": "clean",
+      "qa_status": "REQUIRES_REVIEW",
+      "release_approved": false,
+      "source_sha256": "356bf72bb42d7af34be70a40eb87efe707ee02b5e3058141e7c71934be5e0b40",
+      "source_unchanged": true,
+      "width_px": 6
+    },
+    {
+      "alpha_sha256": "72f2c1363f1339a1a7d4afe0d87d7a5c6d49dde311abb2b91c8009e89b2f4a78",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 1,
+      "core_pixels": 120,
+      "edge_pixels": 456,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        36,
+        72,
+        109,
+        145,
+        182,
+        218,
+        255
+      ],
+      "output_sha256": "0243062c219db25542a008b961e9793d3461054765e35df717db5d7cfcb7999f",
+      "palette": "middle_grid",
+      "probe": "locked_adjacent",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "356bf72bb42d7af34be70a40eb87efe707ee02b5e3058141e7c71934be5e0b40",
+      "source_unchanged": true,
+      "width_px": 6
+    },
+    {
+      "alpha_sha256": "72f2c1363f1339a1a7d4afe0d87d7a5c6d49dde311abb2b91c8009e89b2f4a78",
+      "changed_in_protected_patch": 1,
+      "changed_outside_mask": 1,
+      "core_pixels": 120,
+      "edge_pixels": 456,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED",
+        "PROTECTED_FACE_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        36,
+        72,
+        109,
+        145,
+        182,
+        218,
+        255
+      ],
+      "output_sha256": "80befe901de1318d347bc23e43a7ff792cab595576684236bc13f087d24aa57e",
+      "palette": "middle_grid",
+      "probe": "protected_patch",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "356bf72bb42d7af34be70a40eb87efe707ee02b5e3058141e7c71934be5e0b40",
+      "source_unchanged": true,
+      "width_px": 6
+    },
+    {
+      "alpha_sha256": "8430508df844aea6070c21cf104d9867285f670c69fa5b4996235dc30f08b6fc",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 0,
+      "core_pixels": 480,
+      "edge_pixels": 96,
+      "execution_authorized": false,
+      "failures": [],
+      "identity_verified": false,
+      "levels": [
+        0,
+        127,
+        255
+      ],
+      "output_sha256": "36a19b81631f3e1c80940e23ed2297cad4a4ff1b713b7cc12dea2297fb6eda35",
+      "palette": "bright_grid",
+      "probe": "clean",
+      "qa_status": "REQUIRES_REVIEW",
+      "release_approved": false,
+      "source_sha256": "8ad76ebcd9af07b268d6694bde6bce8764c5227cce30e285bb6df133f16ee96b",
+      "source_unchanged": true,
+      "width_px": 1
+    },
+    {
+      "alpha_sha256": "8430508df844aea6070c21cf104d9867285f670c69fa5b4996235dc30f08b6fc",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 1,
+      "core_pixels": 480,
+      "edge_pixels": 96,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        127,
+        255
+      ],
+      "output_sha256": "ee196869d2e0be818d2d35a4ce9e0013bdc147e7e35e23a2323a49cff32e525e",
+      "palette": "bright_grid",
+      "probe": "locked_adjacent",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "8ad76ebcd9af07b268d6694bde6bce8764c5227cce30e285bb6df133f16ee96b",
+      "source_unchanged": true,
+      "width_px": 1
+    },
+    {
+      "alpha_sha256": "8430508df844aea6070c21cf104d9867285f670c69fa5b4996235dc30f08b6fc",
+      "changed_in_protected_patch": 1,
+      "changed_outside_mask": 1,
+      "core_pixels": 480,
+      "edge_pixels": 96,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED",
+        "PROTECTED_FACE_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        127,
+        255
+      ],
+      "output_sha256": "ca473047565847e3054bf67015fa8aa9ec7d1e381af190e5277f73cb9f2c5ea4",
+      "palette": "bright_grid",
+      "probe": "protected_patch",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "8ad76ebcd9af07b268d6694bde6bce8764c5227cce30e285bb6df133f16ee96b",
+      "source_unchanged": true,
+      "width_px": 1
+    },
+    {
+      "alpha_sha256": "bfc196a1623ff92c7ea94e0c8376a599db4b489cf0eb4c8c6227b683479cfba9",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 0,
+      "core_pixels": 312,
+      "edge_pixels": 264,
+      "execution_authorized": false,
+      "failures": [],
+      "identity_verified": false,
+      "levels": [
+        0,
+        63,
+        127,
+        191,
+        255
+      ],
+      "output_sha256": "00c266bb772696ff02b506bab3c1c0d14e02ac81cd3f3ff4a2981c9a141d1d23",
+      "palette": "bright_grid",
+      "probe": "clean",
+      "qa_status": "REQUIRES_REVIEW",
+      "release_approved": false,
+      "source_sha256": "8ad76ebcd9af07b268d6694bde6bce8764c5227cce30e285bb6df133f16ee96b",
+      "source_unchanged": true,
+      "width_px": 3
+    },
+    {
+      "alpha_sha256": "bfc196a1623ff92c7ea94e0c8376a599db4b489cf0eb4c8c6227b683479cfba9",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 1,
+      "core_pixels": 312,
+      "edge_pixels": 264,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        63,
+        127,
+        191,
+        255
+      ],
+      "output_sha256": "1d4eb54f99fb597adf7902e19c9a34e6aad615c7517c9a3d5e9bf5deac0093dd",
+      "palette": "bright_grid",
+      "probe": "locked_adjacent",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "8ad76ebcd9af07b268d6694bde6bce8764c5227cce30e285bb6df133f16ee96b",
+      "source_unchanged": true,
+      "width_px": 3
+    },
+    {
+      "alpha_sha256": "bfc196a1623ff92c7ea94e0c8376a599db4b489cf0eb4c8c6227b683479cfba9",
+      "changed_in_protected_patch": 1,
+      "changed_outside_mask": 1,
+      "core_pixels": 312,
+      "edge_pixels": 264,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED",
+        "PROTECTED_FACE_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        63,
+        127,
+        191,
+        255
+      ],
+      "output_sha256": "b29e76cea928580f92400bcbd5f86b80e68a6c8ca2edcfe9e62662b23aedc97f",
+      "palette": "bright_grid",
+      "probe": "protected_patch",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "8ad76ebcd9af07b268d6694bde6bce8764c5227cce30e285bb6df133f16ee96b",
+      "source_unchanged": true,
+      "width_px": 3
+    },
+    {
+      "alpha_sha256": "72f2c1363f1339a1a7d4afe0d87d7a5c6d49dde311abb2b91c8009e89b2f4a78",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 0,
+      "core_pixels": 120,
+      "edge_pixels": 456,
+      "execution_authorized": false,
+      "failures": [],
+      "identity_verified": false,
+      "levels": [
+        0,
+        36,
+        72,
+        109,
+        145,
+        182,
+        218,
+        255
+      ],
+      "output_sha256": "02e618b11ba756dcbfbd01a35409dc6e562c0e83ff6001186b5a1e3ab709c3c0",
+      "palette": "bright_grid",
+      "probe": "clean",
+      "qa_status": "REQUIRES_REVIEW",
+      "release_approved": false,
+      "source_sha256": "8ad76ebcd9af07b268d6694bde6bce8764c5227cce30e285bb6df133f16ee96b",
+      "source_unchanged": true,
+      "width_px": 6
+    },
+    {
+      "alpha_sha256": "72f2c1363f1339a1a7d4afe0d87d7a5c6d49dde311abb2b91c8009e89b2f4a78",
+      "changed_in_protected_patch": 0,
+      "changed_outside_mask": 1,
+      "core_pixels": 120,
+      "edge_pixels": 456,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        36,
+        72,
+        109,
+        145,
+        182,
+        218,
+        255
+      ],
+      "output_sha256": "8997846b80370e42e3daa0d6bff78d0119038dc5d2ae43df6ac75efce3f42dbb",
+      "palette": "bright_grid",
+      "probe": "locked_adjacent",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "8ad76ebcd9af07b268d6694bde6bce8764c5227cce30e285bb6df133f16ee96b",
+      "source_unchanged": true,
+      "width_px": 6
+    },
+    {
+      "alpha_sha256": "72f2c1363f1339a1a7d4afe0d87d7a5c6d49dde311abb2b91c8009e89b2f4a78",
+      "changed_in_protected_patch": 1,
+      "changed_outside_mask": 1,
+      "core_pixels": 120,
+      "edge_pixels": 456,
+      "execution_authorized": false,
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED",
+        "PROTECTED_FACE_PIXELS_CHANGED"
+      ],
+      "identity_verified": false,
+      "levels": [
+        0,
+        36,
+        72,
+        109,
+        145,
+        182,
+        218,
+        255
+      ],
+      "output_sha256": "1719f424b64f39c8c35011892249a99fdd1785d6637c078488046123ee4cf349",
+      "palette": "bright_grid",
+      "probe": "protected_patch",
+      "qa_status": "FAILED",
+      "release_approved": false,
+      "source_sha256": "8ad76ebcd9af07b268d6694bde6bce8764c5227cce30e285bb6df133f16ee96b",
+      "source_unchanged": true,
+      "width_px": 6
+    }
+  ],
+  "schema": "abc.phase07.soft-edge.v1.review",
+  "scope": "SYNTHETIC_OFFLINE_ONLY"
+}

@@ -62,3 +62,16 @@ independent approval. Before productionizing the candidate, require the exact-sc
 architecture review in [#80](https://github.com/abc-platform-org/abc-platform/issues/80),
 the correlated synthetic v3 test in [#82](https://github.com/abc-platform-org/abc-platform/issues/82),
 and all separate Phase 04 acceptance evidence. ENG-07 remains preflight-only.
+
+### Process handoff with committed answers
+
+The two additional tests use the real PostgreSQL ENG-02 writer and the same
+isolated consent broker. Use the Foundation fixture value for
+`ABC_TEST_PG_ORCHESTRATOR_DSN`, substituting the disposable database and port.
+One child process writes two answers and terminates, a fresh HTTP instance
+resumes the paused session, and a different child process writes or is denied
+the next answer. The test checks original answer IDs, aggregate versions,
+receipts and outbox counts. The restored checkpoint alone is not a pass.
+A withdrawn grant denies resume even after restart and a paused session
+rejects a new answer. Neither the fixture OIDC issuer nor the synthetic
+`hair-color` profile is a real haircut service.

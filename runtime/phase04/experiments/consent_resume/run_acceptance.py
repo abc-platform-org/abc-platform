@@ -1,6 +1,9 @@
 """Run explicitly against the disposable, UTF-8, loopback abc_phase04_resume_ci."""
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
+from datetime import datetime, timezone
+import json
+import subprocess
 import os
 from pathlib import Path
 import sys
@@ -13,7 +16,9 @@ import psycopg
 from cryptography.hazmat.primitives.asymmetric import rsa
 
 from abc_foundation.http_api import create_oidc_pg_http_server
-from abc_foundation.oidc import OIDCVerifier
+from abc_foundation.eng01_service_identity import WorkloadPrincipal
+from abc_foundation.eng02_pg_outbox import PGENG02CommandWriter
+from abc_foundation.oidc import OIDCVerifier, Principal
 from abc_foundation.pg_store import PostgresStore
 from abc_foundation.store import DomainError
 
@@ -22,6 +27,7 @@ import test_phase04_public_entry_recovery as entry
 
 ISSUER = "https://phase04-resume.example.test"
 DATABASE = "abc_phase04_resume_ci"
+WORKLOAD_ISSUER = "https://resume-fixture-eng02.example.test"
 
 
 def fixture_dsn(key):
@@ -109,15 +115,21 @@ class ConsentResumeAcceptance(unittest.TestCase):
             con.execute("""INSERT INTO abc.memberships
                 (issuer,subject,tenant_id,branch_id,role,active,verified_qualification)
                 VALUES (%s,%s,%s,%s,'SPECIALIST',true,true)""",(ISSUER,self.u,self.t,self.b))
-        self.mock = self.enterContext(self.serve(FixtureStore(self.app)))
+        self.api_context = self.enterContext(ExitStack())
+        self.mock = self.api_context.enter_context(self.serve(FixtureStore(self.app)))
+        self.create_session()
+
+    def create_session(self, *, pause=True):
         code,body = self.call(self.mock,"/v1/consultations",self.u,
             body={"scope":"IN_SALON_SHARED_SCREEN","branch_id":self.b,
-                  "client_id":self.c,"service_id":"synthetic:hair-color"},intent="fixture-create")
+                  "client_id":self.c,"service_id":"synthetic:hair-color"},
+            intent="fixture-create-"+uuid.uuid4().hex)
         self.assertEqual(code,200,body)
         self.sid = body["session_id"]
         self.path = "/_foundation/v0/consultations/"+self.sid
-        self.assertEqual(self.call(self.mock,self.path+"/pause",self.u,
-            body={},intent="fixture-pause",version=0)[0],200)
+        if pause:
+            self.assertEqual(self.call(self.mock,self.path+"/pause",self.u,
+                body={},intent="fixture-pause",version=0)[0],200)
 
     def consent(self, purposes=("AI_PROCESSING",), *, client=None, active=True):
         with psycopg.connect(self.admin,connect_timeout=4) as con:
@@ -145,6 +157,112 @@ class ConsentResumeAcceptance(unittest.TestCase):
                 (SELECT count(*) FROM abc.resume_fixture_receipt WHERE session_id=s.session_id),
                 (SELECT count(*) FROM abc.outbox WHERE aggregate_id=s.session_id)
                 FROM abc.sessions s WHERE s.session_id=%s""",(self.sid,)).fetchone()
+
+    def answer_command(self, question, value, version):
+        return {
+            "command_id": str(uuid.uuid4()), "correlation_id": self.correlation,
+            "session_id": self.sid, "tenant_id": self.t, "branch_id": self.b,
+            "engine_id": "ENG-02", "contract_version": "1.0.0-draft",
+            "profile_version": "synthetic-1.0.0", "question_id": question,
+            "value": value, "answer_source": "CLIENT", "expected_state_version": version,
+            "requested_at": datetime.now(timezone.utc).isoformat(),
+        }
+
+    def fresh_answer_process(self, *commands):
+        # The process does not share Python objects, DB connections, or a cache
+        # with the previous process. Only the fixture envelope is passed in.
+        payload = {"subject": self.u, "token_id": self.token_id, "commands": commands}
+        with subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "--answer-worker"],
+                              stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, text=True) as worker:
+            try:
+                out, err = worker.communicate(json.dumps(payload), timeout=15)
+            except subprocess.TimeoutExpired:
+                worker.kill()
+                worker.communicate()
+                raise
+            self.assertEqual(worker.returncode, 0, err)
+            result = json.loads(out)
+            self.assertEqual(result["pid"], worker.pid)
+        return result
+
+    def answers(self):
+        with psycopg.connect(self.admin, connect_timeout=4) as con:
+            return con.execute("""SELECT question_id,value,answer_id,aggregate_version
+                FROM abc.eng02_answers WHERE session_id=%s ORDER BY aggregate_version""",
+                               (self.sid,)).fetchall()
+
+    def answer_receipts(self):
+        with psycopg.connect(self.admin, connect_timeout=4) as con:
+            return con.execute("""SELECT count(*) FROM abc.eng02_command_receipts
+                WHERE session_id=%s""", (self.sid,)).fetchone()[0]
+
+    def handoff_checkpoint(self):
+        # Use a new, unpaused session within the same synthetic authority.
+        self.create_session(pause=False)
+        self.consent()
+        self.correlation = str(uuid.uuid4())
+        self.token_id = str(uuid.uuid4())
+        with psycopg.connect(self.admin, connect_timeout=4) as con:
+            con.execute("""INSERT INTO abc.engine_workload_grants
+                (issuer,service_subject,engine_id,tenant_id,branch_id,permission,active)
+                VALUES(%s,'svc:abc-eng02','ENG-02',%s,%s,'ENG02_RECORD_ANSWER',true)""",
+                        (WORKLOAD_ISSUER, self.t, self.b))
+        before = self.fresh_answer_process(
+            self.answer_command("synthetic:prior-treatment", "NO", 0),
+            self.answer_command("synthetic:sensitivity", "NO", 1),
+        )
+        self.assertEqual([r.get("aggregate_version") for r in before["results"]], [1, 2])
+        recorded = self.answers()
+        self.assertEqual([(q,v) for q,v,_,_ in recorded],
+                         [("synthetic:prior-treatment","NO"),("synthetic:sensitivity","NO")])
+        self.assertEqual(self.call(self.mock, self.path+"/pause", self.u,
+                                  body={}, intent="after-two-answers", version=2)[0], 200)
+        self.assertEqual(self.facts(), ("PAUSED",3,"CREATED",0,3))
+        self.api_context.close()
+        return before["pid"], recorded
+
+    def test_restart_resumes_same_session_and_accepts_exactly_one_next_answer(self):
+        old_pid, recorded = self.handoff_checkpoint()
+        with self.serve(FixtureStore(self.app)) as restarted:
+            status, receipt = self.resume(version=3, base=restarted)
+            self.assertEqual(status, 200)
+            self.assertEqual((receipt["state"],receipt["state_version"]), ("CREATED",4))
+            self.assertFalse(receipt["downstream_dispatch_authorized"])
+            self.assertEqual(self.resume(version=3, base=restarted), (200,receipt))
+            self.assertEqual(self.resume(key="stale-resume",version=1,base=restarted)[0], 409)
+        self.assertEqual(self.answers(), recorded)
+        wrong = self.answer_command("synthetic:maintenance", "LOW", 4)
+        next_answer = self.answer_command("synthetic:desired-goal", "SUBTLE", 4)
+        after = self.fresh_answer_process(wrong, next_answer, next_answer)
+        self.assertNotEqual(after["pid"], old_pid)
+        denied, accepted, retry = after["results"]
+        self.assertEqual(denied, {"error":"question_order_or_duplicate_denied","status":409})
+        self.assertEqual(accepted, retry)
+        self.assertEqual((accepted["session_id"],accepted["aggregate_version"]), (self.sid,5))
+        rows = self.answers()
+        self.assertEqual(rows[:2], recorded)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[2][:2], ("synthetic:desired-goal","SUBTLE"))
+        self.assertEqual(str(rows[2][2]), accepted["answer_id"])
+        self.assertEqual(self.answer_receipts(), 3)
+        self.assertEqual(self.facts(), ("CREATED",5,None,1,4))
+
+    def test_restart_after_withdrawal_denies_resume_and_leaves_answers_intact(self):
+        old_pid, recorded = self.handoff_checkpoint()
+        with psycopg.connect(self.admin, connect_timeout=4) as con:
+            self.withdraw(con)
+        with self.serve(FixtureStore(self.app)) as restarted:
+            code, body = self.resume(version=3, base=restarted)
+            self.assertEqual((code,body["error"]), (403,"resume_authority_denied"))
+        denied = self.fresh_answer_process(
+            self.answer_command("synthetic:desired-goal", "SUBTLE", 3))
+        self.assertNotEqual(denied["pid"], old_pid)
+        self.assertEqual(denied["results"],
+                         [{"error":"synthetic_active_session_required","status":409}])
+        self.assertEqual(self.answers(), recorded)
+        self.assertEqual(self.answer_receipts(), 2)
+        self.assertEqual(self.facts(), ("PAUSED",3,"CREATED",0,3))
 
     def test_authorized_resume_and_exact_retry_once(self):
         self.consent()
@@ -247,5 +365,28 @@ class ConsentResumeAcceptance(unittest.TestCase):
         self.assertEqual(self.facts(),("PAUSED",1,"CREATED",0,1))
 
 
+def answer_worker():
+    writer = PGENG02CommandWriter(fixture_dsn("ABC_TEST_PG_ORCHESTRATOR_DSN"))
+    payload = json.load(sys.stdin)
+    subject = payload["subject"]
+    if not subject.startswith("resume-specialist-") or not all(
+        cmd["tenant_id"].startswith("resume-fixture-") and
+        cmd["branch_id"].startswith("resume-branch-") for cmd in payload["commands"]
+    ):
+        raise RuntimeError("only locally generated resume fixtures are permitted")
+    human = Principal(subject, ISSUER)
+    service = WorkloadPrincipal(WORKLOAD_ISSUER,"svc:abc-eng02","ENG-02",payload["token_id"])
+    results = []
+    for command in payload["commands"]:
+        try:
+            results.append(writer.record_synthetic_answer(human, service, command))
+        except DomainError as e:
+            results.append({"status":e.status,"error":e.code})
+    print(json.dumps({"pid":os.getpid(),"results":results}))
+
+
 if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    if sys.argv[1:] == ["--answer-worker"]:
+        answer_worker()
+    else:
+        unittest.main(verbosity=2)

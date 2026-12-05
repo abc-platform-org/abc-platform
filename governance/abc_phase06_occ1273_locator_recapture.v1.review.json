@@ -1,0 +1,31 @@
+{
+  "capture_pair": [
+    {
+      "bytes": 99471,
+      "locator_sha256": "03c57eb47df06b4a5038630301c6be23d2a5cb84c7b5ac5b7760573533ff2194",
+      "raw_sha256": "deafb50e8323dfd045bbe59542e759e4768fecb7f9d38ee33106dc7dddc0ba9f"
+    },
+    {
+      "bytes": 99471,
+      "locator_sha256": "03c57eb47df06b4a5038630301c6be23d2a5cb84c7b5ac5b7760573533ff2194",
+      "raw_sha256": "deafb50e8323dfd045bbe59542e759e4768fecb7f9d38ee33106dc7dddc0ba9f"
+    }
+  ],
+  "current_locator_fingerprints_match": true,
+  "customer_release_authorized": false,
+  "diagnosis": "CURRENT_LOCATOR_CANDIDATE_CONSISTENT",
+  "eng05_ingestion_authorized": false,
+  "eng06_dispatch_authorized": false,
+  "historical_equivalence_established": false,
+  "historical_pin": "f9d3591619d4aa1f99ad4c8d45edbde8c8c9862b39265d1a3fe1b0543753dbca",
+  "historical_pin_matches_latest_capture": false,
+  "historical_snapshot_replaced": false,
+  "locator": "S13",
+  "professional_use_approved": false,
+  "public_source": "https://occupational-maps.skillsengland.education.gov.uk/maps/occupation/OCC1273",
+  "raw_captures_match": true,
+  "rights_approved": false,
+  "schema": "abc.phase06.occ1273-locator-recapture.v1.review",
+  "scope": "REFERENCE_ONLY_NO_ACTIVATION",
+  "version_record": "https://skillsengland.education.gov.uk/apprenticeships/st1273-v1-0"
+}

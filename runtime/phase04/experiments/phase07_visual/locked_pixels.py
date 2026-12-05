@@ -33,7 +33,7 @@ def _fixture(palette):
     return source, candidate, editable, protected
 
 
-def _composite(source, candidate, editable, protected):
+def _validate_inputs(source, candidate, editable, protected):
     if (source.size != SIZE or candidate.size != SIZE
             or source.mode != "RGB" or candidate.mode != "RGB"
             or any(m.size != SIZE or m.mode != "L" for m in (editable, protected))):
@@ -43,6 +43,10 @@ def _composite(source, candidate, editable, protected):
         raise ValueError("EMPTY_OR_NON_BINARY_MASK")
     if ImageChops.multiply(editable, protected).getbbox() is not None:
         raise ValueError("EDIT_OVERLAPS_PROTECTED")
+
+
+def _composite(source, candidate, editable, protected):
+    _validate_inputs(source, candidate, editable, protected)
     return Image.composite(candidate, source, editable)
 
 

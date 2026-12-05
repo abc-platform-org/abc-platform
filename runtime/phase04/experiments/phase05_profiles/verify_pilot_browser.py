@@ -21,7 +21,16 @@ def main():
                 def status(value):
                     expect(state).to_have_attribute("data-status",value)
                 status("NEEDS_QUESTION")
-                choose("UNKNOWN")
+                expect(page.locator("bdi#version")).to_have_attribute("dir","ltr")
+                expect(page.locator("bdi#version")).to_have_text("2026-12-04.a1")
+                for width in [320,390,844,1440]:
+                    page.set_viewport_size({"width":width,"height":844})
+                    assert page.evaluate("document.documentElement.scrollWidth === document.documentElement.clientWidth")
+                    assert page.locator("#answers button").first.bounding_box()["height"] >= 44
+                page.set_viewport_size({"width":390,"height":844})
+                page.locator("#answers [data-value=UNKNOWN]").focus()
+                page.keyboard.press("Enter")
+                expect(state).to_be_focused()
                 status("SPECIALIST_REVIEW_REQUIRED")
                 expect(page.locator("#download-receipt")).to_be_hidden()
                 expect(page.locator("#answers button")).to_have_count(0)
@@ -42,6 +51,7 @@ def main():
                 expect(page.locator("#explanation")).to_contain_text("این پیام به معنی مناسب‌بودن خدمت")
                 expect(page.locator("#history")).to_contain_text("گفتهٔ مراجعه‌کنندهٔ فرضی")
                 expect(page.locator("#history")).to_contain_text("مشاهدهٔ فرضی ارزیاب")
+                page.locator("#conflict-box summary").click()
                 page.locator("#conflict").select_option("style_budget|FLEXIBLE")
                 page.locator("#report").click()
                 status("CONTRADICTION_REVIEW_REQUIRED")
@@ -52,6 +62,7 @@ def main():
                 page.locator("#reset").click()
                 choose("NOT_REPORTED")
                 choose("RECORDED")
+                page.locator("#conflict-box summary").click()
                 page.locator("#conflict").select_option("scalp_concern|REPORTED")
                 page.locator("#report").click()
                 status("SPECIALIST_REVIEW_REQUIRED")
@@ -59,8 +70,15 @@ def main():
                 expect(page.locator("#answers button")).to_have_count(0)
                 page.reload()
                 status("NEEDS_QUESTION")
-                expect(page.locator("#history-card")).to_be_hidden()
+                expect(page.locator("#history-empty")).to_be_visible()
+                expect(page.locator("#history li")).to_have_count(0)
                 assert not outbound, outbound
+            with browser.new_context(offline=True,java_script_enabled=False) as fallback:
+                plain=fallback.new_page()
+                plain.goto(DEFAULT_OUTPUT.resolve().as_uri())
+                expect(plain.locator("#state")).to_have_text("مشاوره بارگذاری نشده است")
+                expect(plain.locator("#explanation")).to_contain_text("پیش‌نمایش فایل")
+                expect(plain.locator("#download-receipt")).to_be_hidden()
     print("PASS: local offline mobile viewport: uncertainty, conditional skip, preference and safety conflicts, reviewed receipt download, reset; no HTTP(S).")
 
 

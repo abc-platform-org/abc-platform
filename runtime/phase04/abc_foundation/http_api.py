@@ -24,7 +24,7 @@ def _unique_pairs(pairs):
     return obj
 
 
-def handler_factory(store, signing_secret, identity_verifier=None, *, appointments=None):
+def handler_factory(store, signing_secret, identity_verifier=None, *, appointments=None, workspace=None):
     if appointments is not None and identity_verifier is None:
         raise ValueError("calendar routes require verified OIDC")
     class Handler(BaseHTTPRequestHandler):
@@ -48,6 +48,34 @@ def handler_factory(store, signing_secret, identity_verifier=None, *, appointmen
             self.send_header("Content-Length", str(len(raw)))
             if allow is not None:
                 self.send_header("Allow", allow)
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def _calendar_browser_boundary(self):
+            if workspace is None:
+                return
+            expected = f"127.0.0.1:{self.server.server_port}"
+            if self.headers.get_all("Host") != [expected]:
+                raise DomainError(403, "workspace_host_denied")
+            origins = self.headers.get_all("Origin")
+            if origins is not None and origins != [f"http://{expected}"]:
+                raise DomainError(403, "workspace_origin_denied")
+            if self.headers.get("Sec-Fetch-Site") == "cross-site":
+                raise DomainError(403, "workspace_origin_denied")
+
+        def _workspace_asset(self):
+            from .calendar_workspace import asset_for
+            found = asset_for(self.path, workspace)
+            if found is None:
+                raise DomainError(404, "not_found")
+            mime, raw = found
+            self.send_response(200)
+            self.send_header("Content-Type", mime)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Frame-Options", "DENY")
+            self.send_header("Content-Security-Policy", "frame-ancestors 'none'")
+            self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
             self.wfile.write(raw)
 
@@ -105,6 +133,9 @@ def handler_factory(store, signing_secret, identity_verifier=None, *, appointmen
 
         def do_GET(self):
             def action():
+                self._calendar_browser_boundary()
+                if workspace is not None and self.path.startswith("/workspace/"):
+                    return self._workspace_asset()
                 if self.path == "/healthz":
                     return self._json(200, {"status": "ok", "capability": "OIDC_PG_LOOPBACK" if identity_verifier else "LOCAL_INTEGRATION_ONLY"})
                 actor = self._actor()
@@ -124,6 +155,7 @@ def handler_factory(store, signing_secret, identity_verifier=None, *, appointmen
 
         def do_POST(self):
             def action():
+                self._calendar_browser_boundary()
                 actor = self._actor()
                 if appointments is not None:
                     if self.path == "/v1/appointments":
@@ -179,7 +211,7 @@ def create_http_server(store, secret, host="127.0.0.1", port=0):
 
 
 
-def create_oidc_pg_http_server(store, identity_verifier, host="127.0.0.1", port=0, *, appointments=None):
+def create_oidc_pg_http_server(store, identity_verifier, host="127.0.0.1", port=0, *, appointments=None, calendar_workspace=False):
     """Real asymmetric OIDC verifier + PostgreSQL memberships, but loopback-only.
 
     This intentionally is NOT a public ingress. Production reverse proxy/TLS,
@@ -189,5 +221,11 @@ def create_oidc_pg_http_server(store, identity_verifier, host="127.0.0.1", port=
         raise ValueError("OIDC_PG_LOOPBACK: no public bind permitted")
     if identity_verifier is None:
         raise ValueError("verified OIDC configuration required")
-    return ThreadingHTTPServer((host, port),
-                               handler_factory(store, None, identity_verifier, appointments=appointments))
+    workspace = None
+    if calendar_workspace:
+        if host != "127.0.0.1" or appointments is None:
+            raise ValueError("calendar workspace requires the IPv4 loopback appointment service")
+        from .calendar_workspace import assets
+        workspace = assets()
+    return ThreadingHTTPServer((host, port), handler_factory(
+        store, None, identity_verifier, appointments=appointments, workspace=workspace))

@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 
 from . import scheduling as s
+from .branch_policy import permitted
 
 POLICY = "fixture:internal-followup-v1"
 KIND = "FIXTURE_INTERNAL_FOLLOW_UP"
@@ -22,10 +23,11 @@ class FixtureActions:
             con.executescript(SCHEMA.read_text(encoding="utf-8"))
 
     @contextmanager
-    def _write(self):
+    def _write(self, actor, branch):
         with self._calendar._connect() as con:
             con.execute("BEGIN IMMEDIATE")
             try:
+                permitted(con, actor, branch, write=True)
                 yield con
                 con.commit()
             except BaseException:
@@ -69,7 +71,7 @@ class FixtureActions:
             raise s.Denied("ONLY_INTERNAL_FIXTURE_ACTION")
         if type(appointment) is not str or not APPOINTMENT.fullmatch(appointment):
             raise s.Denied("FIXTURE_APPOINTMENT_REQUIRED")
-        with self._write() as con:
+        with self._write(actor, branch) as con:
             source = self._source(con, branch, appointment)
             key = "fx-proposal-" + s.digest([*branch,appointment,POLICY])[:32]
             data = {"proposal":key,"scope":"SYNTHETIC_ONLY","branch":list(branch),
@@ -122,7 +124,7 @@ class FixtureActions:
         if type(approve) is not bool:
             raise s.Denied("EXPLICIT_DECISION_REQUIRED")
         step = "APPROVED" if approve else "REJECTED"
-        with self._write() as con:
+        with self._write(actor, branch) as con:
             row = self._proposal(con, branch, key, expected_sha)
             prior = self._prior(con, actor, branch, command, key, step)
             if self._source(con, branch, row["appointment"]) != row["source_sha"]:
@@ -137,7 +139,7 @@ class FixtureActions:
     def execute(self, actor, branch, key, expected_sha, command):
         self._manager(actor, branch)
         self._command(command)
-        with self._write() as con:
+        with self._write(actor, branch) as con:
             row = self._proposal(con, branch, key, expected_sha)
             prior = self._prior(con, actor, branch, command, key, "DONE")
             if prior is not None and row["state"] == "REVERSED":
@@ -166,7 +168,7 @@ class FixtureActions:
     def reverse(self, actor, branch, key, expected_sha, command):
         self._manager(actor, branch)
         self._command(command)
-        with self._write() as con:
+        with self._write(actor, branch) as con:
             row = self._proposal(con, branch, key, expected_sha)
             prior = self._prior(con, actor, branch, command, key, "REVERSED")
             if prior is not None:
@@ -180,6 +182,8 @@ class FixtureActions:
     def active_task_count(self, actor, branch):
         self._manager(actor, branch)
         with self._calendar._connect() as con:
+            con.execute("BEGIN")
+            permitted(con, actor, branch)
             return con.execute(
                 "SELECT count(*) FROM fixture_followups t JOIN fixture_proposals p ON p.id=t.proposal "
                 "JOIN fixture_action_log a ON a.proposal=p.id AND a.step='DONE' "

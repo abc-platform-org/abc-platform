@@ -51,3 +51,21 @@ INSERT OR IGNORE INTO staff VALUES
  ('fixture:tehran','fixture:central','fixture:s3','fixture:haircut',1,540,720),
  ('fixture:tehran','fixture:central','fixture:trainee','fixture:haircut',0,540,720),
  ('fixture:other','fixture:east','fixture:s5','fixture:haircut',1,540,720);
+
+-- Additional synthetic branch and versioned operational settings (independent of receipts).
+INSERT OR IGNORE INTO salons VALUES ('fixture:tehran','fixture:north',1);
+INSERT OR IGNORE INTO clients VALUES ('fixture:tehran','fixture:north','fixture:n1',1,1);
+INSERT OR IGNORE INTO services VALUES ('fixture:tehran','fixture:north','fixture:haircut',30);
+INSERT OR IGNORE INTO staff VALUES ('fixture:tehran','fixture:north','fixture:north-s1','fixture:haircut',1,540,720);
+CREATE TABLE IF NOT EXISTS fixture_branch_policy_events (
+    tenant TEXT NOT NULL, branch TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision>0),
+    request TEXT NOT NULL, payload TEXT NOT NULL,
+    PRIMARY KEY(tenant,branch,revision), UNIQUE(tenant,branch,request),
+    FOREIGN KEY(tenant,branch) REFERENCES salons(tenant,branch)
+);
+CREATE TRIGGER IF NOT EXISTS fixture_branch_policy_no_update
+BEFORE UPDATE ON fixture_branch_policy_events
+BEGIN SELECT RAISE(ABORT,'fixture branch policy is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS fixture_branch_policy_no_delete
+BEFORE DELETE ON fixture_branch_policy_events
+BEGIN SELECT RAISE(ABORT,'fixture branch policy is append-only'); END;

@@ -4,13 +4,14 @@ import json
 from pathlib import Path
 from types import MappingProxyType
 
-from .scheduling import Denied, FixtureCalendar, OTHER, REQUEST, TEHRAN, digest, encode
+from .branch_policy import enabled, permitted
+from .scheduling import Denied, FixtureCalendar, NORTH, OTHER, REQUEST, TEHRAN, digest, encode
 
 _SCHEMA = Path(__file__).with_name("commerce.sql")
 DEFINITION = "abc.phase10.fixture-commerce.v1"
 VISIT_CHECKOUT_PREFIX = "fixture:visit-"
 UNIT = "XTS"  # test currency only; integer fixture minor units
-SISTER = (TEHRAN[0], "fixture:north")
+SISTER = NORTH
 # Item -> (kind, unit price, opening stock or None, low stock level or None).
 CATALOG = MappingProxyType({
     TEHRAN: MappingProxyType({"fixture:haircut": ("SERVICE", 12000, None, None),
@@ -152,6 +153,9 @@ class FixtureCommerce:
 
     def quote(self, actor, branch, quantities):
         _scope(actor, branch)
+        with self._calendar._connect() as con:
+            con.execute("BEGIN")
+            permitted(con, actor, branch)
         return _quote(branch, quantities)
 
     def post_sale(self, actor, branch, request, checkout, quantities, quote_sha256):
@@ -183,6 +187,7 @@ class FixtureCommerce:
 
     def _append(self, con, actor, branch, request, operation, checkout, quote=None, original=None, *, ledger=None):
         """Shared fixture append; caller owns the enclosing immediate transaction."""
+        permitted(con, actor, branch, write=True)
         if ledger is None:
             ledger = self._load(con, branch)
         prior = ledger.by_request.get((actor, request))
@@ -191,6 +196,10 @@ class FixtureCommerce:
                     prior["original_receipt_sha256"]) != (operation, checkout, quote, original):
                 raise Denied("COMMERCE_REQUEST_CONFLICT")
             return prior
+        if operation == "SALE":
+            for line in quote["lines"]:
+                if line["kind"] == "SERVICE":
+                    enabled(con, branch, line["sku"])
         receipt = ledger.apply(actor, request, operation, checkout, quote, original)
         con.execute("INSERT INTO fixture_commerce_receipts VALUES (?,?,?,?,?,?,?)",
                     (*branch, receipt["sequence"], actor, request, encode(receipt), ledger.tip))
@@ -200,6 +209,7 @@ class FixtureCommerce:
         _scope(actor, branch)
         with self._calendar._connect() as con:
             con.execute("BEGIN")
+            permitted(con, actor, branch)
             ledger = self._load(con, branch)
             con.commit()
         return self._report(branch, ledger)

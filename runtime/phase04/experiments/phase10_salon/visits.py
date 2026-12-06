@@ -6,6 +6,7 @@ import re
 
 from . import commerce as c
 from . import scheduling as s
+from .branch_policy import permitted
 
 _SCHEMA = Path(__file__).with_name("visit.sql")
 DEFINITION = "abc.phase10.visit-invoice.v1"
@@ -94,6 +95,7 @@ class FixtureVisits:
             source, scheduled_end = self._source(con, branch, visit)
             if actor != source["specialist_id"]:
                 raise s.Denied("VISIT_ASSIGNED_SPECIALIST_REQUIRED")
+            permitted(con, actor, branch, write=True)
             if minute < scheduled_end or source["receipt_sha256"] != booking_sha256:
                 raise s.Denied("VISIT_COMPLETION_NOT_ELIGIBLE")
             prior = con.execute(
@@ -133,6 +135,7 @@ class FixtureVisits:
             raise s.Denied("COMMERCE_QUOTE_MISMATCH")
         with self._calendar._connect() as con:
             con.execute("BEGIN IMMEDIATE")
+            permitted(con, actor, branch, write=True)
             completion = self._read_completion(con, branch, visit)
             if completion["receipt_sha256"] != completion_sha256:
                 raise s.Denied("VISIT_COMPLETION_MISMATCH")
@@ -198,6 +201,7 @@ class FixtureVisits:
         c._scope(actor, branch)
         with self._calendar._connect() as con:
             con.execute("BEGIN")
+            permitted(con, actor, branch)
             ledger = self._commerce._load(con, branch)
             linked = self._linked(con, branch, ledger)
             con.commit()
@@ -215,6 +219,7 @@ class FixtureVisits:
         c._token(request)
         with self._calendar._connect() as con:
             con.execute("BEGIN IMMEDIATE")
+            permitted(con, actor, branch, write=True)
             ledger = self._commerce._load(con, branch)
             links = self._linked(con, branch, ledger)
             checkout = next((key for key, link in links.items() if link["sale_sha256"] == invoice), None)

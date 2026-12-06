@@ -13,9 +13,11 @@ SPEC = Path(__file__).with_name("fixtures.sql")
 DAY = datetime(2026, 12, 7, tzinfo=ZoneInfo("Asia/Tehran"))
 TEHRAN = ("fixture:tehran", "fixture:central")
 OTHER = ("fixture:other", "fixture:east")
+NORTH = (TEHRAN[0], "fixture:north")
 ACTORS = {
     "fixture:desk": (TEHRAN, True),
     "fixture:observer": (TEHRAN, False),
+    "fixture:north-desk": (NORTH, True),
     "fixture:other-desk": (OTHER, True),
 }
 REQUEST = re.compile(r"fixture:[a-z0-9-]{1,40}\Z")
@@ -97,6 +99,8 @@ class FixtureCalendar:
         with self._connect() as con:
             con.execute("BEGIN IMMEDIATE")
             try:
+                from .branch_policy import permitted
+                permitted(con, actor, branch, write=True)
                 existing = con.execute(
                     "SELECT * FROM receipts WHERE tenant=? AND branch=? AND actor=? AND request=?",
                     (*branch, actor, request)).fetchone()
@@ -164,6 +168,7 @@ class FixtureCalendar:
 
     @staticmethod
     def _check_slot(con, branch, slot, excluded):
+        from .branch_policy import allowed_slot
         starts = slot.start_minute
         service = con.execute("SELECT minutes FROM services WHERE tenant=? AND branch=? AND service=?",
                               (*branch, slot.service)).fetchone()
@@ -174,7 +179,8 @@ class FixtureCalendar:
                             (*branch, slot.worker, slot.service)).fetchone()
         if not staff or staff["qualified"] != 1:
             raise Denied("SPECIALIST_NOT_QUALIFIED")
-        if not staff["starts"] <= starts < ends <= staff["ends"]:
+        effective = allowed_slot(con, branch, slot.worker, slot.service, staff)
+        if not effective[0] <= starts < ends <= effective[1]:
             raise Denied("OUTSIDE_AVAILABLE_SHIFT")
         booked = con.execute(
             "SELECT * FROM appointments WHERE tenant=? AND branch=? "
@@ -194,6 +200,8 @@ class FixtureCalendar:
         self._actor(actor, branch, writes=True)
         with self._connect() as con:
             con.execute("BEGIN IMMEDIATE")
+            from .branch_policy import permitted
+            permitted(con, actor, branch, write=True)
             prior = self._consent(con, branch, client)
             con.execute(
                 "UPDATE clients SET consent=0, consent_revision=? WHERE tenant=? AND branch=? AND client=?",
@@ -205,6 +213,8 @@ class FixtureCalendar:
         self._actor(actor, branch)
         with self._connect() as con:
             con.execute("BEGIN")
+            from .branch_policy import permitted
+            permitted(con, actor, branch)
             self._consent(con, branch, client)
             rows = con.execute(
                 "SELECT r.payload FROM receipts r JOIN appointments a ON (a.id,a.tenant,a.branch)=(r.appointment,r.tenant,r.branch) "
@@ -215,6 +225,9 @@ class FixtureCalendar:
     def calendar(self, actor, branch):
         self._actor(actor, branch)
         with self._connect() as con:
+            con.execute("BEGIN")
+            from .branch_policy import permitted
+            permitted(con, actor, branch)
             rows = con.execute(
                 "SELECT r.payload FROM receipts r JOIN appointments a ON (a.id,a.tenant,a.branch)=(r.appointment,r.tenant,r.branch) "
                 "JOIN clients c ON (c.tenant,c.branch,c.client)=(a.tenant,a.branch,a.client) "

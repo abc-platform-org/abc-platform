@@ -43,3 +43,11 @@
 .customer-matches button[aria-pressed="true"]{border-color:#f7acd9}
 .customer-directory select{width:100%;min-height:44px;background:#211923;color:#fff;border-radius:.6rem}
 @media(max-width:480px){.customer-search-row{grid-template-columns:minmax(0,1fr)}}
+.customer-registration{margin-block:1rem .2rem;border-block-start:1px solid #6f5a6a;padding-block-start:.65rem}
+.customer-registration summary{cursor:pointer;padding:.35rem;color:#f3d9e9}
+.customer-registration-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.65rem;margin-block:.6rem}
+.customer-registration-fields button{grid-column:1/-1}
+.customer-registration-fields select{min-height:44px;background:#211923;color:#fff;border:1px solid #6f5a6a;border-radius:.65rem;min-width:0}
+.registration-status:empty{display:none}
+.registration-done{display:block;margin-block:.45rem}
+@media(max-width:480px){.customer-registration-fields{grid-template-columns:minmax(0,1fr)}}

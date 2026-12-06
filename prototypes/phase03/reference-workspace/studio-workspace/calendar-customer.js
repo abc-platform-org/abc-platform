@@ -1,10 +1,16 @@
 (() => {
   'use strict';
   const api='/_calendar/v1/';
+  // Retain an uncertain command only in this document's memory. Switching between
+  // the calendar and directory does not mint another key for the same branch.
+  const pendingRegistration=new Map();
   function scope(){
     let branch='', selected=null, items=[], record=null, searchTerm='', issue='', busy=false, active=null, request=null;
+    let regOpen=false, regName='', regLanguage='', regIssue='', regRequest=null;
     function clear(nextBranch=''){
-      request?.abort();request=null;branch=nextBranch;
+      request?.abort();request=null;
+      const previous=regRequest;regRequest=null;previous?.abort();
+      branch=nextBranch;regOpen=pendingRegistration.has(branch);regName='';regLanguage='';regIssue='';
       selected=null;items=[];record=null;searchTerm='';issue='';busy=false;
     }
     async function read(path,body,stage,accept){
@@ -27,8 +33,45 @@
       }catch{if(request===op)issue='failure';}
       finally{clearTimeout(timer);if(request===op){request=null;busy=false;draw(true);}}
     }
+    async function register(){
+      if(!branch||active?.locked||busy||regRequest)return;
+      const target=branch;
+      let flight=pendingRegistration.get(target);
+      const retry=Boolean(flight);
+      if(!flight){
+        const name=regName.trim().normalize('NFC');
+        if(!name||Array.from(name).length>120){regIssue='invalid';draw(true);return;}
+        const body={branch_id:target,display_name:name};
+        if(regLanguage)body.preferred_language=regLanguage;
+        flight={body,key:crypto.randomUUID()};
+        pendingRegistration.set(target,flight);
+      }
+      selected=null;record=null;items=[];
+      const op=new AbortController();regRequest=op;regIssue='sending';draw();
+      const timer=setTimeout(()=>op.abort(),12000);
+      try{
+        const res=await fetch('/v1/clients',{method:'POST',credentials:'same-origin',redirect:'error',cache:'no-store',
+          headers:{'Content-Type':'application/json','Accept':'application/json','Idempotency-Key':flight.key},
+          body:JSON.stringify(flight.body),signal:op.signal});
+        if(regRequest!==op)return;
+        if(!res.ok){
+          if(res.status>=500||retry){regIssue='unknown';return;}
+          pendingRegistration.delete(target);
+          regIssue=res.status===401||res.status===403?'denied':res.status===409?'conflict':'invalid';return;
+        }
+        const result=await res.json();
+        if(regRequest!==op)return;
+        if(!entry(result)||result.branch_id!==target||result.display_name!==flight.body.display_name||
+           result.preferred_language!==flight.body.preferred_language)throw Error();
+        pendingRegistration.delete(target);
+        selected={client_id:result.client_id,display_name:result.display_name};
+        regName='';regLanguage='';regOpen=false;regIssue='done';items=[];searchTerm='';
+        regRequest=null;history();
+      }catch{if(regRequest===op)regIssue='unknown';}
+      finally{clearTimeout(timer);if(regRequest===op){regRequest=null;draw(true);}}
+    }
     function runSearch(){
-      if(!branch||active?.locked)return;
+      if(!branch||active?.locked||regRequest)return;
       const query=searchTerm.trim();
       selected=null;items=[];record=null;
       if(query.length<2){request?.abort();request=null;busy=false;issue='invalid';draw(true);return;}
@@ -79,8 +122,8 @@
         '<button type="button">'+tr('جست‌وجوی مشتری','Find customer')+'</button></div>'+
         '<p role="status" tabindex="-1" class="customer-status"></p>';
       const input=root.querySelector('input'), button=root.querySelector('button'), status=root.querySelector('[role="status"]');
-      input.value=searchTerm;input.disabled=locked||!branch;
-      button.disabled=locked||!branch||busy;
+      input.value=searchTerm;input.disabled=locked||!branch||Boolean(regRequest);
+      button.disabled=locked||!branch||busy||Boolean(regRequest);
       input.addEventListener('input',e=>{searchTerm=e.target.value;});
       input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();void runSearch();}});
       button.addEventListener('click',runSearch);
@@ -97,7 +140,7 @@
           }
           b.setAttribute('aria-pressed',String(selected?.client_id===item.client_id));
           b.setAttribute('aria-label',tr('انتخاب ','Select ')+b.textContent);
-          b.disabled=locked||busy;
+          b.disabled=locked||busy||Boolean(regRequest);
           b.addEventListener('click',()=>{selected=item;items=[];searchTerm='';history();});
           li.append(b);list.append(li);
         }
@@ -126,14 +169,53 @@
           more.addEventListener('click',()=>history(record.next));root.append(more);
         }
       }
-      change?.(Boolean(selected&&record&&!busy));
-      if(focus)status.focus({preventScroll:true});
+      let registrationStatus=null;
+      if(branch){
+        const panel=document.createElement('details');
+        panel.className='customer-registration';panel.open=regOpen||Boolean(regRequest)||pendingRegistration.has(branch);
+        panel.addEventListener('toggle',()=>{regOpen=panel.open;});
+        panel.innerHTML='<summary>'+tr('ثبت مشتری جدید','Register new customer')+'</summary><div class="customer-registration-fields">'+
+          '<label>'+tr('نام نمایشی مشتری','Customer display name')+'<input data-registration-name maxlength="120" autocomplete="off"></label>'+
+          '<label>'+tr('زبان ترجیحی (اختیاری)','Preferred language (optional)')+'<select data-registration-language></select></label>'+
+          '<button type="button" class="primary" data-registration-submit></button></div><p class="registration-status" role="status" tabindex="-1"></p>';
+        const name=panel.querySelector('[data-registration-name]'), language=panel.querySelector('select'), submit=panel.querySelector('button');
+        const pending=pendingRegistration.has(branch);
+        name.value=regName;
+        for(const [label,code] of [[tr('ثبت نشود','Not specified'),''],[tr('فارسی','Persian'),'fa'],[tr('انگلیسی','English'),'en'],[tr('زبان دیگر','Other'),'other']])
+          language.add(new Option(label,code));
+        language.value=regLanguage;
+        name.disabled=language.disabled=locked||pending||Boolean(regRequest);
+        submit.disabled=locked||busy||Boolean(regRequest);
+        submit.textContent=pending?tr('تکرار همان ثبت','Retry the same registration'):tr('ثبت پرونده','Create record');
+        name.addEventListener('input',e=>{regName=e.target.value;});
+        language.addEventListener('change',e=>{regLanguage=e.target.value;});
+        name.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();void register();}});
+        submit.addEventListener('click',()=>void register());
+        const msg={
+          sending:tr('در حال ثبت پرونده…','Creating customer record…'),
+          unknown:tr('نتیجه نامشخص است. فقط همان ثبت را تکرار کنید.','Outcome unknown. Retry the same registration only.'),
+          denied:tr('اجازهٔ ثبت در این شعبه را ندارید.','You cannot register a customer in this branch.'),
+          conflict:tr('درخواست قبلی با این اطلاعات یکسان نیست.','The previous request contains different details.'),
+          invalid:tr('نام معتبر وارد کنید.','Enter a valid display name.'),
+          done:tr('پرونده ثبت شد؛ این کار رضایت اختیاری ایجاد نمی‌کند.','Record created; this does not grant optional consent.')
+        };
+        registrationStatus=panel.querySelector('.registration-status');
+        registrationStatus.textContent=msg[regIssue]||(pending?msg.unknown:'');
+        root.append(panel);
+        if(regIssue==='done'){
+          const done=document.createElement('small');
+          done.className='registration-done';
+          done.textContent=msg.done;root.append(done);
+        }
+      }
+      change?.(Boolean(selected&&record&&!busy&&!regRequest));
+      if(focus)(regIssue&&regIssue!=='done'&&registrationStatus?.isConnected?registrationStatus:status).focus({preventScroll:true});
     }
     function mount(root, lang, newBranch, locked, change){
       if(branch!==newBranch)clear(newBranch);
       active={root,lang,locked,change};draw();
     }
-    return {mount,clear,selected:()=>selected&&record&&!busy?selected.client_id:null,history};
+    return {mount,clear,selected:()=>selected&&record&&!busy&&!regRequest?selected.client_id:null,history};
   }
   const booking=scope(), directory=scope();
   let page=null, branches=null, fetching=null, selectedBranch='';

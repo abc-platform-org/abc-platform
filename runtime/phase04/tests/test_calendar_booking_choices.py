@@ -136,7 +136,7 @@ class BookingChoices(unittest.TestCase):
             self.modify("INSERT INTO abc_calendar.client_directory VALUES (%s,%s,%s,'Case Example')",
                         (self.tenant,self.branch,self.extra_customer))
             widget=pick.locator(".customer-widget")
-            widget.locator("input").fill("Case")
+            widget.get_by_role("searchbox").fill("Case")
             widget.get_by_role("button",name="جست‌وجوی مشتری").click()
             widget.get_by_role("button",name="انتخاب Case Example").click()
             expect(widget.get_by_role("status")).to_contain_text("سابقهٔ نوبتی")

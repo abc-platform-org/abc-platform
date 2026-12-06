@@ -34,3 +34,12 @@
 .calendar-picker p{color:#e6d9e2;line-height:1.6}
 .calendar-manual{min-width:0}
 .calendar-manual summary{cursor:pointer;padding:.85rem;color:#f3d9e9}
+.customer-widget{grid-column:1/-1;min-width:0;border:1px solid #6f5a6a;border-radius:.75rem;padding:.8rem;margin-block:.3rem}
+.customer-widget h3{margin-block:0 .65rem}
+.customer-search-row{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:end;gap:.55rem}
+.calendar-panel .customer-search-row button{grid-column:auto}
+.customer-matches,.customer-history{list-style:none;padding:0;display:grid;gap:.45rem}
+.customer-history li{border-block-start:1px solid #6f5a6a;padding-block:.6rem;overflow-wrap:anywhere}
+.customer-matches button[aria-pressed="true"]{border-color:#f7acd9}
+.customer-directory select{width:100%;min-height:44px;background:#211923;color:#fff;border-radius:.6rem}
+@media(max-width:480px){.customer-search-row{grid-template-columns:minmax(0,1fr)}}

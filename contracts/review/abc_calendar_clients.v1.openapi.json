@@ -1,0 +1,349 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ABC scoped client workspace",
+    "version": "1.0.0-candidate"
+  },
+  "paths": {
+    "/_calendar/v1/client-search": {
+      "post": {
+        "operationId": "readClientNameMatches",
+        "description": "Active reception or manager only; same branch and authorized tenant. Literal bounded name query in body.",
+        "security": [
+          {
+            "verifiedOidc": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "branch_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "query": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  }
+                },
+                "required": [
+                  "branch_id",
+                  "query"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authorized read-only result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "maxItems": 12,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "client_id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "display_name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          }
+                        },
+                        "required": [
+                          "client_id",
+                          "display_name"
+                        ]
+                      }
+                    },
+                    "refine": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "refine"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Identity required"
+          },
+          "403": {
+            "description": "Scope or consent denied"
+          },
+          "500": {
+            "description": "No result available"
+          }
+        }
+      }
+    },
+    "/_calendar/v1/client-history": {
+      "post": {
+        "operationId": "readClientAppointmentHistory",
+        "description": "Read-only branch-scoped appointment history. Use next unchanged with the same client and branch.",
+        "security": [
+          {
+            "verifiedOidc": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "branch_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "client_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "after": {
+                    "type": "string",
+                    "minLength": 64,
+                    "maxLength": 64
+                  }
+                },
+                "required": [
+                  "branch_id",
+                  "client_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authorized read-only result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "client": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "client_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "display_name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120
+                        }
+                      },
+                      "required": [
+                        "client_id",
+                        "display_name"
+                      ]
+                    },
+                    "items": {
+                      "type": "array",
+                      "maxItems": 25,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "appointment_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "service_id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "start_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "end_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "timezone": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "state": {
+                            "enum": [
+                              "REQUESTED",
+                              "CONFIRMED",
+                              "IN_SERVICE",
+                              "COMPLETED",
+                              "CANCELLED",
+                              "BLOCKED"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "appointment_id",
+                          "service_id",
+                          "start_at",
+                          "end_at",
+                          "timezone",
+                          "state"
+                        ]
+                      }
+                    },
+                    "next": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "minLength": 64,
+                      "maxLength": 64
+                    }
+                  },
+                  "required": [
+                    "client",
+                    "items",
+                    "next"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Identity required"
+          },
+          "403": {
+            "description": "Scope or consent denied"
+          },
+          "500": {
+            "description": "No result available"
+          }
+        }
+      }
+    },
+    "/_calendar/v1/consent-check": {
+      "post": {
+        "operationId": "checkPurposeEvidenceWithoutExecution",
+        "description": "CAPTURE and AI_PROCESSING require exact session evidence in the existing specialist scope. MARKETING is denied without separate production opt-in. Never permits execution.",
+        "security": [
+          {
+            "verifiedOidc": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "purpose": {
+                    "enum": [
+                      "CAPTURE",
+                      "AI_PROCESSING",
+                      "MARKETING"
+                    ]
+                  }
+                },
+                "required": [
+                  "purpose"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authorized read-only result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "purpose": {
+                      "enum": [
+                        "CAPTURE",
+                        "AI_PROCESSING"
+                      ]
+                    },
+                    "evidence_verified": {
+                      "const": true
+                    },
+                    "execution_authorized": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "purpose",
+                    "evidence_verified",
+                    "execution_authorized"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Identity required"
+          },
+          "403": {
+            "description": "Scope or consent denied"
+          },
+          "500": {
+            "description": "No result available"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "verifiedOidc": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

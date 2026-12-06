@@ -4,6 +4,7 @@ import re
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from .calendar_agenda import PATH as AGENDA_PATH, query_params
+from .calendar_clients import CHECK, HISTORY, SEARCH, check as check_client_consent
 from .calendar_choices import PATH as CHOICES_PATH, parse as parse_choices
 from .auth import AuthError, verify_bearer
 from .oidc import IdentityError
@@ -165,6 +166,12 @@ def handler_factory(store, signing_secret, identity_verifier=None, *, appointmen
             def action():
                 self._calendar_browser_boundary()
                 actor = self._actor()
+                if workspace is not None:
+                    if self.path in (SEARCH,HISTORY):
+                        return self._json(200,appointments.client_projection(
+                            actor,self._body(strict=True),history=self.path==HISTORY))
+                    if self.path==CHECK:
+                        return self._json(200,check_client_consent(store,actor,self._body(strict=True)))
                 if appointments is not None:
                     if self.path == "/v1/appointments":
                         return self._json(200, appointments.create(

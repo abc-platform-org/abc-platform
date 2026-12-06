@@ -5,6 +5,7 @@ from urllib.parse import urlsplit
 _WORKSPACE = Path(__file__).resolve().parents[3] / "prototypes/phase03/reference-workspace/studio-workspace"
 _AGENDA = '<script src="calendar-agenda.js" defer></script>'
 _PICKER = '<script src="calendar-booking-picker.js" defer></script>'
+_CUSTOMER = '<script src="calendar-customer.js" defer></script>'
 _SCRIPTS = '<script src="calendar-product.js" defer></script>'
 _STUDIO = '<script src="studio.js?'
 _STYLE = '<link rel="stylesheet" href="calendar-product.css">'
@@ -12,6 +13,7 @@ _FILES = {
     "style.css": "text/css", "calendar-product.css": "text/css",
     "fixture-pulse.js": "text/javascript", "studio.js": "text/javascript",
     "calendar-product.js": "text/javascript", "calendar-agenda.js": "text/javascript", "calendar-booking-picker.js": "text/javascript",
+    "calendar-customer.js": "text/javascript",
     **{f"assets/{name}.webp": "image/webp" for name in ("m0","m1","m2","w0","w1","w2","salon")},
 }
 
@@ -22,7 +24,7 @@ def assets():
     if document.count("connect-src 'none'") != 1 or document.count(_STUDIO) != 1:
         raise ValueError("unexpected calendar workspace shell")
     document = document.replace("connect-src 'none'", "connect-src 'self'").replace(
-        _STUDIO, f"{_STYLE}\n{_AGENDA}\n{_PICKER}\n{_SCRIPTS}\n{_STUDIO}")
+        _STUDIO, f"{_STYLE}\n{_AGENDA}\n{_CUSTOMER}\n{_PICKER}\n{_SCRIPTS}\n{_STUDIO}")
     result = {"/workspace/": ("text/html; charset=utf-8", document.encode("utf-8"))}
     for name, mime in _FILES.items():
         result[f"/workspace/{name}"] = (mime, (_WORKSPACE / name).read_bytes())

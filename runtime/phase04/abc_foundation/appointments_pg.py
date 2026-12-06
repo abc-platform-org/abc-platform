@@ -8,6 +8,7 @@ import psycopg
 from psycopg.rows import dict_row
 
 from .calendar_agenda import read_day
+from .calendar_clients import history as client_history, search as client_search
 from .calendar_choices import load as load_booking_choices
 from .oidc import Principal
 from .pg_store import PostgresStore
@@ -133,6 +134,13 @@ class PostgresAppointments:
         with self._connect() as con:
             self._bind(con,principal)
             return self._visible(con,target)["response"]
+
+    def client_projection(self, principal, body, *, history=False):
+        with self._connect() as con:
+            con.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+            con.execute("SET LOCAL statement_timeout = '3s'")
+            self._bind(con,principal)
+            return (client_history if history else client_search)(con,body)
 
     def booking_choices(self, principal, branch, service, day):
         with self._connect() as con:

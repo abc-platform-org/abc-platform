@@ -1,0 +1,182 @@
+{
+  "cases": {
+    "approved": {
+      "audit": [
+        {
+          "actor": "FIXTURE_SUBMITTER",
+          "binding_sha256": "161dd3cfb3e172d1a031e19668f63fb52a577e228e87f1a38fdb5d9d2e135a60",
+          "event_sha256": "f302b8c538190a21260700eb637d7e7efffa1acfc5c6338099b8d2dbfd5b6615",
+          "previous_sha256": null,
+          "reason": "FIXTURE_PREREQUISITES_MATCHED",
+          "sequence": 1,
+          "state": "UNDER_REVIEW"
+        },
+        {
+          "actor": "FIXTURE_REVIEWER",
+          "binding_sha256": "161dd3cfb3e172d1a031e19668f63fb52a577e228e87f1a38fdb5d9d2e135a60",
+          "event_sha256": "26c699087f7f7cb1ca1c1674705092db11008eb6a623cb3a020c7ff94ea3899f",
+          "previous_sha256": "f302b8c538190a21260700eb637d7e7efffa1acfc5c6338099b8d2dbfd5b6615",
+          "reason": "FIXTURE_CHECKS_MATCHED",
+          "sequence": 2,
+          "state": "APPROVED_SIMULATION_ONLY"
+        }
+      ],
+      "binding_sha256": "161dd3cfb3e172d1a031e19668f63fb52a577e228e87f1a38fdb5d9d2e135a60",
+      "execution_authorized": false,
+      "salon_handoff_authorized": false,
+      "schema": "abc.phase09.fixture-review-lifecycle.v1",
+      "scope": "SYNTHETIC_ONLY",
+      "specialist_validated": false,
+      "state": "APPROVED_SIMULATION_ONLY",
+      "technical_plan": null
+    },
+    "invalidated_by_sop_change": {
+      "audit": [
+        {
+          "actor": "FIXTURE_SUBMITTER",
+          "binding_sha256": "161dd3cfb3e172d1a031e19668f63fb52a577e228e87f1a38fdb5d9d2e135a60",
+          "event_sha256": "f302b8c538190a21260700eb637d7e7efffa1acfc5c6338099b8d2dbfd5b6615",
+          "previous_sha256": null,
+          "reason": "FIXTURE_PREREQUISITES_MATCHED",
+          "sequence": 1,
+          "state": "UNDER_REVIEW"
+        },
+        {
+          "actor": "FIXTURE_REVIEWER",
+          "binding_sha256": "161dd3cfb3e172d1a031e19668f63fb52a577e228e87f1a38fdb5d9d2e135a60",
+          "event_sha256": "26c699087f7f7cb1ca1c1674705092db11008eb6a623cb3a020c7ff94ea3899f",
+          "previous_sha256": "f302b8c538190a21260700eb637d7e7efffa1acfc5c6338099b8d2dbfd5b6615",
+          "reason": "FIXTURE_CHECKS_MATCHED",
+          "sequence": 2,
+          "state": "APPROVED_SIMULATION_ONLY"
+        },
+        {
+          "actor": "SYSTEM",
+          "binding_sha256": "161dd3cfb3e172d1a031e19668f63fb52a577e228e87f1a38fdb5d9d2e135a60",
+          "event_sha256": "3f3b62ba8d6c0b6427981d0ee41ec7b31519fdb4aa4f4193c557369d4e88a02c",
+          "previous_sha256": "26c699087f7f7cb1ca1c1674705092db11008eb6a623cb3a020c7ff94ea3899f",
+          "reason": "VERSION_OR_EVIDENCE_CHANGED",
+          "sequence": 3,
+          "state": "INVALIDATED"
+        }
+      ],
+      "binding_sha256": "161dd3cfb3e172d1a031e19668f63fb52a577e228e87f1a38fdb5d9d2e135a60",
+      "execution_authorized": false,
+      "salon_handoff_authorized": false,
+      "schema": "abc.phase09.fixture-review-lifecycle.v1",
+      "scope": "SYNTHETIC_ONLY",
+      "specialist_validated": false,
+      "state": "INVALIDATED",
+      "technical_plan": null
+    },
+    "rejected": {
+      "audit": [
+        {
+          "actor": "FIXTURE_SUBMITTER",
+          "binding_sha256": "fec15f7dc49f7ca8999783895d3b6324f735f4894b1c230d0266bd19ff250ca1",
+          "event_sha256": "381e6cf1b539d75261fc0c541be1a4168aa172c70ed66824ef6b744288b78c2e",
+          "previous_sha256": null,
+          "reason": "FIXTURE_PREREQUISITES_MATCHED",
+          "sequence": 1,
+          "state": "UNDER_REVIEW"
+        },
+        {
+          "actor": "FIXTURE_REVIEWER",
+          "binding_sha256": "fec15f7dc49f7ca8999783895d3b6324f735f4894b1c230d0266bd19ff250ca1",
+          "event_sha256": "c4d601c6754e9132dde27f0a9c9d37e7a21ad12d2d31083ccbee5f9fb0c5f0c0",
+          "previous_sha256": "381e6cf1b539d75261fc0c541be1a4168aa172c70ed66824ef6b744288b78c2e",
+          "reason": "FIXTURE_STOP_REQUIRED",
+          "sequence": 2,
+          "state": "REJECTED"
+        }
+      ],
+      "binding_sha256": "fec15f7dc49f7ca8999783895d3b6324f735f4894b1c230d0266bd19ff250ca1",
+      "execution_authorized": false,
+      "salon_handoff_authorized": false,
+      "schema": "abc.phase09.fixture-review-lifecycle.v1",
+      "scope": "SYNTHETIC_ONLY",
+      "specialist_validated": false,
+      "state": "REJECTED",
+      "technical_plan": null
+    },
+    "resubmitted_and_reviewed": {
+      "audit": [
+        {
+          "actor": "FIXTURE_SUBMITTER",
+          "binding_sha256": "e7c7312b53b78ffb5caaf59a39679bd620ec6bb1d5d15d87e0982baf59edc9c3",
+          "event_sha256": "ecdfe9a2d0a6de08b35f6d6128e4ef8dd6032816fa507617fe9ffd866c7dd3a2",
+          "previous_sha256": null,
+          "reason": "FIXTURE_PREREQUISITES_MATCHED",
+          "sequence": 1,
+          "state": "UNDER_REVIEW"
+        },
+        {
+          "actor": "FIXTURE_REVIEWER",
+          "binding_sha256": "e7c7312b53b78ffb5caaf59a39679bd620ec6bb1d5d15d87e0982baf59edc9c3",
+          "event_sha256": "21d70591aa1f0f505e24e994dbccc37cdf40f9fa785df5787e23012bc3c13688",
+          "previous_sha256": "ecdfe9a2d0a6de08b35f6d6128e4ef8dd6032816fa507617fe9ffd866c7dd3a2",
+          "reason": "FIXTURE_CHANGES_NEEDED",
+          "sequence": 2,
+          "state": "RETURNED_FOR_CHANGES"
+        },
+        {
+          "actor": "FIXTURE_SUBMITTER",
+          "binding_sha256": "722b3a68bc0493ef1bfea9046cef35e07a90822c962f59e07a0bbde8581babc1",
+          "event_sha256": "5236cf050605dfeed4ec8e215a5fb14cf2fddeef5a60194938555e664b633224",
+          "previous_sha256": "21d70591aa1f0f505e24e994dbccc37cdf40f9fa785df5787e23012bc3c13688",
+          "reason": "FIXTURE_PREREQUISITES_MATCHED",
+          "sequence": 3,
+          "state": "UNDER_REVIEW"
+        },
+        {
+          "actor": "FIXTURE_REVIEWER",
+          "binding_sha256": "722b3a68bc0493ef1bfea9046cef35e07a90822c962f59e07a0bbde8581babc1",
+          "event_sha256": "6ecbd0a6a5f6d93d765165ba3059e5db1dea25761e4dba42846582f03f8fa3c9",
+          "previous_sha256": "5236cf050605dfeed4ec8e215a5fb14cf2fddeef5a60194938555e664b633224",
+          "reason": "FIXTURE_CHECKS_MATCHED",
+          "sequence": 4,
+          "state": "APPROVED_SIMULATION_ONLY"
+        }
+      ],
+      "binding_sha256": "722b3a68bc0493ef1bfea9046cef35e07a90822c962f59e07a0bbde8581babc1",
+      "execution_authorized": false,
+      "salon_handoff_authorized": false,
+      "schema": "abc.phase09.fixture-review-lifecycle.v1",
+      "scope": "SYNTHETIC_ONLY",
+      "specialist_validated": false,
+      "state": "APPROVED_SIMULATION_ONLY",
+      "technical_plan": null
+    },
+    "returned": {
+      "audit": [
+        {
+          "actor": "FIXTURE_SUBMITTER",
+          "binding_sha256": "e7c7312b53b78ffb5caaf59a39679bd620ec6bb1d5d15d87e0982baf59edc9c3",
+          "event_sha256": "ecdfe9a2d0a6de08b35f6d6128e4ef8dd6032816fa507617fe9ffd866c7dd3a2",
+          "previous_sha256": null,
+          "reason": "FIXTURE_PREREQUISITES_MATCHED",
+          "sequence": 1,
+          "state": "UNDER_REVIEW"
+        },
+        {
+          "actor": "FIXTURE_REVIEWER",
+          "binding_sha256": "e7c7312b53b78ffb5caaf59a39679bd620ec6bb1d5d15d87e0982baf59edc9c3",
+          "event_sha256": "21d70591aa1f0f505e24e994dbccc37cdf40f9fa785df5787e23012bc3c13688",
+          "previous_sha256": "ecdfe9a2d0a6de08b35f6d6128e4ef8dd6032816fa507617fe9ffd866c7dd3a2",
+          "reason": "FIXTURE_CHANGES_NEEDED",
+          "sequence": 2,
+          "state": "RETURNED_FOR_CHANGES"
+        }
+      ],
+      "binding_sha256": "e7c7312b53b78ffb5caaf59a39679bd620ec6bb1d5d15d87e0982baf59edc9c3",
+      "execution_authorized": false,
+      "salon_handoff_authorized": false,
+      "schema": "abc.phase09.fixture-review-lifecycle.v1",
+      "scope": "SYNTHETIC_ONLY",
+      "specialist_validated": false,
+      "state": "RETURNED_FOR_CHANGES",
+      "technical_plan": null
+    }
+  },
+  "schema": "abc.phase09.fixture-review-rehearsal.v1"
+}

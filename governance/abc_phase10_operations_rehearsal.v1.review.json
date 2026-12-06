@@ -1,0 +1,226 @@
+{
+  "after_opt_out_and_reversal": {
+    "appointment_window": {
+      "branch": "fixture:central",
+      "currency": null,
+      "definition": "fixture.appointments.active-starts.v1",
+      "denominator": null,
+      "execution_authorized": false,
+      "formula": "Count distinct active appointments whose scheduled starts lie within the window",
+      "live": false,
+      "revenue": {
+        "amount": null,
+        "currency": null,
+        "status": "UNAVAILABLE_NO_FINANCIAL_SOURCE"
+      },
+      "scope": "SYNTHETIC_ONLY",
+      "source": "FixtureCalendar.calendar: committed BOOK/MOVE receipt for current, consent-visible appointment",
+      "source_receipt_sha256": [
+        "2dbe79e6f9dd6ca2b016dcd3e86789b13e7acd4e5fc04ce4364d5d03afe823d5"
+      ],
+      "tenant": "fixture:tehran",
+      "timezone": "Asia/Tehran",
+      "unit": "appointment",
+      "value": 1,
+      "window_end_exclusive": "2026-12-07T10:00:00+03:30",
+      "window_start_inclusive": "2026-12-07T09:00:00+03:30"
+    },
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "definition": "abc.phase10.business-pulse.v1",
+    "external_delivery": false,
+    "fixture_journal_net": {
+      "amount_minor": 0,
+      "as_of_sequence": 2,
+      "scope": "ALL_COMMITTED_FIXTURE_RECEIPTS_NOT_PERIOD_SETTLEMENT",
+      "source_sha256": [
+        "3a105a2612188b972bf367baeb31ea0f75ef449c1b8bd12cfc76b2c21f19404e",
+        "06aae7827ac1e9642bd71dba2751b8c969624ee0f0afc7ac4d56439c62c236e7"
+      ],
+      "unit": "XTS"
+    },
+    "mode": "READ",
+    "notices": [
+      {
+        "id": "06aae7827ac1e9642bd71dba2751b8c969624ee0f0afc7ac4d56439c62c236e7",
+        "kind": "FIXTURE_REVERSE"
+      },
+      {
+        "id": "3a105a2612188b972bf367baeb31ea0f75ef449c1b8bd12cfc76b2c21f19404e",
+        "kind": "FIXTURE_SALE"
+      },
+      {
+        "id": "b92d4665490c746ae064f7d1f863e4baacf1af1465080a052e2dc0bf733c5e77",
+        "kind": "FEEDBACK",
+        "score": 5,
+        "visit": "fx-appt-4a019847e2fea7f01e65c9fb487585e2"
+      }
+    ],
+    "period_revenue": {
+      "amount": null,
+      "currency": null,
+      "status": "UNAVAILABLE_NO_SETTLEMENT_TIMESTAMPS"
+    },
+    "scope": "SYNTHETIC_ONLY",
+    "snapshot_policy": "separate provenance: appointment window and committed commerce sequence"
+  },
+  "approval_sha256": "8d03414da820ff89b2c2db41e4afd0231b1e64dae2e33f27b42701aa11cf2a1e",
+  "before_reversal": {
+    "appointment_window": {
+      "branch": "fixture:central",
+      "currency": null,
+      "definition": "fixture.appointments.active-starts.v1",
+      "denominator": null,
+      "execution_authorized": false,
+      "formula": "Count distinct active appointments whose scheduled starts lie within the window",
+      "live": false,
+      "revenue": {
+        "amount": null,
+        "currency": null,
+        "status": "UNAVAILABLE_NO_FINANCIAL_SOURCE"
+      },
+      "scope": "SYNTHETIC_ONLY",
+      "source": "FixtureCalendar.calendar: committed BOOK/MOVE receipt for current, consent-visible appointment",
+      "source_receipt_sha256": [
+        "2dbe79e6f9dd6ca2b016dcd3e86789b13e7acd4e5fc04ce4364d5d03afe823d5"
+      ],
+      "tenant": "fixture:tehran",
+      "timezone": "Asia/Tehran",
+      "unit": "appointment",
+      "value": 1,
+      "window_end_exclusive": "2026-12-07T10:00:00+03:30",
+      "window_start_inclusive": "2026-12-07T09:00:00+03:30"
+    },
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "definition": "abc.phase10.business-pulse.v1",
+    "external_delivery": false,
+    "fixture_journal_net": {
+      "amount_minor": 22000,
+      "as_of_sequence": 1,
+      "scope": "ALL_COMMITTED_FIXTURE_RECEIPTS_NOT_PERIOD_SETTLEMENT",
+      "source_sha256": [
+        "3a105a2612188b972bf367baeb31ea0f75ef449c1b8bd12cfc76b2c21f19404e"
+      ],
+      "unit": "XTS"
+    },
+    "mode": "READ",
+    "notices": [
+      {
+        "id": "0787746b7b8c029c80ba48b12acc4d76195d7f0bd31c7eb585d85772cd53810f",
+        "kind": "REORDER",
+        "sku": "fixture:wax",
+        "stock_receipt_sha256": "3a105a2612188b972bf367baeb31ea0f75ef449c1b8bd12cfc76b2c21f19404e"
+      },
+      {
+        "id": "3a105a2612188b972bf367baeb31ea0f75ef449c1b8bd12cfc76b2c21f19404e",
+        "kind": "FIXTURE_SALE"
+      },
+      {
+        "id": "ac964347204c182378ca5728c521f5a5ae872c3482e813402bf26b6d1b38c91a",
+        "kind": "REBOOK_REVIEW",
+        "visit": "fx-appt-4a019847e2fea7f01e65c9fb487585e2"
+      },
+      {
+        "id": "b92d4665490c746ae064f7d1f863e4baacf1af1465080a052e2dc0bf733c5e77",
+        "kind": "FEEDBACK",
+        "score": 5,
+        "visit": "fx-appt-4a019847e2fea7f01e65c9fb487585e2"
+      }
+    ],
+    "period_revenue": {
+      "amount": null,
+      "currency": null,
+      "status": "UNAVAILABLE_NO_SETTLEMENT_TIMESTAMPS"
+    },
+    "scope": "SYNTHETIC_ONLY",
+    "snapshot_policy": "separate provenance: appointment window and committed commerce sequence"
+  },
+  "booking_sha256": "2dbe79e6f9dd6ca2b016dcd3e86789b13e7acd4e5fc04ce4364d5d03afe823d5",
+  "branch_policy": [
+    {
+      "actor": "fixture:central-admin",
+      "branch": [
+        "fixture:tehran",
+        "fixture:central"
+      ],
+      "key": [
+        "SHIFT",
+        "fixture:s1",
+        "fixture:haircut"
+      ],
+      "previous_sha256": "f2702e6bc25c2a6ef404ff7e1668570deccfe9d0ad14d864e75973ea7e6244d9",
+      "receipt_sha256": "270d81a81e9fb731a6d60e27f948fd330ffc1254264662a12c5381dfd079461c",
+      "request": "fixture:shift",
+      "revision": 1,
+      "schema": "abc.phase10.branch-policy.v1",
+      "scope": "SYNTHETIC_ONLY",
+      "value": [
+        600,
+        660
+      ]
+    },
+    {
+      "actor": "fixture:central-admin",
+      "branch": [
+        "fixture:tehran",
+        "fixture:central"
+      ],
+      "key": [
+        "ACCESS",
+        "fixture:cashier"
+      ],
+      "previous_sha256": "270d81a81e9fb731a6d60e27f948fd330ffc1254264662a12c5381dfd079461c",
+      "receipt_sha256": "753152a8c1283e63e49b745d712127bac7b9ec3c2c7773339a8a69f509bb2727",
+      "request": "fixture:access",
+      "revision": 2,
+      "schema": "abc.phase10.branch-policy.v1",
+      "scope": "SYNTHETIC_ONLY",
+      "value": "SUSPENDED"
+    }
+  ],
+  "cashier_check": "BRANCH_ACCESS_RESTRICTED",
+  "definition": "abc.phase10.salon-operations-rehearsal.v1",
+  "external_effect": false,
+  "other_tenant_notices": [],
+  "rebook_internal_only": "INTERNAL_ONLY",
+  "scope": "SYNTHETIC_ONLY",
+  "stock_recommendation": {
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "execution": "NOT_AVAILABLE_IN_THIS_ROUTE",
+    "mode": "RECOMMEND",
+    "review_only": true,
+    "scope": "SYNTHETIC_ONLY",
+    "suggestions": [
+      {
+        "kind": "REVIEW_LOW_STOCK",
+        "sku": "fixture:wax",
+        "source_id": "0787746b7b8c029c80ba48b12acc4d76195d7f0bd31c7eb585d85772cd53810f",
+        "stock_receipt_sha256": "3a105a2612188b972bf367baeb31ea0f75ef449c1b8bd12cfc76b2c21f19404e"
+      }
+    ]
+  },
+  "task_sha256": "bcb36c5420b203b9b7b6f0cd9e0d7906b1b721f83bef45a1b37c12e712845423",
+  "visit_link": {
+    "booking_sha256": "2dbe79e6f9dd6ca2b016dcd3e86789b13e7acd4e5fc04ce4364d5d03afe823d5",
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "completion_sha256": "89d5160775125f85097b815fcf3a0bc7cb7ce1fe958467a801d08df844c73fd9",
+    "definition": "abc.phase10.visit-invoice.v1",
+    "kind": "INVOICE_LINKED",
+    "receipt_sha256": "80d00f1ef5fcecb1d7b14e364d975138544477fc4538ba2071c40c7da6a02262",
+    "sale_sequence": 1,
+    "sale_sha256": "3a105a2612188b972bf367baeb31ea0f75ef449c1b8bd12cfc76b2c21f19404e",
+    "scope": "SYNTHETIC_ONLY",
+    "visit": "fx-appt-4a019847e2fea7f01e65c9fb487585e2"
+  }
+}

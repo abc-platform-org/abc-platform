@@ -1,0 +1,178 @@
+{
+  "schema": "abc.phase10.exit-review.v1",
+  "baseline": "d4cbd7099865a6fd0f884edff6ce38e9ee6234fd",
+  "scope": "SYNTHETIC_ONLY",
+  "phase_10": "HOLD",
+  "release_authorized": false,
+  "acceptance_rows": [
+    {
+      "id": "ABC-F01",
+      "module": "Home",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/business_pulse.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Product Home wiring plus coherent deployed snapshots and approval for shown metrics"
+    },
+    {
+      "id": "ABC-F02",
+      "module": "Search",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/branch_policy.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Authorized look and session indexes, lifecycle-aware multilingual UI and full search acceptance"
+    },
+    {
+      "id": "ABC-F03",
+      "module": "Calendar",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/scheduling.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Production day/week, blocked states, approved override and exact signed integration"
+    },
+    {
+      "id": "ABC-F04",
+      "module": "Clients",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/scheduling.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Real identity, scoped session references, retention and deletion evidence"
+    },
+    {
+      "id": "ABC-F05",
+      "module": "AI Studio",
+      "engineered_evidence": "PR #149 / #153",
+      "engineering": "RELATED_DRAFT",
+      "acceptance": "OPEN",
+      "gap": "Reviewed release candidate connecting Studio to Salon OS with real device and privacy gates"
+    },
+    {
+      "id": "ABC-F06",
+      "module": "Technical roadmap",
+      "engineered_evidence": "PR #153",
+      "engineering": "RELATED_DRAFT",
+      "acceptance": "OPEN",
+      "gap": "Independent specialist, verified SOP/rights and exact handoff"
+    },
+    {
+      "id": "ABC-F07",
+      "module": "Team",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/branch_policy.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Staff profiles, validated qualifications and authorized role provisioning beyond fixture ceilings"
+    },
+    {
+      "id": "ABC-F08",
+      "module": "Services",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/branch_policy.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Approved SOP and service packs, production capability and pricing revisions"
+    },
+    {
+      "id": "ABC-F09",
+      "module": "POS",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/visits.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Real payment and settlement contracts, full financial reconciliation and review"
+    },
+    {
+      "id": "ABC-F10",
+      "module": "Inventory",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/commerce.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Material reservations, replenishment and production inventory reconciliation"
+    },
+    {
+      "id": "ABC-F11",
+      "module": "Marketing",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/engagement.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Campaign lifecycle and approved consent-aware external delivery and revocation; no contact authorized"
+    },
+    {
+      "id": "ABC-F12",
+      "module": "Analytics",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/business_pulse.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Period settlement, utilization, retention, conversion and verified source lineage on released runtime"
+    },
+    {
+      "id": "ABC-F13",
+      "module": "Automations",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/internal_action.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Approved live runtime and exact authorization/recovery evidence across all release workflows"
+    },
+    {
+      "id": "ABC-F14",
+      "module": "Reviews",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/engagement.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Feedback triage, privacy and removal lifecycle, localized interfaces and released integration"
+    },
+    {
+      "id": "ABC-F15",
+      "module": "Ask ABC",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/business_pulse.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Authorized product execution route joined to reviewed ENG-19 governance; fixture read and recommend only"
+    },
+    {
+      "id": "ABC-F16",
+      "module": "Notifications",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/engagement.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Full typed event coverage, channel consent and delivery proof on approved infrastructure"
+    },
+    {
+      "id": "ABC-F17",
+      "module": "Multi-branch",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/branch_policy.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Platform identity, authorization and tenant isolation proof in managed runtime"
+    },
+    {
+      "id": "ABC-F18",
+      "module": "Settings",
+      "engineered_evidence": "runtime/phase04/experiments/phase10_salon/branch_policy.py",
+      "engineering": "LOCAL_SLICE_ONLY",
+      "acceptance": "OPEN",
+      "gap": "Wider governed settings, approver separation, product UI and runtime enforcement"
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "ABC-L10-01",
+      "status": "TESTED_LOCAL_SLICE",
+      "gap": "Product UI and managed runtime admission remain open."
+    },
+    {
+      "id": "ABC-L10-02",
+      "status": "SCOPE_SPECIFIED_DRAFT",
+      "gap": "18 first-launch features preserved in PR #155; controlled integration and feature acceptance remain open."
+    },
+    {
+      "id": "ABC-L10-03",
+      "status": "TESTED_LOCAL_SLICE",
+      "gap": "ENG-18 period settlement and complete ENG-19 workflow acceptance remain open."
+    }
+  ],
+  "blockers": {
+    "integration": "OPEN_STACKED_DRAFTS",
+    "phase04_dependency": "OPEN_MANAGED_STAGING",
+    "independent_review": "OPEN_NOT_ACCEPTED",
+    "issue63": "OPEN_NO_PROVIDER_COST_OPERATOR_OR_DEPLOYMENT_AUTHORITY",
+    "issue79": "OPEN_PROFESSIONAL_RIGHTS_GOVERNANCE_GATE"
+  },
+  "synthetic_artifact": "governance/abc_phase10_operations_rehearsal.v1.review.json"
+}

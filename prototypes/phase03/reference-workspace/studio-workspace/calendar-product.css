@@ -19,3 +19,13 @@
 .calendar-product :focus-visible{outline:2px solid #f7acd9;outline-offset:3px}
 @media(max-width:850px){.calendar-grid,.calendar-result{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:490px){.calendar-panel fieldset{grid-template-columns:minmax(0,1fr)}}
+.calendar-agenda{margin-block:1rem}
+.calendar-agenda-filters{display:grid;grid-template-columns:2fr 1fr max-content;align-items:end;gap:.75rem}
+.calendar-agenda .calendar-agenda-filters button{grid-column:auto}
+.calendar-agenda-status{line-height:1.5;margin-block:.75rem 0;color:#e6d9e2}
+.calendar-agenda-rows{display:grid;list-style:none;padding:0;margin-block:.8rem;gap:.45rem}
+.calendar-agenda-rows li{display:flex;justify-content:space-between;align-items:center;gap:.75rem;border:1px solid #6f5a6a;border-radius:.7rem;padding:.65rem}
+.calendar-agenda-rows li div{min-width:0;overflow-wrap:anywhere}
+.calendar-agenda-rows small{display:block;margin-block:.2rem;color:#e6d9e2}
+.calendar-agenda-rows button{flex:none}
+@media(max-width:620px){.calendar-agenda-filters{grid-template-columns:minmax(0,1fr)}}

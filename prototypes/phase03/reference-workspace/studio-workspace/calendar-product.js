@@ -118,9 +118,11 @@
       state.pending=null;
       if (error) {
         if (['unauthenticated','appointment_not_found','appointment_version_conflict'].includes(error)) state.record=null;
+        if (error==='unauthenticated') globalThis.ABC_CALENDAR_AGENDA?.reset();
         state.message=error;
       } else {
         state.record=value;
+        if (task.kind !== 'lookup') globalThis.ABC_CALENDAR_AGENDA?.changed(value);
         state.drafts.lookup={appointment:value.appointment_id};
         delete state.drafts[task.kind === 'lookup' ? 'move' : task.kind];
         state.message={create:'booked',lookup:'found',move:'moved'}[task.kind];
@@ -148,7 +150,8 @@
       field('appointment',t('شناسهٔ نوبت','Appointment ID'),'text',36));
     root.innerHTML = '<header class="calendar-heading"><span class="mini">SALON OS / ABC</span><h1 tabindex="-1">'+t('تقویم سالن','Salon calendar')+
       '</h1><p>'+t('ثبت، پیگیری و جابه‌جایی نوبت از سرویس سالن با شناسه‌های مجاز.','Book, look up, and reschedule appointments using authorized references.')+
-      '</p></header><div class="calendar-grid">'+create+lookup+'</div><div class="calendar-result"></div>'+
+      '</p></header><section class="card calendar-panel calendar-agenda"><h2>'+t('نوبت‌های شعبه','Branch appointments')+
+      '</h2><div class="calendar-agenda-body"></div></section><div class="calendar-grid">'+create+lookup+'</div><div class="calendar-result"></div>'+
       (state.pending ? '<button class="primary calendar-retry" type="button" '+(state.busy?'disabled':'')+'>'+t('تلاش دوباره با همان درخواست','Retry the same request')+'</button>' : '');
     const status=document.createElement('p');
     status.className='calendar-status';
@@ -185,12 +188,14 @@
       form.addEventListener('submit',event=>{event.preventDefault();event.stopPropagation();void submit(kind,formValues(form));});
     }
     root.querySelector('.calendar-retry')?.addEventListener('click',()=>void submit('retry'));
+    globalThis.ABC_CALENDAR_AGENDA?.mount(root.querySelector('.calendar-agenda-body'),lang,
+      appointment=>void submit('lookup',{appointment}),Boolean(state.busy||state.pending));
     if (focus) status.focus();
   }
 
   function mount({page,lang,main}) {
     active=null;
-    if (page!=='calendar') return;
+    if (page!=='calendar') {globalThis.ABC_CALENDAR_AGENDA?.reset();return;}
     const root=document.createElement('section');
     root.className='calendar-product';
     main.querySelector('.unavailable').replaceWith(root);

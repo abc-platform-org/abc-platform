@@ -45,7 +45,7 @@ class _State:
         existing = self.current.get(key)
         if kind == "RESERVE" and existing is None:
             pass
-        elif (kind == "RELEASE" and existing
+        elif (kind in {"RELEASE", "CONSUME"} and existing
               and source == existing["receipt_sha256"] and quantity == existing["details"]["quantity"]):
             pass
         else:
@@ -155,6 +155,59 @@ class FixtureMaterials:
             receipt = self._prior(state, actor, request, details) or self._save(
                 con, branch, state, actor, request, details
             )
+            con.commit()
+        return receipt
+
+    def consume(self, actor, branch, request, visit, sku, quantity, reservation_sha256, completion_sha256):
+        FixtureActions._manager(actor, branch)
+        c._token(request)
+        _visit(visit)
+        if any(type(value) is not str or len(value) != 64 or
+               any(ch not in "0123456789abcdef" for ch in value)
+               for value in (reservation_sha256, completion_sha256)):
+            raise s.Denied("MATERIAL_INPUT_INVALID")
+        details = _request_payload("CONSUME", visit, sku, quantity, reservation_sha256)
+        move = {"sku": sku, "quantity": quantity, "visit": visit, "reservation_sha256": reservation_sha256,
+                "completion_sha256": completion_sha256}
+        operation = "MATERIAL_CONSUME"
+        checkout = c.material_reference(operation, move)
+        with self._calendar._connect() as con:
+            con.execute("BEGIN IMMEDIATE")
+            permitted(con, actor, branch, write=True)
+            state = _State.load(con, branch)
+            ledger = self._commerce._load(con, branch)
+            prior = self._prior(state, actor, request, details)
+            if prior:
+                prior_move = ledger.by_request.get((actor, request))
+                if prior_move is None:
+                    raise s.Denied("MATERIAL_CONSUMPTION_EVIDENCE_MISSING")
+                if prior_move.get("material") != move:
+                    raise s.Denied("MATERIAL_REQUEST_CONFLICT")
+                return {"hold_resolution": prior, "stock_movement": prior_move}
+            proof = FixtureVisits._read_completion(con, branch, visit)
+            booking, _ = FixtureVisits._source(con, branch, visit)
+            original_hold = state.current.get((visit, sku)) if type(sku) is str else None
+            if (proof["receipt_sha256"] != completion_sha256
+                    or proof["booking_sha256"] != booking["receipt_sha256"]
+                    or original_hold is None
+                    or original_hold["details"]["source"] != booking["receipt_sha256"]):
+                raise s.Denied("MATERIAL_CURRENT_COMPLETION_REQUIRED")
+            result = self._save(con, branch, state, actor, request, details)
+            receipt = self._commerce._append(con, actor, branch, request, operation, checkout,
+                                             ledger=ledger, material=move)
+            con.commit()
+        return {"hold_resolution": result, "stock_movement": receipt}
+
+    def receive(self, actor, branch, request, sku, quantity, lot):
+        FixtureActions._manager(actor, branch)
+        c._token(request)
+        c._token(lot)
+        move = {"sku": sku, "quantity": quantity, "lot": lot}
+        operation = "MATERIAL_RECEIVE"
+        checkout = c.material_reference(operation, move)
+        with self._calendar._connect() as con:
+            con.execute("BEGIN IMMEDIATE")
+            receipt = self._commerce._append(con, actor, branch, request, operation, checkout, material=move)
             con.commit()
         return receipt
 

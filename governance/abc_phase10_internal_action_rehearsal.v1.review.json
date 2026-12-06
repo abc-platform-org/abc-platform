@@ -1,0 +1,79 @@
+{
+  "active_tasks": [
+    0,
+    0,
+    1,
+    0
+  ],
+  "appointment_preserved": true,
+  "approval": {
+    "actor": "fixture:manager",
+    "approval_receipt_sha256": null,
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "command": "fixture:decide",
+    "external_effect": false,
+    "live_execution_authorized": false,
+    "proposal": "fx-proposal-1e8a8c2ceb8d84fde1ecafb5ab2d57b4",
+    "proposal_sha256": "ce0a07cc31a857cbbed3f1c81f9ef02e10252017ad21161de970d64508bca0f6",
+    "receipt_sha256": "64182e04cb3cd162fa82ec0b24635a461a893965e8d8d877e9a8b71cdafd30c4",
+    "scope": "SYNTHETIC_ONLY",
+    "source_receipt_sha256": "2dbe79e6f9dd6ca2b016dcd3e86789b13e7acd4e5fc04ce4364d5d03afe823d5",
+    "step": "APPROVED"
+  },
+  "external_effect": false,
+  "proposal": {
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "external_effect": false,
+    "kind": "FIXTURE_INTERNAL_FOLLOW_UP",
+    "policy": "fixture:internal-followup-v1",
+    "proposal": "fx-proposal-1e8a8c2ceb8d84fde1ecafb5ab2d57b4",
+    "proposal_sha256": "ce0a07cc31a857cbbed3f1c81f9ef02e10252017ad21161de970d64508bca0f6",
+    "scope": "SYNTHETIC_ONLY",
+    "source_appointment": "fx-appt-4a019847e2fea7f01e65c9fb487585e2",
+    "source_receipt_sha256": "2dbe79e6f9dd6ca2b016dcd3e86789b13e7acd4e5fc04ce4364d5d03afe823d5",
+    "state": "PROPOSED"
+  },
+  "retry_equals_original": true,
+  "reversal": {
+    "actor": "fixture:manager",
+    "approval_receipt_sha256": null,
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "command": "fixture:reverse",
+    "external_effect": false,
+    "live_execution_authorized": false,
+    "proposal": "fx-proposal-1e8a8c2ceb8d84fde1ecafb5ab2d57b4",
+    "proposal_sha256": "ce0a07cc31a857cbbed3f1c81f9ef02e10252017ad21161de970d64508bca0f6",
+    "receipt_sha256": "534d0641592f1ad3aa77908756f96b1f646221e4597e4f4e267e17985ca45ea3",
+    "scope": "SYNTHETIC_ONLY",
+    "source_receipt_sha256": "2dbe79e6f9dd6ca2b016dcd3e86789b13e7acd4e5fc04ce4364d5d03afe823d5",
+    "step": "REVERSED"
+  },
+  "schema": "abc.phase10.internal-action-rehearsal.v1",
+  "scope": "SYNTHETIC_ONLY",
+  "task": {
+    "actor": "fixture:manager",
+    "approval_receipt_sha256": "64182e04cb3cd162fa82ec0b24635a461a893965e8d8d877e9a8b71cdafd30c4",
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "command": "fixture:execute",
+    "external_effect": false,
+    "live_execution_authorized": false,
+    "proposal": "fx-proposal-1e8a8c2ceb8d84fde1ecafb5ab2d57b4",
+    "proposal_sha256": "ce0a07cc31a857cbbed3f1c81f9ef02e10252017ad21161de970d64508bca0f6",
+    "receipt_sha256": "f1c4fc16be9c7ca7cded1a041bbb0faf5564a6f70195ea0dccbea40d684312e2",
+    "scope": "SYNTHETIC_ONLY",
+    "source_receipt_sha256": "2dbe79e6f9dd6ca2b016dcd3e86789b13e7acd4e5fc04ce4364d5d03afe823d5",
+    "step": "DONE"
+  }
+}

@@ -35,7 +35,7 @@
     if (!Number.isFinite(Date.parse(value))) throw Error('invalid');
     return value;
   };
-  const state = {record:null, message:null, pending:null, busy:false, drafts:{}};
+  const state = {record:null, message:null, pending:null, busy:false, drafts:{},manual:false};
   let active = null;
   const translate = (lang, fa, en) => lang === 'fa' ? fa : en;
 
@@ -75,6 +75,7 @@
   }
 
   function commandFor(kind, fields) {
+    if (kind==='guided') return {url:endpoint,body:JSON.stringify(fields),key:crypto.randomUUID()};
     if (kind === 'lookup') {
       const id = fields.appointment.trim().toLowerCase();
       if (!uid.test(id)) throw Error('invalid');
@@ -94,12 +95,12 @@
     return {url:endpoint,body:JSON.stringify(data),key:crypto.randomUUID()};
   }
 
-  async function submit(kind, fields) {
+  async function submit(kind, fields, day) {
     if (state.busy || (state.pending && kind !== 'retry')) return;
     const isRetry = Boolean(state.pending);
     let task = state.pending;
     if (!task) {
-      try { task = {kind,command:commandFor(kind,fields)}; }
+      try { task = {kind,day,command:commandFor(kind,fields)}; }
       catch { state.message='invalid'; draw(); return; }
     }
     state.busy=true;
@@ -119,13 +120,17 @@
       if (error) {
         if (['unauthenticated','appointment_not_found','appointment_version_conflict'].includes(error)) state.record=null;
         if (error==='unauthenticated') globalThis.ABC_CALENDAR_AGENDA?.reset();
+        if (task.kind==='guided') globalThis.ABC_CALENDAR_PICKER?.rejected(error);
         state.message=error;
       } else {
         state.record=value;
-        if (task.kind !== 'lookup') globalThis.ABC_CALENDAR_AGENDA?.changed(value);
+        if (task.kind==='guided'){
+          globalThis.ABC_CALENDAR_PICKER?.booked();
+          globalThis.ABC_CALENDAR_AGENDA?.show(value.branch_id,task.day);
+        } else if (task.kind !== 'lookup') globalThis.ABC_CALENDAR_AGENDA?.changed(value);
         state.drafts.lookup={appointment:value.appointment_id};
         delete state.drafts[task.kind === 'lookup' ? 'move' : task.kind];
-        state.message={create:'booked',lookup:'found',move:'moved'}[task.kind];
+        state.message={create:'booked',guided:'booked',lookup:'found',move:'moved'}[task.kind];
       }
     } catch {
       if (task.command.body) state.record=null;
@@ -151,7 +156,10 @@
     root.innerHTML = '<header class="calendar-heading"><span class="mini">SALON OS / ABC</span><h1 tabindex="-1">'+t('تقویم سالن','Salon calendar')+
       '</h1><p>'+t('ثبت، پیگیری و جابه‌جایی نوبت از سرویس سالن با شناسه‌های مجاز.','Book, look up, and reschedule appointments using authorized references.')+
       '</p></header><section class="card calendar-panel calendar-agenda"><h2>'+t('نوبت‌های شعبه','Branch appointments')+
-      '</h2><div class="calendar-agenda-body"></div></section><div class="calendar-grid">'+create+lookup+'</div><div class="calendar-result"></div>'+
+      '</h2><div class="calendar-agenda-body"></div></section><section class="card calendar-panel calendar-picker"><h2>'+
+      t('رزرو از زمان‌های آزاد','Book from available times')+'</h2><div class="calendar-picker-body"></div></section>'+
+      '<div class="calendar-grid"><details class="calendar-manual" '+(state.manual?'open':'')+'><summary>'+
+      t('ثبت دستی برای نقش‌های مجاز','Manual entry for supported roles')+'</summary>'+create+'</details>'+lookup+'</div><div class="calendar-result"></div>'+
       (state.pending ? '<button class="primary calendar-retry" type="button" '+(state.busy?'disabled':'')+'>'+t('تلاش دوباره با همان درخواست','Retry the same request')+'</button>' : '');
     const status=document.createElement('p');
     status.className='calendar-status';
@@ -181,7 +189,8 @@
         detail.append(piece); area.querySelector('dl').append(term,detail);
       }
     }
-    for (const form of root.querySelectorAll('form')) {
+    root.querySelector('.calendar-manual')?.addEventListener('toggle',e=>{state.manual=e.target.open;});
+    for (const form of root.querySelectorAll('[data-calendar-form]')) {
       const kind=form.dataset.calendarForm;
       for (const [name,value] of Object.entries(state.drafts[kind]||{})) if (form.elements[name]) form.elements[name].value=value;
       form.addEventListener('input',()=>{state.drafts[kind]=formValues(form);});
@@ -190,12 +199,14 @@
     root.querySelector('.calendar-retry')?.addEventListener('click',()=>void submit('retry'));
     globalThis.ABC_CALENDAR_AGENDA?.mount(root.querySelector('.calendar-agenda-body'),lang,
       appointment=>void submit('lookup',{appointment}),Boolean(state.busy||state.pending));
+    globalThis.ABC_CALENDAR_PICKER?.mount(root.querySelector('.calendar-picker-body'),lang,
+      (fields,day)=>void submit('guided',fields,day),Boolean(state.busy||state.pending));
     if (focus) status.focus();
   }
 
   function mount({page,lang,main}) {
     active=null;
-    if (page!=='calendar') {globalThis.ABC_CALENDAR_AGENDA?.reset();return;}
+    if (page!=='calendar') {globalThis.ABC_CALENDAR_AGENDA?.reset();globalThis.ABC_CALENDAR_PICKER?.reset();return;}
     const root=document.createElement('section');
     root.className='calendar-product';
     main.querySelector('.unavailable').replaceWith(root);

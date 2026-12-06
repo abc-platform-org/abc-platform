@@ -4,6 +4,7 @@ import re
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from .calendar_agenda import PATH as AGENDA_PATH, query_params
+from .calendar_choices import PATH as CHOICES_PATH, parse as parse_choices
 from .auth import AuthError, verify_bearer
 from .oidc import IdentityError
 from .store import DomainError
@@ -142,6 +143,8 @@ def handler_factory(store, signing_secret, identity_verifier=None, *, appointmen
                 actor = self._actor()
                 if workspace is not None:
                     path,_,query=self.path.partition("?")
+                    if path==CHOICES_PATH:
+                        return self._json(200,appointments.booking_choices(actor,*parse_choices(query)))
                     if path==AGENDA_PATH:
                         return self._json(200,appointments.agenda(actor,**query_params(query)))
                 appointment = APPOINTMENT_RE.fullmatch(self.path)

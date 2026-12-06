@@ -8,6 +8,7 @@ import psycopg
 from psycopg.rows import dict_row
 
 from .calendar_agenda import read_day
+from .calendar_choices import load as load_booking_choices
 from .oidc import Principal
 from .pg_store import PostgresStore
 from .store import DomainError, _nonempty
@@ -78,9 +79,10 @@ class PostgresAppointments:
             raise DomainError(401,"verified_oidc_identity_required")
         issuer, subject = PostgresStore._principal(principal)
         role = con.execute("""SELECT pg_has_role(current_user,'abc_calendar_runtime','USAGE') AS allowed,
-          pg_has_role(current_user,'abc_calendar_writer','MEMBER') AS writer, rolsuper OR rolbypassrls AS elevated
+          pg_has_role(current_user,'abc_calendar_writer','MEMBER') AS writer,
+          pg_has_role(current_user, to_regrole('abc_calendar_availability'), 'MEMBER') AS availability, rolsuper OR rolbypassrls AS elevated
           FROM pg_catalog.pg_roles WHERE rolname=current_user""").fetchone()
-        if not role or not role["allowed"] or role["writer"] or role["elevated"]:
+        if not role or not role["allowed"] or role["writer"] or role["availability"] or role["elevated"]:
             raise DomainError(503,"invalid_calendar_database_role")
         PostgresStore._scope(con,issuer,subject)
 
@@ -131,6 +133,13 @@ class PostgresAppointments:
         with self._connect() as con:
             self._bind(con,principal)
             return self._visible(con,target)["response"]
+
+    def booking_choices(self, principal, branch, service, day):
+        with self._connect() as con:
+            con.execute("SET TRANSACTION READ ONLY")
+            con.execute("SET LOCAL statement_timeout = '3s'")
+            self._bind(con,principal)
+            return load_booking_choices(con,branch,service,day)
 
     def agenda(self, principal, branch, day, after=None):
         with self._connect() as con:

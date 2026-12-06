@@ -12,12 +12,12 @@ test('last accepted edit survives reconnect and reload; pending stays discarded'
   first(f);
   const delayed=f.start('right');
   f.setOnline(false);
-  assert.deepEqual(f.state(),{mode:'offline',active:1,regions:['left'],pending:null});
+  assert.deepEqual(f.state(),{mode:'offline',active:1,regions:['left'],pending:null,locked:false});
   assert.equal(f.start('right'),null);
   assert.equal(f.complete(delayed),false);
   f.setOnline(true);
   assert.equal(f.complete(delayed),false);
-  assert.deepEqual(createRecovery(store).state(),{mode:'online',active:1,regions:['left'],pending:null});
+  assert.deepEqual(createRecovery(store).state(),{mode:'online',active:1,regions:['left'],pending:null,locked:false});
 });
 test('pending work is not recoverable even if the document disappears before offline event',()=>{
   const store=storage(), f=createRecovery(store);
@@ -43,7 +43,7 @@ test('withdrawal persists offline and stops late work from another open tab',()=
   a.setOnline(false);
   assert.equal(a.withdraw(),true);
   assert.equal(b.complete(pending),false);
-  assert.deepEqual(b.state(),{mode:'withdrawn',active:null,regions:[],pending:null});
+  assert.deepEqual(b.state(),{mode:'withdrawn',active:null,regions:[],pending:null,locked:false});
   assert.equal(createRecovery(store).state().active,null);
   assert.equal(JSON.parse(store.getItem(KEY)).accepted.length,0);
 });
@@ -68,4 +68,41 @@ test('a newer checkpoint invalidates a pending result from another open tab',()=
   assert.equal(other.complete(other.start('right')),true);
   assert.equal(f.complete(delayed),false);
   assert.deepEqual(f.state().regions,['right']);
+});
+
+test('locking V1 refuses pending V2 and survives reconnect and reload',()=>{
+  const store=storage(), f=createRecovery(store);
+  first(f);
+  const delayed=f.start('right');
+  assert.equal(f.lock(),true);
+  assert.equal(f.complete(delayed),false);
+  f.setOnline(false);f.setOnline(true);
+  const reopened=createRecovery(store);
+  assert.deepEqual(reopened.state(),{mode:'online',active:1,regions:['left'],pending:null,locked:true});
+  assert.equal(reopened.start('right'),null);
+  assert.equal(reopened.cancel(),false);
+});
+test('an open tab with pending work cannot replace a lock written by another tab',()=>{
+  const store=storage(), a=createRecovery(store);first(a);
+  const b=createRecovery(store), pending=b.start('right');
+  assert.equal(a.lock(),true);
+  assert.equal(b.complete(pending),false);
+  assert.equal(b.state().locked,true);
+});
+test('withdrawal removes the locked preview and persists after reload',()=>{
+  const store=storage(),f=createRecovery(store);first(f);f.lock();f.setOnline(false);
+  assert.equal(f.withdraw(),true);
+  assert.deepEqual(createRecovery(store).state(),{mode:'withdrawn',active:null,regions:[],pending:null,locked:false});
+  assert.equal(JSON.parse(store.getItem(KEY)).locked,null);
+});
+test('a lock referring to a different version fails closed',()=>{
+  const store=storage(),f=createRecovery(store);first(f);f.lock();
+  const bad=JSON.parse(store.getItem(KEY));bad.locked=2;
+  store.setItem(KEY,JSON.stringify(bad));
+  assert.equal(createRecovery(store).state().mode,'blocked');
+});
+test('unaccepted baseline and offline action cannot be locked',()=>{
+  const f=createRecovery(storage());assert.equal(f.lock(),false);
+  first(f);f.setOnline(false);assert.equal(f.lock(),false);
+  f.setOnline(true);assert.equal(f.state().locked,false);
 });

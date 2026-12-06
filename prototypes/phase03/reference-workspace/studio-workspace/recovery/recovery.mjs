@@ -1,4 +1,4 @@
-import {createRecovery, KEY} from './state.mjs';
+import {createRecovery, KEY} from './state.mjs?v=2';
 
 const q=id=>document.getElementById(id);
 const storage={
@@ -38,18 +38,19 @@ function render(){
   }
   for(const [side,label] of [['left','چپ'],['right','راست']]){
     const applied=s.regions.includes(side);
-    q(side).disabled=!visible||s.mode!=='online'||!!s.pending||applied;
+    q(side).disabled=!visible||s.mode!=='online'||s.locked||!!s.pending||applied;
     q(side+'-status').textContent=label+': '+(applied?'اصلاح شد':'دست‌نخورده');
   }
   q('network').textContent=simulate?'شبیه‌سازی وصل دوباره':'شبیه‌سازی قطع';
   q('network').disabled=s.active===null;
-  q('undo').disabled=!visible||s.mode!=='online'||(!s.pending&&!s.regions.length);
+  q('undo').disabled=!visible||s.mode!=='online'||s.locked||(!s.pending&&!s.regions.length);
+  q('lock').disabled=!visible||s.mode!=='online'||s.locked||!s.regions.length;
   q('withdraw').disabled=s.mode==='withdrawn';
   q('status').textContent=s.mode==='withdrawn'?'رضایت لغو شد. هیچ نسخه‌ای بازیابی نمی‌شود.':
     s.mode==='blocked'?'ذخیره یا بازیابی مرورگر ممکن نیست؛ پیش‌نمایش نمایش داده نمی‌شود.':
     broken?'تصویر نمونه در دسترس نیست. پس از وصل ارتباط صفحه را بازخوانی کن.':
     s.mode==='offline'?'ارتباط قطع است. تغییر در انتظار کنار گذاشته شد؛ آخرین نسخهٔ کامل محفوظ است.':
-    !base?'در حال دریافت تصویر ساختگی…':s.pending?'تغییر در حال آماده‌شدن است.':
+    !base?'در حال دریافت تصویر ساختگی…':s.locked?'نسخهٔ فعال قفل است و تغییر تازه یا دیررس آن را عوض نمی‌کند.':s.pending?'تغییر در حال آماده‌شدن است.':
     s.active?'آخرین نسخهٔ کامل نمایش داده می‌شود.':'تصویر اصلی آماده است.';
 }
 function network(){flow.setOnline(navigator.onLine&&!simulate);render();}
@@ -60,6 +61,7 @@ for(const side of ['left','right']) q(side).onclick=()=>{
 };
 q('network').onclick=()=>{simulate=!simulate;network();};
 q('undo').onclick=()=>{flow.cancel();render();};
+q('lock').onclick=()=>{flow.lock();render();};
 q('withdraw').onclick=()=>{flow.withdraw();render();};
 window.addEventListener('offline',network);
 window.addEventListener('online',network);

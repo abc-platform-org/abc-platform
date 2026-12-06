@@ -113,6 +113,11 @@ class FixtureCalendar:
                 else:
                     receipt = self._apply(con, actor, branch, request, operation, slot, target, fingerprint)
                 con.commit()
+            except sqlite3.IntegrityError as exc:
+                con.rollback()
+                if str(exc) == "FIXTURE_VISIT_ALREADY_INVOICED":
+                    raise Denied(str(exc)) from exc
+                raise
             except BaseException:
                 con.rollback()
                 raise

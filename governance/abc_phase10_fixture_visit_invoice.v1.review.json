@@ -1,0 +1,218 @@
+{
+  "after_invoice": {
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "definition": "abc.phase10.fixture-commerce.v1",
+    "external_reconciliation": "UNAVAILABLE_NO_REAL_SETTLEMENT",
+    "gross_minor": 17000,
+    "live": false,
+    "net_minor": 17000,
+    "opening_stock": {
+      "fixture:wax": 5
+    },
+    "reorder_candidates": [],
+    "reversals": 0,
+    "reversed_minor": 0,
+    "sales": 1,
+    "scope": "SYNTHETIC_ONLY",
+    "source": "fixture commerce receipt journal and pinned opening catalog",
+    "source_receipt_sha256": [
+      "45a4bd299e67d3fb34aff240dcd7a476088e5c6ac16c71d9e016a66069cf326e"
+    ],
+    "stock": {
+      "fixture:wax": 3
+    },
+    "through_sequence": 1,
+    "unit": "XTS",
+    "visit_link_sha256": [
+      "69d534dd8a786f7496db275d8689f3fdbefb7cf35ed7aba35cc0ea6b52f5e8f7"
+    ],
+    "visit_net_minor": 17000,
+    "visit_receipt_sha256": [
+      "45a4bd299e67d3fb34aff240dcd7a476088e5c6ac16c71d9e016a66069cf326e"
+    ],
+    "visit_sales": 1
+  },
+  "after_reversal": {
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "definition": "abc.phase10.fixture-commerce.v1",
+    "external_reconciliation": "UNAVAILABLE_NO_REAL_SETTLEMENT",
+    "gross_minor": 17000,
+    "live": false,
+    "net_minor": 0,
+    "opening_stock": {
+      "fixture:wax": 5
+    },
+    "reorder_candidates": [],
+    "reversals": 1,
+    "reversed_minor": 17000,
+    "sales": 1,
+    "scope": "SYNTHETIC_ONLY",
+    "source": "fixture commerce receipt journal and pinned opening catalog",
+    "source_receipt_sha256": [
+      "45a4bd299e67d3fb34aff240dcd7a476088e5c6ac16c71d9e016a66069cf326e",
+      "132055554bef8d16450bb16a493635dfb28d6ef19594e5b6a261fe9cbc8bfa92"
+    ],
+    "stock": {
+      "fixture:wax": 5
+    },
+    "through_sequence": 2,
+    "unit": "XTS",
+    "visit_link_sha256": [
+      "69d534dd8a786f7496db275d8689f3fdbefb7cf35ed7aba35cc0ea6b52f5e8f7"
+    ],
+    "visit_net_minor": 0,
+    "visit_receipt_sha256": [
+      "45a4bd299e67d3fb34aff240dcd7a476088e5c6ac16c71d9e016a66069cf326e",
+      "132055554bef8d16450bb16a493635dfb28d6ef19594e5b6a261fe9cbc8bfa92"
+    ],
+    "visit_sales": 1
+  },
+  "appointment_preserved": true,
+  "before_invoice": {
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "definition": "abc.phase10.fixture-commerce.v1",
+    "external_reconciliation": "UNAVAILABLE_NO_REAL_SETTLEMENT",
+    "gross_minor": 0,
+    "live": false,
+    "net_minor": 0,
+    "opening_stock": {
+      "fixture:wax": 5
+    },
+    "reorder_candidates": [],
+    "reversals": 0,
+    "reversed_minor": 0,
+    "sales": 0,
+    "scope": "SYNTHETIC_ONLY",
+    "source": "fixture commerce receipt journal and pinned opening catalog",
+    "source_receipt_sha256": [],
+    "stock": {
+      "fixture:wax": 5
+    },
+    "through_sequence": 0,
+    "unit": "XTS",
+    "visit_link_sha256": [],
+    "visit_net_minor": 0,
+    "visit_receipt_sha256": [],
+    "visit_sales": 0
+  },
+  "booking_sha256": "2dbe79e6f9dd6ca2b016dcd3e86789b13e7acd4e5fc04ce4364d5d03afe823d5",
+  "completion": {
+    "actor": "fixture:s1",
+    "booking_sha256": "2dbe79e6f9dd6ca2b016dcd3e86789b13e7acd4e5fc04ce4364d5d03afe823d5",
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "completed_minute": 570,
+    "definition": "abc.phase10.visit-invoice.v1",
+    "kind": "COMPLETED",
+    "receipt_sha256": "afc3d865fcba3857b03a48d4a99f98584365c6b3b6746c3d8d90f1f23f115975",
+    "request": "fixture:complete",
+    "scope": "SYNTHETIC_ONLY",
+    "service": "fixture:haircut",
+    "visit": "fx-appt-4a019847e2fea7f01e65c9fb487585e2"
+  },
+  "external_effect": false,
+  "posted": {
+    "invoice": {
+      "actor": "fixture:cashier",
+      "amount_minor": 17000,
+      "branch": [
+        "fixture:tehran",
+        "fixture:central"
+      ],
+      "checkout": "fixture:visit-997032f02a2e70116aac7ed97b13",
+      "definition": "abc.phase10.fixture-commerce.v1",
+      "external_payment": false,
+      "operation": "SALE",
+      "original_receipt_sha256": null,
+      "payment_state": "FIXTURE_POSTED",
+      "previous_sha256": "576e1775d9a93b8bcd0e98421cb799b7dce2afaccf7587dd8f9ee24a7f9c0451",
+      "quote": {
+        "branch": [
+          "fixture:tehran",
+          "fixture:central"
+        ],
+        "definition": "abc.phase10.fixture-commerce.v1",
+        "lines": [
+          {
+            "kind": "SERVICE",
+            "line_minor": 12000,
+            "quantity": 1,
+            "sku": "fixture:haircut",
+            "unit_minor": 12000
+          },
+          {
+            "kind": "GOODS",
+            "line_minor": 5000,
+            "quantity": 2,
+            "sku": "fixture:wax",
+            "unit_minor": 2500
+          }
+        ],
+        "quote_sha256": "3553d4abb666673dd5262cef41800eb3b9b9b624216a045bdeebe872c544c027",
+        "total_minor": 17000,
+        "unit": "XTS"
+      },
+      "receipt_sha256": "45a4bd299e67d3fb34aff240dcd7a476088e5c6ac16c71d9e016a66069cf326e",
+      "request": "fixture:invoice",
+      "scope": "SYNTHETIC_ONLY",
+      "sequence": 1,
+      "stock_delta": {
+        "fixture:wax": -2
+      },
+      "unit": "XTS"
+    },
+    "link": {
+      "booking_sha256": "2dbe79e6f9dd6ca2b016dcd3e86789b13e7acd4e5fc04ce4364d5d03afe823d5",
+      "branch": [
+        "fixture:tehran",
+        "fixture:central"
+      ],
+      "completion_sha256": "afc3d865fcba3857b03a48d4a99f98584365c6b3b6746c3d8d90f1f23f115975",
+      "definition": "abc.phase10.visit-invoice.v1",
+      "kind": "INVOICE_LINKED",
+      "receipt_sha256": "69d534dd8a786f7496db275d8689f3fdbefb7cf35ed7aba35cc0ea6b52f5e8f7",
+      "sale_sequence": 1,
+      "sale_sha256": "45a4bd299e67d3fb34aff240dcd7a476088e5c6ac16c71d9e016a66069cf326e",
+      "scope": "SYNTHETIC_ONLY",
+      "visit": "fx-appt-4a019847e2fea7f01e65c9fb487585e2"
+    }
+  },
+  "retry_matches": true,
+  "reversal": {
+    "actor": "fixture:manager",
+    "amount_minor": -17000,
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "checkout": "fixture:visit-997032f02a2e70116aac7ed97b13",
+    "definition": "abc.phase10.fixture-commerce.v1",
+    "external_payment": false,
+    "operation": "REVERSE",
+    "original_receipt_sha256": "45a4bd299e67d3fb34aff240dcd7a476088e5c6ac16c71d9e016a66069cf326e",
+    "payment_state": "FIXTURE_REVERSED",
+    "previous_sha256": "45a4bd299e67d3fb34aff240dcd7a476088e5c6ac16c71d9e016a66069cf326e",
+    "quote": null,
+    "receipt_sha256": "132055554bef8d16450bb16a493635dfb28d6ef19594e5b6a261fe9cbc8bfa92",
+    "request": "fixture:reverse",
+    "scope": "SYNTHETIC_ONLY",
+    "sequence": 2,
+    "stock_delta": {
+      "fixture:wax": 2
+    },
+    "unit": "XTS"
+  },
+  "schema": "abc.phase10.visit-invoice-rehearsal.v1",
+  "scope": "SYNTHETIC_ONLY"
+}

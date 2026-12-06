@@ -8,6 +8,7 @@ from .scheduling import Denied, FixtureCalendar, OTHER, REQUEST, TEHRAN, digest,
 
 _SCHEMA = Path(__file__).with_name("commerce.sql")
 DEFINITION = "abc.phase10.fixture-commerce.v1"
+VISIT_CHECKOUT_PREFIX = "fixture:visit-"
 UNIT = "XTS"  # test currency only; integer fixture minor units
 SISTER = (TEHRAN[0], "fixture:north")
 # Item -> (kind, unit price, opening stock or None, low stock level or None).
@@ -155,12 +156,18 @@ class FixtureCommerce:
 
     def post_sale(self, actor, branch, request, checkout, quantities, quote_sha256):
         _scope(actor, branch, "SALE")
+        _token(checkout)
+        if checkout.startswith(VISIT_CHECKOUT_PREFIX):
+            raise Denied("COMMERCE_VISIT_ROUTE_REQUIRED")
         quote = _quote(branch, quantities)
         if quote_sha256 != quote["quote_sha256"]:
             raise Denied("COMMERCE_QUOTE_MISMATCH")
         return self._post(actor, branch, request, "SALE", checkout, quote=quote)
 
     def reverse_sale(self, actor, branch, request, checkout, original_receipt_sha256):
+        _token(checkout)
+        if checkout.startswith(VISIT_CHECKOUT_PREFIX):
+            raise Denied("COMMERCE_VISIT_ROUTE_REQUIRED")
         return self._post(actor, branch, request, "REVERSE", checkout,
                           original=original_receipt_sha256)
 
@@ -170,19 +177,24 @@ class FixtureCommerce:
         _token(checkout)
         with self._calendar._connect() as con:
             con.execute("BEGIN IMMEDIATE")
-            ledger = self._load(con, branch)
-            prior = ledger.by_request.get((actor, request))
-            if prior is not None:
-                if (prior["operation"], prior["checkout"], prior["quote"],
-                        prior["original_receipt_sha256"]) != (operation, checkout, quote, original):
-                    raise Denied("COMMERCE_REQUEST_CONFLICT")
-                con.commit()
-                return prior
-            receipt = ledger.apply(actor, request, operation, checkout, quote, original)
-            con.execute("INSERT INTO fixture_commerce_receipts VALUES (?,?,?,?,?,?,?)",
-                        (*branch, receipt["sequence"], actor, request, encode(receipt), ledger.tip))
+            receipt = self._append(con, actor, branch, request, operation, checkout, quote, original)
             con.commit()
-            return receipt
+        return receipt
+
+    def _append(self, con, actor, branch, request, operation, checkout, quote=None, original=None, *, ledger=None):
+        """Shared fixture append; caller owns the enclosing immediate transaction."""
+        if ledger is None:
+            ledger = self._load(con, branch)
+        prior = ledger.by_request.get((actor, request))
+        if prior is not None:
+            if (prior["operation"], prior["checkout"], prior["quote"],
+                    prior["original_receipt_sha256"]) != (operation, checkout, quote, original):
+                raise Denied("COMMERCE_REQUEST_CONFLICT")
+            return prior
+        receipt = ledger.apply(actor, request, operation, checkout, quote, original)
+        con.execute("INSERT INTO fixture_commerce_receipts VALUES (?,?,?,?,?,?,?)",
+                    (*branch, receipt["sequence"], actor, request, encode(receipt), ledger.tip))
+        return receipt
 
     def report(self, actor, branch):
         _scope(actor, branch)
@@ -190,6 +202,10 @@ class FixtureCommerce:
             con.execute("BEGIN")
             ledger = self._load(con, branch)
             con.commit()
+        return self._report(branch, ledger)
+
+    @staticmethod
+    def _report(branch, ledger):
         return {
             "definition": DEFINITION, "scope": "SYNTHETIC_ONLY", "branch": list(branch),
             "through_sequence": len(ledger.receipts), "unit": UNIT, "live": False,

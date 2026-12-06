@@ -2,7 +2,7 @@
   'use strict';
   const endpoint='/_calendar/v1/booking-choices';
   let state,mountPoint;
-  const blank=()=>({branch:'',service:'',day:'',staff:'',slot:'',client:'',branches:null,services:null,slots:null,
+  const blank=()=>({branch:'',service:'',day:'',staff:'',slot:'',branches:null,services:null,slots:null,
     busy:false,error:null,request:null,attempted:false});
   state=blank();
   const copy={
@@ -17,6 +17,7 @@
   };
   function reset(){
     state.request?.abort();
+    globalThis.ABC_CALENDAR_CUSTOMER.booking.clear();
     state=blank();mountPoint=null;
   }
   function params(){
@@ -69,10 +70,9 @@
      '<label>'+t('روز نوبت','Appointment date')+'<input name="day" type="date" dir="ltr" min="2000-01-01" max="2099-12-31" required></label>'+
      '<label>'+t('متخصص','Specialist')+'<select name="staff" required></select></label>'+
      '<label>'+t('زمان آزاد','Available time')+'<select name="slot" required></select></label>'+
-     '<label>'+t('شناسهٔ مجاز مشتری','Authorized customer reference')+
-     '<input name="client" dir="ltr" maxlength="128" required autocomplete="off"></label>'+
+     '<section class="customer-widget"></section>'+
      '<button class="primary" type="submit">'+t('تأیید و ثبت نوبت','Confirm and book')+
-     '</button></fieldset></form><p role="status"></p>';
+     '</button></fieldset></form><p class="calendar-picker-status" role="status"></p>';
     const f=root.querySelector('form');
     f.querySelector('fieldset').disabled=locked;
     function select(name,placeholder,items,value){
@@ -92,11 +92,11 @@
     });
     select('slot',t('انتخاب زمان','Choose time'),slots.map(x=>[time.format(new Date(x.start_at)),x.start_at]),state.slot);
     f.elements.day.value=state.day;f.elements.day.disabled=!state.service;
-    f.elements.client.value=state.client;
-    const button=f.querySelector('button');
-    function syncButton(){button.disabled=locked||state.busy||!state.slot||!state.client.trim();}
+    const customer=globalThis.ABC_CALENDAR_CUSTOMER.booking;
+    const button=f.querySelector('button[type="submit"]');
+    function syncButton(){button.disabled=locked||state.busy||!state.slot||!customer.selected();}
+    customer.mount(f.querySelector('.customer-widget'),lang,state.branch,locked,syncButton);
     syncButton();
-    f.elements.client.addEventListener('input',e=>{state.client=e.target.value;syncButton();});
     f.addEventListener('change',e=>{
       const {name,value}=e.target;
       if(!['branch','service','day','staff','slot'].includes(name))return;
@@ -118,13 +118,14 @@
     f.addEventListener('submit',e=>{
       e.preventDefault();e.stopPropagation();
       const picked=slots.find(x=>x.start_at===state.slot);
-      if(locked||state.busy||!picked||!state.client.trim())return;
+      const client=customer.selected();
+      if(locked||state.busy||!picked||!client)return;
       book({branch_id:state.branch,service_id:state.service,specialist_id:picked.specialist_id,
-         client_id:state.client.trim(),start_at:picked.start_at,end_at:picked.end_at},state.day);
+         client_id:client,start_at:picked.start_at,end_at:picked.end_at},state.day);
     });
     const status=state.busy?'loading':state.error||(!state.branches?.length&&state.branches?'branches':
       state.services&&!state.services.length?'services':state.slots&&!state.slots.length?'slots':'initial');
-    root.querySelector('[role="status"]').textContent=t(...copy[status]);
+    root.querySelector('.calendar-picker-status').textContent=t(...copy[status]);
     if(state.error==='failure' || state.error==='denied'){
       const retry=document.createElement('button');
       retry.type='button';retry.textContent=t('دریافت دوباره','Reload options');retry.disabled=locked;
@@ -144,11 +145,12 @@
       void load({branch:state.branch});
     } else if(['appointment_slot_conflict','appointment_capacity_conflict','appointment_staff_unavailable'].includes(code)){
       void load(params(),true);
-    }else if(code==='unauthenticated'){reset();}
+    }else if(code==='appointment_client_unavailable'){globalThis.ABC_CALENDAR_CUSTOMER.booking.history();}
+    else if(code==='unauthenticated'){reset();}
   }
   function booked(){
     if (!mountPoint?.root.isConnected)return;
-    state.client='';
+    globalThis.ABC_CALENDAR_CUSTOMER.booking.history();
     void load(params());
   }
   globalThis.ABC_CALENDAR_PICKER=Object.freeze({mount,reset,rejected,booked});

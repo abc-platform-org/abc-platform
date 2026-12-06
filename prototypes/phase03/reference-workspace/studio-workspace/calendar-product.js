@@ -206,6 +206,11 @@
 
   function mount({page,lang,main}) {
     active=null;
+    if(page==='clients'){
+      globalThis.ABC_CALENDAR_AGENDA?.reset();globalThis.ABC_CALENDAR_PICKER?.reset();
+      globalThis.ABC_CALENDAR_CUSTOMER.mountDirectory(main,lang);return;
+    }
+    globalThis.ABC_CALENDAR_CUSTOMER.leaveDirectory();
     if (page!=='calendar') {globalThis.ABC_CALENDAR_AGENDA?.reset();globalThis.ABC_CALENDAR_PICKER?.reset();return;}
     const root=document.createElement('section');
     root.className='calendar-product';

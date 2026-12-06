@@ -1,0 +1,222 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ABC calendar booking choices",
+    "version": "1.0.0-candidate"
+  },
+  "paths": {
+    "/_calendar/v1/booking-choices": {
+      "get": {
+        "operationId": "readEligibleBookingChoices",
+        "description": "Loopback workspace candidate. Active reception or salon-manager membership required. Exact parameter sets: none for branches; branch for active services; branch, service and day for available slots. Slot is advisory and not a hold.",
+        "parameters": [
+          {
+            "name": "branch",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "service",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "day",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "verifiedOidc": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One read-only choice set, with no customer data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "items"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "const": "branches"
+                        },
+                        "items": {
+                          "type": "array",
+                          "maxItems": 256,
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "branch_id",
+                        "timezone",
+                        "items"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "const": "services"
+                        },
+                        "branch_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "timezone": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "items": {
+                          "type": "array",
+                          "maxItems": 256,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "service_id",
+                              "minutes"
+                            ],
+                            "properties": {
+                              "service_id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 128
+                              },
+                              "minutes": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 720
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "branch_id",
+                        "service_id",
+                        "day",
+                        "timezone",
+                        "items"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "const": "slots"
+                        },
+                        "branch_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "service_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "day": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+                        },
+                        "timezone": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "items": {
+                          "type": "array",
+                          "maxItems": 5000,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "specialist_id",
+                              "start_at",
+                              "end_at"
+                            ],
+                            "properties": {
+                              "specialist_id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 128
+                              },
+                              "start_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "end_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid choice filters"
+          },
+          "401": {
+            "description": "Verified identity required"
+          },
+          "403": {
+            "description": "Branch or service is not authorized"
+          },
+          "422": {
+            "description": "Result exceeds candidate bounds"
+          },
+          "500": {
+            "description": "Choices unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "verifiedOidc": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

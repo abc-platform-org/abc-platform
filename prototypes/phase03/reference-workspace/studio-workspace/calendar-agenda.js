@@ -110,9 +110,13 @@
     const request=running;
     running=null;request?.abort();mountPoint=null;query=null;result=null;issue=null;draft.branch='';draft.day='';
   }
+  function show(branch,day){
+    draft.branch=branch;draft.day=day;
+    if(day)void load({branch,day});
+  }
   function changed(record){
     if (!draft.branch) draft.branch=record.branch_id;
     if (query?.branch===record.branch_id) void load(query);
   }
-  globalThis.ABC_CALENDAR_AGENDA=Object.freeze({mount,reset,changed});
+  globalThis.ABC_CALENDAR_AGENDA=Object.freeze({mount,reset,changed,show});
 })();

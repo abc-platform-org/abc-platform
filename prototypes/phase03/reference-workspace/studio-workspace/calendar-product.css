@@ -29,3 +29,8 @@
 .calendar-agenda-rows small{display:block;margin-block:.2rem;color:#e6d9e2}
 .calendar-agenda-rows button{flex:none}
 @media(max-width:620px){.calendar-agenda-filters{grid-template-columns:minmax(0,1fr)}}
+.calendar-picker{margin-block:1rem}
+.calendar-picker select{width:100%;min-width:0;min-height:44px;border:1px solid #6f5a6a;border-radius:.65rem;background:#211923;color:#fff;padding:.55rem;font:inherit}
+.calendar-picker p{color:#e6d9e2;line-height:1.6}
+.calendar-manual{min-width:0}
+.calendar-manual summary{cursor:pointer;padding:.85rem;color:#f3d9e9}

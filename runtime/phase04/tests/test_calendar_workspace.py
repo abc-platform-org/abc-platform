@@ -115,6 +115,8 @@ class CalendarWorkspace(unittest.TestCase):
                         return
                 route.continue_()
             page.route(origin+"/v1/appointments",lost)
+            if not page.locator(".calendar-manual").evaluate("x=>x.open"):
+                page.locator(".calendar-manual summary").click()
             fill("create",base|window)
             send("create")
             status("نتیجه هنوز معلوم نیست. برای جلوگیری از ثبت دوباره، فقط همین درخواست را تکرار کنید.")
@@ -126,6 +128,8 @@ class CalendarWorkspace(unittest.TestCase):
             self.assertEqual(fixture.SalonAppointments.counts(self),(1,1))
             ref=form("lookup").locator('[name="appointment"]').input_value()
             expect(page.locator(".calendar-result")).to_contain_text(ref)
+            if not page.locator(".calendar-manual").evaluate("x=>x.open"):
+                page.locator(".calendar-manual summary").click()
             fill("create",base|window)
             send("create")
             status("این زمان با نوبت دیگری تداخل دارد. زمان دیگری انتخاب کنید.")

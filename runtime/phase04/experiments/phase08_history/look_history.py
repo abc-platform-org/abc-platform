@@ -1,5 +1,5 @@
 """Offline ENG-12 prototype using private, consent-checked fixture previews."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from experiments.phase07_visual.fixture_intake import Denied
 
@@ -19,6 +19,7 @@ class Checkpoint:
     generation: int
     active_id: int
     selected_id: int | None
+    _history_identity: object = field(repr=False)
 
 
 class LookHistory:
@@ -34,6 +35,7 @@ class LookHistory:
         self._active = 1
         self._selected = None
         self._generation = 0
+        self._identity = object()
 
     def _metadata(self, preview_id):
         meta = self._intake.preview_metadata(self._scope, self._consent, preview_id)
@@ -52,7 +54,7 @@ class LookHistory:
 
     def checkpoint(self):
         self._version(self._active)
-        return Checkpoint(self._generation, self._active, self._selected)
+        return Checkpoint(self._generation, self._active, self._selected, self._identity)
 
     def _write(self, expected):
         current = self.checkpoint()

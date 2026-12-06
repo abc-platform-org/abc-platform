@@ -1,0 +1,104 @@
+{
+  "id": "ABC-L10-PRIVATE-DECISION-01",
+  "schema": "abc.phase10.private-acceptance-decision.v1",
+  "date": "2026-12-06",
+  "operating_instructions": "ABC-OPS-001 v1.0",
+  "phase10_status": "HOLD",
+  "candidate": {
+    "pull_request": 163,
+    "sha": "5edf42c118c4d8c4f5466b6544ec945c6c76dd72",
+    "kind": "LOCAL_SYNTHETIC_UI_ACCEPTANCE",
+    "python_passed": 1055,
+    "node_passed": 85,
+    "browser_runs": 2,
+    "journey_steps": 10,
+    "operational_sha": null
+  },
+  "decision": {
+    "recommended_due_diligence": "AWS_VPC_PRIVATE_OPERATOR_MANAGED_PG16_FRANKFURT",
+    "alternative_due_diligence": "HETZNER_PRIVATE_OPERATOR_MANAGED_PG16_NUREMBERG_REGION_REVIEW",
+    "authorized_current_mode": "LOCAL_SYNTHETIC_ONLY",
+    "owner_approval_issue": 63,
+    "provider": null,
+    "compute_plan": null,
+    "database_plan": null,
+    "region": null,
+    "thirty_day_cap": null,
+    "monthly_cap": null,
+    "currency": null,
+    "billing_owner": null,
+    "operator": null,
+    "rollback_owner": null,
+    "authorization_receipt": null,
+    "spend_authorized": false,
+    "provisioning_authorized": false,
+    "real_settlement_authorized": false,
+    "production_release_authorized": false
+  },
+  "independent_review": {
+    "architecture": {
+      "issue": 58,
+      "disposition": null
+    },
+    "security": {
+      "issue": 84,
+      "disposition": null
+    },
+    "operations": {
+      "issue": 85,
+      "disposition": null
+    },
+    "professional_and_rights": {
+      "issue": 79,
+      "disposition": null
+    },
+    "financial": {
+      "disposition": null
+    }
+  },
+  "gates": [
+    {
+      "id": "P10-00",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "P10-01",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "P10-02",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "P10-03",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "P10-04",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "P10-05",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "P10-06",
+      "status": "OPEN",
+      "evidence": null
+    }
+  ],
+  "unchanged_launch_scope": {
+    "salon_features": 18,
+    "studio_features": 26,
+    "engines": 19,
+    "prd_acceptance_cases": 20,
+    "service_families": 11,
+    "workflow_bundles": 12
+  }
+}

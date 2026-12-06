@@ -197,9 +197,15 @@ class FixtureCommerce:
                 raise Denied("COMMERCE_REQUEST_CONFLICT")
             return prior
         if operation == "SALE":
+            from .material_reservations import reserved_totals
+            reserved = reserved_totals(con, branch)
             for line in quote["lines"]:
                 if line["kind"] == "SERVICE":
                     enabled(con, branch, line["sku"])
+                elif reserved.get(line["sku"], 0) and (
+                    ledger.stock[line["sku"]] - reserved[line["sku"]] < line["quantity"]
+                ):
+                    raise Denied("COMMERCE_STOCK_HELD_FOR_VISIT")
         receipt = ledger.apply(actor, request, operation, checkout, quote, original)
         con.execute("INSERT INTO fixture_commerce_receipts VALUES (?,?,?,?,?,?,?)",
                     (*branch, receipt["sequence"], actor, request, encode(receipt), ledger.tip))

@@ -1,0 +1,103 @@
+{
+  "competing_sale": "COMMERCE_STOCK_HELD_FOR_VISIT",
+  "external_effect": false,
+  "held": {
+    "available": {
+      "fixture:wax": 1
+    },
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "external_effect": false,
+    "on_hand": {
+      "fixture:wax": 5
+    },
+    "reserved": {
+      "fixture:wax": 4
+    },
+    "scope": "SYNTHETIC_ONLY",
+    "source_reservation_sha256": [
+      "59006405052c6572577127eef5596464ca99225630f4517020df41f136a115e4"
+    ],
+    "source_stock_sha256": []
+  },
+  "hold": {
+    "actor": "fixture:manager",
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "details": {
+      "kind": "RESERVE",
+      "quantity": 4,
+      "sku": "fixture:wax",
+      "source": "2dbe79e6f9dd6ca2b016dcd3e86789b13e7acd4e5fc04ce4364d5d03afe823d5",
+      "visit": "fx-appt-4a019847e2fea7f01e65c9fb487585e2"
+    },
+    "external_effect": false,
+    "previous_sha256": "51e83f57147fba3b1879a64238967a8731938e7d1068eb0109cf2b1294a5878e",
+    "receipt_sha256": "59006405052c6572577127eef5596464ca99225630f4517020df41f136a115e4",
+    "request": "fixture:hold",
+    "schema": "abc.phase10.fixture-material-reservations.v1",
+    "scope": "SYNTHETIC_ONLY",
+    "sequence": 1
+  },
+  "initial": {
+    "available": {
+      "fixture:wax": 5
+    },
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "external_effect": false,
+    "on_hand": {
+      "fixture:wax": 5
+    },
+    "reserved": {},
+    "scope": "SYNTHETIC_ONLY",
+    "source_reservation_sha256": [],
+    "source_stock_sha256": []
+  },
+  "release": {
+    "actor": "fixture:manager",
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "details": {
+      "kind": "RELEASE",
+      "quantity": 4,
+      "sku": "fixture:wax",
+      "source": "59006405052c6572577127eef5596464ca99225630f4517020df41f136a115e4",
+      "visit": "fx-appt-4a019847e2fea7f01e65c9fb487585e2"
+    },
+    "external_effect": false,
+    "previous_sha256": "59006405052c6572577127eef5596464ca99225630f4517020df41f136a115e4",
+    "receipt_sha256": "df8604162df77e618e3e6a9708b5d39933657f734957d4e08da387f1208ccedd",
+    "request": "fixture:release",
+    "schema": "abc.phase10.fixture-material-reservations.v1",
+    "scope": "SYNTHETIC_ONLY",
+    "sequence": 2
+  },
+  "released": {
+    "available": {
+      "fixture:wax": 5
+    },
+    "branch": [
+      "fixture:tehran",
+      "fixture:central"
+    ],
+    "external_effect": false,
+    "on_hand": {
+      "fixture:wax": 5
+    },
+    "reserved": {},
+    "scope": "SYNTHETIC_ONLY",
+    "source_reservation_sha256": [],
+    "source_stock_sha256": []
+  },
+  "schema": "abc.phase10.material-reservation-rehearsal.v1",
+  "scope": "SYNTHETIC_ONLY"
+}

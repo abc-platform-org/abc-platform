@@ -10,6 +10,7 @@ from psycopg.rows import dict_row
 from .calendar_agenda import read_day
 from .calendar_clients import history as client_history, search as client_search
 from .calendar_choices import load as load_booking_choices
+from .client_registration import register as register_client
 from .oidc import Principal
 from .pg_store import PostgresStore
 from .store import DomainError, _nonempty
@@ -81,9 +82,10 @@ class PostgresAppointments:
         issuer, subject = PostgresStore._principal(principal)
         role = con.execute("""SELECT pg_has_role(current_user,'abc_calendar_runtime','USAGE') AS allowed,
           pg_has_role(current_user,'abc_calendar_writer','MEMBER') AS writer,
-          pg_has_role(current_user, to_regrole('abc_calendar_availability'), 'MEMBER') AS availability, rolsuper OR rolbypassrls AS elevated
+          pg_has_role(current_user, to_regrole('abc_calendar_availability'), 'MEMBER') AS availability,
+          pg_has_role(current_user, to_regrole('abc_calendar_registrar'), 'MEMBER') AS registrar, rolsuper OR rolbypassrls AS elevated
           FROM pg_catalog.pg_roles WHERE rolname=current_user""").fetchone()
-        if not role or not role["allowed"] or role["writer"] or role["availability"] or role["elevated"]:
+        if not role or not role["allowed"] or role["writer"] or role["availability"] or role["registrar"] or role["elevated"]:
             raise DomainError(503,"invalid_calendar_database_role")
         PostgresStore._scope(con,issuer,subject)
 
@@ -134,6 +136,12 @@ class PostgresAppointments:
         with self._connect() as con:
             self._bind(con,principal)
             return self._visible(con,target)["response"]
+
+    def register_client(self, principal, body, key):
+        with self._connect() as con:
+            con.execute("SET LOCAL statement_timeout = '5s'")
+            self._bind(con,principal)
+            return register_client(con,body,key)
 
     def client_projection(self, principal, body, *, history=False):
         with self._connect() as con:

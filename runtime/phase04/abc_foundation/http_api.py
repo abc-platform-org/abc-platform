@@ -167,6 +167,9 @@ def handler_factory(store, signing_secret, identity_verifier=None, *, appointmen
                 self._calendar_browser_boundary()
                 actor = self._actor()
                 if workspace is not None:
+                    if self.path == "/v1/clients":
+                        return self._json(200,appointments.register_client(
+                            actor,self._body(strict=True),self._calendar_header("Idempotency-Key")))
                     if self.path in (SEARCH,HISTORY):
                         return self._json(200,appointments.client_projection(
                             actor,self._body(strict=True),history=self.path==HISTORY))

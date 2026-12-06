@@ -7,6 +7,7 @@ from uuid import UUID, uuid4
 import psycopg
 from psycopg.rows import dict_row
 
+from .calendar_agenda import read_day
 from .oidc import Principal
 from .pg_store import PostgresStore
 from .store import DomainError, _nonempty
@@ -130,6 +131,13 @@ class PostgresAppointments:
         with self._connect() as con:
             self._bind(con,principal)
             return self._visible(con,target)["response"]
+
+    def agenda(self, principal, branch, day, after=None):
+        with self._connect() as con:
+            con.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+            con.execute("SET LOCAL statement_timeout = '3s'")
+            self._bind(con,principal)
+            return read_day(con,branch,day,after)
 
     def reschedule(self, principal, identifier, body, key, expected):
         if type(body) is not dict or not {"start_at","end_at"}<=body.keys()<={"start_at","end_at","reason"}:

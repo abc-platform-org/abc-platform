@@ -3,6 +3,7 @@ import json
 import re
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from .calendar_agenda import PATH as AGENDA_PATH, query_params
 from .auth import AuthError, verify_bearer
 from .oidc import IdentityError
 from .store import DomainError
@@ -139,6 +140,10 @@ def handler_factory(store, signing_secret, identity_verifier=None, *, appointmen
                 if self.path == "/healthz":
                     return self._json(200, {"status": "ok", "capability": "OIDC_PG_LOOPBACK" if identity_verifier else "LOCAL_INTEGRATION_ONLY"})
                 actor = self._actor()
+                if workspace is not None:
+                    path,_,query=self.path.partition("?")
+                    if path==AGENDA_PATH:
+                        return self._json(200,appointments.agenda(actor,**query_params(query)))
                 appointment = APPOINTMENT_RE.fullmatch(self.path)
                 if appointments is not None and appointment:
                     return self._json(200, appointments.get(actor, appointment.group(1)))

@@ -1,0 +1,61 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ABC scoped calendar agenda",
+    "version": "1.0.0-candidate",
+    "description": "Review-only, local workspace route. Does not amend frozen ABC v1 or authorize deployment."
+  },
+  "paths": {
+    "/_calendar/v1/agenda": {
+      "get": {
+        "operationId": "readCandidateBranchAgenda",
+        "description": "Active branch membership required; specialist sees only their own appointments. Uses the branch time zone and returns entries intersecting the half-open local day. Results reflect current data, not a snapshot across pages.",
+        "security": [{"verifiedOidc": []}],
+        "parameters": [
+          {"in": "query", "name": "branch", "required": true, "schema": {"type": "string", "minLength": 1, "maxLength": 128}},
+          {"in": "query", "name": "day", "required": true, "schema": {"type": "string", "format": "date", "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"}},
+          {"in": "query", "name": "after", "required": false, "description": "Pass the last next value unchanged for the same branch and day. Not an authorization token.", "schema": {"type": "string", "minLength": 64, "maxLength": 64}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized page, including empty pages. No client or tenant identifiers.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Agenda"}}}
+          },
+          "400": {"description": "Malformed or unexpected filter"},
+          "401": {"description": "Verified identity required"},
+          "403": {"description": "Unusable, ambiguous, or unauthorized branch; or workspace boundary denied"},
+          "500": {"description": "Read not completed; no partial response"}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {"verifiedOidc": {"type": "http", "scheme": "bearer", "bearerFormat": "JWT"}},
+    "schemas": {
+      "Agenda": {
+        "type": "object",
+        "required": ["branch_id", "day", "timezone", "items", "next"],
+        "additionalProperties": false,
+        "properties": {
+          "branch_id": {"type": "string", "minLength": 1, "maxLength": 128},
+          "day": {"type": "string", "format": "date"},
+          "timezone": {"type": "string", "description": "IANA time zone"},
+          "items": {"type": "array", "maxItems": 40, "items": {"$ref": "#/components/schemas/AgendaEntry"}},
+          "next": {"type": ["string", "null"], "minLength": 64, "maxLength": 64}
+        }
+      },
+      "AgendaEntry": {
+        "type": "object",
+        "required": ["appointment_id", "service_id", "start_at", "end_at", "state"],
+        "additionalProperties": false,
+        "properties": {
+          "appointment_id": {"type": "string", "format": "uuid"},
+          "service_id": {"type": "string", "minLength": 1},
+          "start_at": {"type": "string", "format": "date-time"},
+          "end_at": {"type": "string", "format": "date-time"},
+          "state": {"enum": ["REQUESTED", "CONFIRMED", "IN_SERVICE", "COMPLETED", "CANCELLED", "BLOCKED"]}
+        }
+      }
+    }
+  }
+}

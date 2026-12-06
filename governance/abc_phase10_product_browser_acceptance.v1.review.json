@@ -1,0 +1,156 @@
+{
+  "browser": "131.0.6778.0",
+  "phase10_release_approved": false,
+  "runs": [
+    {
+      "completed_steps": 10,
+      "direction": "rtl",
+      "evidence": [
+        {
+          "receipt_sha256": "0bf11d4ed6f86e5af54f00c7d7588cbe828577b12e1449c86e48a8e5927b6c4d",
+          "step": "book"
+        },
+        {
+          "receipt_sha256": "aeff796ad8f48cef662554e7c611d06c0418a58ed747c4ea4e88d6024da539b4",
+          "step": "studio"
+        },
+        {
+          "receipt_sha256": "55ea1a4b92dbc067c21146b808952741df372c000823376504d5bebd4763d316",
+          "step": "reserve"
+        },
+        {
+          "receipt_sha256": "5b3d7353baba92e1353752cec3726b5e8a2855ffc375fd5ee36340d8eca2adef",
+          "step": "complete"
+        },
+        {
+          "receipt_sha256": "5ea99baf8ddcb69623d953b217716a774093d9184461428ccd33610c91721ecc",
+          "step": "consume"
+        },
+        {
+          "receipt_sha256": "fe61a99323e1bf171bbcd4350bd8ce67106481c1aac9884fddd46844a1867607",
+          "step": "receive"
+        },
+        {
+          "receipt_sha256": "08d9fa5869747dca5faf557a17a79ab1c5bd4c406d1d2b45a8306a48f57f336f",
+          "step": "invoice"
+        },
+        {
+          "receipt_sha256": "c71a91b8920a813715b30389f0720be38e95944327fc00c67d6f1d524081e204",
+          "step": "reverse"
+        },
+        {
+          "receipt_sha256": "d9972ab4096a7d3d97a4b0162760db6ac97464e146158c4291c5e99e0f6e3f3d",
+          "step": "reconcile"
+        },
+        {
+          "receipt_sha256": "9c4923d4192e09342ec96d9ed13f3acee1cc859315a16ef45df9cb15e5881015",
+          "step": "withdraw"
+        }
+      ],
+      "external_requests": 0,
+      "inventory_counts": [
+        {
+          "available": 1,
+          "on_hand": 5,
+          "reserved": 4
+        },
+        {
+          "available": 1,
+          "on_hand": 1,
+          "reserved": 0
+        },
+        {
+          "available": 4,
+          "on_hand": 4,
+          "reserved": 0
+        }
+      ],
+      "journal_net_minor": [
+        12000,
+        0
+      ],
+      "lang": "fa",
+      "receipt_panel_fits_viewport": true,
+      "reconciliation_net_minor": 0,
+      "session_and_look_hidden_after_withdrawal": true,
+      "state_preserved_on_page_reload": true,
+      "width": 390
+    },
+    {
+      "completed_steps": 10,
+      "direction": "ltr",
+      "evidence": [
+        {
+          "receipt_sha256": "0bf11d4ed6f86e5af54f00c7d7588cbe828577b12e1449c86e48a8e5927b6c4d",
+          "step": "book"
+        },
+        {
+          "receipt_sha256": "aeff796ad8f48cef662554e7c611d06c0418a58ed747c4ea4e88d6024da539b4",
+          "step": "studio"
+        },
+        {
+          "receipt_sha256": "55ea1a4b92dbc067c21146b808952741df372c000823376504d5bebd4763d316",
+          "step": "reserve"
+        },
+        {
+          "receipt_sha256": "5b3d7353baba92e1353752cec3726b5e8a2855ffc375fd5ee36340d8eca2adef",
+          "step": "complete"
+        },
+        {
+          "receipt_sha256": "5ea99baf8ddcb69623d953b217716a774093d9184461428ccd33610c91721ecc",
+          "step": "consume"
+        },
+        {
+          "receipt_sha256": "fe61a99323e1bf171bbcd4350bd8ce67106481c1aac9884fddd46844a1867607",
+          "step": "receive"
+        },
+        {
+          "receipt_sha256": "08d9fa5869747dca5faf557a17a79ab1c5bd4c406d1d2b45a8306a48f57f336f",
+          "step": "invoice"
+        },
+        {
+          "receipt_sha256": "c71a91b8920a813715b30389f0720be38e95944327fc00c67d6f1d524081e204",
+          "step": "reverse"
+        },
+        {
+          "receipt_sha256": "d9972ab4096a7d3d97a4b0162760db6ac97464e146158c4291c5e99e0f6e3f3d",
+          "step": "reconcile"
+        },
+        {
+          "receipt_sha256": "9c4923d4192e09342ec96d9ed13f3acee1cc859315a16ef45df9cb15e5881015",
+          "step": "withdraw"
+        }
+      ],
+      "external_requests": 0,
+      "inventory_counts": [
+        {
+          "available": 1,
+          "on_hand": 5,
+          "reserved": 4
+        },
+        {
+          "available": 1,
+          "on_hand": 1,
+          "reserved": 0
+        },
+        {
+          "available": 4,
+          "on_hand": 4,
+          "reserved": 0
+        }
+      ],
+      "journal_net_minor": [
+        12000,
+        0
+      ],
+      "lang": "en",
+      "receipt_panel_fits_viewport": true,
+      "reconciliation_net_minor": 0,
+      "session_and_look_hidden_after_withdrawal": true,
+      "state_preserved_on_page_reload": true,
+      "width": 1440
+    }
+  ],
+  "schema": "abc.phase10.product-browser-acceptance.v1",
+  "scope": "SYNTHETIC_ONLY"
+}

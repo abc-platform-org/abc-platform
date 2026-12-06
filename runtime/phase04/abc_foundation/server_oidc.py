@@ -26,7 +26,8 @@ def main():
     if calendar_dsn and calendar_dsn == store.dsn:
         raise SystemExit("Calendar requires a separate dedicated PostgreSQL login")
     calendar=PostgresAppointments(calendar_dsn) if calendar_dsn else None
-    http=create_oidc_pg_http_server(store,verifier,host="127.0.0.1",port=port,appointments=calendar)
+    http=create_oidc_pg_http_server(store,verifier,host="127.0.0.1",port=port,appointments=calendar,
+                                    calendar_workspace=os.environ.get("ABC_CALENDAR_WORKSPACE") == "1")
     try:
         print("ABC OIDC/Postgres loopback integration harness; NO public or client data",flush=True)
         http.serve_forever()

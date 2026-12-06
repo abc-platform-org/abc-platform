@@ -59,6 +59,7 @@
     const af=document.activeElement, keys=af&&Object.entries(af.dataset).find(([k])=>['nav','act','cat','mode','look','fav','filter','swatch','setting'].includes(k));
     app.innerHTML='<div class="shell">'+nav()+'<main>'+top()+'<div class="notice" id="notice" role="status" aria-live="polite"></div>'+(state.page==='studio'?studio():state.page==='home'?home():other())+'<footer><b dir="ltr">ABC</b><span>'+tr('نسخهٔ بازبینی طراحی · بدون عملیات واقعی','Design review · no real operations')+'</span></footer></main></div><dialog id="wide" aria-labelledby="wide-title"><h2 id="wide-title">'+tr('نمای بزرگ نمونه','Expanded sample')+'</h2>'+(state.profile==='m'?'<div class="portrait male expanded" role="img" aria-label="'+activeName()+'">'+portraitLayers()+'</div>':img(state.profile,state.look,activeName()))+'<button data-act="close">'+tr('بستن','Close')+'</button></dialog><dialog id="confirm" aria-labelledby="confirm-title"><h2 id="confirm-title">'+tr('نمای اختصاصی آزمایشی','Sample specialist view')+'</h2><p>'+tr('فقط وقتی صفحه از دید مشتری خارج شده ادامه بده. این پوشش نمایشی، احراز هویت نیست.','Continue only after moving the screen away from the client. This is not authentication.')+'</p><button data-act="enter-private" class="primary">'+tr('ادامه به نمای متخصص','Continue to specialist view')+'</button> <button data-act="close-confirm">'+tr('انصراف','Cancel')+'</button></dialog>';
     notice(state.note); update();
+    globalThis.ABC_CALENDAR_PRODUCT?.mount({page:state.page,lang:state.lang,main:app.querySelector('main')});
     globalThis.ABC_PHASE10_LOCAL?.mount({page:state.page,lang:state.lang,main:app.querySelector('main'),navigate});
     if(keys){const target=[...app.querySelectorAll('button,select')].find(e=>e.tagName===af.tagName&&e.dataset[keys[0]]===keys[1]);if(target)target.focus({preventScroll:true});}
   }
@@ -113,7 +114,7 @@
   app.addEventListener('input',e=>{const x=e.target;if(x.id==='split'){state.split=Number(x.value);update();}else if(x.dataset.adjust){state[x.dataset.adjust]=Number(x.value);update();}});
   app.addEventListener('change',e=>{if(e.target.dataset.setting==='profile'){state.profile=e.target.value==='m'?'m':'w';state.look=1;state.saved=false;state.filter='all';state.split=50;render();}else if(e.target.dataset.setting==='look'){state.look=Number(e.target.value);state.saved=false;render();}});
   app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='search')return;state.query=String(new FormData(e.target).get('q')??'').trim();const q=state.query.toLowerCase();const match=labels.find(key=>q&&(T(key).toLowerCase().includes(q)||key.includes(q)));if(match)navigate(match);else message(tr('بخش مطابقی در نمونه پیدا نشد.','No matching section in the demo.'));});
-  const links=new Map([['',{}],['#home',{page:'home'}],['#men',{profile:'m'}],['#en',{lang:'en',profile:'m'}]]);
+  const links=new Map([['',{}],['#home',{page:'home'}],['#calendar',{page:'calendar'}],['#men',{profile:'m'}],['#en',{lang:'en',profile:'m'}]]);
   function applyLink(){
     const route=links.get(location.hash);
     if(!route)return;

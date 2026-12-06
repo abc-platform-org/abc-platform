@@ -1,0 +1,38 @@
+"""Allowlisted ABC shell for the opt-in loopback calendar integration."""
+from pathlib import Path
+from urllib.parse import urlsplit
+
+_WORKSPACE = Path(__file__).resolve().parents[3] / "prototypes/phase03/reference-workspace/studio-workspace"
+_SCRIPTS = '<script src="calendar-product.js" defer></script>'
+_STUDIO = '<script src="studio.js?'
+_STYLE = '<link rel="stylesheet" href="calendar-product.css">'
+_FILES = {
+    "style.css": "text/css", "calendar-product.css": "text/css",
+    "fixture-pulse.js": "text/javascript", "studio.js": "text/javascript",
+    "calendar-product.js": "text/javascript",
+    **{f"assets/{name}.webp": "image/webp" for name in ("m0","m1","m2","w0","w1","w2","salon")},
+}
+
+
+def assets():
+    """Load known assets once; no request-controlled path is read from disk."""
+    document = (_WORKSPACE / "index.html").read_text(encoding="utf-8")
+    if document.count("connect-src 'none'") != 1 or document.count(_STUDIO) != 1:
+        raise ValueError("unexpected calendar workspace shell")
+    document = document.replace("connect-src 'none'", "connect-src 'self'").replace(
+        _STUDIO, f"{_STYLE}\n{_SCRIPTS}\n{_STUDIO}")
+    result = {"/workspace/": ("text/html; charset=utf-8", document.encode("utf-8"))}
+    for name, mime in _FILES.items():
+        result[f"/workspace/{name}"] = (mime, (_WORKSPACE / name).read_bytes())
+    return result
+
+
+def asset_for(path, files):
+    # Static links use cache-busting queries. Reject alternate authorities and fragments.
+    try:
+        parts = urlsplit(path)
+    except ValueError:
+        return None
+    if not parts.netloc and not parts.scheme and not parts.fragment:
+        return files.get(parts.path)
+    return None

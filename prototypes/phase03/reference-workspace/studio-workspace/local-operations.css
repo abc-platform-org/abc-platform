@@ -1,0 +1,9 @@
+/* Local acceptance overlay; this is not loaded by the static Studio. */
+[hidden] { display: none !important; }
+.local-operation-panel { min-inline-size: 0; margin-block: 1.25rem; }
+.local-operation-panel .toolrow { margin-block: .75rem; flex-wrap: wrap; }
+.local-operation-panel button { min-block-size: 44px; max-inline-size: 100%; }
+.local-operation-panel details { margin-block: .9rem; }
+.local-operation-panel li { margin-block: .45rem; }
+.local-operation-panel bdi { overflow-wrap: anywhere; }
+.local-operation-panel [role="status"] { min-block-size: 1.5em; }

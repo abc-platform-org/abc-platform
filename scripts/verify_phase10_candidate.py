@@ -11,6 +11,8 @@ from validate_phase10_exit_review import validate
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / "runtime/phase04"
 FILES = {
+    "experiments.phase10_salon.rehearse_exit_paths":
+        "governance/abc_phase10_exit_paths_rehearsal.v1.review.json",
     "experiments.phase10_salon.export_pulse_snapshot":
         "prototypes/phase03/reference-workspace/studio-workspace/fixture-pulse.js",
     "experiments.phase10_salon.rehearse_materials":

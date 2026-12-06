@@ -1,0 +1,158 @@
+{
+  "definition": "abc.phase10.exit-paths-rehearsal.v1",
+  "external_effect": false,
+  "materials": {
+    "consumed": {
+      "available": {
+        "fixture:wax": 1
+      },
+      "branch": [
+        "fixture:tehran",
+        "fixture:central"
+      ],
+      "external_effect": false,
+      "on_hand": {
+        "fixture:wax": 1
+      },
+      "reserved": {},
+      "scope": "SYNTHETIC_ONLY",
+      "source_reservation_sha256": [],
+      "source_stock_sha256": [
+        "54df80f280c662d75f08a89beca2cdfffaf37c185b96d774cee868e3689788dd"
+      ]
+    },
+    "consumption_receipt": "54df80f280c662d75f08a89beca2cdfffaf37c185b96d774cee868e3689788dd",
+    "receipt_of_fixture_lot": "97a5fe54d45578f385fe78b3f1bcb12f5a88ed764c228dc7729769fd6225551c",
+    "replenished": {
+      "available": {
+        "fixture:wax": 4
+      },
+      "branch": [
+        "fixture:tehran",
+        "fixture:central"
+      ],
+      "external_effect": false,
+      "on_hand": {
+        "fixture:wax": 4
+      },
+      "reserved": {},
+      "scope": "SYNTHETIC_ONLY",
+      "source_reservation_sha256": [],
+      "source_stock_sha256": [
+        "54df80f280c662d75f08a89beca2cdfffaf37c185b96d774cee868e3689788dd",
+        "97a5fe54d45578f385fe78b3f1bcb12f5a88ed764c228dc7729769fd6225551c"
+      ]
+    },
+    "reserved": {
+      "available": {
+        "fixture:wax": 1
+      },
+      "branch": [
+        "fixture:tehran",
+        "fixture:central"
+      ],
+      "external_effect": false,
+      "on_hand": {
+        "fixture:wax": 5
+      },
+      "reserved": {
+        "fixture:wax": 4
+      },
+      "scope": "SYNTHETIC_ONLY",
+      "source_reservation_sha256": [
+        "59006405052c6572577127eef5596464ca99225630f4517020df41f136a115e4"
+      ],
+      "source_stock_sha256": []
+    }
+  },
+  "phase10_release_approved": false,
+  "scope": "SYNTHETIC_ONLY",
+  "settlement": {
+    "missing_line": {
+      "branch": [
+        "fixture:tehran",
+        "fixture:central"
+      ],
+      "definition": "abc.phase10.fixture-settlement.v1",
+      "external_settlement_verified": false,
+      "issues": [
+        "MISSING_STATEMENT_LINE"
+      ],
+      "net_minor": null,
+      "payment_executed": false,
+      "scope": "SYNTHETIC_ONLY",
+      "source_receipt_sha256": [],
+      "statement_sha256": "b57e4b3cd4fd7c9481eb5ba67bc240657f1c81105042a4a18d3d272587917eaf",
+      "status": "UNRECONCILED_FIXTURE",
+      "timezone": "Asia/Tehran",
+      "unit": "XTS",
+      "window_end_exclusive": "2026-12-07T10:01:00+03:30",
+      "window_start_inclusive": "2026-12-07T09:00:00+03:30"
+    },
+    "reconciled": {
+      "branch": [
+        "fixture:tehran",
+        "fixture:central"
+      ],
+      "definition": "abc.phase10.fixture-settlement.v1",
+      "external_settlement_verified": false,
+      "issues": [],
+      "net_minor": 0,
+      "payment_executed": false,
+      "scope": "SYNTHETIC_ONLY",
+      "source_receipt_sha256": [
+        "0eba3f2205b03d656e81499a35a7247bd558f5d1309f1ea828a3fe41f4304f10",
+        "c9c18419b1e8229cdc986956672e19b418d2b7c5f28269fc40334a574fea8e14"
+      ],
+      "statement_sha256": "cd7cdd55cc2629575c9d4a9135e27bd4ab19e3f152a5d8c20f5eca298e8a13c4",
+      "status": "RECONCILED_FIXTURE_ONLY",
+      "timezone": "Asia/Tehran",
+      "unit": "XTS",
+      "window_end_exclusive": "2026-12-07T10:01:00+03:30",
+      "window_start_inclusive": "2026-12-07T09:00:00+03:30"
+    },
+    "sale_window": {
+      "branch": [
+        "fixture:tehran",
+        "fixture:central"
+      ],
+      "definition": "abc.phase10.fixture-settlement.v1",
+      "external_settlement_verified": false,
+      "issues": [],
+      "net_minor": 12000,
+      "payment_executed": false,
+      "scope": "SYNTHETIC_ONLY",
+      "source_receipt_sha256": [
+        "c9c18419b1e8229cdc986956672e19b418d2b7c5f28269fc40334a574fea8e14"
+      ],
+      "statement_sha256": "cd7cdd55cc2629575c9d4a9135e27bd4ab19e3f152a5d8c20f5eca298e8a13c4",
+      "status": "RECONCILED_FIXTURE_ONLY",
+      "timezone": "Asia/Tehran",
+      "unit": "XTS",
+      "window_end_exclusive": "2026-12-07T10:00:00+03:30",
+      "window_start_inclusive": "2026-12-07T09:00:00+03:30"
+    }
+  },
+  "studio_search": {
+    "after_withdrawal": [
+      [],
+      []
+    ],
+    "matched": [
+      {
+        "evidence_sha256": "54524186d33a769d85cdc6e04de39c4fb39b1ccff6d550a40420e6d7ea510714",
+        "id": "fx-session-fdfac199a168a11b6aaea2c4925b4a59",
+        "kind": "SESSION"
+      },
+      {
+        "evidence_sha256": "54524186d33a769d85cdc6e04de39c4fb39b1ccff6d550a40420e6d7ea510714",
+        "id": "fx-look-e92d28bde89482be9a3ff279c815d73d",
+        "kind": "LOOK"
+      }
+    ],
+    "other_tenant": [
+      [],
+      []
+    ]
+  }
+}

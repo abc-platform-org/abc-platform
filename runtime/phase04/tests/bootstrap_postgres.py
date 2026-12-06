@@ -73,4 +73,9 @@ with psycopg.connect(dsn,autocommit=True) as con:
     assert con.execute("""SELECT rolcanlogin,rolsuper,rolbypassrls,rolinherit
       FROM pg_roles WHERE rolname='abc_eng06_ci_login'""").fetchone()==(True,False,False,False)
     assert con.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='abc_eng06_review_worker'").fetchone()==(False,)
+    # Product-only calendar migrations are deliberately outside the frozen managed
+    # staging migration sequence. Only this disposable test bootstrap opts in.
+    calendar=(Path(__file__).resolve().parents[1]/"salon_migrations"/"0001_appointment_core.sql")
+    con.execute(calendar.read_text(encoding="utf-8"))
+    print("Applied isolated product calendar migration", calendar.name)
 print("PASS: core PostgreSQL migrations and isolated ENG05/ENG06 physical CI logins; permission groups NOLOGIN")

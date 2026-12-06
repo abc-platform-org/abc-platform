@@ -1,4 +1,4 @@
-"""Fail-closed HTTP adapter exposing two exact v1 routes plus internal checkpoint POC."""
+"""Fail-closed HTTP adapter with explicit opt-in calendar routes."""
 import json
 import re
 import uuid
@@ -7,13 +7,26 @@ from .auth import AuthError, verify_bearer
 from .oidc import IdentityError
 from .store import DomainError
 
+APPOINTMENT_RE = re.compile(r"^/v1/appointments/([a-f0-9-]{36})$")
+MOVE_APPOINTMENT_RE = re.compile(r"^/v1/appointments/([a-f0-9-]{36})/reschedule$")
 SESSION_RE = re.compile(r"^/v1/consultations/([a-f0-9-]{36})$")
 COMMAND_RE = re.compile(r"^/_foundation/v0/consultations/([a-f0-9-]{36})/(pause|resume)$")
 MEDIA_RE = re.compile(r"^/v1/consultations/([a-f0-9-]{36})/media$")
 MAX_BODY = 4096
 
 
-def handler_factory(store, signing_secret, identity_verifier=None):
+def _unique_pairs(pairs):
+    obj={}
+    for key,value in pairs:
+        if key in obj:
+            raise ValueError("duplicate_json_key")
+        obj[key]=value
+    return obj
+
+
+def handler_factory(store, signing_secret, identity_verifier=None, *, appointments=None):
+    if appointments is not None and identity_verifier is None:
+        raise ValueError("calendar routes require verified OIDC")
     class Handler(BaseHTTPRequestHandler):
         server_version = "ABC-Foundation"
         sys_version = ""
@@ -46,15 +59,18 @@ def handler_factory(store, signing_secret, identity_verifier=None):
             except (AuthError, IdentityError, UnicodeError, ValueError):
                 raise DomainError(401, "unauthenticated") from None
 
-        def _body(self):
+        def _body(self, *, strict=False):
+            if strict and (len(self.headers.get_all("Content-Length") or [])!=1
+                           or self.headers.get("Transfer-Encoding") is not None):
+                raise DomainError(400, "invalid_body_length")
             if self.headers.get("Content-Type", "").split(";")[0].strip().lower() != "application/json":
                 raise DomainError(415, "json_required")
             cl = self.headers.get("Content-Length")
-            if cl is None or not cl.isascii() or not cl.isdigit() or not 0 < int(cl) <= MAX_BODY:
+            if cl is None or len(cl)>5 or not cl.isascii() or not cl.isdigit() or not 0 < int(cl) <= MAX_BODY:
                 raise DomainError(400, "invalid_body_length")
             try:
-                data = json.loads(self.rfile.read(int(cl)))
-            except (json.JSONDecodeError, UnicodeDecodeError):
+                data = json.loads(self.rfile.read(int(cl)), object_pairs_hook=_unique_pairs if strict else None)
+            except (ValueError, UnicodeDecodeError):
                 raise DomainError(400, "malformed_json") from None
             if not isinstance(data, dict):
                 raise DomainError(400, "json_object_required")
@@ -63,6 +79,18 @@ def handler_factory(store, signing_secret, identity_verifier=None):
         def _expected(self):
             v = self.headers.get("X-Expected-State-Version")
             if v is None or not v.isascii() or not v.isdigit():
+                raise DomainError(400, "expected_version_required")
+            return int(v)
+
+        def _calendar_header(self, name):
+            values = self.headers.get_all(name) or []
+            if len(values)!=1:
+                raise DomainError(400, "appointment_header_required")
+            return values[0]
+
+        def _calendar_expected(self):
+            v=self._calendar_header("X-Expected-State-Version")
+            if len(v)>10 or not v.isascii() or not v.isdecimal():
                 raise DomainError(400, "expected_version_required")
             return int(v)
 
@@ -80,6 +108,9 @@ def handler_factory(store, signing_secret, identity_verifier=None):
                 if self.path == "/healthz":
                     return self._json(200, {"status": "ok", "capability": "OIDC_PG_LOOPBACK" if identity_verifier else "LOCAL_INTEGRATION_ONLY"})
                 actor = self._actor()
+                appointment = APPOINTMENT_RE.fullmatch(self.path)
+                if appointments is not None and appointment:
+                    return self._json(200, appointments.get(actor, appointment.group(1)))
                 match = SESSION_RE.fullmatch(self.path)
                 if not match:
                     raise DomainError(404, "not_found")
@@ -94,6 +125,15 @@ def handler_factory(store, signing_secret, identity_verifier=None):
         def do_POST(self):
             def action():
                 actor = self._actor()
+                if appointments is not None:
+                    if self.path == "/v1/appointments":
+                        return self._json(200, appointments.create(
+                            actor, self._body(strict=True), self._calendar_header("Idempotency-Key")))
+                    move = MOVE_APPOINTMENT_RE.fullmatch(self.path)
+                    if move:
+                        return self._json(200, appointments.reschedule(
+                            actor, move.group(1), self._body(strict=True), self._calendar_header("Idempotency-Key"),
+                            self._calendar_expected()))
                 if self.path == "/v1/consultations":
                     body = self._body()
                     obj = store.create(actor, body, self.headers.get("Idempotency-Key"))
@@ -139,7 +179,7 @@ def create_http_server(store, secret, host="127.0.0.1", port=0):
 
 
 
-def create_oidc_pg_http_server(store, identity_verifier, host="127.0.0.1", port=0):
+def create_oidc_pg_http_server(store, identity_verifier, host="127.0.0.1", port=0, *, appointments=None):
     """Real asymmetric OIDC verifier + PostgreSQL memberships, but loopback-only.
 
     This intentionally is NOT a public ingress. Production reverse proxy/TLS,
@@ -150,4 +190,4 @@ def create_oidc_pg_http_server(store, identity_verifier, host="127.0.0.1", port=
     if identity_verifier is None:
         raise ValueError("verified OIDC configuration required")
     return ThreadingHTTPServer((host, port),
-                               handler_factory(store, None, identity_verifier))
+                               handler_factory(store, None, identity_verifier, appointments=appointments))

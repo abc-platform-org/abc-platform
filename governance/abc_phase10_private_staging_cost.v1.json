@@ -1,0 +1,189 @@
+{
+  "id": "ABC-L10-COST-01",
+  "schema": "abc.phase10.private-budget-scenario.v1",
+  "observed_at_utc": "2026-12-06",
+  "region": "eu-central-1",
+  "currency": "USD",
+  "parent_decision_pr": 164,
+  "assumed_zone_count": 1,
+  "scenario": "SINGLE_AZ_SYNTHETIC_STAGING_NOT_HA",
+  "estimates_only": true,
+  "authorized_new_spend_usd": 0,
+  "owner_approved_cap_usd": null,
+  "operator_confirmed": false,
+  "independent_review_confirmed": false,
+  "provisioning_authorized": false,
+  "phase_10": "HOLD",
+  "excludes": [
+    "tax",
+    "operator",
+    "independent reviewers",
+    "OIDC issuer and configuration",
+    "additional endpoints or AZs",
+    "dedicated PKI deployment and variable services except quantified optional scenario",
+    "other monitoring, region/account eligibility and burst/core fees",
+    "recovery resources and retained observability beyond model"
+  ],
+  "rows": [
+    {
+      "id": "compute_linux_t3_medium",
+      "quantity_30d": 1440,
+      "unit": "instance-hours",
+      "unit_price_usd": 0.048,
+      "rate_code": "RP7JF6K2NBW9Y4SJ.JRTCKXETXF.6YS6EN2CT7",
+      "source": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/EU%20%28Frankfurt%29/Linux/index.json",
+      "hourly_quantity_driver": 2
+    },
+    {
+      "id": "interface_endpoints",
+      "quantity_30d": 4320,
+      "unit": "endpoint-hours",
+      "unit_price_usd": 0.012,
+      "rate_code": "DZS88SBJ6FBS328N.JRTCKXETXF.6YS6EN2CT7",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonVPC/current/eu-central-1/index.csv",
+      "hourly_quantity_driver": 6
+    },
+    {
+      "id": "interface_endpoint_data",
+      "quantity_30d": 10,
+      "unit": "GB",
+      "unit_price_usd": 0.01,
+      "rate_code": "A9KSHYEX6TSFRHTW.JRTCKXETXF.D7RZ6WCPVW",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonVPC/current/eu-central-1/index.csv",
+      "hourly_quantity_driver": null
+    },
+    {
+      "id": "gp3_disk",
+      "quantity_30d": 100,
+      "unit": "GB-month",
+      "unit_price_usd": 0.0952,
+      "rate_code": "43AUDFP7M3XV6YHQ.JRTCKXETXF.6YS6EN2CT7",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/eu-central-1/index.csv",
+      "hourly_quantity_driver": null
+    },
+    {
+      "id": "ebs_snapshots",
+      "quantity_30d": 100,
+      "unit": "GB-month",
+      "unit_price_usd": 0.054,
+      "rate_code": "42HPMPRPNWRJYGZM.JRTCKXETXF.6YS6EN2CT7",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/eu-central-1/index.csv",
+      "hourly_quantity_driver": null
+    },
+    {
+      "id": "s3_standard_backup_wal",
+      "quantity_30d": 100,
+      "unit": "GB-month",
+      "unit_price_usd": 0.0245,
+      "rate_code": "NRYRNCXF5TWHB476.JRTCKXETXF.PGHJ3S3EYE",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/eu-central-1/index.csv",
+      "hourly_quantity_driver": null
+    },
+    {
+      "id": "s3_writes",
+      "quantity_30d": 20000,
+      "unit": "requests",
+      "unit_price_usd": 0.0000054,
+      "rate_code": "F5832W93RMW27RD7.JRTCKXETXF.6YS6EN2CT7",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/eu-central-1/index.csv",
+      "hourly_quantity_driver": null
+    },
+    {
+      "id": "s3_reads",
+      "quantity_30d": 10000,
+      "unit": "requests",
+      "unit_price_usd": 4.3e-7,
+      "rate_code": "TUSXZSTYY6YJH244.JRTCKXETXF.6YS6EN2CT7",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/eu-central-1/index.csv",
+      "hourly_quantity_driver": null
+    },
+    {
+      "id": "standard_log_ingest",
+      "quantity_30d": 5,
+      "unit": "GB",
+      "unit_price_usd": 0.63,
+      "rate_code": "XAE7GPNAZR6AWCQK.JRTCKXETXF.6YS6EN2CT7",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/eu-central-1/index.csv",
+      "hourly_quantity_driver": null
+    },
+    {
+      "id": "log_storage",
+      "quantity_30d": 5,
+      "unit": "GB-month",
+      "unit_price_usd": 0.0324,
+      "rate_code": "4V9YKJHUP3C55Q2R.JRTCKXETXF.6YS6EN2CT7",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/eu-central-1/index.csv",
+      "hourly_quantity_driver": null
+    },
+    {
+      "id": "registry_storage",
+      "quantity_30d": 5,
+      "unit": "GB-month",
+      "unit_price_usd": 0.1,
+      "rate_code": "KPPKF422KZMGD8DQ.JRTCKXETXF.6YS6EN2CT7",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECR/current/eu-central-1/index.csv",
+      "hourly_quantity_driver": null
+    },
+    {
+      "id": "secrets",
+      "quantity_30d": 8,
+      "unit": "secret-months",
+      "unit_price_usd": 0.4,
+      "rate_code": "N7A3USAT9EUMXNZ4.JRTCKXETXF.6YS6EN2CT7",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSSecretsManager/current/eu-central-1/index.csv",
+      "hourly_quantity_driver": null
+    },
+    {
+      "id": "secrets_requests",
+      "quantity_30d": 10000,
+      "unit": "requests",
+      "unit_price_usd": 0.000005,
+      "rate_code": "PCHWRK792Y74NHFN.JRTCKXETXF.6YS6EN2CT7",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSSecretsManager/current/eu-central-1/index.csv",
+      "hourly_quantity_driver": null
+    },
+    {
+      "id": "kms_key_versions",
+      "quantity_30d": 2,
+      "unit": "key-months",
+      "unit_price_usd": 1,
+      "rate_code": "PK7D6SUW8TP3XWZU.JRTCKXETXF.6YS6EN2CT7",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/awskms/current/eu-central-1/index.csv",
+      "hourly_quantity_driver": null
+    },
+    {
+      "id": "kms_requests",
+      "quantity_30d": 10000,
+      "unit": "requests",
+      "unit_price_usd": 0.000003,
+      "rate_code": "4H6XVYZMMD8MKVZD.JRTCKXETXF.6YS6EN2CT7",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/awskms/current/eu-central-1/index.csv",
+      "hourly_quantity_driver": null
+    }
+  ],
+  "optional_professional_pki_sensitivity": {
+    "provider": "AWS Private CA general-purpose",
+    "assumed_authorities": 1,
+    "certificate_count_per_month": 10,
+    "cost_issuer_usd": 400,
+    "issuance_unit_usd": 0.75,
+    "source": "https://aws.amazon.com/private-ca/pricing/",
+    "approved": false
+  },
+  "totals_usd": {
+    "base_30d": 147.63,
+    "base_normalized_730h": 149.31,
+    "base_30d_compute_160h": 93.87,
+    "with_aws_general_private_ca_30d": 555.13,
+    "with_aws_general_private_ca_normalized_730h": 556.81
+  },
+  "source_publication_dates": {
+    "ec2": "2026-12-03T19:01:39Z",
+    "vpc": "2026-12-04T19:25:21Z",
+    "s3": "2026-11-29T21:33:00Z",
+    "cloudwatch": "2026-11-25T15:02:40Z",
+    "ecr": "2026-12-03T14:42:04Z",
+    "secrets_manager": "2026-11-25T15:01:45Z",
+    "kms": "2026-11-25T15:02:14Z"
+  }
+}

@@ -8,8 +8,14 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 WIDTH, HEIGHT = 512, 340
 
 
-def polygon_mask(polygons):
-    result = Image.new("L", (WIDTH, HEIGHT))
+def polygon_mask(polygons, size):
+    width, height = size
+    if not polygons or any(len(poly) < 3 or any(
+        len(p) != 2 or not all(type(v) is int for v in p)
+        or not (0 <= p[0] < width and 0 <= p[1] < height)
+        for p in poly) for poly in polygons):
+        raise ValueError("out-of-frame or empty fixture guide")
+    result = Image.new("L", size)
     draw = ImageDraw.Draw(result)
     for polygon in polygons:
         draw.polygon([tuple(point) for point in polygon], fill=255)
@@ -23,13 +29,19 @@ def portrait_fixture(root, spec_path):
         raise ValueError("fictional portrait changed; review mask before use")
     with Image.open(path) as source:
         image = source.convert("RGB")
-    if image.size != (WIDTH, HEIGHT):
+    size = tuple(spec.get("size", (WIDTH, HEIGHT)))
+    if len(size)!=2 or not all(type(v) is int and 64<=v<=512 for v in size):
+        raise ValueError("invalid bounded portrait dimensions")
+    if image.size != size:
         raise ValueError("portrait geometry does not match fixed guide")
-    protected = polygon_mask(spec["protected"])
-    safe = ImageChops.subtract(polygon_mask(spec["hair"]), protected)
+    protected = polygon_mask(spec["protected"], size)
+    safe = ImageChops.subtract(polygon_mask(spec["hair"], size), protected)
     # Feather inward: limits never expand into protected or off-guide pixels.
     # Erode before blurring so even near the hairline the change starts softly.
-    transition = safe.filter(ImageFilter.MinFilter(11)).filter(ImageFilter.GaussianBlur(7))
+    erode, blur = spec.get("feather", (11, 7))
+    if type(erode) is not int or erode not in (7,9,11) or type(blur) is not int or not 4<=blur<=9:
+        raise ValueError("invalid fixture feather")
+    transition = safe.filter(ImageFilter.MinFilter(erode)).filter(ImageFilter.GaussianBlur(blur))
     alpha = ImageChops.multiply(safe, transition)
     if not alpha.getbbox() or any(ImageChops.multiply(alpha, protected).tobytes()):
         raise ValueError("invalid portrait protection guide")
@@ -50,6 +62,8 @@ def portrait_fixture(root, spec_path):
     buffer = BytesIO()
     image.save(buffer, format="PNG", optimize=True)
     data = buffer.getvalue()
-    descriptor = {"mime":"image/png","width":WIDTH,"height":HEIGHT,
-                  "guidance":{"portrait":spec["id"],"alpha":rle(alpha),"protected":rle(protected)}}
-    return sha256(data).hexdigest(), descriptor, {"name":"ABC-fictional-portrait.png","mime":"image/png","bytes":encode(data)}
+    guidance = {"portrait":spec["id"],"alpha":rle(alpha),"protected":rle(protected)}
+    if "size" in spec:
+        guidance["size"] = list(size)
+    descriptor = {"mime":"image/png","width":size[0],"height":size[1],"guidance":guidance}
+    return sha256(data).hexdigest(), descriptor, {"name":spec["id"]+".png","mime":"image/png","bytes":encode(data)}

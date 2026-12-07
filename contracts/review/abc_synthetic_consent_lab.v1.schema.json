@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ABC synthetic consent review receipt",
+  "description": "Explicit loopback laboratory only. This is not the frozen consent or an execution approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["purpose", "status", "actor_mode", "evidence_verified", "execution_authorized", "synthetic_only"],
+  "properties": {
+    "purpose": {"enum": ["CAPTURE", "AI_PROCESSING"]},
+    "status": {"enum": ["MISSING", "PENDING_VERIFICATION", "ACTIVE", "REJECTED", "WITHDRAWN", "EXPIRED"]},
+    "actor_mode": {"enum": ["CLIENT", "REVIEWER", "SPECIALIST"]},
+    "evidence_id": {"type": "string", "format": "uuid"},
+    "disclosure_version": {"const": "synthetic-consent.1"},
+    "evidence_verified": {"type": "boolean"},
+    "execution_authorized": {"const": false},
+    "synthetic_only": {"const": true}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "MISSING"}}},
+      "then": {"not": {"anyOf": [{"required": ["evidence_id"]}, {"required": ["disclosure_version"]}]}},
+      "else": {"required": ["evidence_id", "disclosure_version"]}
+    },
+    {
+      "if": {"properties": {"status": {"const": "ACTIVE"}}},
+      "then": {"properties": {"evidence_verified": {"const": true}}},
+      "else": {"properties": {"evidence_verified": {"const": false}}}
+    }
+  ]
+}

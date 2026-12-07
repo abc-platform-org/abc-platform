@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 import psycopg
 from psycopg.rows import dict_row
 
+from .appointment_consultation import resolve_appointment
 from .store import DomainError, _fingerprint, _nonempty
 
 
@@ -66,7 +67,7 @@ class PostgresStore:
         if not isinstance(key,str) or not 8<=len(key)<=128 or not all(c.isalnum() or c in "-_." for c in key):
             raise DomainError(400,"invalid_idempotency_key")
 
-    def create(self, principal, body, key):
+    def create(self, principal, body, key, *, bind_appointment=False):
         self._key(key)
         if not isinstance(body,dict) or set(body)-{"branch_id","scope","client_id","appointment_id","service_id"}:
             raise DomainError(400,"invalid_create_request")
@@ -82,6 +83,9 @@ class PostgresStore:
                 raise DomainError(403,"branch_not_authorized_or_ambiguous")
             tenant=permitted[0]["tenant_id"]
             self._scope(con,issuer,sub,tenant,branch)
+            if bind_appointment and "appointment_id" in body:
+                body = resolve_appointment(con, body)
+
             # One database-owned transaction now governs session + event +
             # idempotency receipt + create audit. The app role cannot INSERT
             # sessions or outbox rows directly after migration 0016.

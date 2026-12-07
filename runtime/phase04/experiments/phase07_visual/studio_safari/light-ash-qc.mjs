@@ -6,9 +6,9 @@ const LIGHT_ASH_ZONES=[
 ];
 // Unlike the lower-length checkpoints above, these patches sample the actual tips.
 const LIGHT_ASH_TIPS=[
-  ["terminal_left",85,399,11,34,33],
-  ["terminal_right",225,398,15,35,42],
-  ["terminal_right_warm_lock",235,393,19,34,44]
+  ["terminal_left",85,399,16,29,44],
+  ["terminal_right",225,398,19,31,45],
+  ["terminal_right_warm_lock",235,393,21,34,44]
 ];
 export function checkLightAshCoverage(before,after,width) {
   function warmth(bytes,i){return (bytes[i]+bytes[i+1])/2-bytes[i+2];}

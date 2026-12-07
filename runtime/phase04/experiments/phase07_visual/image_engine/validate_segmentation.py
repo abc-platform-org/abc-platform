@@ -30,7 +30,7 @@ def make_segmenter(spec, model_dir, stack):
         raise ValueError("unrecognized output label order")
     return model
 
-def examine(case, models, protected_replay=False):
+def examine(case, models, protected_replay=False, signed_replay=False):
     width, height = case["width"], case["height"]
     rgb_bytes = b64decode(case["rgb"])
     rgb = np.frombuffer(rgb_bytes, dtype=np.uint8).reshape((height, width, 3)).copy()
@@ -60,6 +60,10 @@ def examine(case, models, protected_replay=False):
         raw["source_hash"] = row["input_sha256"]
         row["protected_host_replay"] = json.loads(subprocess.check_output(
             ["node", str(HERE / "protected_probe.mjs")], input=json.dumps(raw), text=True))
+    if signed_replay and case["name"] == "light":
+        raw["source_hash"] = row["input_sha256"]
+        row["signed_review_replay"] = json.loads(subprocess.check_output(
+            ["node", str(HERE / "reviewed_probe.mjs")], input=json.dumps(raw), text=True))
     return row
 
 def as64(array):
@@ -78,13 +82,15 @@ def main():
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--protected-replay", action="store_true",
                         help="also test enforcement using the known synthetic reference locks")
+    parser.add_argument("--signed-replay", action="store_true",
+                        help="also test reviewer-signed geometry on the pinned light fixture")
     args = parser.parse_args()
     if version("mediapipe") != LOCK["runtime"]["mediapipe"]:
         raise ValueError("unrecognized runtime version")
     cases = json.loads(subprocess.check_output([sys.executable,str(HERE / "portrait_benchmark.py")],text=True))
     with ExitStack() as stack:
         models = [make_segmenter(spec,args.model_dir,stack) for spec in LOCK["models"]]
-        rows = [examine(case,models,args.protected_replay) for case in [*cases,no_person()]]
+        rows = [examine(case,models,args.protected_replay,args.signed_replay) for case in [*cases,no_person()]]
     accepted = sum(row["decision"] == "REVIEW_ONLY" for row in rows[:-1])
     negative_rejected = rows[-1]["decision"] == "WITHHOLD_NO_QUALIFIED_MASK"
     protection = {}

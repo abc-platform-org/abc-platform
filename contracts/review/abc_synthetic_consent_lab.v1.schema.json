@@ -6,7 +6,7 @@
   "additionalProperties": false,
   "required": ["purpose", "status", "actor_mode", "evidence_verified", "execution_authorized", "synthetic_only"],
   "properties": {
-    "purpose": {"enum": ["CAPTURE", "AI_PROCESSING"]},
+    "purpose": {"enum": ["CAPTURE", "AI_PROCESSING", "PREVIEW_STORAGE"]},
     "status": {"enum": ["MISSING", "PENDING_VERIFICATION", "ACTIVE", "REJECTED", "WITHDRAWN", "EXPIRED"]},
     "actor_mode": {"enum": ["CLIENT", "REVIEWER", "SPECIALIST"]},
     "evidence_id": {"type": "string", "format": "uuid"},

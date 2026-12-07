@@ -1,23 +1,26 @@
 (() => {
   'use strict';
   const purposes=['CAPTURE','AI_PROCESSING'];
+  if(document.querySelector('meta[name="abc-private-preview"]')) purposes.push('PREVIEW_STORAGE');
   const endpoint='/_calendar/v1/synthetic-consent/';
   const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
   const text={
     fa:{title:'رضایت مشاورهٔ حضوری',notice:'فقط آزمایش با دادهٔ ساختگی. هیچ عکس، اطلاعات واقعی یا پردازش هوش مصنوعی در این صفحه ثبت یا اجرا نمی‌شود.',
-      session:'شناسهٔ مشاورهٔ آزمایشی',open:'خواندن وضعیت دو مجوز',back:'بازگشت به تقویم',
-      CAPTURE:'عکس‌برداری',AI_PROCESSING:'پردازش هوش مصنوعی',
+      session:'شناسهٔ مشاورهٔ آزمایشی',open:'خواندن وضعیت مجوزها',back:'بازگشت به تقویم',
+      CAPTURE:'عکس‌برداری',AI_PROCESSING:'پردازش هوش مصنوعی',PREVIEW_STORAGE:'نگهداری پیش‌نمایش',
       CAPTURE_DETAIL:'این انتخاب فقط برای ثبت تصویر در همان مشاوره است و مجوز پردازش تصویر نیست.',
       AI_PROCESSING_DETAIL:'این انتخاب فقط برای پردازش در همان مشاوره است و مجوز ثبت تصویر نیست.',
+      PREVIEW_STORAGE_DETAIL:'فقط برای نگهداری خصوصیِ پیش‌نمایش ساختگیِ همین مشاوره؛ اجازهٔ انتشار یا پردازش نیست.',
       MISSING:'ثبت نشده',PENDING_VERIFICATION:'در انتظار بررسی مستقل',ACTIVE:'شاهد معتبر آزمایشی',
       REJECTED:'رد شده',WITHDRAWN:'لغو شده',EXPIRED:'منقضی شده',
       choice:'این انتخاب آزمایشی را تأیید می‌کنم.',ack:'ثبت انتخاب',approve:'تأیید شاهد',reject:'رد شاهد',withdraw:'لغو همین مجوز',check:'بررسی اعتبار',
       denied:'این مجوز معتبر نیست یا حساب شما دسترسی ندارد.',conflict:'شاهد تغییر کرده است یا هنوز باز است. وضعیت را دوباره بخوانید.',
       transport:'پاسخ قطعی دریافت نشد. دوباره بررسی کنید.',checked:'شاهد معتبر آزمایشی است؛ اجرای هیچ اقدامی مجاز نیست.',busy:'در حال بررسی…',read:'وضعیت خوانده شد.'},
     en:{title:'In-salon consent',notice:'Synthetic testing only. No photography, real customer data or AI processing is accepted or performed here.',
-      session:'Test consultation reference',open:'Read both purposes',back:'Back to calendar',CAPTURE:'Photo capture',AI_PROCESSING:'AI processing',
+      session:'Test consultation reference',open:'Read consent status',back:'Back to calendar',CAPTURE:'Photo capture',AI_PROCESSING:'AI processing',PREVIEW_STORAGE:'Preview storage',
       CAPTURE_DETAIL:'This choice is only for capture in the same consultation. It does not authorize AI processing.',
       AI_PROCESSING_DETAIL:'This choice is only for processing in the same consultation. It does not authorize capture.',
+      PREVIEW_STORAGE_DETAIL:'Private storage for this synthetic consultation preview only. Not permission to publish or process.',
       MISSING:'Not recorded',PENDING_VERIFICATION:'Awaiting independent review',ACTIVE:'Verified synthetic evidence',REJECTED:'Rejected',WITHDRAWN:'Withdrawn',EXPIRED:'Expired',
       choice:'I acknowledge this test choice.',ack:'Record choice',approve:'Approve evidence',reject:'Reject evidence',withdraw:'Withdraw this purpose',
       check:'Check authority',denied:'Evidence is not valid or this account is out of scope.',conflict:'The evidence changed or is already open. Read the latest status.',

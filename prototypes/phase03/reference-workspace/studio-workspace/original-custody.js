@@ -49,13 +49,21 @@
     }
   }
 
+  function publishCurrentOriginal(){
+    // UI context only: the preview broker independently checks current source and consent.
+    const current=currentOriginal?.is_current===true?currentOriginal:null;
+    window.dispatchEvent(new CustomEvent('abc:current-original',{detail:current
+      ? {sessionId,assetId:current.asset_id,sourceVersion:current.original_version}
+      : null}));
+  }
+
   window.addEventListener('abc:consent-context',event=>{
     const next=event.detail?.actorMode==='SPECIALIST'?event.detail.sessionId:'';
     if(next===sessionId)return;
     contextVersion++;sessionId=next;root.hidden=!next;
     if(request)request.abort();
     request=null;currentOriginal=null;qualityChoice=null;feedback='';pendingKeys.clear();
-    render();
+    render();publishCurrentOriginal();
   });
   window.addEventListener('abc:quality-result',event=>{
     const proof=event.detail;
@@ -97,7 +105,7 @@
       if(retryFixture)pendingKeys.delete(retryFixture);
       feedback=({register:'saved',read:'restored',check:'checked'})[action];
     }catch{if(snapshot===contextVersion)feedback='error';}
-    finally{clearTimeout(timer);if(snapshot===contextVersion){request=null;render();}}
+    finally{clearTimeout(timer);if(snapshot===contextVersion){request=null;render();publishCurrentOriginal();}}
   }
   render();
 })();

@@ -19,7 +19,7 @@ _FILES = {
 }
 
 
-def assets(*, consent_lab=False, capture_quality=False, original_custody=False):
+def assets(*, consent_lab=False, capture_quality=False, original_custody=False, private_preview=False):
     """Load known assets once; no request-controlled path is read from disk."""
     document = (_WORKSPACE / "index.html").read_text(encoding="utf-8")
     if document.count("connect-src 'none'") != 1 or document.count(_STUDIO) != 1:
@@ -47,6 +47,13 @@ def assets(*, consent_lab=False, capture_quality=False, original_custody=False):
         result["/workspace/consent-lab.html"]=(mime,body)
         result["/workspace/original-custody.js"]=("text/javascript; charset=utf-8",
                                                  (_WORKSPACE/"original-custody.js").read_bytes())
+    if consent_lab and capture_quality and original_custody and private_preview:
+        mime,body=result["/workspace/consent-lab.html"]
+        # Built-in PNG is displayed only in this enabled local surface.
+        body=body.replace(b'style-src \'self\';',b'style-src \'self\'; img-src data:;',1)
+        body=body.replace(b"</head>",b'<meta name="abc-private-preview" content="enabled">\n<script src="private-preview.js" defer></script>\n</head>',1)
+        result["/workspace/consent-lab.html"]=(mime,body)
+        result["/workspace/private-preview.js"]=("text/javascript; charset=utf-8",(_WORKSPACE/"private-preview.js").read_bytes())
     return result
 
 

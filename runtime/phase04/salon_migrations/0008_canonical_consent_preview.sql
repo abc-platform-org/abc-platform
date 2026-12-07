@@ -4,17 +4,18 @@ SET LOCAL search_path=pg_catalog,abc_calendar,public;
 ALTER TABLE abc_consent_lab.bindings ADD COLUMN canonical_candidate boolean NOT NULL DEFAULT false;
 ALTER TABLE abc.consent_evidence ADD COLUMN synthetic_salon_sample boolean NOT NULL DEFAULT false;
 ALTER TABLE abc.consent_evidence ADD CONSTRAINT salon_sample_single_purpose CHECK(
- NOT synthetic_salon_sample OR purpose=ARRAY['CAPTURE']::text[] OR purpose=ARRAY['AI_PROCESSING']::text[]
+ NOT synthetic_salon_sample OR purpose=ARRAY['CAPTURE']::text[] OR purpose=ARRAY['AI_PROCESSING']::text[] OR purpose=ARRAY['PREVIEW_STORAGE']::text[]
 );
 
--- A legacy live bundle still occupies the entire session. Only the two
--- explicitly marked lab singleton receipts can hold independent slots.
+-- A legacy live bundle still occupies the entire session. Only
+-- explicitly marked lab singleton receipts can hold independent purpose slots.
 DROP INDEX abc.one_live_consent_per_session;
 ALTER TABLE abc.consent_evidence ADD CONSTRAINT one_live_consent_per_purpose
  EXCLUDE USING gist (session_id WITH =,
    (CASE WHEN NOT synthetic_salon_sample THEN int4range(NULL,NULL)
          WHEN purpose=ARRAY['CAPTURE']::text[] THEN int4range(1,2)
-         ELSE int4range(2,3) END) WITH &&)
+         WHEN purpose=ARRAY['AI_PROCESSING']::text[] THEN int4range(2,3)
+         ELSE int4range(3,4) END) WITH &&)
  WHERE (status IN ('PENDING_VERIFICATION','ACTIVE'));
 
 CREATE ROLE abc_salon_consent_projector NOLOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS;

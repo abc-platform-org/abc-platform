@@ -9,7 +9,7 @@ from .store import DomainError, _nonempty
 SEARCH = "/_calendar/v1/client-search"
 HISTORY = "/_calendar/v1/client-history"
 CHECK = "/_calendar/v1/consent-check"
-_PURPOSES = {"CAPTURE","AI_PROCESSING","MARKETING"}
+_PURPOSES = {"CAPTURE","AI_PROCESSING","PREVIEW_STORAGE","MARKETING"}
 _CURSOR = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{6}Z")
 _PAGE = 25
 

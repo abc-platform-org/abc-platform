@@ -89,7 +89,7 @@ def blocked_cases():
     )
 
 
-def connected_distractor_controls():
+def attached_fixtures():
     """Keep exact #183 failure and vary shape/lighting, attachment side and thickness."""
     controls = (
         ("ORIGINAL_157", "WAVES", "DARK", "SHADE", "TEAL", (100,39,108,49),(98,45)),
@@ -99,10 +99,15 @@ def connected_distractor_controls():
         ("BROAD_RIGHT", "FRINGE", "DARK", "MIXED", "TEAL", (85,47,113,70),(90,47)),
         ("ANGLED_LEFT", "WAVES", "COPPERED", "MIXED", "LILAC", (18,51,35,63),(34,45)),
     )
-    reports = {}
     for key, shape, tint, light, background, rect, point in controls:
         source, guide, expected, _ = fixture(shape,tint,light,background)
         ImageDraw.Draw(source).rectangle(rect, fill=source.getpixel(point))
+        yield key, source, guide, expected
+
+
+def connected_distractor_controls():
+    reports = {}
+    for key,source,guide,expected in attached_fixtures():
         # The v1 color decision remains observable here without running or admitting
         # a compositor. Both v1 and v2 use identical input, locks and color cues.
         raw = _anchored_region(source,guide,_validated_lock(source,guide))

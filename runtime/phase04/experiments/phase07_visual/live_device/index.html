@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>پردازش زندهٔ تغییر رنگ | آزمون فاز ۷ ABC</title>
+<style>
+:root{color-scheme:dark;font:100%/1.65 system-ui,sans-serif;color:#f8f4ff;background:#120e1e}
+*{box-sizing:border-box}body{margin:0}main{max-width:52rem;margin:auto;padding:1rem;padding-bottom:max(1.5rem,env(safe-area-inset-bottom))}
+header,section{margin-bottom:1rem;padding:1rem;border:1px solid #605077;border-radius:1.1rem;background:#211931}header{background:linear-gradient(140deg,#3b2356,#211931)}
+h1{font-size:clamp(1.6rem,5vw,2.5rem);line-height:1.25;margin:.4rem 0}h2{font-size:1.1rem;margin:.3rem 0}p{margin:.45rem 0}.hint{color:#d5c9e6;font-size:.88rem}.tag{color:#ffd8a8;font-weight:650;font-size:.85rem}.grid,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.controls{display:flex;flex-wrap:wrap;gap:.55rem;margin:.85rem 0}
+label{display:grid;gap:.3rem}select,button{font:inherit;min-height:3rem;color:inherit;background:#3b2a57;border:1px solid #a18bbd;border-radius:.65rem;padding:.4rem .65rem}select{width:100%}button:first-child{background:#ecd4ff;color:#21172f;font-weight:700}button:disabled,select:disabled{opacity:.65}:focus-visible{outline:3px solid #f2c673;outline-offset:3px}
+figure{margin:.6rem 0}canvas{display:block;width:100%;height:auto;border:1px solid #6c5d83;border-radius:.65rem;background:#161122}textarea{width:100%;padding:.65rem;min-height:10rem;resize:vertical;direction:ltr;background:#160f25;color:#f8f4ff;border:1px solid #817096;border-radius:.6rem;font: .82rem/1.5 ui-monospace,monospace}
+[hidden]{display:none!important}#status{background:#160e25;border-inline-start:3px solid #d9b7ff;padding:.45rem .65rem;border-radius:.35rem}#status[data-kind="good"]{border-inline-start-color:#8ae3bd}#status[data-kind="blocked"]{border-inline-start-color:#ffb29c}.rows{margin:.55rem 0;padding-inline-start:1.2rem}.rows li{margin:.35rem 0}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="tag">آزمون محلی روی دستگاه</span><h1>پردازش زندهٔ تغییر رنگ مو</h1><p>این بار خود دستگاه ناحیه را می‌سازد، رنگ می‌زند و پیکسل‌ها را بررسی می‌کند. فقط نمونه‌های ساختگی؛ بدون عکس، دوربین، حساب در صفحه یا ارسال نتیجه.</p><p><bdi>ABC-L07-LIVE-DEVICE-0.1.0</bdi></p></header>
+<section aria-labelledby="trial"><h2 id="trial">نمونه و مرز مستقل</h2><p id="status" role="status">در حال آماده‌سازی؛ اگر ثابت ماند، مرورگر هنوز کد را اجرا نکرده و آزمون معتبر نیست.</p>
+<div class="grid">
+<label>نمونه<select id="case" disabled><option value="CROP-DARK-SHADE-TEAL">تغییر رنگ روی نمونهٔ اول</option><option value="FRINGE-SILVER-MIXED-LILAC">تغییر رنگ روی نمونهٔ دوم</option><option value="ORIGINAL_157">شیء هم‌رنگِ چسبیده</option><option value="BROAD_RIGHT">اتصال پهن و مبهم</option><option value="MISSING_CONTOUR">بدون مرز مستقل</option></select></label>
+<label>رنگ<select id="variant" disabled><option value="COPPER">مسی</option><option value="ASH">خاکستری</option></select></label>
+</div>
+<div class="controls"><button id="suite" disabled>اجرای همهٔ آزمون‌های زنده</button><button id="run" disabled>پردازش همین نمونه</button><button id="guides" disabled aria-pressed="false">نمایش راهنما و قفل‌ها</button></div>
+<div class="pair">
+<figure id="before"><figcaption>اصل ساختگی</figcaption><canvas id="source" width="128" height="128" aria-label="اصل ساختگی آزمایش"></canvas></figure>
+<figure id="after" hidden><figcaption>پیش‌نمایش ساخته‌شده روی دستگاه</figcaption><canvas id="preview" width="128" height="128" aria-label="نتیجهٔ محلی تغییر رنگ"></canvas></figure>
+</div>
+<p class="hint">در نمای راهنما: خط طلایی مرز مستقل و قاب‌های روشن نواحی قفل‌شده‌اند. وجود راهنما جای داوری بصری واقعی را نمی‌گیرد.</p>
+</section>
+<section aria-labelledby="receipt-title"><h2 id="receipt-title">نتیجه و رسید روی دستگاه</h2><ul class="rows" id="results"></ul><label>رسید قابل کپی<textarea id="receipt" readonly spellcheck="false"></textarea></label>
+<p class="hint">زمان محاسبه و کنترل روی همین مرورگر اندازه‌گیری می‌شود؛ معیار تولید واقعی یا تأیید فاز نیست.</p></section>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>"use strict";@@ENGINE@@
+@@CONTROLS@@</script>
+</body>
+</html>

@@ -54,12 +54,18 @@ def build(output):
             raise ValueError("duplicate portrait fixture")
         descriptors[asset_hash] = descriptor
         fixtures[key] = fixture
-    payload = {"version":"ABC-L07-STUDIO-SAFARI-0.3.2","assets":descriptors,"fixtures":fixtures}
+    payload = {"version":"ABC-L07-STUDIO-SAFARI-0.3.3","assets":descriptors,"fixtures":fixtures}
     payload = json.dumps(payload, sort_keys=True, separators=(",", ":")).replace("<", "\\u003c")
     expected = "const pic=(p,n)=>'assets/'+p+n+'.webp';"
     if studio.count(expected) != 1:
         raise ValueError("unexpected reference Studio asset mapper")
     studio = studio.replace(expected, "const embedded=" + json.dumps(webps) + ";const pic=(p,n)=>embedded[p+n];")
+    # The standalone worker does not serve the prototype's external refinement page.
+    studio, fallback_count = re.subn(r"^  const refinementLink=.*;$",
+        """  const refinementLink=()=>globalThis.ABC_COLOR_TRIAL?"":'<p role="status">'+tr('آزمون رنگ بارگیری نشد.','The hair color trial did not load.')+'</p>';""",
+        studio, flags=re.MULTILINE)
+    if fallback_count != 1:
+        raise ValueError("unexpected reference Studio refinement fallback")
     engine = read(VISUAL / "live_device/engine.mjs").replace("export function ", "function ")
     intake = read(VISUAL / "local_input/intake.mjs").replace("export function ", "function ").replace("export const ", "const ")
     style = read(STUDIO / "style.css") + "\n" + read(HERE / "trial.css")
@@ -73,7 +79,13 @@ def build(output):
     scripts = '<script type="application/json" id="abc-color-data">' + payload + "</script>"
     guard = read(HERE / "visual-guard.mjs").replace("export function ", "function ")
     coverage = read(HERE / "light-ash-qc.mjs").replace("export function ", "function ")
-    portrait = re.sub(r"^import [^\n]+\n","",read(HERE / "portrait.mjs")).replace("export function ", "function ")
+    # This script is embedded as classic JavaScript. Strip each known import, not just the first.
+    portrait, import_count = re.subn(
+        r'^import \{(?:checkLightAshCoverage|checkAddedSeams)\} from "\./(?:light-ash-qc|visual-guard)\.mjs";\n',
+        "", read(HERE / "portrait.mjs"), flags=re.MULTILINE)
+    if import_count != 2:
+        raise ValueError("unexpected portrait imports in standalone Studio")
+    portrait = portrait.replace("export function ", "function ")
     scripts += inline_js("\n".join((engine,intake,guard,coverage,portrait,read(HERE / "trial.js"))))
     scripts += inline_js(read(STUDIO / "fixture-pulse.js")) + inline_js(studio)
     reference = reference.replace("</body>", scripts + "</body>")

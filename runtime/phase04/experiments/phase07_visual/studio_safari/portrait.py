@@ -70,7 +70,17 @@ def portrait_fixture(root, spec_path):
         guidance["size"] = list(size)
     if spec["id"] == "ABC-L07-PORTRAIT-LIGHT":
         # Separate matte keeps Copper bit-identical and leaves all hard locks intact.
-        guidance["ash_alpha"] = rle(light_ash_opacity(safe,alpha))
+        # The Ash trimap follows the visible crown and temples independently
+        # of the original copper guide. The shared face/background/cloth locks
+        # remain hard limits; a separate narrow scalp-part lock applies to Ash.
+        ash_locks = ImageChops.lighter(protected, polygon_mask(spec["ash_part_lock"], size))
+        ash_safe = ImageChops.subtract(polygon_mask(spec["ash_hair"], size), ash_locks)
+        ash_base = guided_opacity(image, ash_safe, 7, 5)
+        guide = light_ash_opacity(ash_safe, ash_base)
+        if not guide.getbbox() or any(ImageChops.multiply(guide, ash_locks).tobytes()):
+            raise ValueError("invalid ash portrait protection guide")
+        guidance["ash_alpha"] = rle(guide)
+        guidance["ash_protected"] = rle(ash_locks)
     if "treatment" in spec:
         guidance["treatment"] = spec["treatment"]
     descriptor = {"mime":"image/png","width":size[0],"height":size[1],"guidance":guidance}

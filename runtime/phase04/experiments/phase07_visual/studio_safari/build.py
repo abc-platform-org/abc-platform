@@ -54,7 +54,7 @@ def build(output):
             raise ValueError("duplicate portrait fixture")
         descriptors[asset_hash] = descriptor
         fixtures[key] = fixture
-    payload = {"version":"ABC-L07-STUDIO-SAFARI-0.3.5","assets":descriptors,"fixtures":fixtures}
+    payload = {"version":"ABC-L07-STUDIO-SAFARI-0.3.6","assets":descriptors,"fixtures":fixtures}
     payload = json.dumps(payload, sort_keys=True, separators=(",", ":")).replace("<", "\\u003c")
     expected = "const pic=(p,n)=>'assets/'+p+n+'.webp';"
     if studio.count(expected) != 1:

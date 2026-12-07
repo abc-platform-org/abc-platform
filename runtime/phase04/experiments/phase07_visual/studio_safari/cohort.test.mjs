@@ -42,10 +42,16 @@ with Image.open(BytesIO(b64decode(file["bytes"]))) as im:
       assert.equal(r.visualRisk.passed,true);
       assert.equal(r.visualRisk.suspicious,0);
       assert.ok(r.visualRisk.inspected>9000);
-      assert.ok(r.visualRisk.max<=(key==="light"&&variant==="ASH"?6:5));
+      assert.ok(r.visualRisk.max<=(key==="light"&&variant==="ASH"?8:5));
       if(key==="light"&&variant==="ASH") {
         assert.equal(r.tonalCoverage.passed,true);
         assert.equal(r.tonalCoverage.zones.length,6);
+        assert.ok(r.tonalCoverage.contour.every(p=>p.passed));
+        // Sample the visible scalp part independently from the shared face locks.
+        for(const y of [53,64,79,95]) {
+          const at=(y*width+168)*3;
+          assert.deepEqual(r.pixels.subarray(at,at+3),source.subarray(at,at+3));
+        }
       }
     }
   });

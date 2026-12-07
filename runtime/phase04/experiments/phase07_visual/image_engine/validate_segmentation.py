@@ -30,6 +30,38 @@ def make_segmenter(spec, model_dir, stack):
         raise ValueError("unrecognized output label order")
     return model
 
+def geometric_reference_zones(support, locked, alpha):
+    """Synthetic geometry proxies: fixed rules use only existing author annotations.
+
+    The part-adjacent band is a roots proxy, not a semantic label on real hair.
+    No output, model mask or selected color informs these boundaries.
+    """
+    hair = support & ~locked & (alpha >= 64)
+    result = np.zeros(hair.shape, dtype=np.uint8)
+    ys, xs = np.nonzero(support)
+    if not len(ys):
+        return result
+    ymin, ymax = int(ys.min()), int(ys.max())
+    xmin, xmax = int(xs.min()), int(xs.max())
+    center = (xmin + xmax) / 2
+    for y in range(ymin, ymax + 1):
+        row = np.flatnonzero(support[y])
+        if not len(row):
+            continue
+        depth = (y - ymin) / max(1, ymax - ymin)
+        for x in np.flatnonzero(hair[y]):
+            if depth <= .16:
+                result[y,x] = 1
+            elif depth >= .83:
+                result[y,x] = 5
+            elif depth <= .42 and abs(x-center) <= .30*(xmax-xmin):
+                result[y,x] = 4
+            elif x-row[0] <= 18:
+                result[y,x] = 2
+            elif row[-1]-x <= 18:
+                result[y,x] = 3
+    return result
+
 def examine(case, models, protected_replay=False, signed_replay=False):
     width, height = case["width"], case["height"]
     rgb_bytes = b64decode(case["rgb"])
@@ -40,7 +72,8 @@ def examine(case, models, protected_replay=False, signed_replay=False):
     diagnostic, proposal = fuse_masks(*masks)
     support = np.frombuffer(b64decode(case["support"]), dtype=np.uint8).reshape((height, width)) != 0
     locked = np.frombuffer(b64decode(case["locked"]), dtype=np.uint8).reshape((height, width)) != 0
-    core = np.frombuffer(b64decode(case["matte"]), dtype=np.uint8).reshape((height, width)) >= 150
+    reference_alpha = np.frombuffer(b64decode(case["matte"]), dtype=np.uint8).reshape((height, width))
+    core = reference_alpha >= 150
     row = dict(case=case["name"], input_sha256=sha256(rgb_bytes).hexdigest(), width=width, height=height, **diagnostic)
     if proposal is None:
         return row | {"decision": "WITHHOLD_NO_QUALIFIED_MASK"}
@@ -57,6 +90,7 @@ def examine(case, models, protected_replay=False, signed_replay=False):
     row |= {"reference_core_overlap": round(coverage, 4), "proposal_overlaps_reference_locks": conflict,
             "proposal_outside_reference_envelope": outside, **composed, "decision": decision}
     if protected_replay:
+        raw["reference_zones"] = as64(geometric_reference_zones(support, locked, reference_alpha))
         raw["source_hash"] = row["input_sha256"]
         row["protected_host_replay"] = json.loads(subprocess.check_output(
             ["node", str(HERE / "protected_probe.mjs")], input=json.dumps(raw), text=True))

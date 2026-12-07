@@ -1,0 +1,23 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<title>آزمایش مهندسی انتخاب فایل محلی | ABC</title>
+<style>
+:root{color-scheme:dark;font:100%/1.65 system-ui,sans-serif;background:#120f1e;color:#faf6ff}*{box-sizing:border-box}body{margin:0}main{max-width:48rem;margin:auto;padding:1rem}header,section{background:#241a33;border:1px solid #695380;border-radius:1rem;padding:1rem;margin-bottom:1rem}header{background:linear-gradient(130deg,#3e265b,#22192f)}h1{margin:.4rem 0;font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.25}h2{font-size:1.15rem}p{margin:.4rem 0}.small{color:#ded2ed;font-size:.9rem}
+input,button,select{font:inherit;color:#faf6ff;background:#3b2a52;border:1px solid #ac97c5;border-radius:.6rem;min-height:3rem;padding:.4rem .65rem;max-width:100%}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffdea9}button:disabled,input:disabled,select:disabled{opacity:.55}
+label{display:grid;gap:.4rem;margin:.75rem 0}canvas{display:block;width:min(100%,18rem);height:auto;border:1px solid #a995bf}[hidden]{display:none!important}#status{border-inline-start:3px solid #e7befe;padding:.5rem;background:#150f22}
+</style></head>
+<body><main>
+<header><p class="small">فقط آزمایش مهندسی روی همین میزبان محلی</p><h1>انتخاب محلی و پاک‌سازی فایل</h1><p>این نسخه فقط دو فایل ساختگیِ مشخص را می‌شناسد. هیچ عکس واقعی، بارگذاری یا خروجیِ ذخیره‌شده‌ای پذیرفته نمی‌شود.</p><p><bdi>ABC-L07-LOCAL-FILE-ENG-0.1.0</bdi></p></header>
+<section aria-label="انتخاب فایل ساختگی">
+<p id="status" role="status">منتظر اجرای صفحهٔ محلی…</p>
+<label>نمونهٔ ساختگی<input id="file" type="file" accept="image/png,image/jpeg" disabled></label>
+<label>پالت<select id="variant" disabled><option value="COPPER">مسی</option><option value="ASH">خاکستری</option></select></label>
+<button id="purge" disabled>پاک‌کردن پیش‌نمایش موقت</button>
+<figure id="view" hidden><figcaption>پیش‌نمایش موقت ساخته‌شده روی همین میزبان</figcaption><canvas id="canvas" width="1" height="1" aria-label="پیش‌نمایش ساختگی"></canvas></figure>
+<p class="small">با آنلاین‌شدن، بستن یا مخفی‌شدن صفحه، تصویر موقت از نمایش حذف می‌شود. عکس اصلی کاربر تغییر نمی‌کند؛ پاک‌سازی حافظهٔ صفحه را نباید با حذف گالری یا پشتیبان یکی دانست.</p></section>
+</main><script id="data" type="application/json">@@DATA@@</script>
+<script>"use strict";@@ENGINE@@
+@@INTAKE@@
+@@CONTROLS@@</script></body></html>

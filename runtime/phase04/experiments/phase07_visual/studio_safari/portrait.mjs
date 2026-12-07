@@ -76,7 +76,16 @@ export function runReviewedPortrait({rgb,width,height,guidance,variant},audit) {
         // RGB offsets approximately conserve luma; scale by observed warm signal,
         // with a ceiling to avoid a band of silver on the brightest locks.
         const warm=Math.max(0,(rgb[at]+rgb[at+1])/2-rgb[at+2]-3);
-        const strength=Math.min(15,warm*0.55)*coverage*coverage*(3-2*coverage)*(0.28+0.72*root);
+        // The measured terminal locks have both lower matte weight and warmer
+        // source color. Ease in a small correction only below the shaft;
+        // zero opacity and all protected pixels remain hard limits.
+        const tipProgress=Math.min(1,Math.max(0,(y-358)/30));
+        const tip=tipProgress*tipProgress*(3-2*tipProgress);
+        const selectedOpacity=coverage*coverage*(3-2*coverage);
+        const tipOpacity=selectedOpacity+tip*0.65*selectedOpacity*(1-selectedOpacity);
+        const warmExcess=Math.max(0,warm-41);
+        const tipAllowance=tip*Math.min(4,0.45*warmExcess);
+        const strength=Math.min(15+tipAllowance,warm*0.55)*tipOpacity*(0.28+0.72*root);
         const red=rgb[at],green=rgb[at+1],blue=rgb[at+2];
         const blueLift=Math.max(0,Math.min(strength,green-blue+0.5));
         const redDrop=Math.max(0,Math.min(0.52*strength,red-green-0.8));

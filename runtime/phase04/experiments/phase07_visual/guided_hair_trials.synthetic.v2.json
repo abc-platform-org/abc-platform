@@ -1,0 +1,63 @@
+{
+  "attached_distractors": {
+    "ANGLED_LEFT": {
+      "unverified_color_region_extra_pixels": 166,
+      "variants": {
+        "ASH": "BOUNDARY_AMBIGUOUS",
+        "COPPER": "BOUNDARY_AMBIGUOUS"
+      }
+    },
+    "BROAD_RIGHT": {
+      "unverified_color_region_extra_pixels": 560,
+      "variants": {
+        "ASH": "BOUNDARY_AMBIGUOUS",
+        "COPPER": "BOUNDARY_AMBIGUOUS"
+      }
+    },
+    "LEFT_TAB": {
+      "unverified_color_region_extra_pixels": 126,
+      "variants": {
+        "ASH": "BOUNDARY_AMBIGUOUS",
+        "COPPER": "BOUNDARY_AMBIGUOUS"
+      }
+    },
+    "ORIGINAL_157": {
+      "unverified_color_region_extra_pixels": 157,
+      "variants": {
+        "ASH": "BOUNDARY_AMBIGUOUS",
+        "COPPER": "BOUNDARY_AMBIGUOUS"
+      }
+    },
+    "RIGHT_TAB": {
+      "unverified_color_region_extra_pixels": 148,
+      "variants": {
+        "ASH": "BOUNDARY_AMBIGUOUS",
+        "COPPER": "BOUNDARY_AMBIGUOUS"
+      }
+    },
+    "TOP_BRIDGE": {
+      "unverified_color_region_extra_pixels": 57,
+      "variants": {
+        "ASH": "BOUNDARY_AMBIGUOUS",
+        "COPPER": "BOUNDARY_AMBIGUOUS"
+      }
+    }
+  },
+  "case_rows_sha256": "a81f43c8eba7c305ea4f5d7f4ebc8d7af068794f0b85e53bcda9851537db7e5f",
+  "distinct_fixture_count": 48,
+  "max_false_positive_pixels": 0,
+  "max_protection_overlap": 0,
+  "phase_07_accepted": false,
+  "previews": 96,
+  "profile": "abc.guided-hair-color.synthetic.v2",
+  "real_hair_validated": false,
+  "stop_controls": {
+    "AMBIGUOUS": "SAMPLES_INDISTINGUISHABLE",
+    "CROP_ESCAPE": "REGION_TOUCHES_GUIDE_BORDER",
+    "LOCK_SEED": "GUIDE_CONFLICT",
+    "TOO_NARROW": "SEARCH_MUST_HAVE_CONTEXT",
+    "UNSUPPORTED": "UNSUPPORTED_CAPABILITY"
+  },
+  "synthetic_only": true,
+  "worst_coverage_percent": 100.0
+}

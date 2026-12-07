@@ -9,7 +9,7 @@ from abc_foundation.eng04_visual_qa import inspect_visual_fidelity, VisualQAErro
 from abc_foundation.inward_feather import inward_alpha
 from abc_foundation.synthetic_preview_visual import png_bytes
 
-PROFILE = "abc.guided-hair-color.synthetic.v1"
+PROFILE = "abc.guided-hair-color.synthetic.v2"
 PALETTES = MappingProxyType({
     "COPPER": ("#2e150d", "#e8a161"),
     "ASH": ("#181e28", "#c9cbd3"),
@@ -31,6 +31,7 @@ class Guidance:
     locks: tuple
     hair_points: tuple
     other_points: tuple
+    independent_contour: tuple = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -151,6 +152,46 @@ def _anchored_region(image, guidance, protected):
     return mask
 
 
+def _turn(a, b, p):
+    return (b[0]-a[0])*(p[1]-a[1]) - (b[1]-a[1])*(p[0]-a[0])
+
+
+def _verify_independent_contour(editable, guidance):
+    """Compare to a separately supplied coarse silhouette; never crop to pass."""
+    vertices = guidance.independent_contour
+    if type(vertices) is not tuple or not 4 <= len(vertices) <= 12:
+        raise Unavailable("INDEPENDENT_CONTOUR_REQUIRED")
+    if not all(type(p) is tuple and len(p)==2 and all(type(v) is int for v in p)
+               and inside(p,guidance.search) for p in vertices):
+        raise Unavailable("INVALID_INDEPENDENT_CONTOUR")
+    if len(set(vertices)) != len(vertices):
+        raise Unavailable("INVALID_INDEPENDENT_CONTOUR")
+    # Every other vertex must lie strictly on the same side of every edge.
+    # This rejects self-intersections, zigzags and collapsed contour segments.
+    signs = set()
+    for index, a in enumerate(vertices):
+        b = vertices[(index+1)%len(vertices)]
+        for p in vertices:
+            if p in (a,b):
+                continue
+            turn = _turn(a,b,p)
+            if turn == 0:
+                raise Unavailable("INVALID_INDEPENDENT_CONTOUR")
+            signs.add(turn > 0)
+    if len(signs) != 1:
+        raise Unavailable("INVALID_INDEPENDENT_CONTOUR")
+    envelope = Image.new("L",editable.size)
+    ImageDraw.Draw(envelope).polygon(vertices, fill=255)
+    left,top,right,bottom = guidance.search
+    search_area = (right-left)*(bottom-top)
+    envelope_area = envelope.histogram()[255]
+    if not search_area//12 <= envelope_area <= (search_area*3)//4:
+        raise Unavailable("INVALID_INDEPENDENT_CONTOUR")
+    if any(envelope.getpixel(point)!=255 for point in guidance.hair_points):
+        raise Unavailable("CONTOUR_GUIDANCE_CONFLICT")
+    if ImageChops.subtract(editable,envelope).getbbox() is not None:
+        raise Unavailable("BOUNDARY_AMBIGUOUS")
+
 def trial(source, guidance, *, capability="COLOR_CHANGE", variant="COPPER"):
     """In-memory proof only. No routes, uploads, authorizing states or real data intake."""
     if capability != "COLOR_CHANGE":
@@ -163,6 +204,7 @@ def trial(source, guidance, *, capability="COLOR_CHANGE", variant="COPPER"):
     try:
         protected = _validated_lock(source,guidance)
         editable = _anchored_region(source,guidance,protected)
+        _verify_independent_contour(editable,guidance)
         dark,light = PALETTES[variant]
         candidate = ImageOps.colorize(source.convert("L"),black=dark,white=light)
         output = Image.composite(candidate,source,inward_alpha(editable,2))

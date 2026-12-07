@@ -73,8 +73,41 @@ class GuidedHairColorTests(unittest.TestCase):
             self.assertEqual(outcome.status,"UNAVAILABLE")
             self.assertIsNone(outcome.preview_png)
 
-    def test_unmarked_connected_distractor_is_reported_as_failure(self):
-        failure = self.report["attached_distractor"]
-        self.assertEqual(failure["independent_reference_result"], "FAIL")
-        self.assertGreater(failure["review_required_candidate_had_false_positive_pixels"], 0)
-        self.assertEqual(failure["with_background_hint"], "SAMPLES_INDISTINGUISHABLE")
+    def test_original_and_new_connected_distractors_never_preview(self):
+        controls = self.report["attached_distractors"]
+        self.assertEqual(len(controls),6)
+        self.assertEqual(controls["ORIGINAL_157"]["unverified_color_region_extra_pixels"],157)
+        for control in controls.values():
+            self.assertGreater(control["unverified_color_region_extra_pixels"],0)
+            self.assertEqual(set(control["variants"]),set(engine.PALETTES))
+            self.assertTrue(all(result=="BOUNDARY_AMBIGUOUS" for result in control["variants"].values()))
+
+    def test_clean_matrix_keeps_exact_v1_pixels_and_masks_digest(self):
+        previous = lab.REPORT.with_name("guided_hair_trials.synthetic.v1.json")
+        v1 = json.loads(previous.read_bytes())
+        self.assertEqual(self.report["case_rows_sha256"], v1["case_rows_sha256"])
+
+    def test_missing_wide_or_self_intersecting_contours_do_not_preview(self):
+        source,guide,_,_ = lab.fixture("CROP","DARK","SHADE","TEAL")
+        left,top,right,bottom = guide.search
+        star = tuple(guide.independent_contour[index] for index in (0,3,6,1,4,7,2,5))
+        near_entire_search = ((left,top),(right-1,top),(right-1,bottom-1),(left,bottom-1))
+        variants = (((), "INDEPENDENT_CONTOUR_REQUIRED"),
+                    (star, "INVALID_INDEPENDENT_CONTOUR"),
+                    (near_entire_search, "INVALID_INDEPENDENT_CONTOUR"),
+                    (tuple((False,y) for _,y in guide.independent_contour), "INVALID_INDEPENDENT_CONTOUR"))
+        for contour,reason in variants:
+            with self.subTest(reason=reason,contour=contour):
+                outcome = engine.trial(source,replace(guide,independent_contour=contour))
+                self.assertEqual((outcome.status,outcome.reason),("UNAVAILABLE",reason))
+                self.assertIsNone(outcome.preview_png)
+                self.assertIsNone(outcome.eligible_mask)
+
+    def test_boundary_conflict_stops_before_any_compositing(self):
+        source,guide,_,_ = lab.fixture("WAVES","DARK","SHADE","TEAL")
+        from PIL import ImageDraw
+        ImageDraw.Draw(source).rectangle((100,39,108,49),fill=source.getpixel((98,45)))
+        with patch.object(engine.Image,"composite",side_effect=AssertionError("must not composite")):
+            result = engine.trial(source,guide)
+        self.assertEqual((result.status,result.reason),("UNAVAILABLE","BOUNDARY_AMBIGUOUS"))
+        self.assertIsNone(result.preview_png)

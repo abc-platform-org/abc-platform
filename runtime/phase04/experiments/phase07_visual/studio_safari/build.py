@@ -54,7 +54,7 @@ def build(output):
             raise ValueError("duplicate portrait fixture")
         descriptors[asset_hash] = descriptor
         fixtures[key] = fixture
-    payload = {"version":"ABC-L07-STUDIO-SAFARI-0.3.1","assets":descriptors,"fixtures":fixtures}
+    payload = {"version":"ABC-L07-STUDIO-SAFARI-0.3.2","assets":descriptors,"fixtures":fixtures}
     payload = json.dumps(payload, sort_keys=True, separators=(",", ":")).replace("<", "\\u003c")
     expected = "const pic=(p,n)=>'assets/'+p+n+'.webp';"
     if studio.count(expected) != 1:
@@ -72,8 +72,9 @@ def build(output):
     reference = re.sub(r"<script src=[^>]+></script>", "", reference)
     scripts = '<script type="application/json" id="abc-color-data">' + payload + "</script>"
     guard = read(HERE / "visual-guard.mjs").replace("export function ", "function ")
+    coverage = read(HERE / "light-ash-qc.mjs").replace("export function ", "function ")
     portrait = re.sub(r"^import [^\n]+\n","",read(HERE / "portrait.mjs")).replace("export function ", "function ")
-    scripts += inline_js("\n".join((engine,intake,guard,portrait,read(HERE / "trial.js"))))
+    scripts += inline_js("\n".join((engine,intake,guard,coverage,portrait,read(HERE / "trial.js"))))
     scripts += inline_js(read(STUDIO / "fixture-pulse.js")) + inline_js(studio)
     reference = reference.replace("</body>", scripts + "</body>")
     output.parent.mkdir(parents=True, exist_ok=True)

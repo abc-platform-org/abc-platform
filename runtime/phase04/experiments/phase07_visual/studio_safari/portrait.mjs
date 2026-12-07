@@ -1,3 +1,4 @@
+import {checkLightAshCoverage} from "./light-ash-qc.mjs";
 import {checkAddedSeams} from "./visual-guard.mjs";
 /** Fixed guide for one cryptographically bound fictional portrait, never an automatic segmenter. */
 const PORTRAIT_DIMENSIONS={
@@ -42,20 +43,19 @@ export function runReviewedPortrait({rgb,width,height,guidance,variant},audit) {
   };
   if(Object.hasOwn(treatmentByPortrait,guidance.portrait) && treatment!==treatmentByPortrait[guidance.portrait])
     return fail("REVIEWED_TREATMENT_REQUIRED");
+  const lightAsh = treatment==="light-ash-natural" && variant==="ASH";
   let alpha,locked,editable,output;
   let passed=false;
   try {
     const size=width*height;
-    alpha=unpackMask(guidance.alpha,size);
+    alpha=unpackMask(lightAsh ? guidance.ash_alpha : guidance.alpha,size);
     locked=unpackMask(guidance.protected,size);
     editable=new Uint8Array(size);
     const coverage=alpha.reduce((sum,x)=>sum+(x>0),0);
     if(coverage<size/12 || coverage>size*(width===512?0.55:0.65) || !locked.includes(255)) return fail("INVALID_PORTRAIT_GUIDE");
     output=new Uint8Array(rgb);
     const selected=PORTRAIT_COLORS[variant];
-    const profile=treatment==="light-ash-natural" && variant==="ASH"
-      ? {chroma:0.66,tint:[1,0,0],lift:0}
-      : treatment==="fringe-natural"
+    const profile=treatment==="fringe-natural"
       ? variant==="ASH" ? {chroma:0.61,tint:[0,0,0],lift:2}
                           : {chroma:0.86,tint:[15,3,-4],lift:4}
       : selected;
@@ -71,6 +71,25 @@ export function runReviewedPortrait({rgb,width,height,guidance,variant},audit) {
       const root=0.50+0.50*rise*rise*(3-2*rise);
       const coverage=alpha[i]/255;
       const mix=coverage*coverage*(3-2*coverage)*root*(0.62+0.38*Math.sqrt(unit));
+      if(lightAsh) {
+        // Reduce the yellow component without desaturating all strand contrast.
+        // RGB offsets approximately conserve luma; scale by observed warm signal,
+        // with a ceiling to avoid a band of silver on the brightest locks.
+        const warm=Math.max(0,(rgb[at]+rgb[at+1])/2-rgb[at+2]-3);
+        const strength=Math.min(15,warm*0.55)*coverage*coverage*(3-2*coverage)*(0.28+0.72*root);
+        const red=rgb[at],green=rgb[at+1],blue=rgb[at+2];
+        const blueLift=Math.max(0,Math.min(strength,green-blue+0.5));
+        const redDrop=Math.max(0,Math.min(0.52*strength,red-green-0.8));
+        // Green absorbs the small luma correction. Bound it below red so
+        // formerly warm blonde does not become violet or mint.
+        const correctedGreen=green+(0.30*redDrop-0.11*blueLift)/0.59;
+        const newRed=red-redDrop;
+        const newGreen=Math.min(correctedGreen,Math.max(green,newRed));
+        output[at]=Math.round(newRed);
+        output[at+1]=Math.round(newGreen);
+        output[at+2]=Math.round(Math.max(blue,Math.min(blue+blueLift,newGreen+0.5)));
+        continue;
+      }
       for(let c=0;c<3;c++){
         const original=rgb[at+c];
         const target=luminance+profile.chroma*(original-luminance)+profile.tint[c]+profile.lift;
@@ -82,8 +101,10 @@ export function runReviewedPortrait({rgb,width,height,guidance,variant},audit) {
     if(!report.passed)return fail("PORTRAIT_PIXEL_GUARD_FAILED");
     const visualRisk=treatment ? checkAddedSeams(rgb,output,alpha,width,height,variant==="ASH"?8:13) : null;
     if(visualRisk && !visualRisk.passed)return {...fail("VISIBLE_COLOR_SEAM_RISK"),visualRisk};
+    const tonalCoverage=lightAsh ? checkLightAshCoverage(rgb,output,width) : null;
+    if(tonalCoverage && !tonalCoverage.passed)return {...fail("VISIBLE_COLOR_SEAM_RISK"),tonalCoverage};
     passed=true;
-    return {status:"REVIEW_ONLY",reason:"PINNED_FICTIONAL_PORTRAIT",pixels:output,editable,audit:report,visualRisk,
+    return {status:"REVIEW_ONLY",reason:"PINNED_FICTIONAL_PORTRAIT",pixels:output,editable,audit:report,visualRisk,tonalCoverage,
             identity_verified:false,customer_release_authorized:false};
   } catch { return fail("PORTRAIT_GUIDE_MALFORMED"); }
   finally {

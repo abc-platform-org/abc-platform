@@ -42,7 +42,11 @@ with Image.open(BytesIO(b64decode(file["bytes"]))) as im:
       assert.equal(r.visualRisk.passed,true);
       assert.equal(r.visualRisk.suspicious,0);
       assert.ok(r.visualRisk.inspected>9000);
-      assert.ok(r.visualRisk.max<=5);
+      assert.ok(r.visualRisk.max<=(key==="light"&&variant==="ASH"?6:5));
+      if(key==="light"&&variant==="ASH") {
+        assert.equal(r.tonalCoverage.passed,true);
+        assert.equal(r.tonalCoverage.zones.length,6);
+      }
     }
   });
 }

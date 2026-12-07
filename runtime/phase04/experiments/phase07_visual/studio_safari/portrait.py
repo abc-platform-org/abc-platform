@@ -4,7 +4,7 @@ from hashlib import sha256
 from io import BytesIO
 import json
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
-from matte import guided_opacity
+from matte import guided_opacity, light_ash_opacity
 
 WIDTH, HEIGHT = 512, 340
 
@@ -68,6 +68,9 @@ def portrait_fixture(root, spec_path):
     guidance = {"portrait":spec["id"],"alpha":rle(alpha),"protected":rle(protected)}
     if "size" in spec:
         guidance["size"] = list(size)
+    if spec["id"] == "ABC-L07-PORTRAIT-LIGHT":
+        # Separate matte keeps Copper bit-identical and leaves all hard locks intact.
+        guidance["ash_alpha"] = rle(light_ash_opacity(safe,alpha))
     if "treatment" in spec:
         guidance["treatment"] = spec["treatment"]
     descriptor = {"mime":"image/png","width":size[0],"height":size[1],"guidance":guidance}

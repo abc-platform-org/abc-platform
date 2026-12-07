@@ -5,11 +5,11 @@ import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {checkLightAshCoverage} from "./light-ash-qc.mjs";
 const w=320,h=480;
-const fixture=()=>Uint8Array.from({length:w*h*3},(_,i)=>[190,170,135][i%3]);
+const fixture=()=>Uint8Array.from({length:w*h*3},(_,i)=>[190,170,139][i%3]);
 function recolor(before, effect) {
   const output=before.slice();
   for(let i=0;i<w*h;i++)if(effect(i%w,Math.floor(i/w))){
-    output[i*3]-=8;output[i*3+1]+=1;output[i*3+2]+= Math.floor(i/w)>380 ? 19 : 16;
+    output[i*3]-=8;output[i*3+1]+=1;output[i*3+2]+= Math.floor(i/w)>380 ? 19 : 17;
   }
   return output;
 }
@@ -23,12 +23,18 @@ test("a faint edit or edit isolated to one part cannot satisfy coverage",()=>{
   assert.ok(missesTips.zones.every(z=>z.median>=13));
   assert.ok(missesTips.tips.every(t=>!t.passed));
   assert.equal(missesTips.passed,false);
+  const oldShape=checkLightAshCoverage(s,recolor(s,(x,y)=>
+    y>79 && (y<109 || (x>52&&x<254) || y>355)),w);
+  assert.ok(oldShape.zones.every(z=>z.median>=13));
+  assert.ok(oldShape.tips.every(t=>t.passed));
+  assert.ok(oldShape.contour.some(z=>!z.passed));
+  assert.equal(oldShape.passed,false);
 });
-test("the pinned 0.3.5 replay leaves all seven other output hashes unchanged",()=>{
+test("the pinned 0.3.6 replay leaves all seven other output hashes unchanged",()=>{
   const read=(name)=>JSON.parse(readFileSync(new URL(name,import.meta.url),"utf8"));
-  const history=read("qualification.synthetic.v034.json");
+  const history=read("qualification.synthetic.v035.json");
   const actual=JSON.parse(execFileSync(process.execPath,[fileURLToPath(new URL("qualification-report.mjs",import.meta.url))],{encoding:"utf8"}));
-  assert.deepEqual(actual,read("qualification.synthetic.v035.json"));
+  assert.deepEqual(actual,read("qualification.synthetic.v036.json"));
   for(const a of actual.rows){
     const old=history.rows.find(b=>b.fixture===a.fixture&&b.palette===a.palette);
     assert.ok(old);
@@ -36,7 +42,8 @@ test("the pinned 0.3.5 replay leaves all seven other output hashes unchanged",()
     if(a.fixture==="ABC-L07-PORTRAIT-LIGHT"&&a.palette==="ASH"){
       assert.notEqual(a.output_rgb_sha256,old.output_rgb_sha256);
       assert.equal(a.tonal_coverage.passed,true);
-      assert.deepEqual(a.tonal_coverage.zones,old.tonal_coverage.zones);
+      assert.ok(a.tonal_coverage.zones.every((z,i)=>z.median>old.tonal_coverage.zones[i].median));
+      assert.ok(a.tonal_coverage.contour.every(z=>z.passed));
       assert.ok(a.tonal_coverage.tips.every(t=>t.passed));
       // Compare against the exact previous report, not a moving threshold alone.
       for(const [i,tip] of a.tonal_coverage.tips.entries())

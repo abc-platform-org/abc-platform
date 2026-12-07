@@ -44,12 +44,17 @@ export function runReviewedPortrait({rgb,width,height,guidance,variant},audit) {
   if(Object.hasOwn(treatmentByPortrait,guidance.portrait) && treatment!==treatmentByPortrait[guidance.portrait])
     return fail("REVIEWED_TREATMENT_REQUIRED");
   const lightAsh = treatment==="light-ash-natural" && variant==="ASH";
-  let alpha,locked,editable,output;
+  let alpha,locked,ashLocks,editable,output;
   let passed=false;
   try {
     const size=width*height;
     alpha=unpackMask(lightAsh ? guidance.ash_alpha : guidance.alpha,size);
     locked=unpackMask(guidance.protected,size);
+    if(lightAsh) {
+      // A specialized guide may add protection, but it may never remove a shared lock.
+      ashLocks=unpackMask(guidance.ash_protected,size);
+      for(let i=0;i<size;i++)locked[i] ||= ashLocks[i];
+    }
     editable=new Uint8Array(size);
     const coverage=alpha.reduce((sum,x)=>sum+(x>0),0);
     if(coverage<size/12 || coverage>size*(width===512?0.55:0.65) || !locked.includes(255)) return fail("INVALID_PORTRAIT_GUIDE");
@@ -76,16 +81,12 @@ export function runReviewedPortrait({rgb,width,height,guidance,variant},audit) {
         // RGB offsets approximately conserve luma; scale by observed warm signal,
         // with a ceiling to avoid a band of silver on the brightest locks.
         const warm=Math.max(0,(rgb[at]+rgb[at+1])/2-rgb[at+2]-3);
-        // The measured terminal locks have both lower matte weight and warmer
-        // source color. Ease in a small correction only below the shaft;
-        // zero opacity and all protected pixels remain hard limits.
-        const tipProgress=Math.min(1,Math.max(0,(y-358)/30));
-        const tip=tipProgress*tipProgress*(3-2*tipProgress);
-        const selectedOpacity=coverage*coverage*(3-2*coverage);
-        const tipOpacity=selectedOpacity+tip*0.65*selectedOpacity*(1-selectedOpacity);
-        const warmExcess=Math.max(0,warm-41);
-        const tipAllowance=tip*Math.min(4,0.45*warmExcess);
-        const strength=Math.min(15+tipAllowance,warm*0.55)*tipOpacity*(0.28+0.72*root);
+        // A single chroma mapping covers crown, roots, sides and tips.
+        // More warmth permits a larger correction; dark strands retain depth.
+        // Matte weight feathers the result without editing the scalp or skin.
+        const opacity=coverage*coverage*(3-2*coverage);
+        const darknessScale=0.78+0.22*Math.sqrt(unit);
+        const strength=Math.min(22,warm*0.62)*opacity*darknessScale;
         const red=rgb[at],green=rgb[at+1],blue=rgb[at+2];
         const blueLift=Math.max(0,Math.min(strength,green-blue+0.5));
         const redDrop=Math.max(0,Math.min(0.52*strength,red-green-0.8));
@@ -117,7 +118,7 @@ export function runReviewedPortrait({rgb,width,height,guidance,variant},audit) {
             identity_verified:false,customer_release_authorized:false};
   } catch { return fail("PORTRAIT_GUIDE_MALFORMED"); }
   finally {
-    alpha?.fill(0);locked?.fill(0);
+    alpha?.fill(0);locked?.fill(0);ashLocks?.fill(0);
     if(!passed){editable?.fill(0);output?.fill(0);}
   }
 }

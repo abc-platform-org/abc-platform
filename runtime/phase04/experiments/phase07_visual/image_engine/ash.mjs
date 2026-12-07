@@ -31,16 +31,21 @@ function distances(editable, width, height) {
   return distance;
 }
 
-function composeAsh(rgb, opacity, distance) {
+function composeAsh(rgb, opacity, distance, adaptive=false) {
   const output = new Uint8Array(rgb);
   for(let i=0;i<opacity.length;i++){
     if(!distance[i]) continue;
-    const a=Math.min(opacity[i]/255,smoothstep(Math.min(1,distance[i]/GUARD_DISTANCE)));
+    const coverage=opacity[i]/255;
+    const a=Math.min(adaptive?Math.pow(coverage,.75):coverage,smoothstep(Math.min(1,distance[i]/(adaptive?4:GUARD_DISTANCE))));
     const p=3*i,r=rgb[p],g=rgb[p+1],b=rgb[p+2];
     const y=luma(r,g,b)/255;
     // Neutralize existing warm chroma without painting neutral highlights blue.
     // The dark-weight term retains depth and is based on the pixel, not its location.
-    const strength=Math.min(26,0.64*Math.max(0,warmth(r,g,b)-5))*(0.74+0.26*Math.sqrt(y))*a;
+    const warm=warmth(r,g,b);
+    const residualTarget=9+7*Math.sqrt(y);
+    const strength=adaptive
+      ? Math.min(31,0.84*Math.max(0,warm-residualTarget))*(0.80+0.20*Math.sqrt(y))*a
+      : Math.min(26,0.64*Math.max(0,warm-5))*(0.74+0.26*Math.sqrt(y))*a;
     const liftBlue=Math.min(strength,Math.max(0,g-b));
     const dropRed=Math.min(0.48*strength,Math.max(0,r-g));
     const newRed=r-dropRed;
@@ -51,6 +56,41 @@ function composeAsh(rgb, opacity, distance) {
     output[p+2]=Math.round(b+liftBlue);
   }
   return output;
+}
+
+// Constrain additional chroma reduction along locally similar source edges.
+// The accepted baseline is feasible everywhere; no lock or envelope is widened.
+function refineWithinBudget(source,baseline,target,editable,w,h){
+  const n=editable.length, old=new Float32Array(n), cap=new Float32Array(n), want=new Float32Array(n);
+  for(let i=0;i<n;i++){
+    const p=i*3, sourceChroma=source[p]-source[p+2];
+    old[i]=sourceChroma-(baseline[p]-baseline[p+2]);
+    want[i]=sourceChroma-(target[p]-target[p+2]);
+    cap[i]=Math.max(old[i],want[i]);
+  }
+  const edge=(i,j)=>{
+    if(!editable[i]&&!editable[j])return;
+    const a=i*3,b=j*3;
+    if(Math.abs(source[a]-source[b])+Math.abs(source[a+1]-source[b+1])+Math.abs(source[a+2]-source[b+2])>21)return;
+    // Leave quantization headroom whenever the baseline already leaves room.
+    const bound=Math.max(8,Math.abs(old[i]-old[j]));
+    cap[i]=Math.max(old[i],Math.min(cap[i],cap[j]+bound));
+    cap[j]=Math.max(old[j],Math.min(cap[j],cap[i]+bound));
+  };
+  for(let round=0;round<4;round++){
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const p=y*w+x;if(x+1<w)edge(p,p+1);if(y+1<h)edge(p,p+w);
+    }
+    for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--){
+      const p=y*w+x;if(x>0)edge(p,p-1);if(y>0)edge(p,p-w);
+    }
+  }
+  for(let i=0;i<n;i++){
+    const p=i*3;
+    const alpha=want[i]>old[i]?Math.min(1,(cap[i]-old[i])/(want[i]-old[i])):0;
+    for(let c=0;c<3;c++)target[p+c]=Math.round(baseline[p+c]+alpha*(target[p+c]-baseline[p+c]));
+  }
+  old.fill(0);want.fill(0);cap.fill(0);
 }
 
 // Independent evaluation of the composed bytes, not the proposed color values.
@@ -120,11 +160,23 @@ export function renderNaturalAsh(input) {
   try {
     if(!distance.includes(GUARD_DISTANCE+1)) return reject("INSUFFICIENT_REGION_CORE");
     output=composeAsh(rgb,opacity,distance);
-    const qa=verify(rgb,output,editable,locked,width,height);
-    if(qa.changed_warmth<40) return reject("INSUFFICIENT_VISIBLE_EFFECT",qa);
-    if(!qa.passed) return reject("INDEPENDENT_PIXEL_QA_FAILED",qa);
+    const baseline=verify(rgb,output,editable,locked,width,height);
+    if(baseline.changed_warmth<40) return reject("INSUFFICIENT_VISIBLE_EFFECT",baseline);
+    if(!baseline.passed) return reject("INDEPENDENT_PIXEL_QA_FAILED",baseline);
+    const target=composeAsh(rgb,opacity,distance,true);
+    let qa=baseline,adopted=false;
+    try{
+      refineWithinBudget(rgb,output,target,editable,width,height);
+      // Candidate must independently pass every original gate after rounding.
+      const refined=verify(rgb,target,editable,locked,width,height);
+      if(refined.passed&&target.some((value,i)=>value!==output[i])){
+        output.set(target);qa=refined;
+        adopted=true;
+      }
+    }finally{target.fill(0);}
     const pixels=output; output=null;
-    return {status:"REVIEW_ONLY",reason:"BOUNDED_ASH_COMPOSITE",pixels,qa,customer_release_authorized:false};
+    return {status:"REVIEW_ONLY",reason:"BOUNDED_ASH_COMPOSITE",pixels,qa:{...qa,adaptive_profile_adopted:adopted},
+      customer_release_authorized:false};
   } finally {
     distance.fill(0); editable.fill(0); opacity.fill(0); output?.fill(0);
   }

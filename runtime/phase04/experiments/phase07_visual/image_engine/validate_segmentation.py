@@ -30,7 +30,7 @@ def make_segmenter(spec, model_dir, stack):
         raise ValueError("unrecognized output label order")
     return model
 
-def examine(case, models):
+def examine(case, models, protected_replay=False):
     width, height = case["width"], case["height"]
     rgb_bytes = b64decode(case["rgb"])
     rgb = np.frombuffer(rgb_bytes, dtype=np.uint8).reshape((height, width, 3)).copy()
@@ -54,8 +54,13 @@ def examine(case, models):
     composed = json.loads(subprocess.check_output(["node", str(HERE / "compose_probe.mjs")], input=json.dumps(raw), text=True))
     coverage = int(np.count_nonzero(chosen & core)) / max(1, int(core.sum()))
     decision = "REVIEW_ONLY" if not conflict and not outside and coverage >= .90 and composed["engine_status"] == "REVIEW_ONLY" else "WITHHOLD_REFERENCE_OR_RENDER_QA"
-    return row | {"reference_core_overlap": round(coverage, 4), "proposal_overlaps_reference_locks": conflict,
-                  "proposal_outside_reference_envelope": outside, **composed, "decision": decision}
+    row |= {"reference_core_overlap": round(coverage, 4), "proposal_overlaps_reference_locks": conflict,
+            "proposal_outside_reference_envelope": outside, **composed, "decision": decision}
+    if protected_replay:
+        raw["source_hash"] = row["input_sha256"]
+        row["protected_host_replay"] = json.loads(subprocess.check_output(
+            ["node", str(HERE / "protected_probe.mjs")], input=json.dumps(raw), text=True))
+    return row
 
 def as64(array):
     return b64encode(array.tobytes()).decode("ascii")
@@ -71,20 +76,30 @@ def no_person():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--protected-replay", action="store_true",
+                        help="also test enforcement using the known synthetic reference locks")
     args = parser.parse_args()
     if version("mediapipe") != LOCK["runtime"]["mediapipe"]:
         raise ValueError("unrecognized runtime version")
     cases = json.loads(subprocess.check_output([sys.executable,str(HERE / "portrait_benchmark.py")],text=True))
     with ExitStack() as stack:
         models = [make_segmenter(spec,args.model_dir,stack) for spec in LOCK["models"]]
-        rows = [examine(case,models) for case in [*cases,no_person()]]
+        rows = [examine(case,models,args.protected_replay) for case in [*cases,no_person()]]
     accepted = sum(row["decision"] == "REVIEW_ONLY" for row in rows[:-1])
     negative_rejected = rows[-1]["decision"] == "WITHHOLD_NO_QUALIFIED_MASK"
+    protection = {}
+    if args.protected_replay:
+        evaluated = [row["protected_host_replay"] for row in rows if "protected_host_replay" in row]
+        shown = [row for row in evaluated if row["status"] == "REVIEW_ONLY"]
+        protection["reference_lock_enforcement_only"] = dict(
+            evaluated=len(evaluated), review_only=len(shown), withheld=len(evaluated)-len(shown),
+            published=False, automatic_independent_lock_provider_validated=False,
+            all_shown_respect_locks=bool(shown) and all(row["changed_locked"]==0 and row["changed_outside"]==0 for row in shown))
     print(json.dumps(dict(scope="CPU_LOCAL_SYNTHETIC_ONLY", runtime=LOCK["runtime"],
         models={s["id"]:s["sha256"] for s in LOCK["models"]}, rows=rows, review_count=accepted,
         negative_rejected=negative_rejected,
         candidate_gate="PASS_SYNTHETIC_ONLY" if accepted == len(rows)-1 and negative_rejected else "NO_GO",
-        iphone_observed=False, real_photos_authorized=False, customer_release_authorized=False),
+        iphone_observed=False, real_photos_authorized=False, customer_release_authorized=False, **protection),
         ensure_ascii=False,indent=2))
 
 if __name__ == "__main__":

@@ -21,3 +21,5 @@ button:disabled{opacity:.6;cursor:default}
 .choice{display:flex;align-items:center;min-height:44px;gap:.5rem}
 .choice input{min-height:auto;width:1.15rem;height:1.15rem;accent-color:#ae97ff}
 a{color:#d7c9ff}
+#capture-quality bdi{overflow-wrap:anywhere}
+#capture-quality select{display:block;margin-block:.3rem .6rem;font:inherit;min-height:44px;border:1px solid #8174a8;border-radius:.65rem;color:inherit;background:#292e45;padding:.4em .6em;max-width:100%}

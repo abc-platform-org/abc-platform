@@ -66,6 +66,8 @@
       if(row.actor_mode==='SPECIALIST')button('check');
       card.append(buttons);cards.append(card);
     }
+    const actorMode=receipt.get('CAPTURE')?.actor_mode;
+    window.dispatchEvent(new CustomEvent('abc:consent-context',{detail:{sessionId:sid,actorMode}}));
   }
   async function post(path, data) {
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);

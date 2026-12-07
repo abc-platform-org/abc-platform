@@ -167,7 +167,7 @@ class PostgresStore:
         return False
 
 
-    def authorize_capture_preflight(self, principal, session_id, expected_version, *, synthetic_preview=False):
+    def authorize_capture_preflight(self, principal, session_id, expected_version, *, synthetic_preview=False, fixture_only=False):
         """ENG-02 guard for a FUTURE media ingress. Never returns a capture token.
 
         This read-only check does not enable media storage or remove the need
@@ -178,6 +178,8 @@ class PostgresStore:
         race: that writer must re-authorize within its own write transaction.
         This preflight NEVER issues a bearer capture capability or accepts bytes.
         """
+        if fixture_only is True and synthetic_preview is not True:
+            raise DomainError(403,"pre_capture_consent_or_session_denied")
         if type(expected_version) is not int or expected_version < 0:
             raise DomainError(400, "expected_version_required")
         try:
@@ -213,9 +215,10 @@ class PostgresStore:
                       AND ce.valid_until>statement_timestamp()
                       AND ce.evidence_digest<>'' AND ce.retention_policy_id<>''
                       AND purpose.required=ANY(ce.purpose)
+                      AND (NOT %s OR to_jsonb(ce)->>'synthetic_salon_sample'='true')
                     HAVING count(DISTINCT purpose.required)=2
                 """, (issuer,sid,scope["tenant_id"],scope["branch_id"],
-                      sub,expected_version)).fetchone()
+                      sub,expected_version,fixture_only is True)).fetchone()
                 if verified:
                     # Explicitly not a bearer capability: the upload interface
                     # remains absent. The future writer must recheck in its

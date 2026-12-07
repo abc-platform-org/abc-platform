@@ -16,6 +16,7 @@ SESSION_RE = re.compile(r"^/v1/consultations/([a-f0-9-]{36})$")
 COMMAND_RE = re.compile(r"^/_foundation/v0/consultations/([a-f0-9-]{36})/(pause|resume)$")
 MEDIA_RE = re.compile(r"^/v1/consultations/([a-f0-9-]{36})/media$")
 CONSENT_LAB_PATH = "/_calendar/v1/synthetic-consent/"
+CAPTURE_QUALITY_PATH = "/_calendar/v1/synthetic-capture-quality"
 MAX_BODY = 4096
 
 
@@ -174,6 +175,9 @@ def handler_factory(store, signing_secret, identity_verifier=None, *, appointmen
                     if self.path in (SEARCH,HISTORY):
                         return self._json(200,appointments.client_projection(
                             actor,self._body(strict=True),history=self.path==HISTORY))
+                    if self.path==CAPTURE_QUALITY_PATH and consent_lab is not None and consent_lab.canonical:
+                        from .synthetic_capture_quality import assess
+                        return self._json(200,assess(store,actor,self._body(strict=True)))
                     if consent_lab is not None and self.path.startswith(CONSENT_LAB_PATH):
                         result=consent_lab.transition(actor,self.path[len(CONSENT_LAB_PATH):],self._body(strict=True))
                         return self._json(200,result)
@@ -264,6 +268,7 @@ def create_oidc_pg_http_server(store, identity_verifier, host="127.0.0.1", port=
         if host != "127.0.0.1" or appointments is None:
             raise ValueError("calendar workspace requires the IPv4 loopback appointment service")
         from .calendar_workspace import assets
-        workspace = assets(consent_lab=consent_lab is not None)
+        workspace = assets(consent_lab=consent_lab is not None,
+                           capture_quality=consent_lab is not None and consent_lab.canonical)
     return ThreadingHTTPServer((host, port), handler_factory(
         store, None, identity_verifier, appointments=appointments, workspace=workspace, consent_lab=consent_lab))

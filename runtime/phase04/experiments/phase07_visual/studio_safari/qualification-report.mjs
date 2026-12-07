@@ -6,7 +6,7 @@ import {runReviewedPortrait} from "./portrait.mjs";
 import {auditOutput} from "../live_device/engine.mjs";
 import {checkAddedSeams} from "./visual-guard.mjs";
 
-const version="ABC-L07-STUDIO-SAFARI-0.3.3";
+const version="ABC-L07-STUDIO-SAFARI-0.3.4";
 const baseline="d12cb6b1c6b1fd0a44f358be35d12001f0626a07";
 const keys=["portrait","light","curl","fringe"];
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");

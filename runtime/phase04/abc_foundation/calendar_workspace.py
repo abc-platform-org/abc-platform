@@ -19,7 +19,7 @@ _FILES = {
 }
 
 
-def assets(*, consent_lab=False, capture_quality=False):
+def assets(*, consent_lab=False, capture_quality=False, original_custody=False):
     """Load known assets once; no request-controlled path is read from disk."""
     document = (_WORKSPACE / "index.html").read_text(encoding="utf-8")
     if document.count("connect-src 'none'") != 1 or document.count(_STUDIO) != 1:
@@ -41,6 +41,12 @@ def assets(*, consent_lab=False, capture_quality=False):
         result[f"/workspace/{name}"]=(mime,body)
         result["/workspace/capture-quality.js"]=("text/javascript; charset=utf-8",
                                                (_WORKSPACE/"capture-quality.js").read_bytes())
+    if consent_lab and capture_quality and original_custody:
+        mime,body=result["/workspace/consent-lab.html"]
+        body=body.replace(b"</head>",b'<script src="original-custody.js" defer></script>\n</head>',1)
+        result["/workspace/consent-lab.html"]=(mime,body)
+        result["/workspace/original-custody.js"]=("text/javascript; charset=utf-8",
+                                                 (_WORKSPACE/"original-custody.js").read_bytes())
     return result
 
 

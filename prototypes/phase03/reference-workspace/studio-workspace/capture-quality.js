@@ -2,7 +2,7 @@
   'use strict';
   const copy={
     fa:{title:'کنترل کیفیت ورودی آزمایشی',intro:'فقط کارت‌های ساختگی داخل برنامه بررسی می‌شوند. این بخش دوربین یا بارگذاری تصویر ندارد.',
-      choice:'نمونهٔ آزمایشی',action:'بررسی کیفیت نمونه',REFERENCE:'مرجع استاندارد',LOW_LIGHT:'نور کم',SOFT_FOCUS:'تاری',
+      choice:'نمونهٔ آزمایشی',action:'بررسی کیفیت نمونه',REFERENCE:'مرجع استاندارد',REFERENCE_ALT:'مرجع جایگزین',LOW_LIGHT:'نور کم',SOFT_FOCUS:'تاری',
       TOO_SMALL:'ابعاد کم',OVEREXPOSED:'نور زیاد',busy:'در حال بررسی کیفیت…',
       denied:'بررسی ممکن نیست. هر دو رضایت باید معتبر باشند و مشاوره در دسترس باشد.',
       error:'پاسخ قطعی دریافت نشد. دوباره تلاش کنید.',
@@ -12,7 +12,7 @@
       INSUFFICIENT_RESOLUTION:'ابعاد نمونه کافی نیست.',over:'نور بیش از حد است.',
       dimensions:'ابعاد نمونه',hash:'اثر انگشت نمونه'},
     en:{title:'Synthetic input quality',intro:'Only built-in calibration cards are checked. This panel has no camera or upload.',
-      choice:'Test fixture',action:'Check fixture quality',REFERENCE:'Reference card',LOW_LIGHT:'Low light',SOFT_FOCUS:'Soft focus',
+      choice:'Test fixture',action:'Check fixture quality',REFERENCE:'Reference card',REFERENCE_ALT:'Alternate reference card',LOW_LIGHT:'Low light',SOFT_FOCUS:'Soft focus',
       TOO_SMALL:'Low resolution',OVEREXPOSED:'Overexposure',busy:'Checking fixture quality…',
       denied:'Check unavailable. Both consents must be current and the consultation accessible.',
       error:'No confirmed result. Please retry.',READY_FOR_SYNTHETIC_REVIEW:'Synthetic fixture is ready for review. No capture or processing is enabled.',
@@ -20,7 +20,7 @@
       INSUFFICIENT_DETAIL:'Insufficient detail; the fixture is blurred.',INSUFFICIENT_RESOLUTION:'Insufficient fixture resolution.',
       over:'Too much light.',dimensions:'Fixture dimensions',hash:'Fixture fingerprint'}
   };
-  const refs=['REFERENCE','LOW_LIGHT','SOFT_FOCUS','TOO_SMALL','OVEREXPOSED'];
+  const refs=['REFERENCE','REFERENCE_ALT','LOW_LIGHT','SOFT_FOCUS','TOO_SMALL','OVEREXPOSED'];
   const codes=['UNDEREXPOSED','INSUFFICIENT_DETAIL','INSUFFICIENT_RESOLUTION','OVEREXPOSED'];
   let sid='', revision=0, state='', result=null, pending=null;
   const section=document.createElement('article'), title=document.createElement('h2'), intro=document.createElement('p'),
@@ -53,6 +53,10 @@
       dimensions.append(words.dimensions+': ',d);summary.textContent=words.hash;
       fingerprint.textContent=result.source_pixel_digest;
     }else fingerprint.textContent='';
+    // This is a UI hint for the optional custody panel, not a capability.
+    window.dispatchEvent(new CustomEvent('abc:quality-result',{
+      detail:result?.status==='READY_FOR_SYNTHETIC_REVIEW'?{sessionId:sid,fixture:result.fixture}:null
+    }));
   }
   window.addEventListener('abc:consent-context',e=>{
     const next=e.detail?.actorMode==='SPECIALIST'?e.detail.sessionId:'';

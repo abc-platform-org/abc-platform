@@ -18,7 +18,7 @@ VALIDATOR=Draft202012Validator(json.loads((Path(__file__).resolve().parents[3]/
 
 class BuiltInQuality(unittest.TestCase):
     def test_every_measurement_is_deterministic_and_distinct(self):
-        cases={"REFERENCE":[],"LOW_LIGHT":["UNDEREXPOSED"],"SOFT_FOCUS":["INSUFFICIENT_DETAIL"],
+        cases={"REFERENCE":[],"REFERENCE_ALT":[],"LOW_LIGHT":["UNDEREXPOSED"],"SOFT_FOCUS":["INSUFFICIENT_DETAIL"],
                "TOO_SMALL":["INSUFFICIENT_RESOLUTION"],"OVEREXPOSED":["OVEREXPOSED"]}
         hashes=set()
         for fixture,reasons in cases.items():

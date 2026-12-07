@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ABC synthetic immutable original receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["asset_id","session_id","state_version","original_version","fixture","pixel_digest","is_current","synthetic_only","handoff_authorized","customer_media_accepted"],
+  "properties": {
+    "asset_id": {"type":"string","format":"uuid"},
+    "session_id": {"type":"string","format":"uuid"},
+    "state_version": {"type":"integer","minimum":0},
+    "original_version": {"type":"integer","minimum":1},
+    "supersedes_asset_id": {"type":"string","format":"uuid"},
+    "fixture": {"enum":["REFERENCE","REFERENCE_ALT"]},
+    "pixel_digest": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "is_current": {"type":"boolean"},
+    "synthetic_only": {"const":true},
+    "handoff_authorized": {"const":false},
+    "customer_media_accepted": {"const":false}
+  }
+}

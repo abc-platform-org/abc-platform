@@ -17,6 +17,7 @@ COMMAND_RE = re.compile(r"^/_foundation/v0/consultations/([a-f0-9-]{36})/(pause|
 MEDIA_RE = re.compile(r"^/v1/consultations/([a-f0-9-]{36})/media$")
 CONSENT_LAB_PATH = "/_calendar/v1/synthetic-consent/"
 CAPTURE_QUALITY_PATH = "/_calendar/v1/synthetic-capture-quality"
+ORIGINAL_CUSTODY_PATH = "/_calendar/v1/synthetic-original/"
 MAX_BODY = 4096
 
 
@@ -29,7 +30,7 @@ def _unique_pairs(pairs):
     return obj
 
 
-def handler_factory(store, signing_secret, identity_verifier=None, *, appointments=None, workspace=None, consent_lab=None):
+def handler_factory(store, signing_secret, identity_verifier=None, *, appointments=None, workspace=None, consent_lab=None, original_custody=None):
     if appointments is not None and identity_verifier is None:
         raise ValueError("calendar routes require verified OIDC")
     class Handler(BaseHTTPRequestHandler):
@@ -175,6 +176,9 @@ def handler_factory(store, signing_secret, identity_verifier=None, *, appointmen
                     if self.path in (SEARCH,HISTORY):
                         return self._json(200,appointments.client_projection(
                             actor,self._body(strict=True),history=self.path==HISTORY))
+                    if original_custody is not None and self.path.startswith(ORIGINAL_CUSTODY_PATH):
+                        action=self.path[len(ORIGINAL_CUSTODY_PATH):]
+                        return self._json(200,original_custody.handle(store,actor,action,self._body(strict=True)))
                     if self.path==CAPTURE_QUALITY_PATH and consent_lab is not None and consent_lab.canonical:
                         from .synthetic_capture_quality import assess
                         return self._json(200,assess(store,actor,self._body(strict=True)))
@@ -246,7 +250,7 @@ def create_http_server(store, secret, host="127.0.0.1", port=0):
 
 
 
-def create_oidc_pg_http_server(store, identity_verifier, host="127.0.0.1", port=0, *, appointments=None, calendar_workspace=False, consent_lab=None):
+def create_oidc_pg_http_server(store, identity_verifier, host="127.0.0.1", port=0, *, appointments=None, calendar_workspace=False, consent_lab=None, original_custody=None):
     """Real asymmetric OIDC verifier + PostgreSQL memberships, but loopback-only.
 
     This intentionally is NOT a public ingress. Production reverse proxy/TLS,
@@ -263,12 +267,17 @@ def create_oidc_pg_http_server(store, identity_verifier, host="127.0.0.1", port=
             or getattr(identity_verifier,"issuer",None)!=ISSUER
             or (consent_lab.canonical and type(store) is not PostgresStore)):
             raise ValueError("consent lab requires an explicit workspace and the synthetic issuer")
+    if original_custody is not None:
+        from .synthetic_original_custody import OriginalCustody
+        if type(original_custody) is not OriginalCustody or consent_lab is None or not consent_lab.canonical:
+            raise ValueError("fixture custody requires the canonical synthetic preview")
     workspace = None
     if calendar_workspace:
         if host != "127.0.0.1" or appointments is None:
             raise ValueError("calendar workspace requires the IPv4 loopback appointment service")
         from .calendar_workspace import assets
         workspace = assets(consent_lab=consent_lab is not None,
-                           capture_quality=consent_lab is not None and consent_lab.canonical)
+                           capture_quality=consent_lab is not None and consent_lab.canonical,
+                           original_custody=original_custody is not None)
     return ThreadingHTTPServer((host, port), handler_factory(
-        store, None, identity_verifier, appointments=appointments, workspace=workspace, consent_lab=consent_lab))
+        store, None, identity_verifier, appointments=appointments, workspace=workspace, consent_lab=consent_lab, original_custody=original_custody))

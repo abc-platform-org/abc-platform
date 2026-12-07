@@ -49,3 +49,30 @@ test("malformed or overlapping masks, and rejected independent audit, produce no
   }
   assert.equal(runReviewedPortrait({...base,variant:"COPPER"},()=>({passed:false})).pixels,null);
 });
+
+test("palette corrections are gentle at the edge and ash reduces warmth without a blue cast",()=>{
+  for(const variant of ["ASH","COPPER"]){
+    const r=runReviewedPortrait({...base,variant},auditOutput);
+    let maximum=0, edges=0, reddishInput=0, reddishOutput=0, neutralCount=0;
+    for(let i=513;i<r.editable.length-513;i++){
+      if(!r.editable[i])continue;
+      const j=i*3;
+      if([i-1,i+1,i-512,i+512].some(k=>!r.editable[k])){
+        edges++;
+        for(let c=0;c<3;c++) maximum=Math.max(maximum,Math.abs(r.pixels[j+c]-source[j+c]));
+      }
+      if(source[j]-source[j+2]>6 && r.pixels[j]!==source[j]){
+        neutralCount++;
+        reddishInput+=source[j]-source[j+2];
+        reddishOutput+=r.pixels[j]-r.pixels[j+2];
+      }
+    }
+    assert.ok(maximum<=8, "edge color delta exceeds the portrait limit");
+    assert.ok(edges>300 && neutralCount>10000);
+    if(variant==="ASH") {
+      assert.ok(reddishOutput>=0);
+      assert.ok(reddishOutput<reddishInput*0.88);
+    }
+    else assert.ok(reddishOutput<reddishInput+neutralCount*25);
+  }
+});

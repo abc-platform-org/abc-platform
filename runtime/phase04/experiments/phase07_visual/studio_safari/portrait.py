@@ -28,7 +28,9 @@ def portrait_fixture(root, spec_path):
     protected = polygon_mask(spec["protected"])
     safe = ImageChops.subtract(polygon_mask(spec["hair"]), protected)
     # Feather inward: limits never expand into protected or off-guide pixels.
-    alpha = ImageChops.multiply(safe, safe.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(3)))
+    # Erode before blurring so even near the hairline the change starts softly.
+    transition = safe.filter(ImageFilter.MinFilter(11)).filter(ImageFilter.GaussianBlur(7))
+    alpha = ImageChops.multiply(safe, transition)
     if not alpha.getbbox() or any(ImageChops.multiply(alpha, protected).tobytes()):
         raise ValueError("invalid portrait protection guide")
     encode = lambda data: b64encode(data).decode("ascii")

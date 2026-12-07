@@ -29,6 +29,8 @@ with Image.open(io.BytesIO(sys.stdin.buffer.read())) as source:
 class Element extends EventTarget {
   constructor() {
     super(); this.dataset={}; this.hidden=false;
+    this.attrs={}; this.style={setProperty:(name,value)=>{this.attrs[name]=value;}};
+    this.setAttribute=(name,value)=>{this.attrs[name]=value;};
     this.parentElement={previousElementSibling:{style:{setProperty(){}}}};
   }
   getContext() {
@@ -104,5 +106,30 @@ test("negative control stops before decoding; leaving the pane cancels a pending
   s.event(s.document,"visibilitychange");
   await new Promise(resolve=>setTimeout(resolve,30));
   assert.equal(s.status(),"stopped");assert.equal(s.$("result").hidden,true);
+  s.unmount();
+});
+
+test("full before and after keep the same canvases and compare restores the slider",async()=>{
+  const s=setup();s.offline();
+  s.$("sample").value="portrait";
+  s.event(s.$("run"),"click");await settle(s,"ok");
+  const board=s.$("board"), slider=s.$("split");
+  s.event(s.$("full-before"),"click");
+  assert.equal(board.attrs["--abc-side"],"100%");
+  assert.equal(s.$("full-before").attrs["aria-pressed"],"true");
+  assert.equal(slider.parentElement.hidden,true);
+  s.event(s.$("full-after"),"click");
+  assert.equal(board.attrs["--abc-side"],"0%");
+  assert.equal(s.$("full-before").attrs["aria-pressed"],"false");
+  assert.equal(s.$("full-after").attrs["aria-pressed"],"true");
+  s.event(s.$("both"),"click");
+  assert.equal(board.attrs["--abc-side"],"50%");
+  assert.equal(slider.parentElement.hidden,false);
+  slider.value="72";s.event(slider,"input");
+  assert.equal(board.attrs["--abc-side"],"72%");
+  assert.equal(s.count(),1,"switching views must never recompute the look");
+  s.event(s.$("clear"),"click");
+  assert.equal(s.$("result").hidden,true);
+  assert.equal(board.attrs["--abc-side"],"50%");
   s.unmount();
 });

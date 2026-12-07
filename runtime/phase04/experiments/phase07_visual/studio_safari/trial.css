@@ -18,3 +18,9 @@
 .abc-trial-before{left:.5rem}.abc-trial-after{right:.5rem}
 #abc-trial-split{min-height:44px}
 .abc-trial-negative{margin-block-start:.6rem}
+
+.abc-trial-view{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin-block:.6rem}
+.abc-trial-view button{padding-inline:.25rem;text-wrap:balance}
+.abc-trial-view button[aria-pressed=true]{border-color:var(--violet);background:#352350}
+.abc-trial-board[data-view=before]::after,.abc-trial-board[data-view=after]::after,
+.abc-trial-board[data-view=before] .abc-trial-after,.abc-trial-board[data-view=after] .abc-trial-before{display:none}

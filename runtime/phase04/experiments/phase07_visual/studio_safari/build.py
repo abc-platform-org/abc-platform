@@ -48,7 +48,7 @@ def build(output):
     portrait_hash, portrait_descriptor, portrait_file = portrait_fixture(ROOT, HERE / "portrait-fixture.json")
     descriptors[portrait_hash] = portrait_descriptor
     fixtures["portrait"] = portrait_file
-    payload = {"version":"ABC-L07-STUDIO-SAFARI-0.2.0","assets":descriptors,"fixtures":fixtures}
+    payload = {"version":"ABC-L07-STUDIO-SAFARI-0.2.1","assets":descriptors,"fixtures":fixtures}
     payload = json.dumps(payload, sort_keys=True, separators=(",", ":")).replace("<", "\\u003c")
     expected = "const pic=(p,n)=>'assets/'+p+n+'.webp';"
     if studio.count(expected) != 1:

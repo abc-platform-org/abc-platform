@@ -1,0 +1,116 @@
+{
+  "scope": "PINNED_SYNTHETIC_REVIEW_ONLY",
+  "rows": [
+    {
+      "fixture": "portrait-fixture",
+      "edge": {
+        "count": 954,
+        "median": 33.5,
+        "p90": 48
+      },
+      "dense": {
+        "count": 390,
+        "median": 17,
+        "p90": 27
+      },
+      "qa": {
+        "isolation": {
+          "changed_inside": 37105,
+          "changed_outside": 0,
+          "changed_protected": 0,
+          "passed": true
+        },
+        "seam_pairs": 65844,
+        "max_added_seam": 7.5,
+        "max_luma_drift": 0.52,
+        "changed_warmth": 21374,
+        "passed": true,
+        "adaptive_profile_adopted": true
+      }
+    },
+    {
+      "fixture": "light",
+      "edge": {
+        "count": 10503,
+        "median": 24,
+        "p90": 31
+      },
+      "dense": {
+        "count": 17447,
+        "median": 15.5,
+        "p90": 18.5
+      },
+      "qa": {
+        "isolation": {
+          "changed_inside": 39878,
+          "changed_outside": 0,
+          "changed_protected": 0,
+          "passed": true
+        },
+        "seam_pairs": 50675,
+        "max_added_seam": 8.5,
+        "max_luma_drift": 0.44,
+        "changed_warmth": 37922,
+        "passed": true,
+        "adaptive_profile_adopted": true
+      }
+    },
+    {
+      "fixture": "curl",
+      "edge": {
+        "count": 8,
+        "median": 25.5,
+        "p90": 27
+      },
+      "dense": {
+        "count": 2,
+        "median": 14.5,
+        "p90": 14.5
+      },
+      "qa": {
+        "isolation": {
+          "changed_inside": 30820,
+          "changed_outside": 0,
+          "changed_protected": 0,
+          "passed": true
+        },
+        "seam_pairs": 51772,
+        "max_added_seam": 7.5,
+        "max_luma_drift": 0.43,
+        "changed_warmth": 11788,
+        "passed": true,
+        "adaptive_profile_adopted": true
+      }
+    },
+    {
+      "fixture": "fringe",
+      "edge": {
+        "count": 918,
+        "median": 24,
+        "p90": 31.5
+      },
+      "dense": {
+        "count": 783,
+        "median": 14.5,
+        "p90": 16
+      },
+      "qa": {
+        "isolation": {
+          "changed_inside": 40822,
+          "changed_outside": 0,
+          "changed_protected": 0,
+          "passed": true
+        },
+        "seam_pairs": 61739,
+        "max_added_seam": 7.5,
+        "max_luma_drift": 0.43,
+        "changed_warmth": 30507,
+        "passed": true,
+        "adaptive_profile_adopted": true
+      }
+    }
+  ],
+  "full_visual_acceptance": false,
+  "real_media": false,
+  "release": false
+}

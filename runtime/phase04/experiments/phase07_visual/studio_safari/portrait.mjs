@@ -1,6 +1,10 @@
 /** Fixed guide for one cryptographically bound fictional portrait, never an automatic segmenter. */
 const PORTRAIT_ID="ABC-L07-PORTRAIT-01";
-const PORTRAIT_COLORS={COPPER:[44,10,-14],ASH:[-9,2,12]};
+// Tune chroma and lift separately. The cool look is neutral, not a blue overlay.
+const PORTRAIT_COLORS={
+  COPPER:{chroma:0.80,tint:[22,3,-8],lift:6},
+  ASH:{chroma:0.25,tint:[0,0,0],lift:5}
+};
 function unpackMask(text,size) {
   const data=atob(text);
   if(data.length%3!==0 || data.length>size*3) throw Error("invalid portrait mask encoding");
@@ -31,18 +35,23 @@ export function runReviewedPortrait({rgb,width,height,guidance,variant},audit) {
     const coverage=alpha.reduce((sum,x)=>sum+(x>0),0);
     if(coverage<size/12 || coverage>size*0.55 || !locked.includes(255)) return fail("INVALID_PORTRAIT_GUIDE");
     output=new Uint8Array(rgb);
-    const shift=PORTRAIT_COLORS[variant];
+    const profile=PORTRAIT_COLORS[variant];
     for(let i=0;i<size;i++){
       if(!alpha[i])continue;
       if(locked[i])return fail("PORTRAIT_LOCK_CONFLICT");
       editable[i]=1;
-      const at=i*3;
-      const [r,g,b]=rgb.subarray(at,at+3);
-      // Preserve strand contrast by blending channel offsets, not replacing luminance.
-      const l=(0.30*r+0.59*g+0.11*b)/255;
-      const strength=alpha[i]/255*(0.52+0.66*Math.sqrt(l))*(1-0.45*l*l);
+      const at=i*3,y=Math.floor(i/width);
+      const luminance=0.30*rgb[at]+0.59*rgb[at+1]+0.11*rgb[at+2];
+      const unit=luminance/255;
+      // Preserve source variation and keep the first part of the root softly shaded.
+      const rise=Math.min(1,Math.max(0,(y-19)/111));
+      const root=0.50+0.50*rise*rise*(3-2*rise);
+      const coverage=alpha[i]/255;
+      const mix=coverage*coverage*(3-2*coverage)*root*(0.62+0.38*Math.sqrt(unit));
       for(let c=0;c<3;c++){
-        const v=Math.round(rgb[at+c]+shift[c]*strength);
+        const original=rgb[at+c];
+        const target=luminance+profile.chroma*(original-luminance)+profile.tint[c]+profile.lift;
+        const v=Math.round(original+(target-original)*mix);
         output[at+c]=Math.min(255,Math.max(0,v));
       }
     }

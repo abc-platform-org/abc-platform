@@ -6,7 +6,7 @@
       heading:"آزمون رنگ مو", badge:"پردازش روی همین آیفون", help:"فقط فایل‌های ساختگیِ داخل استودیو. این صفحه گالری یا دوربین را باز نمی‌کند.",
       file:"فایل ساختگی", portrait:"چهرهٔ ساختگیِ واقع‌نما", png:"کنترل پیکسلی · PNG", jpg:"کنترل پیکسلی · JPEG", palette:"پالت", copper:"مسی گرم", ash:"خاکستری سرد",
       run:"اجرای آزمون رنگ", clear:"پاک‌کردن پیش‌نمایش", negative:"آزمون رد فایل دستکاری‌شده",
-      before:"قبل", after:"بعد", split:"میزان نمایش قبل و بعد", anchor:"از حالت پرواز استفاده کن و وای‌فای را هم خاموش کن؛ همین صفحه را باز نگه دار.",
+      before:"قبل", after:"بعد", fullBefore:"قبل کامل", fullAfter:"بعد کامل", both:"مقایسه", compare:"حالت مقایسه", split:"میزان نمایش قبل و بعد", anchor:"از حالت پرواز استفاده کن و وای‌فای را هم خاموش کن؛ همین صفحه را باز نگه دار.",
       ready:"آمادهٔ آزمون آفلاین.", running:"در حال پردازش روی دستگاه…",
       ok:"آمادهٔ مقایسه: نواحی قفل‌شده و خارج از محدوده تغییر نکردند.",
       refused:"فایل دستکاری‌شده رد شد. پیش‌نمایشی وجود ندارد.", stopped:"آزمون متوقف شد و پیش‌نمایش پاک شد.",
@@ -16,7 +16,7 @@
       heading:"Hair color trial", badge:"On-device processing", help:"Only bundled synthetic files. This studio does not open your camera or photo library.",
       file:"Synthetic file", portrait:"Photoreal fictional portrait", png:"Pixel control · PNG", jpg:"Pixel control · JPEG", palette:"Palette", copper:"Warm copper", ash:"Cool ash",
       run:"Run color trial", clear:"Clear preview", negative:"Test rejection of a modified file",
-      before:"Before", after:"After", split:"Before / after split", anchor:"Turn on Airplane Mode and turn off Wi-Fi. Keep this page open.",
+      before:"Before", after:"After", fullBefore:"Full before", fullAfter:"Full after", both:"Compare", compare:"Comparison mode", split:"Before / after split", anchor:"Turn on Airplane Mode and turn off Wi-Fi. Keep this page open.",
       ready:"Ready for the offline trial.", running:"Processing on this device…",
       ok:"Ready to compare. Locked and out-of-region pixels did not change.",
       refused:"Modified file rejected. No preview remains.", stopped:"Trial stopped and the preview was cleared.",
@@ -38,10 +38,15 @@
         <button id="abc-trial-clear" disabled>${t.clear}</button></div>
       <p role="status" id="abc-trial-status"></p>
       <div id="abc-trial-result" hidden>
-        <div class="abc-trial-board" dir="ltr" style="--abc-side:50%">
+        <div id="abc-trial-board" class="abc-trial-board" data-view="split" dir="ltr" style="--abc-side:50%">
           <canvas id="abc-trial-before" aria-label="${t.before}" width="1" height="1"></canvas>
           <canvas id="abc-trial-after" aria-label="${t.after}" width="1" height="1"></canvas>
           <span class="abc-trial-before">${t.before}</span><span class="abc-trial-after">${t.after}</span>
+        </div>
+        <div class="abc-trial-view" role="group" aria-label="${t.compare}">
+          <button type="button" aria-pressed="false" id="abc-trial-full-before">${t.fullBefore}</button>
+          <button type="button" aria-pressed="true" id="abc-trial-both">${t.both}</button>
+          <button type="button" aria-pressed="false" id="abc-trial-full-after">${t.fullAfter}</button>
         </div>
         <label>${t.split}<input id="abc-trial-split" type="range" min="0" max="100" value="50" dir="ltr"></label>
       </div>
@@ -59,11 +64,19 @@
     const allowed = () => context().offline && context().visible;
     const say = key => { status.dataset.result = key; status.textContent = t[key]; };
     const controls = () => { run.disabled = negative.disabled = !allowed() || busy; };
-    const resetSlider = () => slider.parentElement.previousElementSibling.style.setProperty("--abc-side", slider.value + "%");
+    const board = $("board");
+    const views = [["before","full-before"],["split","both"],["after","full-after"]];
+    function showView(name) {
+      // Both full views are the actual canvases from the same run and never a gallery image.
+      board.dataset.view = name;
+      for(const [view,id] of views) $(id).setAttribute("aria-pressed", String(view === name));
+      slider.parentElement.hidden = name !== "split";
+      board.style.setProperty("--abc-side", name === "before" ? "100%" : name === "after" ? "0%" : slider.value + "%");
+    }
     function resetView() {
       before.width = before.height = after.width = after.height = 1;
       result.hidden = true; clearBtn.disabled = true;
-      slider.value = "50"; resetSlider();
+      slider.value = "50"; showView("split");
       input?.fill(0); input = null;
       return true;
     }
@@ -139,7 +152,8 @@
     listen(run,"click",()=>execute(false));
     listen(negative,"click",()=>execute(true));
     listen(clearBtn,"click",()=>reset("cleared"));
-    listen(slider,"input",resetSlider);
+    listen(slider,"input",()=>showView("split"));
+    for (const [view,id] of views) listen($(id),"click",()=>showView(view));
     for (const field of [sample,palette]) listen(field,"change",()=>reset(allowed()?"ready":"anchor"));
     listen(window,"online",()=>reset("anchor"));
     listen(window,"offline",()=>reset(allowed()?"ready":"anchor"));

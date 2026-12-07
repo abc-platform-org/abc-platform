@@ -1,0 +1,247 @@
+{
+  "id": "ABC-L07-IMG-COVERAGE-01",
+  "version": "ABC-L07-STUDIO-SAFARI-0.3.3",
+  "comparison_baseline": "d12cb6b1c6b1fd0a44f358be35d12001f0626a07",
+  "html_sha256": "57e25cdc34593605bd9ab19b753754dce4ce7485c7e898bd148d123027f729fc",
+  "scope": "PINNED_SYNTHETIC_OFFLINE_PIXEL_REPLAY_ONLY",
+  "rows": [
+    {
+      "fixture": "ABC-L07-PORTRAIT-01",
+      "palette": "ASH",
+      "asset_sha256": "46608c281d74c58de7b0f225470027ee0aa64fc4e38b1d706168593338e9cf8e",
+      "original_rgb_sha256": "02eb599edcffb6d4d0fb073f5215012d8f93b2e7748f05f5ab0d653b2449591b",
+      "output_rgb_sha256": "61e25a33b5beb60f825e4134290b6c61ec213afc97ae3a6ec81ec721f6be6cf4",
+      "shape": {
+        "width": 512,
+        "height": 340
+      },
+      "pixel_isolation": {
+        "changed_inside": 41656,
+        "changed_outside": 0,
+        "changed_protected": 0,
+        "passed": true
+      },
+      "added_seam_check": null,
+      "tonal_coverage": null,
+      "engineering_disposition": "REVIEW_ONLY"
+    },
+    {
+      "fixture": "ABC-L07-PORTRAIT-01",
+      "palette": "COPPER",
+      "asset_sha256": "46608c281d74c58de7b0f225470027ee0aa64fc4e38b1d706168593338e9cf8e",
+      "original_rgb_sha256": "02eb599edcffb6d4d0fb073f5215012d8f93b2e7748f05f5ab0d653b2449591b",
+      "output_rgb_sha256": "a42ef053f18e5d8a93a2b9e0b7cc2d5dfdb5f656debf2a706348a0baeb529582",
+      "shape": {
+        "width": 512,
+        "height": 340
+      },
+      "pixel_isolation": {
+        "changed_inside": 42166,
+        "changed_outside": 0,
+        "changed_protected": 0,
+        "passed": true
+      },
+      "added_seam_check": null,
+      "tonal_coverage": null,
+      "engineering_disposition": "REVIEW_ONLY"
+    },
+    {
+      "fixture": "ABC-L07-PORTRAIT-LIGHT",
+      "palette": "ASH",
+      "asset_sha256": "e70bf9f009d89ecffa392cd0106dfbeb42f1843b3d9735dd393750e3447b6493",
+      "original_rgb_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "output_rgb_sha256": "a9207eaae278dfffb88d564b31238d4dac7773b968e13c24b1262a896165490b",
+      "shape": {
+        "width": 320,
+        "height": 480
+      },
+      "pixel_isolation": {
+        "changed_inside": 35517,
+        "changed_outside": 0,
+        "changed_protected": 0,
+        "passed": true
+      },
+      "added_seam_check": {
+        "inspected": 11406,
+        "suspicious": 0,
+        "max": 6,
+        "passed": true
+      },
+      "tonal_coverage": {
+        "zones": [
+          {
+            "name": "root_left",
+            "median": 16,
+            "clear": 118,
+            "luminance_drift": 0.38
+          },
+          {
+            "name": "root_right",
+            "median": 14.5,
+            "clear": 121,
+            "luminance_drift": 0.11
+          },
+          {
+            "name": "shaft_left",
+            "median": 18.5,
+            "clear": 121,
+            "luminance_drift": 0.16
+          },
+          {
+            "name": "shaft_right",
+            "median": 18.5,
+            "clear": 121,
+            "luminance_drift": 0.16
+          },
+          {
+            "name": "ends_left",
+            "median": 18.5,
+            "clear": 121,
+            "luminance_drift": 0.16
+          },
+          {
+            "name": "ends_right",
+            "median": 18.5,
+            "clear": 121,
+            "luminance_drift": 0.16
+          }
+        ],
+        "spread": 4,
+        "passed": true
+      },
+      "engineering_disposition": "REVIEW_ONLY"
+    },
+    {
+      "fixture": "ABC-L07-PORTRAIT-LIGHT",
+      "palette": "COPPER",
+      "asset_sha256": "e70bf9f009d89ecffa392cd0106dfbeb42f1843b3d9735dd393750e3447b6493",
+      "original_rgb_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "output_rgb_sha256": "9819f0479e33e1237a7fed5f00e1e8db735f67565da0cb9ef39d965444c70ddb",
+      "shape": {
+        "width": 320,
+        "height": 480
+      },
+      "pixel_isolation": {
+        "changed_inside": 30618,
+        "changed_outside": 0,
+        "changed_protected": 0,
+        "passed": true
+      },
+      "added_seam_check": {
+        "inspected": 9699,
+        "suspicious": 0,
+        "max": 4,
+        "passed": true
+      },
+      "tonal_coverage": null,
+      "engineering_disposition": "REVIEW_ONLY"
+    },
+    {
+      "fixture": "ABC-L07-PORTRAIT-CURL",
+      "palette": "ASH",
+      "asset_sha256": "1304199ae5ec2e2c84df5235606fa1afc222156d2b1dac83e82a5c7ea8c08448",
+      "original_rgb_sha256": "0d4249d6b390de1138d0e4ec7c9145e60399f7b4b719296509c8dd35fc0ecdfd",
+      "output_rgb_sha256": "32aa809e56e972c56a05642ad1f6edaa3ca9201660bfc8d1b18d7f92133c9736",
+      "shape": {
+        "width": 320,
+        "height": 480
+      },
+      "pixel_isolation": {
+        "changed_inside": 46487,
+        "changed_outside": 0,
+        "changed_protected": 0,
+        "passed": true
+      },
+      "added_seam_check": null,
+      "tonal_coverage": null,
+      "engineering_disposition": "REVIEW_ONLY"
+    },
+    {
+      "fixture": "ABC-L07-PORTRAIT-CURL",
+      "palette": "COPPER",
+      "asset_sha256": "1304199ae5ec2e2c84df5235606fa1afc222156d2b1dac83e82a5c7ea8c08448",
+      "original_rgb_sha256": "0d4249d6b390de1138d0e4ec7c9145e60399f7b4b719296509c8dd35fc0ecdfd",
+      "output_rgb_sha256": "e1ff2f93878a5601efc77968b939e6a23c9c236aa71d9863f4bc172442b56799",
+      "shape": {
+        "width": 320,
+        "height": 480
+      },
+      "pixel_isolation": {
+        "changed_inside": 46968,
+        "changed_outside": 0,
+        "changed_protected": 0,
+        "passed": true
+      },
+      "added_seam_check": null,
+      "tonal_coverage": null,
+      "engineering_disposition": "REVIEW_ONLY"
+    },
+    {
+      "fixture": "ABC-L07-PORTRAIT-FRINGE",
+      "palette": "ASH",
+      "asset_sha256": "cb754cfdc17b86230a9811303b7b6c73bc5713194ca47eddc3bbe5be43a36a31",
+      "original_rgb_sha256": "5a9d4bf19b1c958dd4c633bf3169da621c0b0cefe65fa3bdd4b34c97ee155154",
+      "output_rgb_sha256": "2ff42d44acf295cfe3dd52fa9482cd14d5b2615bca74797ce1527db81b9f73a8",
+      "shape": {
+        "width": 320,
+        "height": 480
+      },
+      "pixel_isolation": {
+        "changed_inside": 37304,
+        "changed_outside": 0,
+        "changed_protected": 0,
+        "passed": true
+      },
+      "added_seam_check": {
+        "inspected": 14452,
+        "suspicious": 0,
+        "max": 4,
+        "passed": true
+      },
+      "tonal_coverage": null,
+      "engineering_disposition": "REVIEW_ONLY"
+    },
+    {
+      "fixture": "ABC-L07-PORTRAIT-FRINGE",
+      "palette": "COPPER",
+      "asset_sha256": "cb754cfdc17b86230a9811303b7b6c73bc5713194ca47eddc3bbe5be43a36a31",
+      "original_rgb_sha256": "5a9d4bf19b1c958dd4c633bf3169da621c0b0cefe65fa3bdd4b34c97ee155154",
+      "output_rgb_sha256": "68390ceaa988e88b40c57f482ecd4da669795d3186fd4dcdeafc319be9a58714",
+      "shape": {
+        "width": 320,
+        "height": 480
+      },
+      "pixel_isolation": {
+        "changed_inside": 39281,
+        "changed_outside": 0,
+        "changed_protected": 0,
+        "passed": true
+      },
+      "added_seam_check": {
+        "inspected": 14452,
+        "suspicious": 0,
+        "max": 3,
+        "passed": true
+      },
+      "tonal_coverage": null,
+      "engineering_disposition": "REVIEW_ONLY"
+    }
+  ],
+  "negative_control": {
+    "pixel_isolation": {
+      "changed_inside": 1584,
+      "changed_outside": 0,
+      "changed_protected": 0,
+      "passed": true
+    },
+    "added_seam_check": {
+      "inspected": 162,
+      "suspicious": 162,
+      "max": 32,
+      "passed": false
+    },
+    "expected": "WITHHOLD"
+  },
+  "customer_release": false,
+  "phase_07_accepted": false
+}

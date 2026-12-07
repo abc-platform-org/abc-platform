@@ -24,7 +24,7 @@ test("the pinned 0.3.2 replay leaves all seven other output hashes unchanged",()
   const read=(name)=>JSON.parse(readFileSync(new URL(name,import.meta.url),"utf8"));
   const history=read("qualification.synthetic.v031.json");
   const actual=JSON.parse(execFileSync(process.execPath,[fileURLToPath(new URL("qualification-report.mjs",import.meta.url))],{encoding:"utf8"}));
-  assert.deepEqual(actual,read("qualification.synthetic.v032.json"));
+  assert.deepEqual(actual,read("qualification.synthetic.v033.json"));
   for(const a of actual.rows){
     const old=history.rows.find(b=>b.fixture===a.fixture&&b.palette===a.palette);
     assert.ok(old);

@@ -1,9 +1,8 @@
 /** Integration checks with a small DOM harness; decoded bytes come from the same PNG/JPEG. */
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
-import {readFileSync} from "node:fs";
 import {webcrypto} from "node:crypto";
-import {runInNewContext} from "node:vm";
+import {Script,runInNewContext} from "node:vm";
 import test from "node:test";
 
 const compiled = execFileSync("python", ["-c", `
@@ -14,7 +13,17 @@ with tempfile.TemporaryDirectory() as tmp:
   path=pathlib.Path(tmp)/"studio.html"
   build(path); print(path.read_text())
 `,decodeURIComponent(new URL("build.py",import.meta.url).pathname)],{encoding:"utf8",maxBuffer:5*1024*1024});
-const {assets, fixtures} = JSON.parse(compiled.match(/id="abc-color-data">(.*?)<\/script>/s)[1]);
+const payload = compiled.match(/id="abc-color-data">(.*?)<\/script>/s)[1];
+const {fixtures} = JSON.parse(payload);
+// Boot exactly what Safari receives; reconstructing module sources here can hide build defects.
+const scripts = [...compiled.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match=>match[1]);
+const code = scripts.find(script=>script.includes("globalThis.ABC_COLOR_TRIAL ="));
+test("standalone Studio ships executable classic scripts without the retired route",()=>{
+  assert.equal(scripts.length,3);
+  scripts.forEach(script=>new Script(script));
+  assert.ok(code);
+  assert.doesNotMatch(compiled,/refinement\/\?rev=/);
+});
 const decoded = Object.fromEntries(Object.values(fixtures).map(f=>{
   const [width,height,bytes]=JSON.parse(execFileSync("python",["-c",`
 import base64,io,json,sys
@@ -49,19 +58,11 @@ function setup() {
   slot.querySelector=id=>{if(!fields.has(id)) fields.set(id,new Element());return fields.get(id);};
   const document=new EventTarget(), window=new EventTarget();
   document.hidden=false;
-  document.getElementById=()=>({textContent:JSON.stringify({assets,fixtures})});
+  document.getElementById=()=>({textContent:payload});
   document.createElement=()=>new Element();
   window.isSecureContext=true;
   const navigator={onLine:true};
   let count=0;
-  const code = [
-    readFileSync(new URL("../live_device/engine.mjs",import.meta.url),"utf8"),
-    readFileSync(new URL("../local_input/intake.mjs",import.meta.url),"utf8"),
-    readFileSync(new URL("./visual-guard.mjs",import.meta.url),"utf8"),
-    readFileSync(new URL("./light-ash-qc.mjs",import.meta.url),"utf8"),
-    readFileSync(new URL("./portrait.mjs",import.meta.url),"utf8"),
-    readFileSync(new URL("./trial.js",import.meta.url),"utf8"),
-  ].join("\n").replace(/^import [^\n]+\n/gm,"").replace(/^export /gm,"");
   const realm={window,document,navigator,location:{pathname:"/studio"},atob,File,Blob,
                  Uint8Array,Uint8ClampedArray,AbortController,crypto:webcrypto,
                  createImageBitmap:async b=>{ count++; return {...decoded[Buffer.from(await b.arrayBuffer()).toString("base64")],close(){}}; }};

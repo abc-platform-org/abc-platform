@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>آزمون آفلاین فاز ۷ | استودیوی ABC</title>
+<style>
+:root{color-scheme:dark;--ink:#f7f5ff;--muted:#c1bdd7;--edge:#514a6b;--panel:#201b33;--accent:#e3ccff;font:100%/1.65 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#100e1a;color:var(--ink)}main{max-width:52rem;margin:auto;padding:1rem;padding-bottom:max(1.5rem,env(safe-area-inset-bottom))}
+header,.panel{margin-bottom:1rem;padding:1.05rem;border:1px solid var(--edge);border-radius:1.15rem;background:var(--panel)}header{background:linear-gradient(150deg,#33234d,var(--panel))}h1{font-size:clamp(1.65rem,5vw,2.7rem);line-height:1.3;margin:.4rem 0}h2{font-size:1.13rem;margin:0 0 .65rem}p{margin:.45rem 0}.small{font-size:.875rem;color:var(--muted)}.mark{display:inline-block;color:#f6ddad;font-size:.85rem;font-weight:700}
+.grid,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.pair{margin-top:.8rem}.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}button,select{font:inherit;font-weight:650;min-height:3rem;color:var(--ink);background:#3a2d55;border:1px solid #9782bd;border-radius:.7rem;padding:.4rem .8rem}button:disabled,select:disabled{opacity:.60}button:first-child{background:var(--accent);color:#1a1230}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f7d681;outline-offset:3px}label{display:grid;gap:.25rem}select{width:100%}
+figure{margin:0}img{display:block;width:100%;height:auto;margin-top:.3rem;border-radius:.62rem;border:1px solid var(--edge);background:#110e1b}textarea{width:100%;background:#120f1d;color:var(--ink);font:.82rem/1.5 ui-monospace,monospace;min-height:10rem;padding:.65rem;border:1px solid var(--edge);border-radius:.6rem;resize:vertical;direction:ltr}
+code,bdi{overflow-wrap:anywhere}.result{border-right:3px solid #d6aeff;padding:.45rem .65rem;background:#171228;border-radius:.35rem}.result[data-kind="blocked"]{border-color:#f2a688}.result[data-kind="good"]{border-color:#83e2bd}[hidden]{display:none!important}@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="mark">استودیوی ABC · ایستگاه آزمون</span><h1>راستی‌آزمایی آفلاین فاز ۷</h1><p>اصل، پیش‌نمایش و کنترل پیکسل را با نمونه‌های ساختگی روی همین دستگاه مقایسه کنید.</p><p class="small">این بسته نسخهٔ آزمایش است، نه اپ مشتری. عکس، دوربین، حساب کاربری یا اتصال شبکه ندارد.</p><p><bdi id="version">ABC-L07-DEVICE-0.1.0</bdi></p></header>
+<section class="panel" aria-labelledby="h-test"><h2 id="h-test">آزمون روی دستگاه</h2>
+<p id="status" class="result" role="status">آماده‌سازی… اگر این متن باقی ماند، نمایشگر فایل کد صفحه را اجرا نکرده است. باز کردن فایل به‌تنهایی آزمون موفق نیست.</p>
+<noscript><p>اجرای اسکریپت در این نمایشگر غیرفعال است. این نسخه هنوز آزموده نشده.</p></noscript>
+<div class="grid">
+<label>نمونه <select id="fixture" disabled><option value="REFERENCE">کارت شمارهٔ ۱</option><option value="REFERENCE_ALT">کارت شمارهٔ ۲</option><option value="LOW_LIGHT">نور ناکافی</option><option value="SOFT_FOCUS">تاری تصویر</option><option value="TOO_SMALL">ابعاد ناکافی</option><option value="OVEREXPOSED">نور بیش‌ازحد</option></select></label>
+<label>نسخهٔ رنگ <select id="variant" disabled><option value="WARM_TEST">گرم</option><option value="COOL_TEST">سرد</option></select></label>
+</div>
+<div class="controls"><button id="run" disabled>بررسی این حالت</button><button id="reject" disabled>آزمون خطای عمدی</button><button id="suite" disabled>اجرای همهٔ آزمون‌ها</button></div>
+<div class="pair" id="comparison" hidden><figure><figcaption>اصل ثابت</figcaption><img id="source" width="256" height="256" alt="کارت آزمایشی اصلی"></figure><figure><figcaption>پیش‌نمایش آزمایشی</figcaption><img id="preview" width="256" height="256" alt="نتیجهٔ ساختگی گرم یا سرد"></figure></div>
+</section>
+<section class="panel"><h2>رسید محلی آزمون</h2><p class="small">برای ثبت دستگاه: «اجرای همهٔ آزمون‌ها» را بزنید. نتیجه و کد نسخه پایین صفحه می‌آیند. هیچ رسیدی خودکار فرستاده نمی‌شود.</p><label for="receipt">گزارش قابل انتخاب<textarea id="receipt" readonly spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="limitations"></textarea></label><p class="small" id="limitations">مدت ثبت‌شده فقط رمزگشایی و بررسی مرورگر است؛ نه سرعت موتور تولید، نه تأیید چهره و موی واقعی و نه پذیرش رسمی فاز.</p></section>
+</main>
+<script id="manifest" type="application/json">@@MANIFEST@@</script>
+<script>@@SCRIPT@@</script>
+</body></html>

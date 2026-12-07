@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>آزمون خصوصی کیفیت پیش‌نمایش | ABC</title>
+<style>
+:root{color-scheme:dark;font:100% system-ui,sans-serif;background:#10131c;color:#eef0f7}
+*{box-sizing:border-box}body{margin:0}main{max-width:44rem;margin:auto;padding:1.15rem;line-height:1.65}
+h1{font-size:1.52rem;line-height:1.35;margin:.5rem 0}h2{font-size:1.14rem}p{margin:.65rem 0}
+.kicker{color:#bdc5e8;font-size:.9rem}.card{background:#191e2b;border:1px solid #394257;border-radius:1rem;padding:1rem;margin-top:1rem}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}
+button{background:#272f41;color:#fff;border:1px solid #6c7890;border-radius:.65rem;min-height:48px;padding:.6rem .95rem;font:inherit}
+button.primary{background:#6350ba;border-color:#a494ff}button:disabled{opacity:.55}button:focus-visible,textarea:focus-visible{outline:3px solid #d2beff;outline-offset:2px}
+figure{margin:0}canvas{display:block;width:100%;max-width:20rem;height:auto;border-radius:.8rem;margin:.8rem auto}
+figcaption{text-align:center}textarea{width:100%;min-height:7rem;border:1px solid #6c7890;border-radius:.65rem;padding:.6rem}
+small{color:#bdc5e8}[hidden]{display:none!important}.checks{padding-right:1.4rem}
+</style>
+<main>
+  <p class="kicker">استودیوی خصوصی ABC · فاز ۷</p>
+  <h1>آزمون کیفیت و قفل پیش‌نمایش</h1>
+  <p>فقط نمونه‌های ساختگی. این صفحه عکس، دوربین یا دادهٔ مشتری نمی‌گیرد.</p>
+  <small><bdi id="version"></bdi> · تشخیص مو از پیش محاسبه شده؛ اجرای قفل و رنگ روی دستگاه</small>
+  <section class="card" aria-labelledby="run-heading">
+    <h2 id="run-heading">اجرای یک‌مرحله‌ای</h2>
+    <p id="status" role="status" aria-live="polite">آماده‌سازی آزمون…</p>
+    <div class="actions"><button id="run" type="button" class="primary" disabled>اجرای آزمون آفلاین</button><button id="clear" type="button" disabled>پاک‌کردن نتیجه</button></div>
+    <ul id="checks" class="checks"></ul>
+  </section>
+  <section id="visual" class="card" aria-labelledby="visual-heading" hidden>
+    <h2 id="visual-heading">مقایسهٔ پیش‌نمایش دودی</h2>
+    <figure><canvas id="canvas" width="1" height="1" aria-label="نمای انتخابی نمونهٔ ساختگی"></canvas><figcaption id="view-label">بعد</figcaption></figure>
+    <div class="actions"><button id="before" type="button" aria-pressed="false">قبل کامل</button><button id="after" type="button" aria-pressed="true">بعد کامل</button></div>
+    <p>طبیعی‌بودن رنگ، حفظ تارها در تاج و کناره‌ها، و نبود هاله دور صورت جداگانه بازبینی می‌شوند.</p>
+  </section>
+  <section id="report" class="card" aria-labelledby="report-heading" hidden><h2 id="report-heading">رسید بدون عکس</h2>
+    <label for="receipt">برای گزارش، فقط همین متن را کپی کن.</label>
+    <textarea id="receipt" dir="ltr" readonly spellcheck="false"></textarea>
+    <div class="actions"><button id="select" type="button">انتخاب متن رسید</button></div>
+  </section>
+</main>
+<!--PAYLOAD-->
+<!--CODE-->
+</html>

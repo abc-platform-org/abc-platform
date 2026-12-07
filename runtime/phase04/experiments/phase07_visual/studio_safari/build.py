@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 
+from portrait import portrait_fixture
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 STUDIO = ROOT / "prototypes/phase03/reference-workspace/studio-workspace"
@@ -43,7 +45,10 @@ def build(output):
         if descriptor["mime"] != mime:
             raise ValueError("fixture metadata mismatch")
         fixtures[ext] = {"name": path.name, "mime": mime, "bytes": b64encode(raw).decode()}
-    payload = {"version":"ABC-L07-STUDIO-SAFARI-0.1.0","assets":descriptors,"fixtures":fixtures}
+    portrait_hash, portrait_descriptor, portrait_file = portrait_fixture(ROOT, HERE / "portrait-fixture.json")
+    descriptors[portrait_hash] = portrait_descriptor
+    fixtures["portrait"] = portrait_file
+    payload = {"version":"ABC-L07-STUDIO-SAFARI-0.2.0","assets":descriptors,"fixtures":fixtures}
     payload = json.dumps(payload, sort_keys=True, separators=(",", ":")).replace("<", "\\u003c")
     expected = "const pic=(p,n)=>'assets/'+p+n+'.webp';"
     if studio.count(expected) != 1:
@@ -60,7 +65,7 @@ def build(output):
     reference = re.sub(r"<link rel=\"stylesheet\"[^>]+>", lambda _: "<style>" + style + "</style>", reference)
     reference = re.sub(r"<script src=[^>]+></script>", "", reference)
     scripts = '<script type="application/json" id="abc-color-data">' + payload + "</script>"
-    scripts += inline_js(engine + "\n" + intake + "\n" + read(HERE / "trial.js"))
+    scripts += inline_js(engine + "\n" + intake + "\n" + read(HERE / "portrait.mjs").replace("export function ", "function ") + "\n" + read(HERE / "trial.js"))
     scripts += inline_js(read(STUDIO / "fixture-pulse.js")) + inline_js(studio)
     reference = reference.replace("</body>", scripts + "</body>")
     output.parent.mkdir(parents=True, exist_ok=True)

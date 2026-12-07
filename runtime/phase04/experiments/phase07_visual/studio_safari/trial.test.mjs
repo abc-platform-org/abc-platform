@@ -6,22 +6,24 @@ import {webcrypto} from "node:crypto";
 import {runInNewContext} from "node:vm";
 import test from "node:test";
 
-const compiled = readFileSync(new URL("App/ProbeAssets/probe.html", new URL("../ios_probe/",import.meta.url)),"utf8");
-const root = new URL("../ios_probe/App/ProbeAssets/",import.meta.url);
-const assets = JSON.parse(compiled.match(/id="data">(.*?)<\/script>/s)[1]).assets;
-const decoded = {};
-const fixtures = Object.fromEntries(["png","jpg"].map(ext=>{
-  const file=new URL("ABC-synthetic."+ext,root);
+const compiled = execFileSync("python", ["-c", `
+import pathlib,sys,tempfile
+script=pathlib.Path(sys.argv[1]); sys.path.insert(0,str(script.parent))
+from build import build
+with tempfile.TemporaryDirectory() as tmp:
+  path=pathlib.Path(tmp)/"studio.html"
+  build(path); print(path.read_text())
+`,decodeURIComponent(new URL("build.py",import.meta.url).pathname)],{encoding:"utf8"});
+const {assets, fixtures} = JSON.parse(compiled.match(/id="abc-color-data">(.*?)<\/script>/s)[1]);
+const decoded = Object.fromEntries(Object.values(fixtures).map(f=>{
   const [width,height,bytes]=JSON.parse(execFileSync("python",["-c",`
-import base64,json,sys
+import base64,io,json,sys
 from PIL import Image
-with Image.open(sys.argv[1]) as source:
+with Image.open(io.BytesIO(sys.stdin.buffer.read())) as source:
   image=source.convert("RGBA")
   print(json.dumps([image.width,image.height,base64.b64encode(image.tobytes()).decode()]))
-`,decodeURIComponent(file.pathname)],{encoding:"utf8"}));
-  const mime=ext==="png"?"image/png":"image/jpeg";
-  decoded[mime]={width,height,raw:Buffer.from(bytes,"base64")};
-  return [ext,{mime,name:"synthetic."+ext,bytes:readFileSync(file).toString("base64")}];
+`],{encoding:"utf8",input:Buffer.from(f.bytes,"base64")}));
+  return [f.bytes,{width,height,raw:Buffer.from(bytes,"base64")}];
 }));
 
 class Element extends EventTarget {
@@ -53,11 +55,12 @@ function setup() {
   const code = [
     readFileSync(new URL("../live_device/engine.mjs",import.meta.url),"utf8"),
     readFileSync(new URL("../local_input/intake.mjs",import.meta.url),"utf8"),
+    readFileSync(new URL("./portrait.mjs",import.meta.url),"utf8"),
     readFileSync(new URL("./trial.js",import.meta.url),"utf8"),
   ].join("\n").replace(/^export /gm,"");
   const realm={window,document,navigator,location:{pathname:"/studio"},atob,File,Blob,
                  Uint8Array,Uint8ClampedArray,AbortController,crypto:webcrypto,
-                 createImageBitmap:async b=>{ count++; return {...decoded[b.type],close(){}}; }};
+                 createImageBitmap:async b=>{ count++; return {...decoded[Buffer.from(await b.arrayBuffer()).toString("base64")],close(){}}; }};
   runInNewContext(code,realm);
   realm.ABC_COLOR_TRIAL.mount(slot,"fa");
   const $=id=>slot.querySelector("#abc-trial-"+id);
@@ -75,12 +78,12 @@ async function settle(s,target) {
   }
   assert.equal(s.status(),target);
 }
-test("no processing online; both file formats render paired canvases in both palettes",async()=>{
+test("no processing online; portrait and pixel controls render both palettes",async()=>{
   const s=setup();
   assert.equal(s.$("run").disabled,true);
   s.event(s.$("run"),"click"); assert.equal(s.count(),0);
   s.offline();
-  for(const ext of ["png","jpg"]) for(const palette of ["COPPER","ASH"]){
+  for(const ext of ["portrait","png","jpg"]) for(const palette of ["COPPER","ASH"]){
     s.$("sample").value=ext;s.$("palette").value=palette;
     s.event(s.$("palette"),"change");
     s.event(s.$("run"),"click");await settle(s,"ok");

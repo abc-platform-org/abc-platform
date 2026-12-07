@@ -38,12 +38,12 @@ export function readHeader(bytes){
     ?{mime:format,width,height}:null;
 }
 
-export function makePrivateIntake({assetIndex, context, digest, normalize, compute, paint, clear}){
+export function makePrivateIntake({assetIndex, context, digest, normalize, compute, paint, clear, allowHost=trustedLocalOrigin}){
   let epoch=0, session=null;
   function zero(bytes){if(bytes instanceof Uint8Array)bytes.fill(0);}
   function authorized(){
     const state=context();
-    return trustedLocalOrigin(state.url)&&state.offline===true&&state.visible===true;
+    return allowHost(state.url)&&state.offline===true&&state.visible===true;
   }
   function purge(){
     epoch++;

@@ -1,0 +1,364 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>پیش‌نمایش ساختگی</title><style>body{margin:0;background:#171322;color:#fff}canvas{display:block;width:auto;height:auto;max-width:100%;max-height:95vh;margin:auto}canvas[hidden]{display:none}</style>
+<canvas hidden aria-label="پیش‌نمایش ساختگی" width="1" height="1"></canvas>
+<script type="application/json" id="data">{"assets":{"254d10ebd01cddc26b4cd42930d0a7f487c822eaaded120ec18a36f29e454998":{"guidance":{"hair_points":[[38,39],[64,39]],"independent_contour":[[12,29],[25,15],[79,15],[99,31],[99,66],[84,77],[15,77],[12,69]],"locks":[[42,52,70,91],[79,48,84,53]],"other_points":[[15,15],[108,79],[52,64]],"search":[10,10,117,104]},"height":128,"mime":"image/png","width":128},"bbe8685423a19df8e2be5d3ee132dd0ff02e9d6ba08f1e1674849ae0a08bf094":{"guidance":{"hair_points":[[38,39],[64,39]],"independent_contour":[[12,29],[25,15],[79,15],[99,31],[99,66],[84,77],[15,77],[12,69]],"locks":[[42,52,70,91],[79,48,84,53]],"other_points":[[15,15],[108,79],[52,64]],"search":[10,10,117,104]},"height":128,"mime":"image/jpeg","width":128}},"version":"ABC-L07-IOS-DEVICE-0.1.0"}</script><script>"use strict";
+/** Local synthetic color trial. Operates on reviewed RGB input, never on URLs or files. */
+const PALETTES = {COPPER: [[46,21,13],[232,161,97]], ASH: [[24,30,40],[201,203,211]]};
+const LIMIT = 42;
+const MARGIN = 18;
+const inBox = ([x,y], [l,t,r,b]) => x >= l && x < r && y >= t && y < b;
+const area = ([l,t,r,b]) => (r-l)*(b-t);
+const point = p => Array.isArray(p) && p.length === 2 && p.every(Number.isInteger);
+const box = (b,w,h) => Array.isArray(b) && b.length === 4 && b.every(Number.isInteger)
+  && 0 <= b[0] && b[0] < b[2] && b[2] <= w && 0 <= b[1] && b[1] < b[3] && b[3] <= h;
+
+class Stop extends Error {}
+const stop = reason => { throw new Stop(reason); };
+const empty = reason => ({status:"UNAVAILABLE", reason, pixels:null, editable:null,
+  customer_release_authorized:false, identity_verified:false});
+
+function lockAndValidate(g, w, h) {
+  const frame = [0,0,w,h];
+  if (!g || !box(g.search,w,h)) stop("INVALID_SEARCH");
+  const [l,t,r,b] = g.search;
+  if (l<1 || t<1 || r>=w || b>=h || Math.min(r-l,b-t)<16) stop("SEARCH_MUST_HAVE_CONTEXT");
+  if (!Array.isArray(g.locks) || g.locks.length<1 || g.locks.length>5 || g.locks.some(k=>!box(k,w,h))) {
+    stop("INVALID_PROTECTION");
+  }
+  const validPoints = items => Array.isArray(items) && items.length>=2 && items.length<=6
+    && items.every(p=>point(p)&&inBox(p,frame)) && new Set(items.map(String)).size===items.length;
+  if (!validPoints(g.hair_points)||!validPoints(g.other_points)) stop("INVALID_GUIDANCE");
+  const other = new Set(g.other_points.map(String));
+  if (g.hair_points.some(p=>!inBox(p,g.search)||g.locks.some(k=>inBox(p,k))||other.has(String(p)))) {
+    stop("GUIDE_CONFLICT");
+  }
+  const locks = new Uint8Array(w*h);
+  for (const [x1,y1,x2,y2] of g.locks) {
+    for (let y=y1;y<y2;y++) locks.fill(1,y*w+x1,y*w+x2);
+  }
+  const total = locks.reduce((sum,value)=>sum+value,0);
+  if (!total||2*total>w*h) stop("INVALID_PROTECTION");
+  return locks;
+}
+
+function colorRegion(rgb,g,w,h,locks) {
+  const [l,t,r,b] = g.search;
+  const offset = ([x,y]) => 3*(y*w+x);
+  const distance = (a,c) => Math.abs(rgb[a]-rgb[c])+Math.abs(rgb[a+1]-rgb[c+1])+Math.abs(rgb[a+2]-rgb[c+2]);
+  const foreground = g.hair_points.map(offset);
+  const background = g.other_points.map(offset);
+  if (foreground.some(a=>background.some(b=>distance(a,b)<2*MARGIN))) stop("SAMPLES_INDISTINGUISHABLE");
+  const eligible = new Uint8Array(w*h);
+  const selected = new Uint8Array(w*h);
+  const cache = new Map();
+  for (let y=t;y<b;y++) for (let x=l;x<r;x++) {
+    const index = y*w+x;
+    if (locks[index]) continue;
+    const i = 3*index;
+    const rgbKey = (rgb[i]<<16)|(rgb[i+1]<<8)|rgb[i+2];
+    if (!cache.has(rgbKey)) {
+      const near = Math.min(...foreground.map(f=>distance(i,f)));
+      const far = Math.min(...background.map(f=>distance(i,f)));
+      cache.set(rgbKey,near<=LIMIT&&far-near>=MARGIN);
+    }
+    eligible[index] = Number(cache.get(rgbKey));
+  }
+  // Bounded flood-fill; each admitted pixel is enqueued once, and no lock enters.
+  const queue = new Int32Array(w*h);
+  let tail=0;
+  for (const [x,y] of g.hair_points) {
+    const i=y*w+x;
+    if (!eligible[i]) stop("GUIDE_NOT_SEPARABLE");
+    selected[i]=1; queue[tail++]=i;
+  }
+  for (let head=0;head<tail;head++) {
+    const i=queue[head],x=i%w,y=Math.floor(i/w);
+    if (x===l||x===r-1||y===t||y===b-1) stop("REGION_TOUCHES_GUIDE_BORDER");
+    for (const n of [i-1,i+1,i-w,i+w]) {
+      if (eligible[n]&&!selected[n]) { selected[n]=1; queue[tail++]=n; }
+    }
+  }
+  if (tail<48||tail>Math.floor(area(g.search)*3/5)) stop("UNSAFE_REGION_SIZE");
+  return selected;
+}
+
+function verifyContour(mask,g,w) {
+  const v=g.independent_contour;
+  if (!Array.isArray(v)||v.length<4||v.length>12) stop("INDEPENDENT_CONTOUR_REQUIRED");
+  if (!v.every(p=>point(p)&&inBox(p,g.search))||new Set(v.map(String)).size!==v.length) stop("INVALID_INDEPENDENT_CONTOUR");
+  const cross = ([ax,ay],[bx,by],[px,py]) => (bx-ax)*(py-ay)-(by-ay)*(px-ax);
+  const edges=v.map((a,k)=>[a,v[(k+1)%v.length]]);
+  const signs=new Set();
+  for (const [a,b] of edges) for (const p of v) {
+    if (p===a||p===b) continue;
+    const turn=cross(a,b,p);
+    if (!turn) stop("INVALID_INDEPENDENT_CONTOUR");
+    signs.add(Math.sign(turn));
+  }
+  if (signs.size!==1) stop("INVALID_INDEPENDENT_CONTOUR");
+  const orientation=signs.values().next().value;
+  const allowed=p=>edges.every(([a,b])=>orientation*cross(a,b,p)>=0);
+  const [l,t,r,b]=g.search;
+  let size=0;
+  for(let y=t;y<b;y++) for(let x=l;x<r;x++) size+=Number(allowed([x,y]));
+  const max=area(g.search);
+  if(size<Math.floor(max/12)||size>Math.floor(max*3/4)) stop("INVALID_INDEPENDENT_CONTOUR");
+  if(g.hair_points.some(p=>!allowed(p))) stop("CONTOUR_GUIDANCE_CONFLICT");
+  // No clipping: uncertainty invalidates the whole preview before pixels are edited.
+  for(let i=0;i<mask.length;i++) if(mask[i]&&!allowed([i%w,Math.floor(i/w)])) stop("BOUNDARY_AMBIGUOUS");
+}
+
+function erode(mask,w,h) {
+  const out=new Uint8Array(mask.length);
+  for(let y=1;y<h-1;y++) for(let x=1;x<w-1;x++) {
+    const p=y*w+x;
+    if(mask[p]&&mask[p-1]&&mask[p+1]&&mask[p-w]&&mask[p-w-1]&&mask[p-w+1]
+       &&mask[p+w]&&mask[p+w-1]&&mask[p+w+1]) out[p]=1;
+  }
+  return out;
+}
+
+function composite(rgb,mask,w,h,variant) {
+  const inner=erode(mask,w,h),core=erode(inner,w,h);
+  if(!core.includes(1)) stop("INSUFFICIENT_REGION_CORE");
+  const [dark,bright]=PALETTES[variant];
+  const out=new Uint8Array(rgb);
+  for(let i=0;i<mask.length;i++) {
+    if(!mask[i]) continue;
+    const a=core[i]?255:inner[i]?170:85,p=3*i;
+    const l=(19595*rgb[p]+38470*rgb[p+1]+7471*rgb[p+2]+32768)>>16;
+    for(let c=0;c<3;c++) {
+      const tint=dark[c]+Math.floor(l*(bright[c]-dark[c])/255);
+      out[p+c]=Math.floor((a*tint+(255-a)*rgb[p+c]+127)/255);
+    }
+  }
+  return out;
+}
+
+/** Run a separate byte check, including alpha-free locked pixels, before displaying. */
+function auditOutput(source,output,editable,locked) {
+  if(source.length!==output.length||source.length!==editable.length*3||editable.length!==locked.length) {
+    return {changed_inside:0,changed_outside:0,changed_protected:0,passed:false};
+  }
+  let inside=0,outside=0,protectedCount=0;
+  for(let i=0;i<editable.length;i++) {
+    const p=i*3;
+    if(source[p]===output[p]&&source[p+1]===output[p+1]&&source[p+2]===output[p+2]) continue;
+    if(editable[i]) inside++; else outside++;
+    if(locked[i]) protectedCount++;
+  }
+  return {changed_inside:inside,changed_outside:outside,changed_protected:protectedCount,
+    passed:inside>0&&outside===0&&protectedCount===0};
+}
+
+function runTrial({rgb,width:w,height:h,guidance,variant,capability="COLOR_CHANGE"}) {
+  if(capability!=="COLOR_CHANGE") return empty("UNSUPPORTED_CAPABILITY");
+  if(!Object.hasOwn(PALETTES,variant)) return empty("UNSUPPORTED_VARIANT");
+  if(!Number.isInteger(w)||!Number.isInteger(h)||Math.min(w,h)<64||Math.max(w,h)>320
+      ||!(rgb instanceof Uint8Array)||rgb.byteLength!==w*h*3) return empty("UNSUPPORTED_INPUT_SHAPE");
+  try {
+    const locked=lockAndValidate(guidance,w,h);
+    const editable=colorRegion(rgb,guidance,w,h,locked);
+    verifyContour(editable,guidance,w);
+    const pixels=composite(rgb,editable,w,h,variant);
+    const audit=auditOutput(rgb,pixels,editable,locked);
+    if(!audit.passed) return {...empty("PIXEL_GUARD_FAILED"),status:"REJECTED",audit};
+    return {status:"REVIEW_ONLY",reason:"SYNTHETIC_GUIDED_TRIAL",pixels,editable,audit,
+      customer_release_authorized:false,identity_verified:false};
+  } catch(error) {
+    if(!(error instanceof Stop)) throw error;
+    return empty(error.message);
+  }
+}
+
+/** Device-local media adapter. This build admits only exact synthetic fixture digests. */
+const MAX_BYTES=12*1024*1024;
+const HEADER_LIMIT=128*1024;
+const MAX_EDGE=4096;
+const MAX_PIXELS=12*1024*1024;
+const START_PNG=Uint8Array.of(137,80,78,71,13,10,26,10);
+
+function trustedLocalOrigin(url){
+  try{
+    const parsed=new URL(url);
+    return parsed.protocol==="http:"&&["127.0.0.1","localhost","[::1]"].includes(parsed.hostname)
+      &&!parsed.username&&!parsed.password;
+  }catch{return false;}
+}
+
+function readHeader(bytes){
+  const read=(offset,count)=>Array.from(bytes.subarray(offset,offset+count)).reduce((out,value)=>out*256+value,0);
+  let format,width,height;
+  if(bytes.length>=33&&START_PNG.every((byte,index)=>bytes[index]===byte)){
+    if(read(8,4)!==13||read(12,4)!==0x49484452) return null;
+    format="image/png"; width=read(16,4);height=read(20,4);
+  }else if(bytes.length>=4&&bytes[0]===0xff&&bytes[1]===0xd8){
+    format="image/jpeg";
+    for(let at=2;at+3<bytes.length;){
+      if(bytes[at++]!==0xff) return null;
+      while(at<bytes.length&&bytes[at]===0xff)at++;
+      if(at+2>=bytes.length) return null;
+      const marker=bytes[at++],size=read(at,2);
+      if(marker===0xda||marker===0xd9||size<2||at+size>bytes.length) return null;
+      if(marker===0xc0||marker===0xc2){
+        if(size<8||bytes[at+2]!==8) return null;
+        height=read(at+3,2);width=read(at+5,2);break;
+      }
+      at+=size;
+    }
+  }
+  return width>=64&&height>=64&&width<=MAX_EDGE&&height<=MAX_EDGE&&width*height<=MAX_PIXELS
+    ?{mime:format,width,height}:null;
+}
+
+function makePrivateIntake({assetIndex, context, digest, normalize, compute, paint, clear, allowHost=trustedLocalOrigin}){
+  let epoch=0, session=null;
+  function zero(bytes){if(bytes instanceof Uint8Array)bytes.fill(0);}
+  function authorized(){
+    const state=context();
+    return allowHost(state.url)&&state.offline===true&&state.visible===true;
+  }
+  function purge(){
+    epoch++;
+    const previous=session;
+    session=null;
+    if(previous){
+      previous.file=null;
+      for(const value of previous.owned)zero(value);
+      previous.owned.clear();
+    }
+    return {clear:clear()===true,working_buffers_released:!session};
+  }
+
+  async function open(file,{variant="COPPER"}={}){
+    purge();
+    if(!authorized()) return {status:"PRIVATE_OFFLINE_REQUIRED"};
+    if(!(file instanceof File)||file.size<33||file.size>MAX_BYTES) return {status:"INPUT_LIMIT_OR_TYPE"};
+    const ticket=epoch;
+    const job={file,owned:new Set()};
+    session=job;
+    // Adoption of a late buffer is forbidden. It is overwritten rather than passed on.
+    function guard(bytes){
+      if(epoch!==ticket||!authorized()){
+        zero(bytes);
+        if(epoch===ticket)purge();
+        return false;
+      }
+      if(bytes)job.owned.add(bytes);
+      return true;
+    }
+    const refused=reason=>{if(epoch===ticket)purge();return {status:reason};};
+    try{
+      const header=new Uint8Array(await file.slice(0,HEADER_LIMIT).arrayBuffer());
+      if(!guard(header)) return {status:"STALE_OR_INTERRUPTED"};
+      const shape=readHeader(header);
+      zero(header); job.owned.delete(header);
+      if(!shape||file.type!==shape.mime) return refused("UNSUPPORTED_IMAGE_HEADERS");
+
+      const privateBytes=new Uint8Array(await file.arrayBuffer());
+      if(!guard(privateBytes)) return {status:"STALE_OR_INTERRUPTED"};
+      job.file=null;
+      const hash=await digest(privateBytes);
+      if(!guard())return {status:"STALE_OR_INTERRUPTED"};
+      // This adapter has no production consent switch; only bundled simulated files are recognized.
+      if(!Object.hasOwn(assetIndex,hash)) return refused("NOT_APPROVED_SYNTHETIC_FIXTURE");
+      const descriptor=assetIndex[hash];
+      if(descriptor.mime!==shape.mime||descriptor.width!==shape.width||descriptor.height!==shape.height) {
+        return refused("FIXTURE_BINDING_MISMATCH");
+      }
+      const prepared=await normalize(privateBytes,shape);
+      zero(privateBytes); job.owned.delete(privateBytes);
+      if(!guard(prepared?.rgb))return {status:"STALE_OR_INTERRUPTED"};
+      if(!prepared||prepared.width!==shape.width||prepared.height!==shape.height
+         ||!(prepared.rgb instanceof Uint8Array)||prepared.rgb.length!==shape.width*shape.height*3){
+        return refused("NORMALIZATION_FAILED");
+      }
+      const result=compute({...prepared,guidance:descriptor.guidance,variant});
+      if(result?.editable)zero(result.editable);
+      if(!guard(result?.pixels))return {status:"STALE_OR_INTERRUPTED"};
+      if(result?.status!=="REVIEW_ONLY"||!result.audit?.passed||!(result.pixels instanceof Uint8Array)){
+        return refused("COLOR_TRIAL_STOPPED");
+      }
+      if(result.audit.changed_outside!==0||result.audit.changed_protected!==0)return refused("LOCKED_PIXEL_CHANGED");
+      paint(result.pixels,prepared.width,prepared.height);
+      return {status:"LOCAL_SYNTHETIC_PREVIEW",locked_and_outside_unchanged:true,real_media_authorized:false};
+    }catch{
+      return refused("PRIVATE_INPUT_STOPPED");
+    }
+  }
+  return {open,purge,hasActive:()=>session!==null};
+}
+
+(() => {
+  const canvas = document.querySelector("canvas");
+  const config = JSON.parse(document.querySelector("#data").textContent);
+  let authorized = false;
+  let source = null;
+  let started = false;
+
+  function clear() {
+    canvas.width = 1; canvas.height = 1; canvas.hidden = true;
+    return true;
+  }
+
+  async function decode(bytes, shape) {
+    let image, rgba;
+    const scratch = document.createElement("canvas");
+    const rgb = new Uint8Array(shape.width * shape.height * 3);
+    try {
+      image = await createImageBitmap(new Blob([bytes], {type: shape.mime}));
+      if (image.width !== shape.width || image.height !== shape.height) throw Error("dimension mismatch");
+      scratch.width = shape.width; scratch.height = shape.height;
+      const ctx = scratch.getContext("2d");
+      ctx.drawImage(image, 0, 0);
+      rgba = ctx.getImageData(0, 0, shape.width, shape.height).data;
+      for (let i = 0; i < shape.width * shape.height; i++) {
+        if (rgba[i * 4 + 3] !== 255) throw Error("opaque fixture required");
+        rgb.set(rgba.subarray(i * 4, i * 4 + 3), i * 3);
+      }
+      return {rgb, width: shape.width, height: shape.height};
+    } catch (error) { rgb.fill(0); throw error; }
+    finally { rgba?.fill(0); scratch.width = scratch.height = 1; image?.close(); }
+  }
+
+  function paint(rgb, width, height) {
+    canvas.width = width; canvas.height = height;
+    const ctx = canvas.getContext("2d"), frame = ctx.createImageData(width, height);
+    for (let i = 0; i < width * height; i++) {
+      frame.data.set(rgb.subarray(i * 3, i * 3 + 3), i * 4);
+      frame.data[i * 4 + 3] = 255;
+    }
+    try { ctx.putImageData(frame, 0, 0); canvas.hidden = false; }
+    finally { frame.data.fill(0); }
+  }
+
+  // The document accepts no user files or web input. Native computes the digest
+  // from bytes of a fixed bundled sample before invoking this isolated entry point.
+  const intake = makePrivateIntake({
+    assetIndex: config.assets, context: () => ({offline: authorized, visible: !document.hidden}),
+    allowHost: () => document.URL === "about:blank", digest: () => source,
+    normalize: decode, compute: runTrial, paint, clear
+  });
+  window.abcClear = () => { authorized = false; source = null; intake.purge(); };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) window.abcClear(); });
+  window.addEventListener("pagehide", window.abcClear);
+  window.abcRun = async (encoded, mime, digest, variant) => {
+    if (started || document.hidden || document.URL !== "about:blank" ||
+        !/^[0-9a-f]{64}$/.test(digest) || !["image/png", "image/jpeg"].includes(mime) ||
+        !["COPPER", "ASH"].includes(variant) || encoded.length > 512 * 1024) {
+      return "NATIVE_CONTEXT_REJECTED";
+    }
+    started = true; authorized = true; source = digest;
+    const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+    try {
+      const result = await intake.open(new File([bytes], "ABC-synthetic", {type: mime}), {variant});
+      return result.status;
+    } finally {
+      authorized = false; source = null; bytes.fill(0);
+    }
+  };
+})();
+
+</script></html>

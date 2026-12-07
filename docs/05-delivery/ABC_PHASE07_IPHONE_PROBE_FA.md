@@ -36,3 +36,22 @@ python -m experiments.phase07_visual.device.verify_browser ABC-Phase07-iPhone-Of
 ```
 
 Building requires the exact baseline Git object to verify the shipped engine source. The probe is offline and ephemeral: deliver only the generated HTML; no uploads, host deployment, front-end entry points, production contracts or migrations change. Rollback is discarding the probe branch and keeping the parent qualification packet.
+
+<div dir="rtl" align="right" lang="fa">
+
+## مسیر جایگزین: آدرس مستقیم و آفلاین سافاری
+
+پیش‌نمایش فایل روی آیفون مالک، رابط را نمایش داد اما اسکریپت آزمون اجرا نشد و رسید خالی ماند. این وضعیت «اجرا نشده» است. به‌جای بازکردن فایل قبلی، همهٔ متن `ABC-Phase07-Safari-Address.txt` را یک‌جا کپی کنید، در نوار آدرس یک تب تازهٔ سافاری بچسبانید و «برو» را بزنید. این متن یک آدرس محلیِ خودبسنده است که با <bdi>data:text/html</bdi> آغاز می‌شود؛ فایل متنی خودش آزمون را اجرا نمی‌کند. اگر سافاری به‌جای صفحهٔ آزمون، پیشنهاد جست‌وجو یا صفحهٔ خالی نشان داد، ادامه ندهید و نتیجه را «اجرا نشده» ثبت کنید. هیچ تنظیم امنیتی را تغییر ندهید.
+
+بعد از دیدن «آماده است»، «اجرای همهٔ آزمون‌ها» را بزنید. بسته، همان HTML تأییدشدهٔ قبلی را بدون تغییر و بدون سرور باز می‌کند. تمام مراحل از آدرس مستقیم در WebKit لینوکس با شبکه خاموش روی عرض‌های ۳۲۰ و ۳۹۰ پیکسل گذشتند. واردکردن آدرس در سافاری آیفون واقعی هنوز تأیید نشده است؛ این مسیر تأیید فاز ۷ یا شروع فاز ۸ نیست.
+
+</div>
+
+From `runtime/phase04`, generate from the previously verified offline file only:
+
+```sh
+python -m experiments.phase07_visual.device.build_safari_url ABC-Phase07-iPhone-Offline-0.1.0.html ABC-Phase07-Safari-Address.txt
+python -m experiments.phase07_visual.device.verify_browser ABC-Phase07-Safari-Address.txt --data-url --engine webkit --binary /path/to/wpe/MiniBrowser
+```
+
+Address file SHA-256: `f2ceb2e6387f53a89389affddd6be35bbd8bb4d94407c6357395c44953845cc6`. This is a local delivery-only change (recovery: prior draft #180 at `b9b081c7f61b9c4239835119b6cc785c1ef26831`). Do not add external assets or run it in an existing site's origin.

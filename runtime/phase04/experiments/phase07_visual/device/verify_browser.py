@@ -6,7 +6,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
-def verify(file, engine, browser_path):
+def verify(address, engine, browser_path):
     with sync_playwright() as playwright:
         runner = getattr(playwright, engine)
         browser = runner.launch(executable_path=browser_path)
@@ -16,7 +16,7 @@ def verify(file, engine, browser_path):
             page.on("pageerror", lambda error: page_errors.append(str(error)))
             page.on("request", lambda request: remote_urls.append(request.url)
                     if request.url.startswith(("http:", "https:")) else None)
-            page.goto(file.resolve().as_uri())
+            page.goto(address)
             expect(page.locator("#suite")).to_be_enabled()
             expect(page.locator("html")).to_have_attribute("dir", "rtl")
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
@@ -61,6 +61,10 @@ if __name__ == "__main__":
     parser.add_argument("file", type=Path)
     parser.add_argument("--engine", choices=("chromium", "webkit"), default="chromium")
     parser.add_argument("--binary")
+    parser.add_argument("--data-url", action="store_true", help="Navigate to the generated address, not a file preview")
     args = parser.parse_args()
-    verify(args.file, args.engine, args.binary)
+    address = args.file.read_text(encoding="ascii") if args.data_url else args.file.resolve().as_uri()
+    if args.data_url and not address.startswith("data:text/html;charset=utf-8,"):
+        parser.error("expected an offline ABC probe data URL")
+    verify(address, args.engine, args.binary)
     print(f"PASS: offline {args.engine} touch viewports at 390 and 320 pixels")

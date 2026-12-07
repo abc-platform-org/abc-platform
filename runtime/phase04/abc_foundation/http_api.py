@@ -185,8 +185,11 @@ def handler_factory(store, signing_secret, identity_verifier=None, *, appointmen
                             actor, move.group(1), self._body(strict=True), self._calendar_header("Idempotency-Key"),
                             self._calendar_expected()))
                 if self.path == "/v1/consultations":
-                    body = self._body()
-                    obj = store.create(actor, body, self.headers.get("Idempotency-Key"))
+                    if workspace is not None:
+                        obj = store.create(actor, self._body(strict=True),
+                                           self._calendar_header("Idempotency-Key"), bind_appointment=True)
+                    else:
+                        obj = store.create(actor, self._body(), self.headers.get("Idempotency-Key"))
                     return self._json(200, obj)
                 match = COMMAND_RE.fullmatch(self.path)
                 if match:

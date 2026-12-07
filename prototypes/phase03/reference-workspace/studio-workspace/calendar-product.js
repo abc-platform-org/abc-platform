@@ -188,6 +188,7 @@
         if (dir) piece.dir=dir;
         detail.append(piece); area.querySelector('dl').append(term,detail);
       }
+      globalThis.ABC_APPOINTMENT_CONSULTATION?.mount(area.querySelector('section'),r,lang,Boolean(state.busy||state.pending));
     }
     root.querySelector('.calendar-manual')?.addEventListener('toggle',e=>{state.manual=e.target.open;});
     for (const form of root.querySelectorAll('[data-calendar-form]')) {

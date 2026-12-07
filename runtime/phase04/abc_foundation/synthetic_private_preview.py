@@ -12,10 +12,10 @@ from .oidc import Principal
 from .pg_store import PostgresStore
 from .store import DomainError
 from .synthetic_original_custody import _uuid
-from .synthetic_preview_visual import SIZE, compose_verified_preview, png_bytes
+from .synthetic_preview_visual import DEFAULT_VARIANT, PALETTES, SIZE, compose_verified_preview, png_bytes
 
 _ERRORS={"fixture_preview_invalid":400,"fixture_preview_denied":403,"fixture_preview_storage_required":403,
-         "fixture_preview_missing":404,"fixture_preview_stale":409}
+         "fixture_preview_missing":404,"fixture_preview_stale":409,"fixture_studio_variant_unavailable":409}
 _FIELDS={"prepare":{"session_id","asset_id","request_id"},"render":{"session_id","job_id"},
          "view":{"session_id"},"check":{"session_id","job_id"}}
 
@@ -31,7 +31,7 @@ class PrivatePreview:
             raise ValueError("private preview requires the disposable loopback database")
         self._db=PostgresStore(dsn)
 
-    def _call(self,actor,operation,sid,version,*,asset=None,request=None,job=None,pixels=None):
+    def _call(self,actor,operation,sid,version,*,asset=None,request=None,job=None,pixels=None,variant=None):
         with self._db._connect() as con:
             role=con.execute("""SELECT pg_has_role(current_user,'abc_fixture_preview_runtime','USAGE') AS allowed,
                   pg_has_role(current_user,'abc_fixture_preview_broker','MEMBER') AS broker,
@@ -46,8 +46,8 @@ class PrivatePreview:
             con.execute("SELECT set_config('abc.fixture_subject',%s,true),set_config('abc.fixture_issuer',%s,true)",
                         (actor.subject,actor.issuer))
             try:
-                row=con.execute("SELECT * FROM abc_fixture_previews.transact(%s,%s,%s,%s,%s,%s,%s)",
-                                (operation,sid,version,asset,request,job,pixels)).fetchone()
+                row=con.execute("SELECT * FROM abc_fixture_previews.transact(%s,%s,%s,%s,%s,%s,%s,%s)",
+                                (operation,sid,version,asset,request,job,pixels,variant)).fetchone()
             except psycopg.errors.RaiseException as exc:
                 code=exc.diag.message_primary
                 if code not in _ERRORS:
@@ -64,12 +64,16 @@ class PrivatePreview:
         if type(actor) is not Principal or actor.issuer!=ISSUER:
             raise DomainError(403,"fixture_preview_denied")
         fields=_FIELDS.get(action)
-        if type(body) is not dict or fields is None or (set(body)!=fields
-             and not (action=="view" and set(body)==fields|{"job_id"})):
+        optional={"prepare":{"variant"},"view":{"job_id","variant"}}.get(action,set())
+        if type(body) is not dict or fields is None or not fields<=set(body)<=fields|optional:
             raise DomainError(400,"fixture_preview_invalid")
+        if "variant" in body and (not isinstance(body["variant"],str) or body["variant"] not in PALETTES):
+            raise DomainError(409,"fixture_studio_variant_unavailable")
         sid=_uuid(body["session_id"])
         parameters={k:_uuid(body[raw]) for k,raw in (("asset","asset_id"),("request","request_id"),("job","job_id"))
                     if raw in body}
+        if "variant" in body:
+            parameters["variant"]=body["variant"]
         try:
             session=store.get(actor,str(sid))
         except DomainError as exc:
@@ -87,7 +91,13 @@ class PrivatePreview:
             if prepared["status"]=="REVIEW_ONLY":
                 return self._call(actor,"CHECK",sid,version,**parameters)[0]
             try:
-                derived,source_digest,_=compose_verified_preview(bytes(pixels) if pixels is not None else None)
+                captured=bytes(pixels) if pixels is not None else None
+                variant=prepared.get("variant")
+                if variant not in PALETTES:
+                    raise ValueError("unavailable persisted variant")
+                # Preserve the original renderer call for existing warm receipts.
+                derived,source_digest,_=(compose_verified_preview(captured) if variant==DEFAULT_VARIANT
+                    else compose_verified_preview(captured,variant))
             except ValueError:
                 raise DomainError(409,"fixture_preview_pixel_guard_failed") from None
             if source_digest!=prepared.get("source_digest"):

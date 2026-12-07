@@ -1,0 +1,46 @@
+name: ABC Phase 07 native iOS probe
+on:
+  pull_request:
+    paths:
+      - 'runtime/phase04/experiments/phase07_visual/ios_probe/**'
+      - 'runtime/phase04/experiments/phase07_visual/local_input/**'
+      - 'runtime/phase04/experiments/phase07_visual/live_device/engine.mjs'
+      - '.github/workflows/phase07-ios-probe.yml'
+permissions:
+  contents: read
+jobs:
+  unsigned-build:
+    runs-on: macos-15
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: runtime/phase04/experiments/phase07_visual/ios_probe
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build the simulator target without signing
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -project ABCDeviceProbe.xcodeproj -scheme ABCDeviceProbe \
+            -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/abc-ios" CODE_SIGNING_ALLOWED=NO build
+      - name: Check bundled resources and launch the unsigned simulator build
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/abc-ios/Build/Products/Debug-iphonesimulator/ABCDeviceProbe.app"
+          for file in probe.html ABC-synthetic.png ABC-synthetic.jpg; do
+            cmp "App/ProbeAssets/$file" "$app/ProbeAssets/$file"
+          done
+          device=$(xcrun simctl list devices booted -j | python3 -c 'import json,sys; print(next((e["udid"] for g in json.load(sys.stdin)["devices"].values() for e in g if e["name"].startswith("iPhone")), ""))')
+          if [ -z "$device" ]; then
+            device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(e["udid"] for g in json.load(sys.stdin)["devices"].values() for e in g if e["name"].startswith("iPhone")))')
+            xcrun simctl boot "$device"
+          fi
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl install "$device" "$app"
+          xcrun simctl launch "$device" org.abcplatform.phase07.deviceprobe
+          # This smoke check is not an offline or on-device acceptance test.
+          sleep 3
+          xcrun simctl terminate "$device" org.abcplatform.phase07.deviceprobe

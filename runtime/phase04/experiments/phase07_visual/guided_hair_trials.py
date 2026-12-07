@@ -7,9 +7,9 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw
 
-from .guided_hair_color import Guidance, PALETTES, PROFILE, trial
+from .guided_hair_color import Guidance, PALETTES, PROFILE, _anchored_region, _validated_lock, trial
 
-REPORT = Path(__file__).with_name("guided_hair_trials.synthetic.v1.json")
+REPORT = Path(__file__).with_name("guided_hair_trials.synthetic.v2.json")
 SHAPES = {
     "CROP": ((22,48),(24,34),(37,23),(70,23),(89,31),(98,48),(84,59),(26,59)),
     "FRINGE": ((22,48),(24,31),(41,19),(70,22),(92,34),(98,51),(82,68),(58,57),(27,62)),
@@ -59,8 +59,13 @@ def fixture(shape, tint, light, background):
             out[x,y] = tuple(max(0,min(255,channel+delta)) for channel in color)
 
     reference = ImageChops.subtract(raw,lock)
+    # Coarse annotation is fixed independently of the fine ground-truth polygon.
+    # It uses the same few landmark offsets for all templates, with spare area.
+    contour = tuple((x+shift,y) for x,y in (
+        (17,29),(30,15),(84,15),(104,31),(104,66),(89,77),(20,77),(17,69),
+    ))
     guidance = Guidance((10,10,117,104),(face_box,accessory),
-        ((43+shift,39),(69+shift,39)),((15,15),(108,79),(57+shift,64)))
+        ((43+shift,39),(69+shift,39)),((15,15),(108,79),(57+shift,64)),contour)
     return image,guidance,reference,lock
 
 
@@ -84,27 +89,36 @@ def blocked_cases():
     )
 
 
-def connected_distractor_control():
-    """Expose a known ambiguity rather than sweeping it out of the report."""
-    source, guide, expected, _ = fixture("WAVES", "DARK", "SHADE", "TEAL")
-    # A same-color attachment is welded to the cap and deliberately unmarked.
-    draw = ImageDraw.Draw(source)
-    draw.rectangle((100, 39, 108, 49), fill=source.getpixel((98, 45)))
-    unmarked = trial(source, guide)
-    if unmarked.status != "REVIEW_ONLY":
-        raise RuntimeError("known limitation changed; reassess the independent reference")
-    candidate = Image.frombytes("L", source.size, unmarked.eligible_mask)
-    extra = ImageChops.subtract(candidate, expected).histogram()[255]
-    if extra < 1:
-        raise RuntimeError("expected confounder was not actually attached")
-    # When the same object is explicitly nominated as background, the
-    # guided trial must abstain rather than attempt a semantic guess.
-    corrected = Guidance(guide.search, guide.locks, guide.hair_points, guide.other_points + ((105, 44),))
-    refused = trial(source, corrected)
-    if refused.reason != "SAMPLES_INDISTINGUISHABLE" or refused.preview_png is not None:
-        raise RuntimeError("ambiguous operator cues should refuse a preview")
-    return {"review_required_candidate_had_false_positive_pixels": extra,
-            "independent_reference_result": "FAIL", "with_background_hint": refused.reason}
+def connected_distractor_controls():
+    """Keep exact #183 failure and vary shape/lighting, attachment side and thickness."""
+    controls = (
+        ("ORIGINAL_157", "WAVES", "DARK", "SHADE", "TEAL", (100,39,108,49),(98,45)),
+        ("RIGHT_TAB", "CROP", "COPPERED", "MIXED", "LILAC", (89,45,107,53),(87,46)),
+        ("LEFT_TAB", "FRINGE", "LIGHT", "SHADE", "TEAL", (12,39,29,49),(28,40)),
+        ("TOP_BRIDGE", "WAVES", "SILVER", "MIXED", "LILAC", (68,12,74,28),(72,30)),
+        ("BROAD_RIGHT", "FRINGE", "DARK", "MIXED", "TEAL", (85,47,113,70),(90,47)),
+        ("ANGLED_LEFT", "WAVES", "COPPERED", "MIXED", "LILAC", (18,51,35,63),(34,45)),
+    )
+    reports = {}
+    for key, shape, tint, light, background, rect, point in controls:
+        source, guide, expected, _ = fixture(shape,tint,light,background)
+        ImageDraw.Draw(source).rectangle(rect, fill=source.getpixel(point))
+        # The v1 color decision remains observable here without running or admitting
+        # a compositor. Both v1 and v2 use identical input, locks and color cues.
+        raw = _anchored_region(source,guide,_validated_lock(source,guide))
+        extra = ImageChops.subtract(raw,expected).histogram()[255]
+        if not extra:
+            raise RuntimeError(f"adversary never reached the legacy region: {key}")
+        reports[key] = {"unverified_color_region_extra_pixels":extra,"variants":{}}
+        for variant in PALETTES:
+            answer = trial(source,guide,variant=variant)
+            if (answer.status!="UNAVAILABLE" or answer.reason!="BOUNDARY_AMBIGUOUS"
+                    or answer.preview_png is not None or answer.eligible_mask is not None):
+                raise RuntimeError(f"attached distractor still eligible: {key}/{variant}/{answer.reason}")
+            reports[key]["variants"][variant] = answer.reason
+    if reports["ORIGINAL_157"]["unverified_color_region_extra_pixels"] != 157:
+        raise RuntimeError("original adversarial control changed")
+    return reports
 
 
 def build_report():
@@ -145,7 +159,7 @@ def build_report():
         "worst_coverage_percent":round(min(100*case["covered_pixels"]/case["expected_pixels"] for case in cases),3),
         "max_false_positive_pixels":max(case["false_positive_pixels"] for case in cases),
         "max_protection_overlap":max(case["protected_mask_overlap"] for case in cases),
-        "stop_controls":stops,"attached_distractor":connected_distractor_control(),"case_rows_sha256":digest}
+        "stop_controls":stops,"attached_distractors":connected_distractor_controls(),"case_rows_sha256":digest}
 
 
 def main():

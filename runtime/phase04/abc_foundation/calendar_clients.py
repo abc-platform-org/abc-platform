@@ -86,7 +86,7 @@ def history(con, body):
     return {"client":profile,"items":items,"next":next_cursor}
 
 
-def check(store, actor, body):
+def check(store, actor, body, *, synthetic_preview=False):
     """Use the existing session evidence; never grant capture, AI or message execution."""
     _strict(body,("purpose",),("session_id",))
     purpose=body["purpose"]
@@ -98,6 +98,7 @@ def check(store, actor, body):
         raise DomainError(403,"marketing_opt_in_unavailable")
     if "session_id" not in body:
         raise DomainError(400,"calendar_client_invalid")
-    if not store.has_verified_consent(actor,body["session_id"],purpose):
+    options={"synthetic_preview":True} if synthetic_preview else {}
+    if not store.has_verified_consent(actor,body["session_id"],purpose,**options):
         raise DomainError(403,"verified_purpose_consent_required")
     return {"purpose":purpose,"evidence_verified":True,"execution_authorized":False}

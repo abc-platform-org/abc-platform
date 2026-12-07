@@ -33,4 +33,16 @@ def light_ash_opacity(safe, base):
     center = safe.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(8))
     boundary = safe.filter(ImageFilter.MinFilter(7)).filter(ImageFilter.GaussianBlur(5))
     spread = ImageChops.multiply(center, boundary)
-    return ImageChops.multiply(safe,ImageChops.lighter(base,spread))
+    standard = ImageChops.multiply(safe,ImageChops.lighter(base,spread))
+    # The approved lower silhouette already includes these locks, but the wide
+    # feather nearly erases their weight. Recover interior support, not new area.
+    terminal = ImageChops.multiply(safe,
+        safe.filter(ImageFilter.MinFilter(7)).filter(ImageFilter.GaussianBlur(4.5)))
+    width, height = safe.size
+    weights = bytearray(height)
+    for y in range(height):
+        t = min(1, max(0, (y - 355) / 30))
+        weights[y] = round(255 * t * t * (3 - 2*t))
+    ramp = Image.frombytes("L", safe.size, b"".join(bytes([w])*width for w in weights))
+    expanded = ImageChops.lighter(standard, terminal)
+    return Image.composite(expanded, standard, ramp)

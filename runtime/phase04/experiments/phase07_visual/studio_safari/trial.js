@@ -38,6 +38,7 @@
         <button id="abc-trial-clear" disabled>${t.clear}</button></div>
       <p role="status" id="abc-trial-status"></p>
       <div id="abc-trial-result" hidden>
+        <small class="mini"><bdi>${pack.version}</bdi></small>
         <div id="abc-trial-board" class="abc-trial-board" data-view="split" dir="ltr" style="--abc-side:50%">
           <canvas id="abc-trial-before" aria-label="${t.before}" width="1" height="1"></canvas>
           <canvas id="abc-trial-after" aria-label="${t.after}" width="1" height="1"></canvas>

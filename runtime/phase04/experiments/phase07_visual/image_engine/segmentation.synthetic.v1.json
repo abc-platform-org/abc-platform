@@ -1,0 +1,149 @@
+{
+  "scope": "CPU_LOCAL_SYNTHETIC_ONLY",
+  "runtime": {
+    "mediapipe": "0.10.32",
+    "delegate": "CPU"
+  },
+  "models": {
+    "hair-binary-v1": "2628cf3ce5f695f604cbea2841e00befcaa3624bf80caf3664bef2656d59bf84",
+    "selfie-multiclass-256-v1": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"
+  },
+  "rows": [
+    {
+      "case": "portrait-fixture",
+      "input_sha256": "02eb599edcffb6d4d0fb073f5215012d8f93b2e7748f05f5ab0d653b2449591b",
+      "width": 512,
+      "height": 340,
+      "agreement_iou": 0.941,
+      "proposal_pixels": 54819,
+      "reason": "PROPOSAL_REVIEW_ONLY",
+      "reference_core_overlap": 0.968,
+      "proposal_overlaps_reference_locks": 4037,
+      "proposal_outside_reference_envelope": 13864,
+      "engine_status": "REVIEW_ONLY",
+      "engine_reason": "BOUNDED_ASH_COMPOSITE",
+      "changed_reference_locked": 2927,
+      "changed_outside_reference_envelope": 11999,
+      "qa": {
+        "isolation": {
+          "changed_inside": 49408,
+          "changed_outside": 0,
+          "changed_protected": 0,
+          "passed": true
+        },
+        "seam_pairs": 89514,
+        "max_added_seam": 7,
+        "max_luma_drift": 0.43,
+        "changed_warmth": 30409,
+        "passed": true
+      },
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA"
+    },
+    {
+      "case": "light",
+      "input_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "width": 320,
+      "height": 480,
+      "agreement_iou": 0.9463,
+      "proposal_pixels": 38068,
+      "reason": "PROPOSAL_REVIEW_ONLY",
+      "reference_core_overlap": 0.9767,
+      "proposal_overlaps_reference_locks": 968,
+      "proposal_outside_reference_envelope": 2890,
+      "engine_status": "REVIEW_ONLY",
+      "engine_reason": "BOUNDED_ASH_COMPOSITE",
+      "changed_reference_locked": 945,
+      "changed_outside_reference_envelope": 2854,
+      "qa": {
+        "isolation": {
+          "changed_inside": 37938,
+          "changed_outside": 0,
+          "changed_protected": 0,
+          "passed": true
+        },
+        "seam_pairs": 46786,
+        "max_added_seam": 10,
+        "max_luma_drift": 0.43,
+        "changed_warmth": 36186,
+        "passed": true
+      },
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA"
+    },
+    {
+      "case": "curl",
+      "input_sha256": "0d4249d6b390de1138d0e4ec7c9145e60399f7b4b719296509c8dd35fc0ecdfd",
+      "width": 320,
+      "height": 480,
+      "agreement_iou": 0.9627,
+      "proposal_pixels": 55720,
+      "reason": "PROPOSAL_REVIEW_ONLY",
+      "reference_core_overlap": 0.9922,
+      "proposal_overlaps_reference_locks": 546,
+      "proposal_outside_reference_envelope": 10404,
+      "engine_status": "REVIEW_ONLY",
+      "engine_reason": "BOUNDED_ASH_COMPOSITE",
+      "changed_reference_locked": 473,
+      "changed_outside_reference_envelope": 8922,
+      "qa": {
+        "isolation": {
+          "changed_inside": 39720,
+          "changed_outside": 0,
+          "changed_protected": 0,
+          "passed": true
+        },
+        "seam_pairs": 63492,
+        "max_added_seam": 7.5,
+        "max_luma_drift": 0.43,
+        "changed_warmth": 21044,
+        "passed": true
+      },
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA"
+    },
+    {
+      "case": "fringe",
+      "input_sha256": "5a9d4bf19b1c958dd4c633bf3169da621c0b0cefe65fa3bdd4b34c97ee155154",
+      "width": 320,
+      "height": 480,
+      "agreement_iou": 0.8994,
+      "proposal_pixels": 43432,
+      "reason": "PROPOSAL_REVIEW_ONLY",
+      "reference_core_overlap": 0.9665,
+      "proposal_overlaps_reference_locks": 1945,
+      "proposal_outside_reference_envelope": 3382,
+      "engine_status": "UNAVAILABLE",
+      "engine_reason": "INDEPENDENT_PIXEL_QA_FAILED",
+      "changed_reference_locked": 0,
+      "changed_outside_reference_envelope": 0,
+      "qa": {
+        "isolation": {
+          "changed_inside": 40925,
+          "changed_outside": 0,
+          "changed_protected": 0,
+          "passed": true
+        },
+        "seam_pairs": 63979,
+        "max_added_seam": 10.5,
+        "max_luma_drift": 0.43,
+        "changed_warmth": 33721,
+        "passed": false
+      },
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA"
+    },
+    {
+      "case": "negative-blank",
+      "input_sha256": "ebe2897ae3193fba5867ce9a2750b31387c52838516634060156b39b2e8da51f",
+      "width": 128,
+      "height": 128,
+      "agreement_iou": 0,
+      "proposal_pixels": 0,
+      "reason": "MODEL_REGION_NOT_QUALIFIED",
+      "decision": "WITHHOLD_NO_QUALIFIED_MASK"
+    }
+  ],
+  "review_count": 0,
+  "negative_rejected": true,
+  "candidate_gate": "NO_GO",
+  "iphone_observed": false,
+  "real_photos_authorized": false,
+  "customer_release_authorized": false
+}

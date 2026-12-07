@@ -15,6 +15,7 @@ MOVE_APPOINTMENT_RE = re.compile(r"^/v1/appointments/([a-f0-9-]{36})/reschedule$
 SESSION_RE = re.compile(r"^/v1/consultations/([a-f0-9-]{36})$")
 COMMAND_RE = re.compile(r"^/_foundation/v0/consultations/([a-f0-9-]{36})/(pause|resume)$")
 MEDIA_RE = re.compile(r"^/v1/consultations/([a-f0-9-]{36})/media$")
+CONSENT_LAB_PATH = "/_calendar/v1/synthetic-consent/"
 MAX_BODY = 4096
 
 
@@ -27,7 +28,7 @@ def _unique_pairs(pairs):
     return obj
 
 
-def handler_factory(store, signing_secret, identity_verifier=None, *, appointments=None, workspace=None):
+def handler_factory(store, signing_secret, identity_verifier=None, *, appointments=None, workspace=None, consent_lab=None):
     if appointments is not None and identity_verifier is None:
         raise ValueError("calendar routes require verified OIDC")
     class Handler(BaseHTTPRequestHandler):
@@ -173,8 +174,14 @@ def handler_factory(store, signing_secret, identity_verifier=None, *, appointmen
                     if self.path in (SEARCH,HISTORY):
                         return self._json(200,appointments.client_projection(
                             actor,self._body(strict=True),history=self.path==HISTORY))
+                    if consent_lab is not None and self.path.startswith(CONSENT_LAB_PATH):
+                        result=consent_lab.transition(actor,self.path[len(CONSENT_LAB_PATH):],self._body(strict=True))
+                        return self._json(200,result)
                     if self.path==CHECK:
-                        return self._json(200,check_client_consent(store,actor,self._body(strict=True)))
+                        body=self._body(strict=True)
+                        if consent_lab is not None and body.get("purpose") in ("CAPTURE","AI_PROCESSING"):
+                            return self._json(200,consent_lab.transition(actor,None,body,check=True))
+                        return self._json(200,check_client_consent(store,actor,body))
                 if appointments is not None:
                     if self.path == "/v1/appointments":
                         return self._json(200, appointments.create(
@@ -232,7 +239,7 @@ def create_http_server(store, secret, host="127.0.0.1", port=0):
 
 
 
-def create_oidc_pg_http_server(store, identity_verifier, host="127.0.0.1", port=0, *, appointments=None, calendar_workspace=False):
+def create_oidc_pg_http_server(store, identity_verifier, host="127.0.0.1", port=0, *, appointments=None, calendar_workspace=False, consent_lab=None):
     """Real asymmetric OIDC verifier + PostgreSQL memberships, but loopback-only.
 
     This intentionally is NOT a public ingress. Production reverse proxy/TLS,
@@ -242,11 +249,15 @@ def create_oidc_pg_http_server(store, identity_verifier, host="127.0.0.1", port=
         raise ValueError("OIDC_PG_LOOPBACK: no public bind permitted")
     if identity_verifier is None:
         raise ValueError("verified OIDC configuration required")
+    if consent_lab is not None:
+        from .consent_lab import ConsentLab, ISSUER
+        if type(consent_lab) is not ConsentLab or not calendar_workspace or getattr(identity_verifier,"issuer",None)!=ISSUER:
+            raise ValueError("consent lab requires an explicit workspace and the synthetic issuer")
     workspace = None
     if calendar_workspace:
         if host != "127.0.0.1" or appointments is None:
             raise ValueError("calendar workspace requires the IPv4 loopback appointment service")
         from .calendar_workspace import assets
-        workspace = assets()
+        workspace = assets(consent_lab=consent_lab is not None)
     return ThreadingHTTPServer((host, port), handler_factory(
-        store, None, identity_verifier, appointments=appointments, workspace=workspace))
+        store, None, identity_verifier, appointments=appointments, workspace=workspace, consent_lab=consent_lab))

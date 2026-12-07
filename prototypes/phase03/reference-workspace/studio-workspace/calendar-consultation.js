@@ -48,6 +48,14 @@
             obj.client_id!==appointment.client_id || obj.service_id!==appointment.service_id ||
             obj.specialist_id!==appointment.specialist_id || obj.scope!=='IN_SALON_SHARED_SCREEN') throw Error();
         status.textContent=t.linked+' '+t.held;
+        if (document.querySelector('meta[name="abc-consent-lab"]') && !root.querySelector('.consent-lab-reference')) {
+          const group=document.createElement('p'), code=document.createElement('bdi'), link=document.createElement('a');
+          group.className='consent-lab-reference';
+          code.dir='ltr'; code.textContent=obj.session_id;
+          link.href='/workspace/consent-lab.html';
+          link.textContent=lang==='fa'?'آزمایش رضایت (با شناسهٔ مشاوره)':'Consent lab (use this consultation reference)';
+          group.append(link,document.createElement('br'),code); root.append(group);
+        }
       } catch { status.textContent=t.retry; }
       finally { clearTimeout(timer); button.disabled=disabled; }
     });

@@ -19,16 +19,21 @@ _FILES = {
 }
 
 
-def assets():
+def assets(*, consent_lab=False):
     """Load known assets once; no request-controlled path is read from disk."""
     document = (_WORKSPACE / "index.html").read_text(encoding="utf-8")
     if document.count("connect-src 'none'") != 1 or document.count(_STUDIO) != 1:
         raise ValueError("unexpected calendar workspace shell")
     document = document.replace("connect-src 'none'", "connect-src 'self'").replace(
         _STUDIO, f"{_STYLE}\n{_AGENDA}\n{_CUSTOMER}\n{_PICKER}\n{_CONSULT}\n{_SCRIPTS}\n{_STUDIO}")
+    if consent_lab:
+        document = document.replace("<head>", '<head><meta name="abc-consent-lab" content="synthetic">', 1)
     result = {"/workspace/": ("text/html; charset=utf-8", document.encode("utf-8"))}
     for name, mime in _FILES.items():
         result[f"/workspace/{name}"] = (mime, (_WORKSPACE / name).read_bytes())
+    if consent_lab:
+        for name,mime in (("consent-lab.html","text/html"),("consent-lab.js","text/javascript"),("consent-lab.css","text/css")):
+            result[f"/workspace/{name}"] = (mime+"; charset=utf-8",(_WORKSPACE/name).read_bytes())
     return result
 
 

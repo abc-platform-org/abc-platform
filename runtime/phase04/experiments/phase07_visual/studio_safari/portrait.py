@@ -4,6 +4,7 @@ from hashlib import sha256
 from io import BytesIO
 import json
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from matte import guided_opacity
 
 WIDTH, HEIGHT = 512, 340
 
@@ -42,7 +43,9 @@ def portrait_fixture(root, spec_path):
     if type(erode) is not int or erode not in (7,9,11) or type(blur) is not int or not 4<=blur<=9:
         raise ValueError("invalid fixture feather")
     transition = safe.filter(ImageFilter.MinFilter(erode)).filter(ImageFilter.GaussianBlur(blur))
-    alpha = ImageChops.multiply(safe, transition)
+    alpha = (guided_opacity(image,safe,erode,blur)
+             if spec.get("treatment") == "light-ash-natural" or spec.get("treatment") == "fringe-natural"
+             else ImageChops.multiply(safe, transition))
     if not alpha.getbbox() or any(ImageChops.multiply(alpha, protected).tobytes()):
         raise ValueError("invalid portrait protection guide")
     encode = lambda data: b64encode(data).decode("ascii")
@@ -65,5 +68,7 @@ def portrait_fixture(root, spec_path):
     guidance = {"portrait":spec["id"],"alpha":rle(alpha),"protected":rle(protected)}
     if "size" in spec:
         guidance["size"] = list(size)
+    if "treatment" in spec:
+        guidance["treatment"] = spec["treatment"]
     descriptor = {"mime":"image/png","width":size[0],"height":size[1],"guidance":guidance}
     return sha256(data).hexdigest(), descriptor, {"name":spec["id"]+".png","mime":"image/png","bytes":encode(data)}

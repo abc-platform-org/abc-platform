@@ -27,6 +27,7 @@ with Image.open(BytesIO(b64decode(file["bytes"]))) as im:
   const source=new Uint8Array(Buffer.from(pixels,"base64"));
   for(const variant of ["ASH","COPPER"])test(key+" / "+variant+" preserves the manual skin/background sentinels",()=>{
     const r=runReviewedPortrait({rgb:source,width,height,guidance,variant},auditOutput);
+
     assert.equal(r.status,"REVIEW_ONLY");
     assert.ok(r.audit.changed_inside>=25000);
     assert.equal(r.audit.changed_outside,0);
@@ -37,5 +38,11 @@ with Image.open(BytesIO(b64decode(file["bytes"]))) as im:
     }
     assert.equal(r.identity_verified,false);
     assert.equal(r.customer_release_authorized,false);
+    if(key!=="curl"){
+      assert.equal(r.visualRisk.passed,true);
+      assert.equal(r.visualRisk.suspicious,0);
+      assert.ok(r.visualRisk.inspected>9000);
+      assert.ok(r.visualRisk.max<=5);
+    }
   });
 }

@@ -3,20 +3,20 @@
   let teardown = () => {};
   const text = {
     fa: {
-      heading:"آزمون رنگ مو", badge:"پردازش روی همین آیفون", help:"فقط فایل‌های ساختگیِ داخل استودیو. این صفحه گالری یا دوربین را باز نمی‌کند.",
+      heading:"آزمون رنگ مو", badge:"پردازش روی همین آیفون", help:"بازبینی خصوصی روی چهره‌های ساختگی؛ برای نمایش به مشتری تأیید نشده است.",
       file:"فایل ساختگی", portrait:"چهرهٔ مرجع", light:"موی روشن", curl:"موی فرِ ریز", fringe:"خط رویش نامنظم", png:"کنترل پیکسلی · PNG", jpg:"کنترل پیکسلی · JPEG", palette:"پالت", copper:"مسی گرم", ash:"خاکستری سرد",
       run:"اجرای آزمون رنگ", clear:"پاک‌کردن پیش‌نمایش", negative:"آزمون رد فایل دستکاری‌شده",
-      before:"قبل", after:"بعد", fullBefore:"قبل کامل", fullAfter:"بعد کامل", both:"مقایسه", compare:"حالت مقایسه", split:"میزان نمایش قبل و بعد", anchor:"از حالت پرواز استفاده کن و وای‌فای را هم خاموش کن؛ همین صفحه را باز نگه دار.",
+      before:"قبل", after:"بعد", fullBefore:"قبل کامل", fullAfter:"بعد کامل", softAsh:"دودی ملایم", visualBlocked:"پیش‌نمایش نمایش داده نشد؛ مرز رنگ نیاز به اصلاح دارد.", both:"مقایسه", compare:"حالت مقایسه", split:"میزان نمایش قبل و بعد", anchor:"از حالت پرواز استفاده کن و وای‌فای را هم خاموش کن؛ همین صفحه را باز نگه دار.",
       ready:"آمادهٔ آزمون آفلاین.", running:"در حال پردازش روی دستگاه…",
       ok:"آمادهٔ مقایسه: نواحی قفل‌شده و خارج از محدوده تغییر نکردند.",
       refused:"فایل دستکاری‌شده رد شد. پیش‌نمایشی وجود ندارد.", stopped:"آزمون متوقف شد و پیش‌نمایش پاک شد.",
       cleared:"پیش‌نمایش پاک شد؛ برای مقایسه دوباره آزمون را اجرا کن."
     },
     en: {
-      heading:"Hair color trial", badge:"On-device processing", help:"Only bundled synthetic files. This studio does not open your camera or photo library.",
+      heading:"Hair color trial", badge:"On-device processing", help:"Private review with bundled fictional portraits; not approved for client display.",
       file:"Synthetic file", portrait:"Reference portrait", light:"Light hair", curl:"Tight curls", fringe:"Irregular hairline", png:"Pixel control · PNG", jpg:"Pixel control · JPEG", palette:"Palette", copper:"Warm copper", ash:"Cool ash",
       run:"Run color trial", clear:"Clear preview", negative:"Test rejection of a modified file",
-      before:"Before", after:"After", fullBefore:"Full before", fullAfter:"Full after", both:"Compare", compare:"Comparison mode", split:"Before / after split", anchor:"Turn on Airplane Mode and turn off Wi-Fi. Keep this page open.",
+      before:"Before", after:"After", fullBefore:"Full before", fullAfter:"Full after", softAsh:"Soft ash", visualBlocked:"Preview withheld. The color transition needs review.", both:"Compare", compare:"Comparison mode", split:"Before / after split", anchor:"Turn on Airplane Mode and turn off Wi-Fi. Keep this page open.",
       ready:"Ready for the offline trial.", running:"Processing on this device…",
       ok:"Ready to compare. Locked and out-of-region pixels did not change.",
       refused:"Modified file rejected. No preview remains.", stopped:"Trial stopped and the preview was cleared.",
@@ -65,6 +65,10 @@
     const say = key => { status.dataset.result = key; status.textContent = t[key]; };
     const controls = () => { run.disabled = negative.disabled = !allowed() || busy; };
     const board = $("board");
+    const ashOption = palette.querySelector?.('option[value="ASH"]');
+    function updatePaletteLabel() {
+      if(ashOption) ashOption.textContent = ["light","fringe"].includes(sample.value) ? t.softAsh : t.ash;
+    }
     const views = [["before","full-before"],["split","both"],["after","full-after"]];
     function showView(name) {
       // Both full views are the actual canvases from the same run and never a gallery image.
@@ -142,6 +146,7 @@
         if (!allowed()) { reset("stopped"); return; }
         if (report.status === "LOCAL_SYNTHETIC_PREVIEW") say("ok");
         else if (report.status === "NOT_APPROVED_SYNTHETIC_FIXTURE") say("refused");
+        else if (report.status === "VISUAL_REVIEW_BLOCKED") reset("visualBlocked");
         else reset("stopped");
       } catch { if (ticket === epoch) reset("stopped"); }
       finally {
@@ -154,7 +159,9 @@
     listen(clearBtn,"click",()=>reset("cleared"));
     listen(slider,"input",()=>showView("split"));
     for (const [view,id] of views) listen($(id),"click",()=>showView(view));
-    for (const field of [sample,palette]) listen(field,"change",()=>reset(allowed()?"ready":"anchor"));
+    listen(sample,"change",()=>{updatePaletteLabel();reset(allowed()?"ready":"anchor");});
+    listen(palette,"change",()=>reset(allowed()?"ready":"anchor"));
+    updatePaletteLabel();
     listen(window,"online",()=>reset("anchor"));
     listen(window,"offline",()=>reset(allowed()?"ready":"anchor"));
     listen(window,"pagehide",()=>reset("stopped"));

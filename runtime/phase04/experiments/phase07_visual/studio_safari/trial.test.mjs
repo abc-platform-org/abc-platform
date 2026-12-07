@@ -57,9 +57,10 @@ function setup() {
   const code = [
     readFileSync(new URL("../live_device/engine.mjs",import.meta.url),"utf8"),
     readFileSync(new URL("../local_input/intake.mjs",import.meta.url),"utf8"),
+    readFileSync(new URL("./visual-guard.mjs",import.meta.url),"utf8"),
     readFileSync(new URL("./portrait.mjs",import.meta.url),"utf8"),
     readFileSync(new URL("./trial.js",import.meta.url),"utf8"),
-  ].join("\n").replace(/^export /gm,"");
+  ].join("\n").replace(/^import [^\n]+\n/gm,"").replace(/^export /gm,"");
   const realm={window,document,navigator,location:{pathname:"/studio"},atob,File,Blob,
                  Uint8Array,Uint8ClampedArray,AbortController,crypto:webcrypto,
                  createImageBitmap:async b=>{ count++; return {...decoded[Buffer.from(await b.arrayBuffer()).toString("base64")],close(){}}; }};

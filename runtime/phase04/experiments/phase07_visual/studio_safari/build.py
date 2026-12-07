@@ -48,7 +48,13 @@ def build(output):
     portrait_hash, portrait_descriptor, portrait_file = portrait_fixture(ROOT, HERE / "portrait-fixture.json")
     descriptors[portrait_hash] = portrait_descriptor
     fixtures["portrait"] = portrait_file
-    payload = {"version":"ABC-L07-STUDIO-SAFARI-0.2.1","assets":descriptors,"fixtures":fixtures}
+    for key in ("light","curl","fringe"):
+        asset_hash, descriptor, fixture = portrait_fixture(ROOT, HERE / f"cohort/{key}.json")
+        if asset_hash in descriptors:
+            raise ValueError("duplicate portrait fixture")
+        descriptors[asset_hash] = descriptor
+        fixtures[key] = fixture
+    payload = {"version":"ABC-L07-STUDIO-SAFARI-0.3.0","assets":descriptors,"fixtures":fixtures}
     payload = json.dumps(payload, sort_keys=True, separators=(",", ":")).replace("<", "\\u003c")
     expected = "const pic=(p,n)=>'assets/'+p+n+'.webp';"
     if studio.count(expected) != 1:

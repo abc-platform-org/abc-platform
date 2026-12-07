@@ -4,7 +4,7 @@
   const text = {
     fa: {
       heading:"آزمون رنگ مو", badge:"پردازش روی همین آیفون", help:"فقط فایل‌های ساختگیِ داخل استودیو. این صفحه گالری یا دوربین را باز نمی‌کند.",
-      file:"فایل ساختگی", portrait:"چهرهٔ ساختگیِ واقع‌نما", png:"کنترل پیکسلی · PNG", jpg:"کنترل پیکسلی · JPEG", palette:"پالت", copper:"مسی گرم", ash:"خاکستری سرد",
+      file:"فایل ساختگی", portrait:"چهرهٔ مرجع", light:"موی روشن", curl:"موی فرِ ریز", fringe:"خط رویش نامنظم", png:"کنترل پیکسلی · PNG", jpg:"کنترل پیکسلی · JPEG", palette:"پالت", copper:"مسی گرم", ash:"خاکستری سرد",
       run:"اجرای آزمون رنگ", clear:"پاک‌کردن پیش‌نمایش", negative:"آزمون رد فایل دستکاری‌شده",
       before:"قبل", after:"بعد", fullBefore:"قبل کامل", fullAfter:"بعد کامل", both:"مقایسه", compare:"حالت مقایسه", split:"میزان نمایش قبل و بعد", anchor:"از حالت پرواز استفاده کن و وای‌فای را هم خاموش کن؛ همین صفحه را باز نگه دار.",
       ready:"آمادهٔ آزمون آفلاین.", running:"در حال پردازش روی دستگاه…",
@@ -14,7 +14,7 @@
     },
     en: {
       heading:"Hair color trial", badge:"On-device processing", help:"Only bundled synthetic files. This studio does not open your camera or photo library.",
-      file:"Synthetic file", portrait:"Photoreal fictional portrait", png:"Pixel control · PNG", jpg:"Pixel control · JPEG", palette:"Palette", copper:"Warm copper", ash:"Cool ash",
+      file:"Synthetic file", portrait:"Reference portrait", light:"Light hair", curl:"Tight curls", fringe:"Irregular hairline", png:"Pixel control · PNG", jpg:"Pixel control · JPEG", palette:"Palette", copper:"Warm copper", ash:"Cool ash",
       run:"Run color trial", clear:"Clear preview", negative:"Test rejection of a modified file",
       before:"Before", after:"After", fullBefore:"Full before", fullAfter:"Full after", both:"Compare", compare:"Comparison mode", split:"Before / after split", anchor:"Turn on Airplane Mode and turn off Wi-Fi. Keep this page open.",
       ready:"Ready for the offline trial.", running:"Processing on this device…",
@@ -31,7 +31,7 @@
       <div class="abc-trial-head"><h2 id="abc-trial-title">${t.heading}</h2><span>${t.badge}</span></div>
       <p>${t.help}</p><small class="mini"><bdi>${pack.version}</bdi></small>
       <div class="abc-trial-controls">
-        <label>${t.file}<select id="abc-trial-sample"><option value="portrait">${t.portrait}</option><option value="png">${t.png}</option><option value="jpg">${t.jpg}</option></select></label>
+        <label>${t.file}<select id="abc-trial-sample"><option value="portrait">${t.portrait}</option><option value="light">${t.light}</option><option value="curl">${t.curl}</option><option value="fringe">${t.fringe}</option><option value="png">${t.png}</option><option value="jpg">${t.jpg}</option></select></label>
         <label>${t.palette}<select id="abc-trial-palette"><option value="COPPER">${t.copper}</option><option value="ASH">${t.ash}</option></select></label>
       </div>
       <div class="abc-trial-actions"><button class="primary" id="abc-trial-run" disabled>${t.run}</button>

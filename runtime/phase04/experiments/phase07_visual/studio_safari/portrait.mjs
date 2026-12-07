@@ -1,5 +1,10 @@
 /** Fixed guide for one cryptographically bound fictional portrait, never an automatic segmenter. */
-const PORTRAIT_ID="ABC-L07-PORTRAIT-01";
+const PORTRAIT_DIMENSIONS={
+  "ABC-L07-PORTRAIT-01":[512,340],
+  "ABC-L07-PORTRAIT-LIGHT":[320,480],
+  "ABC-L07-PORTRAIT-CURL":[320,480],
+  "ABC-L07-PORTRAIT-FRINGE":[320,480]
+};
 // Tune chroma and lift separately. The cool look is neutral, not a blue overlay.
 const PORTRAIT_COLORS={
   COPPER:{chroma:0.80,tint:[22,3,-8],lift:6},
@@ -22,7 +27,11 @@ function unpackMask(text,size) {
 
 export function runReviewedPortrait({rgb,width,height,guidance,variant},audit) {
   const fail=reason=>({status:"UNAVAILABLE",reason,pixels:null,editable:null,customer_release_authorized:false});
-  if(guidance?.portrait!==PORTRAIT_ID || width!==512 || height!==340 ||
+  // Only the enumerated synthetic presets are admitted; the caller separately pins file bytes.
+  const dimensions = Object.hasOwn(PORTRAIT_DIMENSIONS,guidance?.portrait)
+    ? PORTRAIT_DIMENSIONS[guidance.portrait] : null;
+  if(!dimensions || width!==dimensions[0] || height!==dimensions[1] ||
+     (width===320 && (guidance.size?.[0]!==width || guidance.size?.[1]!==height)) ||
      !(rgb instanceof Uint8Array) || rgb.length!==width*height*3 ||
      !Object.hasOwn(PORTRAIT_COLORS,variant)) return fail("PORTRAIT_FIXTURE_REQUIRED");
   let alpha,locked,editable,output;
@@ -33,7 +42,7 @@ export function runReviewedPortrait({rgb,width,height,guidance,variant},audit) {
     locked=unpackMask(guidance.protected,size);
     editable=new Uint8Array(size);
     const coverage=alpha.reduce((sum,x)=>sum+(x>0),0);
-    if(coverage<size/12 || coverage>size*0.55 || !locked.includes(255)) return fail("INVALID_PORTRAIT_GUIDE");
+    if(coverage<size/12 || coverage>size*(width===512?0.55:0.65) || !locked.includes(255)) return fail("INVALID_PORTRAIT_GUIDE");
     output=new Uint8Array(rgb);
     const profile=PORTRAIT_COLORS[variant];
     for(let i=0;i<size;i++){

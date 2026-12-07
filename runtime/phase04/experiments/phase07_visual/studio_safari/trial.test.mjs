@@ -13,7 +13,7 @@ from build import build
 with tempfile.TemporaryDirectory() as tmp:
   path=pathlib.Path(tmp)/"studio.html"
   build(path); print(path.read_text())
-`,decodeURIComponent(new URL("build.py",import.meta.url).pathname)],{encoding:"utf8"});
+`,decodeURIComponent(new URL("build.py",import.meta.url).pathname)],{encoding:"utf8",maxBuffer:5*1024*1024});
 const {assets, fixtures} = JSON.parse(compiled.match(/id="abc-color-data">(.*?)<\/script>/s)[1]);
 const decoded = Object.fromEntries(Object.values(fixtures).map(f=>{
   const [width,height,bytes]=JSON.parse(execFileSync("python",["-c",`
@@ -80,12 +80,12 @@ async function settle(s,target) {
   }
   assert.equal(s.status(),target);
 }
-test("no processing online; portrait and pixel controls render both palettes",async()=>{
+test("no processing online; all four portraits and both pixel controls render both palettes",async()=>{
   const s=setup();
   assert.equal(s.$("run").disabled,true);
   s.event(s.$("run"),"click"); assert.equal(s.count(),0);
   s.offline();
-  for(const ext of ["portrait","png","jpg"]) for(const palette of ["COPPER","ASH"]){
+  for(const ext of ["portrait","light","curl","fringe","png","jpg"]) for(const palette of ["COPPER","ASH"]){
     s.$("sample").value=ext;s.$("palette").value=palette;
     s.event(s.$("palette"),"change");
     s.event(s.$("run"),"click");await settle(s,"ok");

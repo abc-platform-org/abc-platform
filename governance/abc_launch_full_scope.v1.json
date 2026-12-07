@@ -1,0 +1,703 @@
+{
+  "schema": "abc.launch.full-scope-a-to-b.v1",
+  "baseline": "a6f0954df55637219ca71cd277df7063ebff8f91",
+  "candidate": null,
+  "state": "HOLD",
+  "external_blockers": [
+    "ISSUE-63",
+    "ISSUE-79"
+  ],
+  "groups": {
+    "features": [
+      {
+        "id": "ABC-F01",
+        "criterion": "Dashboard totals equal scoped source receipts; missing data is not displayed as zero or live.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F02",
+        "criterion": "Every result is filtered by tenant, branch and role; a foreign result cannot appear in suggestions.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F03",
+        "criterion": "Book, move and cancel atomically; concurrent conflicts reject; retry returns the same receipt.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F04",
+        "criterion": "Consent and client history are readable only in scope; withdrawal blocks access and future use.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F05",
+        "criterion": "All 26 studio capability rows pass signed acceptance on the release candidate.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F06",
+        "criterion": "Plan, evidence, SOP and human approval refer to the same exact version; stale approval is invalid.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F07",
+        "criterion": "Staff skill, shift and role checks reject out-of-scope assignment and privilege changes are audited.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F08",
+        "criterion": "Each in-scope service has versioned duration, capability, availability and an independently accepted service pack.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F09",
+        "criterion": "Quote, invoice, payment and refund reconcile to the ledger; retries never duplicate money movement.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F10",
+        "criterion": "Allocation, consumption and reversal reconcile to the stock ledger; negative stock and retries are controlled.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F11",
+        "criterion": "Segment and send only with recorded opt-in, scoped approval and result receipt; revoked consent blocks send.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F12",
+        "criterion": "Metrics trace to transactional sources with window, currency and denominator; unavailable metrics are explicit.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F13",
+        "criterion": "Only approved triggers execute, with retry dedupe, scoped authorization and verifiable traces.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F14",
+        "criterion": "Feedback binds to a permitted service visit, with consent, role-controlled moderation and an audit trail.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F15",
+        "criterion": "Read, recommend and execute are separate; side effects need independent authorization and a receipt.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F16",
+        "criterion": "Deliver only to the permitted audience, dedupe replay and persist success or failure of delivery.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F17",
+        "criterion": "Branch context and capacity are isolated; switching branches never leaks results or carries stale writes.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ABC-F18",
+        "criterion": "Versioned policy and role configuration validates scoped changes and supports audited rollback.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      }
+    ],
+    "studio": [
+      {
+        "id": "AIS-001",
+        "criterion": "Trusted session creation records actor and scope; retry creates one session.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-002",
+        "criterion": "Consent is purpose-bound; revoked input access and derivatives follow approved policy.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-003",
+        "criterion": "Insufficient input gets a recapture path without visual processing.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-004",
+        "criterion": "Next question is relevant; duplicate and safety gaps never silently pass.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-005",
+        "criterion": "Only versioned service-supported controls are enabled for the role.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-006",
+        "criterion": "Reference-derived attributes cite evidence without copying identity.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-007",
+        "criterion": "Unverified options are not ranked or recommended as valid.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-008",
+        "criterion": "Exact LookSpec references source facts and preserves explicit uncertainty.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-009",
+        "criterion": "Transform edits only allowed region and fails safely when unavailable.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-010",
+        "criterion": "Try On uses authorized source and preserves locked identity regions.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-011",
+        "criterion": "Only evidence-backed distinct candidates appear, or the product abstains.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-012",
+        "criterion": "Before and after use the exact same authorized source and geometry.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-013",
+        "criterion": "Compare accepts two versions only on the same baseline and permitted session.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-014",
+        "criterion": "Hard locked pixels stay unchanged; violations fail independent QA.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-015",
+        "criterion": "An edit does not alter previously accepted unrelated features.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-016",
+        "criterion": "History and rollback preserve lineage; stale workers cannot overwrite selection.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-017",
+        "criterion": "Save and remove scoped shortlist without losing version identity.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-018",
+        "criterion": "Inspiration references state provenance and do not represent the reference person as the customer.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-019",
+        "criterion": "Palette output is service-aware and labels unknown or infeasible options.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-020",
+        "criterion": "Failed or unreviewed QA never appears as approved; test representative allowed data.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-021",
+        "criterion": "Feasibility exposes blockers without claiming authorization.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-022",
+        "criterion": "Lock binds exact selection; later outputs and revocation behave safely.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-023",
+        "criterion": "Plan requires approved exact SOP and verified professional evidence.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-024",
+        "criterion": "Only scoped qualified humans can decide; changes invalidate old approval.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-025",
+        "criterion": "Handoff requires version-matched approval and atomic salon receipt.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "AIS-026",
+        "criterion": "Resume retains exact version after failure; revoked consent fails closed.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      }
+    ],
+    "engines": [
+      {
+        "id": "ENG-01",
+        "criterion": "Durable checkpoint, authorization, same-command replay and recovery with no duplicate event.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-02",
+        "criterion": "Versioned adaptive question graph; no irrelevant/duplicate questions or unsafe continuation.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-03",
+        "criterion": "Immutable source lineage, provenance, purpose consent and rejection of poor/suspicious inputs.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-04",
+        "criterion": "Supported analysis cites observations and uncertainty; unsupported inferences abstain.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-05",
+        "criterion": "Every knowledge claim resolves to authorized current source bytes and service scope.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-06",
+        "criterion": "Hard constraints exclude unsafe/unsupported candidates; diagnostics never become recommendations.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-07",
+        "criterion": "Typed, source-bound appearance is independent of imaging; stale or contradictory selection rejected.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-08",
+        "criterion": "Authorized editable/protected masks have provenance and no forbidden overlap.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-09",
+        "criterion": "Generation is bounded, reproducible for pinned inputs where required, and safely unavailable otherwise.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-10",
+        "criterion": "Composition preserves original and makes no pixel changes outside authorized edit bounds.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-11",
+        "criterion": "Independent calibration and tests veto leakage, identity drift and falsely approved previews.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-12",
+        "criterion": "Append-only lineage, same-baseline comparison, rollback, selection lock and stale-result denial.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-13",
+        "criterion": "Feasibility uses verified human findings and salon capabilities and abstains when insufficient.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-14",
+        "criterion": "Server-side denial of wrong scope, revoked consent, and policy mismatch; no bypass via text.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-15",
+        "criterion": "Exact approved SOP and evidence produce a versioned draft, not permission.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-16",
+        "criterion": "Qualified independent approval/reject/return, audit and invalidation under context change.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-17",
+        "criterion": "Internal sanitized output binds consent, exact approval and durable idempotent salon receipt.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-18",
+        "criterion": "Every business metric has source/query, time range, currency and status denominator.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "ENG-19",
+        "criterion": "Authorized reviewed actions return verifiable receipts; retries and unsafe proposals never auto-execute.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      }
+    ],
+    "prd": [
+      {
+        "id": "PRD-001",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "SES-01",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-002",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "SEC-02",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-003",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "INP-01",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-004",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "INP-02",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-005",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "ANA-01",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-006",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "DEC-01",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-007",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "LOOK-01",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-008",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "VIS-02",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-009",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "VIS-01",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-010",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "VIS-04",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-011",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "VIS-05",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-012",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "TEC-01",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-013",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "TEC-02",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-014",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "TEC-03",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-015",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "TEC-04",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-016",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "TEC-05",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-017",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "INT-01",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-018",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "BUS-01",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-019",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "SEC-01",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "PRD-020",
+        "criterion": "Pass the linked PRD acceptance test on the exact release candidate.",
+        "test_id": "OBS-01",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      }
+    ],
+    "services": [
+      {
+        "id": "SVC-FAMILY-01",
+        "source_name": "Haircut and styling",
+        "criterion": "Independent service-specific SOP, visual QA, safety, feasibility, and signed scope acceptance.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "SVC-FAMILY-02",
+        "source_name": "Men's haircut",
+        "criterion": "Independent service-specific SOP, visual QA, safety, feasibility, and signed scope acceptance.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "SVC-FAMILY-03",
+        "source_name": "Beard and grooming",
+        "criterion": "Independent service-specific SOP, visual QA, safety, feasibility, and signed scope acceptance.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "SVC-FAMILY-04",
+        "source_name": "Hair color and toning",
+        "criterion": "Independent service-specific SOP, visual QA, safety, feasibility, and signed scope acceptance.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "SVC-FAMILY-05",
+        "source_name": "Corrective hair color",
+        "criterion": "Independent service-specific SOP, visual QA, safety, feasibility, and signed scope acceptance.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "SVC-FAMILY-06",
+        "source_name": "Makeup and bridal makeup",
+        "criterion": "Independent service-specific SOP, visual QA, safety, feasibility, and signed scope acceptance.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "SVC-FAMILY-07",
+        "source_name": "Nails",
+        "criterion": "Independent service-specific SOP, visual QA, safety, feasibility, and signed scope acceptance.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "SVC-FAMILY-08",
+        "source_name": "Skin and facial cosmetic advisory",
+        "criterion": "Independent service-specific SOP, visual QA, safety, feasibility, and signed scope acceptance.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "SVC-FAMILY-09",
+        "source_name": "Keratin and smoothing",
+        "criterion": "Independent service-specific SOP, visual QA, safety, feasibility, and signed scope acceptance.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "SVC-FAMILY-10",
+        "source_name": "Extensions",
+        "criterion": "Independent service-specific SOP, visual QA, safety, feasibility, and signed scope acceptance.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "SVC-FAMILY-11",
+        "source_name": "Complete look and bundles",
+        "criterion": "Independent service-specific SOP, visual QA, safety, feasibility, and signed scope acceptance.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      }
+    ],
+    "workflows": [
+      {
+        "id": "WF-01",
+        "source_name": "Session and consent",
+        "criterion": "Authenticated shared session; deny invalid scope and stop after withdrawal.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "WF-02",
+        "source_name": "Consultation, evidence, grounded decision and LookSpec",
+        "criterion": "Replay same pinned consent/evidence/version; insufficient evidence yields abstention.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "WF-03",
+        "source_name": "Visual job, mask, generate, composite, QA",
+        "criterion": "Allow only reviewed correct region and exact latest job; failing QA does not publish.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "WF-04",
+        "source_name": "Look comparison, selection, refinement, recovery",
+        "criterion": "Keep source and accepted edits, safely reject late completion after rollback/withdrawal.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "WF-05",
+        "source_name": "Feasibility, SOP draft and specialist review",
+        "criterion": "Version-bound approval, rejection, return and stale approval invalidation.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "WF-06",
+        "source_name": "Operational handoff and appointment/work-order",
+        "criterion": "Same release-bound identifiers across session, approval, booking and work-order receipts.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "WF-07",
+        "source_name": "Calendar, team, services, branch and clients",
+        "criterion": "Verify tenant, capacity, roles, consent and staff skills under conflicts and retries.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "WF-08",
+        "source_name": "Quote, invoice, payment, refund and reconciliation",
+        "criterion": "Authorize and reconcile all transactions, including duplicate/failed requests.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "WF-09",
+        "source_name": "Inventory allocation, consumption and reversal",
+        "criterion": "Reconcile quantities, avoid negative stock and duplicate writes.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "WF-10",
+        "source_name": "Marketing, notices and feedback",
+        "criterion": "Require consent, role, intended audience and dedupe; audit opt-out, failure and moderation.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "WF-11",
+        "source_name": "Business insights and explicitly authorized actions",
+        "criterion": "Source-linked business metrics and permissioned confirmed proposal/action with receipts.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      },
+      {
+        "id": "WF-12",
+        "source_name": "Orchestrator durability and policy failures",
+        "criterion": "Validate transaction/outbox replay, concurrent dedupe, late-job CAS, DLQ, rollback and revocation.",
+        "launch_required": true,
+        "acceptance": "OPEN"
+      }
+    ]
+  }
+}

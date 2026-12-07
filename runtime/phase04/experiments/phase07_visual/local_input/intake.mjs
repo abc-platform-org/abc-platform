@@ -103,6 +103,7 @@ export function makePrivateIntake({assetIndex, context, digest, normalize, compu
       const result=compute({...prepared,guidance:descriptor.guidance,variant});
       if(result?.editable)zero(result.editable);
       if(!guard(result?.pixels))return {status:"STALE_OR_INTERRUPTED"};
+      if(result?.reason==="VISIBLE_COLOR_SEAM_RISK") return refused("VISUAL_REVIEW_BLOCKED");
       if(result?.status!=="REVIEW_ONLY"||!result.audit?.passed||!(result.pixels instanceof Uint8Array)){
         return refused("COLOR_TRIAL_STOPPED");
       }

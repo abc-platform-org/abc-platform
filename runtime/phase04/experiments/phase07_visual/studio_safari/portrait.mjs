@@ -1,3 +1,4 @@
+import {checkAddedSeams} from "./visual-guard.mjs";
 /** Fixed guide for one cryptographically bound fictional portrait, never an automatic segmenter. */
 const PORTRAIT_DIMENSIONS={
   "ABC-L07-PORTRAIT-01":[512,340],
@@ -34,6 +35,13 @@ export function runReviewedPortrait({rgb,width,height,guidance,variant},audit) {
      (width===320 && (guidance.size?.[0]!==width || guidance.size?.[1]!==height)) ||
      !(rgb instanceof Uint8Array) || rgb.length!==width*height*3 ||
      !Object.hasOwn(PORTRAIT_COLORS,variant)) return fail("PORTRAIT_FIXTURE_REQUIRED");
+  const treatment = guidance.treatment;
+  const treatmentByPortrait = {
+    "ABC-L07-PORTRAIT-LIGHT":"light-ash-natural",
+    "ABC-L07-PORTRAIT-FRINGE":"fringe-natural"
+  };
+  if(Object.hasOwn(treatmentByPortrait,guidance.portrait) && treatment!==treatmentByPortrait[guidance.portrait])
+    return fail("REVIEWED_TREATMENT_REQUIRED");
   let alpha,locked,editable,output;
   let passed=false;
   try {
@@ -44,7 +52,13 @@ export function runReviewedPortrait({rgb,width,height,guidance,variant},audit) {
     const coverage=alpha.reduce((sum,x)=>sum+(x>0),0);
     if(coverage<size/12 || coverage>size*(width===512?0.55:0.65) || !locked.includes(255)) return fail("INVALID_PORTRAIT_GUIDE");
     output=new Uint8Array(rgb);
-    const profile=PORTRAIT_COLORS[variant];
+    const selected=PORTRAIT_COLORS[variant];
+    const profile=treatment==="light-ash-natural" && variant==="ASH"
+      ? {chroma:0.66,tint:[1,0,0],lift:0}
+      : treatment==="fringe-natural"
+      ? variant==="ASH" ? {chroma:0.61,tint:[0,0,0],lift:2}
+                          : {chroma:0.86,tint:[15,3,-4],lift:4}
+      : selected;
     for(let i=0;i<size;i++){
       if(!alpha[i])continue;
       if(locked[i])return fail("PORTRAIT_LOCK_CONFLICT");
@@ -66,8 +80,10 @@ export function runReviewedPortrait({rgb,width,height,guidance,variant},audit) {
     }
     const report=audit(rgb,output,editable,locked);
     if(!report.passed)return fail("PORTRAIT_PIXEL_GUARD_FAILED");
+    const visualRisk=treatment ? checkAddedSeams(rgb,output,alpha,width,height,variant==="ASH"?8:13) : null;
+    if(visualRisk && !visualRisk.passed)return {...fail("VISIBLE_COLOR_SEAM_RISK"),visualRisk};
     passed=true;
-    return {status:"REVIEW_ONLY",reason:"PINNED_FICTIONAL_PORTRAIT",pixels:output,editable,audit:report,
+    return {status:"REVIEW_ONLY",reason:"PINNED_FICTIONAL_PORTRAIT",pixels:output,editable,audit:report,visualRisk,
             identity_verified:false,customer_release_authorized:false};
   } catch { return fail("PORTRAIT_GUIDE_MALFORMED"); }
   finally {

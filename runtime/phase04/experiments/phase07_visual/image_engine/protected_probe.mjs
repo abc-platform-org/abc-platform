@@ -1,9 +1,11 @@
 /** Synthetic reference-lock replay only; reports counters, never image bytes. */
 import {readFileSync} from "node:fs";
+import {assessAshContour,CONTOUR_POLICY} from "./contour_acceptance.mjs";
 import {createIndependentLockHost,LOCK_DOMAINS} from "./protected_host.mjs";
 const payload=JSON.parse(readFileSync(0,"utf8"));
 const decode=s=>new Uint8Array(Buffer.from(s,"base64"));
 const rgb=decode(payload.rgb), witness=decode(payload.reference);
+const zones=payload.reference_zones?decode(payload.reference_zones):null;
 const locked=Uint8Array.from(witness,b=>b&1), envelope=Uint8Array.from(witness,b=>(b>>1)&1);
 const proposal=Object.fromEntries(["matte","support","locked","confidence"].map(key=>[key,decode(payload[key])]));
 const scope={sessionId:"synthetic-lock-replay",assetId:"fixture",lookId:"ash",
@@ -26,11 +28,16 @@ try {
     if(locked[i])lockedChanged++;
     if(!envelope[i])outsideChanged++;
   }
+  // Score full protected replay separately from whether the engine can emit a review image.
+  const regional = zones ? (result.pixels
+    ? assessAshContour({source:rgb,output:result.pixels,reference:witness,regions:zones,
+        proposal:proposal.matte,foldedLock:proposal.locked,enginePassed:result.status==="REVIEW_ONLY"})
+    : {status:"WITHHELD",reason:"ENGINE_WITHHELD",rows:[]}) : null;
   process.stdout.write(JSON.stringify({status:result.status,reason:result.reason,
     changed_locked:result.pixels?lockedChanged:null,
-    changed_outside:result.pixels?outsideChanged:null,qa:result.qa}));
+    changed_outside:result.pixels?outsideChanged:null,qa:result.qa,...(regional?{regional_policy:CONTOUR_POLICY.id,regional}: {})}));
 } finally {
   host.revokeSession(scope.sessionId);
-  for(const bytes of [rgb,witness,locked,envelope,...Object.values(proposal),result?.pixels])
+  for(const bytes of [rgb,witness,zones,locked,envelope,...Object.values(proposal),result?.pixels])
     if(bytes instanceof Uint8Array)bytes.fill(0);
 }

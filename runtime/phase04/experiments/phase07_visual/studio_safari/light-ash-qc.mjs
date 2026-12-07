@@ -1,0 +1,27 @@
+/** Six visually reviewed hair-core checkpoints on the single pinned light fixture. */
+const LIGHT_ASH_ZONES=[
+  ["root_left",126,82],["root_right",196,82],
+  ["shaft_left",64,230],["shaft_right",250,230],
+  ["ends_left",71,353],["ends_right",246,352]
+];
+export function checkLightAshCoverage(before,after,width) {
+  function warmth(bytes,i){return (bytes[i]+bytes[i+1])/2-bytes[i+2];}
+  function luma(bytes,i){return .30*bytes[i]+.59*bytes[i+1]+.11*bytes[i+2];}
+  const zones=LIGHT_ASH_ZONES.map(([name,x,y])=>{
+    const deltas=[];
+    let luminanceDrift=0, clear=0;
+    for(let b=y-5;b<=y+5;b++)for(let a=x-5;a<=x+5;a++){
+      const i=3*(b*width+a);
+      const delta=warmth(before,i)-warmth(after,i);
+      deltas.push(delta);
+      if(delta>=10)clear++;
+      luminanceDrift=Math.max(luminanceDrift,Math.abs(luma(after,i)-luma(before,i)));
+    }
+    deltas.sort((a,b)=>a-b);
+    return {name,median:deltas[60],clear,luminance_drift:Number(luminanceDrift.toFixed(2))};
+  });
+  const medians=zones.map(z=>z.median);
+  const spread=Math.max(...medians)-Math.min(...medians);
+  return {zones,spread,passed:spread<=7&&zones.every(z=>
+    z.median>=13&&z.median<=22&&z.clear>=103&&z.luminance_drift<=2.5)};
+}

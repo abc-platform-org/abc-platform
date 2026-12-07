@@ -58,6 +58,7 @@ function setup() {
     readFileSync(new URL("../live_device/engine.mjs",import.meta.url),"utf8"),
     readFileSync(new URL("../local_input/intake.mjs",import.meta.url),"utf8"),
     readFileSync(new URL("./visual-guard.mjs",import.meta.url),"utf8"),
+    readFileSync(new URL("./light-ash-qc.mjs",import.meta.url),"utf8"),
     readFileSync(new URL("./portrait.mjs",import.meta.url),"utf8"),
     readFileSync(new URL("./trial.js",import.meta.url),"utf8"),
   ].join("\n").replace(/^import [^\n]+\n/gm,"").replace(/^export /gm,"");

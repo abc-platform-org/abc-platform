@@ -6,7 +6,7 @@ import {runReviewedPortrait} from "./portrait.mjs";
 import {auditOutput} from "../live_device/engine.mjs";
 import {checkAddedSeams} from "./visual-guard.mjs";
 
-const version="ABC-L07-STUDIO-SAFARI-0.3.1";
+const version="ABC-L07-STUDIO-SAFARI-0.3.2";
 const baseline="d12cb6b1c6b1fd0a44f358be35d12001f0626a07";
 const keys=["portrait","light","curl","fringe"];
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
@@ -47,10 +47,11 @@ for(const key of keys){
     }
     const required=key==="light"||key==="fringe";
     if(required && (!result.visualRisk?.passed||result.visualRisk.suspicious!==0))throw Error("seam guard failed: "+key);
+    if(key==="light"&&variant==="ASH" && !result.tonalCoverage?.passed)throw Error("tonal coverage failed");
     rows.push({fixture:f.guidance.portrait,palette:variant,asset_sha256:f.asset_sha256,
       original_rgb_sha256:sha(rgb),output_rgb_sha256:sha(result.pixels),
       shape:{width:f.width,height:f.height},pixel_isolation:result.audit,
-      added_seam_check:result.visualRisk??null,engineering_disposition:"REVIEW_ONLY"});
+      added_seam_check:result.visualRisk??null,tonal_coverage:result.tonalCoverage??null,engineering_disposition:"REVIEW_ONLY"});
     result.pixels.fill(0);result.editable.fill(0);
   }
   rgb.fill(0);
@@ -64,7 +65,7 @@ const isolated=auditOutput(rgb,out,region,locks);
 const seam=checkAddedSeams(rgb,out,weights,w,h,8);
 if(!isolated.passed||seam.passed||seam.suspicious===0)throw Error("negative control did not distinguish the gates");
 process.stdout.write(JSON.stringify({
-  id:"ABC-L07-IMG-COVERAGE-01",version,implementation_baseline:baseline,
+  id:"ABC-L07-IMG-COVERAGE-01",version,comparison_baseline:baseline,
   html_sha256:source.bundle_sha256,
   scope:"PINNED_SYNTHETIC_OFFLINE_PIXEL_REPLAY_ONLY",
   rows,negative_control:{pixel_isolation:isolated,added_seam_check:seam,expected:"WITHHOLD"},

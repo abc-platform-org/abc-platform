@@ -26,3 +26,11 @@ def guided_opacity(source, safe, erode, blur):
     boundary_taper = safe.filter(ImageFilter.MinFilter(13)).filter(ImageFilter.GaussianBlur(4))
     return ImageChops.multiply(safe, ImageChops.multiply(
         boundary_taper, Image.frombytes("L", source.size, bytes(result))))
+
+
+def light_ash_opacity(safe, base):
+    """Cover the contiguous hair lengths without changing the existing Copper matte."""
+    center = safe.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(8))
+    boundary = safe.filter(ImageFilter.MinFilter(7)).filter(ImageFilter.GaussianBlur(5))
+    spread = ImageChops.multiply(center, boundary)
+    return ImageChops.multiply(safe,ImageChops.lighter(base,spread))

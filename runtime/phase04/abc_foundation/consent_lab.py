@@ -12,7 +12,7 @@ from .store import DomainError
 
 PATH = "/_calendar/v1/synthetic-consent/"
 ISSUER = "https://calendar.example.test/realm"
-PURPOSES = ("CAPTURE", "AI_PROCESSING")
+PURPOSES = ("CAPTURE", "AI_PROCESSING", "PREVIEW_STORAGE")
 DISCLOSURE = "synthetic-consent.1"
 _MODES = {"status":"STATUS", "ack":"ACK", "approve":"APPROVE", "reject":"REJECT", "withdraw":"WITHDRAW"}
 _ERRORS = {"consent_lab_denied":403, "consent_lab_invalid":400, "consent_lab_conflict":409}
@@ -42,7 +42,7 @@ class ConsentLab:
     def canonical(self):
         return self._canonical
 
-    def transition(self, principal, action, body, *, check=False):
+    def transition(self, principal, action, body, *, check=False, preview_storage=False):
         if type(principal) is not Principal or principal.issuer != ISSUER:
             raise DomainError(403,"consent_lab_denied")
         mode = "CHECK" if check else _MODES.get(action)
@@ -53,6 +53,8 @@ class ConsentLab:
             fields.add("disclosure_version")
         if mode is None or not isinstance(body, Mapping) or set(body)!=fields or body["purpose"] not in PURPOSES:
             raise DomainError(400,"consent_lab_invalid")
+        if body["purpose"]=="PREVIEW_STORAGE" and (not self.canonical or preview_storage is not True):
+            raise DomainError(403,"consent_lab_denied")
         if mode=="ACK" and body["disclosure_version"]!=DISCLOSURE:
             raise DomainError(400,"consent_lab_invalid")
         sid=_id(body["session_id"])

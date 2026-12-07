@@ -18,7 +18,7 @@ CREATE TABLE abc_consent_lab.evidence (
   evidence_id uuid PRIMARY KEY,
   receipt_order bigint GENERATED ALWAYS AS IDENTITY UNIQUE,
   session_id uuid NOT NULL REFERENCES abc_consent_lab.bindings,
-  purpose text NOT NULL CHECK(purpose IN ('CAPTURE','AI_PROCESSING')),
+  purpose text NOT NULL CHECK(purpose IN ('CAPTURE','AI_PROCESSING','PREVIEW_STORAGE')),
   disclosure text NOT NULL CHECK(disclosure='synthetic-consent.1'),
   ack_actor text NOT NULL,
   ack_at timestamptz NOT NULL,
@@ -70,7 +70,7 @@ BEGIN
     RAISE EXCEPTION 'consent_lab_denied';
   END IF;
   IF sid IS NULL OR intent IS NULL OR intent NOT IN ('STATUS','CHECK','ACK','APPROVE','REJECT','WITHDRAW')
-     OR use_purpose IS NULL OR use_purpose NOT IN ('CAPTURE','AI_PROCESSING') THEN
+     OR use_purpose IS NULL OR use_purpose NOT IN ('CAPTURE','AI_PROCESSING','PREVIEW_STORAGE') THEN
     RAISE EXCEPTION 'consent_lab_invalid';
   END IF;
 

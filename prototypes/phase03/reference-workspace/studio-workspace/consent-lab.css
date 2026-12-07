@@ -23,3 +23,4 @@ button:disabled{opacity:.6;cursor:default}
 a{color:#d7c9ff}
 #capture-quality bdi{overflow-wrap:anywhere}
 #capture-quality select{display:block;margin-block:.3rem .6rem;font:inherit;min-height:44px;border:1px solid #8174a8;border-radius:.65rem;color:inherit;background:#292e45;padding:.4em .6em;max-width:100%}
+#original-custody bdi{overflow-wrap:anywhere}

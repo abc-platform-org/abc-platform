@@ -7,7 +7,7 @@ from uuid import UUID
 
 from .store import DomainError
 
-FIXTURES=("REFERENCE","LOW_LIGHT","SOFT_FOCUS","TOO_SMALL","OVEREXPOSED")
+FIXTURES=("REFERENCE","REFERENCE_ALT","LOW_LIGHT","SOFT_FOCUS","TOO_SMALL","OVEREXPOSED")
 ALGORITHM="abc.synthetic-capture-quality.v1"
 
 
@@ -33,6 +33,7 @@ def _sample(code):
             light=(x+y)%2==0
             level=((245 if light else 255) if code=="OVEREXPOSED" else
                    (5 if light else 16) if code=="LOW_LIGHT" else
+                   (176 if light else 72) if code=="REFERENCE_ALT" else
                    (190 if light else 66))
             draw.rectangle((x*cell,y*cell,(x+1)*cell-1,(y+1)*cell-1),fill=level)
     if code=="SOFT_FOCUS":

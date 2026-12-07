@@ -7,7 +7,7 @@
   "properties": {
     "session_id": {"type":"string","format":"uuid"},
     "state_version": {"type":"integer","minimum":0},
-    "fixture": {"enum":["REFERENCE","LOW_LIGHT","SOFT_FOCUS","TOO_SMALL","OVEREXPOSED"]},
+    "fixture": {"enum":["REFERENCE","REFERENCE_ALT","LOW_LIGHT","SOFT_FOCUS","TOO_SMALL","OVEREXPOSED"]},
     "source_pixel_digest": {"type":"string","pattern":"^[0-9a-f]{64}$"},
     "algorithm": {"const":"abc.synthetic-capture-quality.v1"},
     "width": {"enum":[64,256]},

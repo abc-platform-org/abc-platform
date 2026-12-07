@@ -1,0 +1,42 @@
+{
+  "context": {
+    "artifact_sha": "2222222222222222222222222222222222222222222222222222222222222222",
+    "candidate_commit": "1111111111111111111111111111111111111111",
+    "cohort_sha": "3333333333333333333333333333333333333333333333333333333333333333",
+    "coverage_plan_sha": "01054a71b1f301fd39e9b7bae28fa0772e58b489bbb8c0e2a0bfbc77cfa9e2c8",
+    "device_code": "DEVICE-A",
+    "engine": "FIXED_FIXTURE",
+    "protocol_sha": "4444444444444444444444444444444444444444444444444444444444444444",
+    "scope": "SYNTHETIC"
+  },
+  "controls": {
+    "CONSENT_EXPIRED": "NOT_RUN",
+    "CONSENT_WITHDRAWN": "NOT_RUN",
+    "EXTERIOR_PIXEL": "NOT_RUN",
+    "NETWORK_LOST": "NOT_RUN",
+    "PROTECTED_PIXEL": "NOT_RUN",
+    "UNSUPPORTED_EDIT": "NOT_RUN"
+  },
+  "coverage_plan": {
+    "groups": [
+      {
+        "axes": {
+          "angle": "FRONT",
+          "hair_texture": "TEXTURE-A",
+          "light": "LIGHT-A",
+          "occlusion": "CLEAR",
+          "skin_tone": "TONE-A"
+        },
+        "minimum": 1
+      }
+    ],
+    "p95_budget_ms": 100
+  },
+  "proofs": {
+    "device": null,
+    "rights": null,
+    "specialist": null
+  },
+  "samples": [],
+  "schema": "ABC-L07-03-REVIEW-PACKET-v1"
+}

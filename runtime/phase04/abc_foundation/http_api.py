@@ -180,7 +180,9 @@ def handler_factory(store, signing_secret, identity_verifier=None, *, appointmen
                     if self.path==CHECK:
                         body=self._body(strict=True)
                         if consent_lab is not None and body.get("purpose") in ("CAPTURE","AI_PROCESSING"):
-                            return self._json(200,consent_lab.transition(actor,None,body,check=True))
+                            if not consent_lab.canonical:
+                                return self._json(200,consent_lab.transition(actor,None,body,check=True))
+                            return self._json(200,check_client_consent(store,actor,body,synthetic_preview=True))
                         return self._json(200,check_client_consent(store,actor,body))
                 if appointments is not None:
                     if self.path == "/v1/appointments":
@@ -214,7 +216,8 @@ def handler_factory(store, signing_secret, identity_verifier=None, *, appointmen
                     preflight = getattr(store, "authorize_capture_preflight", None)
                     if not callable(preflight):
                         raise DomainError(403, "pre_capture_authority_unavailable")
-                    result = preflight(actor, media.group(1), self._expected())
+                    preview={"synthetic_preview":True} if consent_lab is not None and consent_lab.canonical else {}
+                    result = preflight(actor, media.group(1), self._expected(), **preview)
                     if (not isinstance(result, dict)
                             or result.get("consent_checked") is not True
                             or result.get("capture_authorized") is not False
@@ -251,7 +254,10 @@ def create_oidc_pg_http_server(store, identity_verifier, host="127.0.0.1", port=
         raise ValueError("verified OIDC configuration required")
     if consent_lab is not None:
         from .consent_lab import ConsentLab, ISSUER
-        if type(consent_lab) is not ConsentLab or not calendar_workspace or getattr(identity_verifier,"issuer",None)!=ISSUER:
+        from .pg_store import PostgresStore
+        if (type(consent_lab) is not ConsentLab or not calendar_workspace
+            or getattr(identity_verifier,"issuer",None)!=ISSUER
+            or (consent_lab.canonical and type(store) is not PostgresStore)):
             raise ValueError("consent lab requires an explicit workspace and the synthetic issuer")
     workspace = None
     if calendar_workspace:

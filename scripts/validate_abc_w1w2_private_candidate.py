@@ -1,4 +1,5 @@
 """W1/W2 admission evidence is *not* permission to deploy or process media."""
+import ast
 import copy
 import json
 from pathlib import Path
@@ -11,6 +12,52 @@ REQ=["W1-01_PRIVATE_NETWORK","W1-02_MANAGED_WORKLOAD_IDENTITY",
      "W1-07_DEPLOY_ROLLBACK","W2-01_PRECAPTURE_CONSENT",
      "W2-02_SESSION_POLICY_GATES","W2-03_DURABLE_ENGINE_CONTRACTS",
      "W2-04_ENG06_INDEPENDENCE","W2-05_RELEASE_VALIDATION"]
+
+def verify_precapture_shape(source):
+    methods=[node for node in ast.walk(ast.parse(source))
+             if isinstance(node,ast.FunctionDef) and node.name=="authorize_capture_preflight"]
+    if len(methods)!=1:
+        raise ValueError("w1w2_precapture_gate_missing")
+    method=methods[0]
+    queries=[node.value for node in ast.walk(method)
+             if isinstance(node,ast.Constant) and isinstance(node.value,str)
+             and "JOIN abc.consent_evidence ce" in node.value]
+    if len(queries)!=1 or not all(token in queries[0] for token in (
+        "ce.status='ACTIVE'", "ce.verified_at IS NOT NULL", "ce.revoked_at IS NULL",
+        "ce.valid_until>statement_timestamp()", "s.state_version=%s", "s.state='CREATED'",
+        "ce.client_id=s.client_id", "ce.session_id=s.session_id",
+        "ce.branch_id=s.branch_id", "ce.tenant_id=s.tenant_id",
+        "m.active", "m.verified_qualification",
+        "CROSS JOIN (VALUES ('CAPTURE'),('AI_PROCESSING')) purpose(required)",
+        "purpose.required=ANY(ce.purpose)", "HAVING count(DISTINCT purpose.required)=2",
+    )):
+        raise ValueError("w1w2_precapture_gate_missing")
+    if not all(token in ast.get_source_segment(source,method) for token in (
+        '"capture_authorized": False', '"customer_media_accepted": False',
+    )):
+        raise ValueError("w1w2_precapture_gate_missing")
+
+
+def precapture_negative_tests(source):
+    changes=(
+        ("('AI_PROCESSING')) purpose(required)", "('CAPTURE')) purpose(required)"),
+        ("HAVING count(DISTINCT purpose.required)=2", "HAVING count(DISTINCT purpose.required)>=1"),
+        ("ce.revoked_at IS NULL", "ce.revoked_at IS NOT NULL"),
+        ("ce.client_id=s.client_id", "ce.client_id IS NOT NULL"),
+        ('"capture_authorized": False', '"capture_authorized": True'),
+    )
+    for old,new in changes:
+        # Mutate only the guarded method, not earlier unrelated purpose checks.
+        prefix, method = source.split("    def authorize_capture_preflight(",1)
+        if old not in method:
+            raise AssertionError("w1w2_mutation_not_executed")
+        try:
+            verify_precapture_shape(prefix+"    def authorize_capture_preflight("+method.replace(old,new,1))
+        except ValueError:
+            continue
+        raise AssertionError("w1w2_unsafe_precapture_shape_accepted")
+    return len(changes)
+
 
 def check(v):
     if v["schema_version"]!="abc.w1w2-private-runtime-evidence.v0.review":
@@ -35,14 +82,7 @@ def check(v):
         raise ValueError("w1w2_unsigned_gate_forgery")
     pg=(ROOT/"runtime/phase04/abc_foundation/pg_store.py").read_text()
     http=(ROOT/"runtime/phase04/abc_foundation/http_api.py").read_text()
-    if not all(x in pg for x in (
-        "def authorize_capture_preflight(","ce.status='ACTIVE'",
-        "ce.revoked_at IS NULL","ce.valid_until>clock_timestamp()",
-        "ce.purpose @> ARRAY['CAPTURE','AI_PROCESSING']::text[]",
-        "s.state_version=%s","s.state='CREATED'",
-        '"capture_authorized": False','"customer_media_accepted": False',
-    )):
-        raise ValueError("w1w2_precapture_gate_missing")
+    verify_precapture_shape(pg)
     if not all(x in http for x in (
         "MEDIA_RE.fullmatch(self.path)","authorize_capture_preflight",
         "pre_capture_authority_unavailable",
@@ -80,4 +120,6 @@ if __name__=="__main__":
     x=json.loads(EVIDENCE.read_text())
     out=check(x)
     out["negative_tests"]=negative_tests(x)
+    pg=(ROOT/"runtime/phase04/abc_foundation/pg_store.py").read_text()
+    out["precapture_negative_tests"]=precapture_negative_tests(pg)
     print(json.dumps(out,sort_keys=True))

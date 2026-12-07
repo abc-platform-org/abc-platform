@@ -125,7 +125,7 @@ class PostgresStore:
         raise DomainError(404,"not_found")
 
 
-    def has_verified_consent(self, principal, session_id, purpose):
+    def has_verified_consent(self, principal, session_id, purpose, *, synthetic_preview=False):
         """Fail-closed read-only purpose check. No consent collection/issuance route.
 
         ACTIVE records can only be inserted by an independent approved evidence
@@ -140,6 +140,8 @@ class PostgresStore:
             return False
         issuer, sub = self._principal(principal)
         with self._connect() as con:
+            if synthetic_preview is True:
+                con.execute("SELECT set_config('abc.synthetic_consent_preview','1',true)")
             scopes = self._memberships(con, principal)
             for scope in scopes:
                 self._scope(con, issuer, sub, scope["tenant_id"], scope["branch_id"])
@@ -165,7 +167,7 @@ class PostgresStore:
         return False
 
 
-    def authorize_capture_preflight(self, principal, session_id, expected_version):
+    def authorize_capture_preflight(self, principal, session_id, expected_version, *, synthetic_preview=False):
         """ENG-02 guard for a FUTURE media ingress. Never returns a capture token.
 
         This read-only check does not enable media storage or remove the need
@@ -184,11 +186,13 @@ class PostgresStore:
             raise DomainError(404, "not_found") from None
         issuer, sub = self._principal(principal)
         with self._connect() as con:
+            if synthetic_preview is True:
+                con.execute("SELECT set_config('abc.synthetic_consent_preview','1',true)")
             scopes = self._memberships(con, principal)
             for scope in scopes:
                 self._scope(con, issuer, sub, scope["tenant_id"], scope["branch_id"])
                 verified = con.execute("""
-                    SELECT ce.consent_id
+                    SELECT count(DISTINCT purpose.required) AS matched
                     FROM abc.sessions s
                     JOIN abc.memberships m
                       ON m.issuer=%s AND m.subject=s.specialist_id
@@ -200,16 +204,16 @@ class PostgresStore:
                       AND ce.tenant_id=s.tenant_id
                       AND ce.branch_id=s.branch_id
                       AND ce.client_id=s.client_id
+                    CROSS JOIN (VALUES ('CAPTURE'),('AI_PROCESSING')) purpose(required)
                     WHERE s.session_id=%s AND s.tenant_id=%s AND s.branch_id=%s
                       AND s.specialist_id=%s AND s.client_id IS NOT NULL
                       AND s.state='CREATED' AND s.state_version=%s
                       AND ce.status='ACTIVE' AND ce.verified_at IS NOT NULL
                       AND ce.revoked_at IS NULL AND ce.valid_until IS NOT NULL
-                      AND ce.valid_until>clock_timestamp()
+                      AND ce.valid_until>statement_timestamp()
                       AND ce.evidence_digest<>'' AND ce.retention_policy_id<>''
-                      AND ce.purpose @> ARRAY['CAPTURE','AI_PROCESSING']::text[]
-                    ORDER BY ce.consent_id
-                    LIMIT 1
+                      AND purpose.required=ANY(ce.purpose)
+                    HAVING count(DISTINCT purpose.required)=2
                 """, (issuer,sid,scope["tenant_id"],scope["branch_id"],
                       sub,expected_version)).fetchone()
                 if verified:

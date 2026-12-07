@@ -1,0 +1,109 @@
+{
+  "axis_order": [
+    "illumination",
+    "position",
+    "color_swatch",
+    "pattern"
+  ],
+  "by_variant": {
+    "COOL_TEST": {
+      "count": 81,
+      "inside_max": 16332,
+      "inside_min": 16332,
+      "outside_max": 0,
+      "protected_max": 0
+    },
+    "WARM_TEST": {
+      "count": 81,
+      "inside_max": 16332,
+      "inside_min": 16332,
+      "outside_max": 0,
+      "protected_max": 0
+    }
+  },
+  "intake_controls": {
+    "LOW_LIGHT": {
+      "issues": [
+        "UNDEREXPOSED"
+      ],
+      "source_pixel_digest": "7ec167befcf8164886a541ff889d4bcaa4d51b8ca5e7e19d924abe41d81300d0",
+      "status": "RETAKE_REQUIRED"
+    },
+    "OVEREXPOSED": {
+      "issues": [
+        "OVEREXPOSED"
+      ],
+      "source_pixel_digest": "0a7eaec2b2de48fda447d89f1f6a63d0628cf08857b1e3c5c75d02717dc5bf13",
+      "status": "RETAKE_REQUIRED"
+    },
+    "REFERENCE": {
+      "issues": [],
+      "source_pixel_digest": "93650d097a1db48581a566d435f94a510e9e4f5f755dae2c2c3fc08854087ca0",
+      "status": "READY_FOR_SYNTHETIC_REVIEW"
+    },
+    "REFERENCE_ALT": {
+      "issues": [],
+      "source_pixel_digest": "89634904b078648b6c1069608b6e9498755ab6197957d54ebb1df6907161a3d6",
+      "status": "READY_FOR_SYNTHETIC_REVIEW"
+    },
+    "SOFT_FOCUS": {
+      "issues": [
+        "INSUFFICIENT_DETAIL"
+      ],
+      "source_pixel_digest": "b3d61a014cc47e9d0082b0f41c3d6cf5172bc97950d6acfb3497853eafe4967e",
+      "status": "RETAKE_REQUIRED"
+    },
+    "TOO_SMALL": {
+      "issues": [
+        "INSUFFICIENT_RESOLUTION"
+      ],
+      "source_pixel_digest": "399f91c5e2af330fbd25ca156ef27251beec887beef8bfe22dc9be07369c5cbc",
+      "status": "RETAKE_REQUIRED"
+    }
+  },
+  "negative_controls": {
+    "NO_EDIT": {
+      "failures": [
+        "NO_EDIT_WITHIN_ALLOWED_REGION"
+      ],
+      "inside": 0,
+      "output_digest": "d489b9272f9bb78cedc90a5c460e3cad6caa5b7006325d4c17e1587e4010abca",
+      "outside": 0,
+      "protected": 0,
+      "source_digest": "d489b9272f9bb78cedc90a5c460e3cad6caa5b7006325d4c17e1587e4010abca",
+      "status": "FAILED"
+    },
+    "OUTSIDE": {
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED"
+      ],
+      "inside": 16332,
+      "output_digest": "1b80fb7cbe828e825f7880b6e276d162918ab5ac16b81c32dc52bb0d4b544a5e",
+      "outside": 1,
+      "protected": 0,
+      "source_digest": "d489b9272f9bb78cedc90a5c460e3cad6caa5b7006325d4c17e1587e4010abca",
+      "status": "FAILED"
+    },
+    "PROTECTED": {
+      "failures": [
+        "LOCKED_REGION_PIXELS_CHANGED",
+        "PROTECTED_FACE_PIXELS_CHANGED"
+      ],
+      "inside": 16332,
+      "output_digest": "d6505291b7f6f782449b67665d491aba20560f610ca31e1414616c81be6b5447",
+      "outside": 1,
+      "protected": 1,
+      "source_digest": "d489b9272f9bb78cedc90a5c460e3cad6caa5b7006325d4c17e1587e4010abca",
+      "status": "FAILED"
+    }
+  },
+  "observation_count": 162,
+  "observations_sha256": "caddaa83cd656669e6217b3374533906d091d961f94f872d6a508fffee943fc4",
+  "phase_07_accepted": false,
+  "phase_08_entry_authorized": false,
+  "profile": "calibration-oval-v1",
+  "report_id": "ABC-L07-03-LOCAL-01",
+  "schema_version": 1,
+  "scope": "PROCEDURAL_RGB_TILES_ONLY",
+  "template_count": 81
+}

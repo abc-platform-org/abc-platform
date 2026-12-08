@@ -1,0 +1,213 @@
+{
+  "scope": "EXTERNAL_SYNTHETIC_NON_PORTRAIT_PREFLIGHT",
+  "source_commit": "41142ef9fd04159fcca9606890c74b42d4decddd",
+  "face_detector_sha256": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f",
+  "learned_sha256": "b4c9b617b06987ad25f862d58e9cefc52439f5c02806ded6f402ef32c3fe3103",
+  "runtime": {
+    "mediapipe": "0.10.32",
+    "delegate": "CPU"
+  },
+  "hair_model_sha256": {
+    "hair-binary-v1": "2628cf3ce5f695f604cbea2841e00befcaa3624bf80caf3664bef2656d59bf84",
+    "selfie-multiclass-256-v1": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"
+  },
+  "positives": [
+    {
+      "id": "portrait-fixture",
+      "source_sha256": "02eb599edcffb6d4d0fb073f5215012d8f93b2e7748f05f5ab0d653b2449591b",
+      "presence": "PRESENCE_ONLY"
+    },
+    {
+      "id": "light",
+      "source_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "presence": "PRESENCE_ONLY"
+    },
+    {
+      "id": "curl",
+      "source_sha256": "0d4249d6b390de1138d0e4ec7c9145e60399f7b4b719296509c8dd35fc0ecdfd",
+      "presence": "PRESENCE_ONLY"
+    },
+    {
+      "id": "fringe",
+      "source_sha256": "5a9d4bf19b1c958dd4c633bf3169da621c0b0cefe65fa3bdd4b34c97ee155154",
+      "presence": "PRESENCE_ONLY"
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S000_H019_M0.22.jpg",
+      "source_sha256": "38d79e50ee664a4ceba79bbb4b28adc2f691c532d0998e5fd0d243334451741b",
+      "canonical_sha256": "108bfe3d54cbfd5b34d30c684db8b27ace66c0e571fa190a65e64c9867beb909",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 127,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S001_H018_M0.1.jpg",
+      "source_sha256": "bc1573d3f8ceb9f78301574768e86b9f9f9e9e43bd2a1e8573a1f4a290f10aa1",
+      "canonical_sha256": "a8859af97b5b7c9021d3f5f33c73a8fde5dd67441284ceff33036e89962dc388",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 19,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S003_H091_M0.31.jpg",
+      "source_sha256": "1ccce26f10b70c2044816d52ee0d09196e924d989d31a206ef9b0ec339b0fe7e",
+      "canonical_sha256": "700f1418c357965b46b832dc581d8f370652474785b801db7b1912fa74682287",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 828,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S004_H018_M0.22.jpg",
+      "source_sha256": "6e6f1691e2dcea4fcd5339d33c91bbc7f6eeebe6db3aa4f4135778861b3b8770",
+      "canonical_sha256": "73eb802b9f61ebab655826ee8d8823b4cb08e037dbacbee131984511c34b9830",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 2197,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S005_H000_M0.32.jpg",
+      "source_sha256": "02958ca9221864d28bc39c4e8578654bd8cef0fc1030df5e6691824f3ee74a90",
+      "canonical_sha256": "57f2fd435101953d8039651bb29e5970ceb54b701416c9bc63e593f765c21f67",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 1075,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S008_H021_M0.2.jpg",
+      "source_sha256": "09b57c398b34e06286bae93c8f9dbe14f6e29ef946cb754676b087e4462c7dcf",
+      "canonical_sha256": "4e39fe48442963a586b8f7fc818795d06173f9bbf387d3169bec9394ef39e604",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 283,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S010_H027_M0.15.jpg",
+      "source_sha256": "0e4d418bffd819ae7cb9c525d03f22325146f0a57ebb5e0a2f32308d7966d32a",
+      "canonical_sha256": "3ce07c433a3d2c0cc2402ef7fd7388fdb5e6be3d19231adcc3e2d55c4a47de0b",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 393,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S018_H024_M0.18.jpg",
+      "source_sha256": "fd722964ff3704337caf44ac903ccf845cad478629ddc329295f128a6bce8b66",
+      "canonical_sha256": "ffe7b2c2d177692380016ad0965a27c1bfcde0b618fc1f68a746b2f93f615425",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 613,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S022_H001_M0.42.jpg",
+      "source_sha256": "7a1dfdd43b9f81b05666138d5f27dd0b5adad0d2cb6d60d4c33352b545135ce3",
+      "canonical_sha256": "b9b2e4b94686d11fa566e5075a4f6a883f28771122081680a202b24f9acb5058",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 1863,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S052_H003_M0.27.jpg",
+      "source_sha256": "c454492779b05b256fc18a703133383f4719e2067a7356de80ff9fc0ca92632a",
+      "canonical_sha256": "a828db409f707be5d874dbeaac7a1ed03a54577cd73bcbaabc1b7abf833bfcfa",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 745,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S056_H004_M0.49.jpg",
+      "source_sha256": "4631bca6856314e0cf8b4d5e14a2910773d1b4bee1110ac577411c5b16eb7a18",
+      "canonical_sha256": "d002a45011ced97af1aba6064765475434b4c7994a972245119c97f5ee346f34",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 446,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S057_H020_M0.47.jpg",
+      "source_sha256": "9ee31d9378fe02278dc3bc4fa89e09653d017bf9b2cb15096801009ccb3387d9",
+      "canonical_sha256": "c48c2a1cfaa56ae8bd275603e62ca769ab616ab59f244c1ae73b8820ffd3e25b",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 60,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S065_H003_M0.3.jpg",
+      "source_sha256": "738eaff123e129953490129663add0a19a2aeb446f0098a96e02cdac2a1b37be",
+      "canonical_sha256": "67a403c7b132cd7d556c8368b5e3486a6fed27c50ea76cd40443f2060ee76bd3",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 222,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S066_H000_M0.2.jpg",
+      "source_sha256": "d678f153f821c51d14137a2b94d1b3ee4a6a9ccd8b564b83387129e2d073dc98",
+      "canonical_sha256": "550e9b488e36446b5b45f201af905f33f05924ae503bf02c2026f68fccffae22",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 584,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S082_H001_M0.23.jpg",
+      "source_sha256": "cc78c3a3dd041c3ca2218ad77059ddea112ce0c770a5f6574a1763c6213e2d07",
+      "canonical_sha256": "218d3e330dc3a782912756c1565935143ebecf9bd4aafc2873bc31746589041c",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 11,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S089_H010_M0.3.jpg",
+      "source_sha256": "e145def49fe34b05b70a24a84cbf0e4ae5de0c0c288dc8ec3604f4a5f8396b76",
+      "canonical_sha256": "2bca2282501b29df6da28e04d45fab9cef2e8dcf91f116cd647a3fa6c40590b1",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 8,
+      "gated_learned_hints": 0
+    },
+    {
+      "id": "S094_H034_M0.16.jpg",
+      "source_sha256": "155c3afed52b2b229e5846576e898d2723540fbab19bf038f1adfae4ca2f63e5",
+      "canonical_sha256": "78a9855c0dfe2f4ce7c82f1c6c3d8eac4e574f7349300bcc0dc4bdd75fdae1d4",
+      "presence": "WITHHOLD_NO_UNAMBIGUOUS_FACE",
+      "baseline_hair_proposals": 0,
+      "baseline_hair_result": "MODEL_REGION_NOT_QUALIFIED",
+      "baseline_learned_hints": 1899,
+      "gated_learned_hints": 0
+    }
+  ],
+  "presence_gate": "PASS_SYNTHETIC_ONLY",
+  "real_photo_ingest": false,
+  "render_executed": false,
+  "phase_07_accepted": false,
+  "customer_release_authorized": false
+}

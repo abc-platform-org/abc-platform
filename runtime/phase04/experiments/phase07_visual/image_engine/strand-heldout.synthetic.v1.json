@@ -1,0 +1,556 @@
+{
+  "policy": "abc.l07.learned-forehead-hints.v1",
+  "scope": "SOURCE_HELD_OUT_SYNTHETIC_ONLY",
+  "model_sha256": "b4c9b617b06987ad25f862d58e9cefc52439f5c02806ded6f402ef32c3fe3103",
+  "train": [
+    {
+      "id": "light/WARM_TRAIN",
+      "source": "light",
+      "case": "WARM_TRAIN",
+      "source_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "frame_sha256": "c1b383d70373a9f9119ca0b6f6e655c791f9ad08aae3b77dab58863ca47be12e",
+      "truth_sha256": "9efd28f718c7f1b35de44e09e855d9b73a1cd1880d7f02f9b148dd73490f5733",
+      "roi_xyxy": [
+        130,
+        137,
+        182,
+        167
+      ]
+    },
+    {
+      "id": "light/THIN_TRAIN",
+      "source": "light",
+      "case": "THIN_TRAIN",
+      "source_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "frame_sha256": "f010799b12c940e2382ade7db11a85d967ec95ed5e63ea93f520fab79062d6af",
+      "truth_sha256": "777b113a5e40509adb890fc86a0c24f4de8b1cacbc8fed75ca2a40b2fc957a51",
+      "roi_xyxy": [
+        130,
+        137,
+        182,
+        167
+      ]
+    },
+    {
+      "id": "light/WIDE_TRAIN",
+      "source": "light",
+      "case": "WIDE_TRAIN",
+      "source_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "frame_sha256": "e8f54439d8e015220844e521a740e3775771a24cbd1c1feb295f2f51e33dce8b",
+      "truth_sha256": "c5510aec7fba31ebd33bee117d0712f31f113a5316c917ddc5d3265980362011",
+      "roi_xyxy": [
+        130,
+        137,
+        182,
+        167
+      ]
+    },
+    {
+      "id": "light/DIM_TRAIN",
+      "source": "light",
+      "case": "DIM_TRAIN",
+      "source_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "frame_sha256": "3015f2141aa81a9296b0b080510158ee5a2908978e52573da3d24461fb41023f",
+      "truth_sha256": "dfc6e6aebdb399024854a24a4b242d618d195906bf4c36907434ce5a511a82f6",
+      "roi_xyxy": [
+        130,
+        137,
+        182,
+        167
+      ]
+    },
+    {
+      "id": "light/SKIN_TRAIN",
+      "source": "light",
+      "case": "SKIN_TRAIN",
+      "source_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "frame_sha256": "f4a966add41e342353192351146ed8f5e2cd416f916c65e6c40b85ac740604f8",
+      "truth_sha256": "0ae208d8333b8d56b0871129f974ea63ad90303e5087fd1092d7cc7a66e85ed6",
+      "roi_xyxy": [
+        130,
+        137,
+        182,
+        167
+      ]
+    },
+    {
+      "id": "light/CLEAN_TRAIN",
+      "source": "light",
+      "case": "CLEAN_TRAIN",
+      "source_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "frame_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "truth_sha256": "0ae208d8333b8d56b0871129f974ea63ad90303e5087fd1092d7cc7a66e85ed6",
+      "roi_xyxy": [
+        130,
+        137,
+        182,
+        167
+      ]
+    }
+  ],
+  "calibrate": [
+    {
+      "id": "light/CAL_LOW",
+      "source": "light",
+      "case": "CAL_LOW",
+      "source_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "frame_sha256": "c77949faaeea9627dcf19e3330d256a5230234bde1ba2b571952309f758bd024",
+      "truth_sha256": "8e09da19214b0fddd7ed51e1398838e1604302427c8e18cff77705ff2d426fbf",
+      "roi_xyxy": [
+        130,
+        137,
+        182,
+        167
+      ]
+    },
+    {
+      "id": "light/CAL_CROSS",
+      "source": "light",
+      "case": "CAL_CROSS",
+      "source_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "frame_sha256": "fa3f8f8a26c8a7e0148ea1df2af0f65e0fc8cca3cadf4a6e3f3e6e741537e1ba",
+      "truth_sha256": "51b4bb10a447baf888bc492c1960737f6d9cef0afc4e068d2e0f3b09433000f0",
+      "roi_xyxy": [
+        130,
+        137,
+        182,
+        167
+      ]
+    },
+    {
+      "id": "light/SKIN_CAL",
+      "source": "light",
+      "case": "SKIN_CAL",
+      "source_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "frame_sha256": "712fc3e0af1b25d612ee6078d3d7dd25ac89d0a2490c7df72b87cee3897af90f",
+      "truth_sha256": "0ae208d8333b8d56b0871129f974ea63ad90303e5087fd1092d7cc7a66e85ed6",
+      "roi_xyxy": [
+        130,
+        137,
+        182,
+        167
+      ]
+    },
+    {
+      "id": "light/CLEAN_CAL",
+      "source": "light",
+      "case": "CLEAN_CAL",
+      "source_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "frame_sha256": "b3c211d98ef62143cf21d3d32c72d95fdeb99bc18b3546a83f0e3b66d12b4e62",
+      "truth_sha256": "0ae208d8333b8d56b0871129f974ea63ad90303e5087fd1092d7cc7a66e85ed6",
+      "roi_xyxy": [
+        130,
+        137,
+        182,
+        167
+      ]
+    }
+  ],
+  "cutoff": 5.860623105244556,
+  "rows": [
+    {
+      "id": "curl/FINE",
+      "source": "curl",
+      "case": "FINE",
+      "source_sha256": "0d4249d6b390de1138d0e4ec7c9145e60399f7b4b719296509c8dd35fc0ecdfd",
+      "frame_sha256": "aa8810c005efae75dfa4fe571881cf003b5de9ac4145d8f59486f0567e5bf38e",
+      "truth_sha256": "58fe93b947b5b3e03034871e3ed782abd991e8cc5f8b7a0a63d0b11f61838fbe",
+      "roi_xyxy": [
+        155,
+        139,
+        179,
+        156
+      ],
+      "opaque": 34,
+      "picked_opaque": 2,
+      "picked_mixed": 0,
+      "picked_skin": 0,
+      "ungated_diagnostic": {
+        "opaque": 34,
+        "picked_opaque": 34,
+        "picked_mixed": 20,
+        "picked_skin": 0
+      }
+    },
+    {
+      "id": "curl/DIM",
+      "source": "curl",
+      "case": "DIM",
+      "source_sha256": "0d4249d6b390de1138d0e4ec7c9145e60399f7b4b719296509c8dd35fc0ecdfd",
+      "frame_sha256": "854b61509a886c36d2a28b73de786c727f369af8352fc5df1bc21875af0d5f23",
+      "truth_sha256": "0955209da2e3cab204d9ad6faab1f4859abab10dada2037171a10bb57d4f05ff",
+      "roi_xyxy": [
+        155,
+        139,
+        179,
+        156
+      ],
+      "opaque": 52,
+      "picked_opaque": 0,
+      "picked_mixed": 0,
+      "picked_skin": 0,
+      "ungated_diagnostic": {
+        "opaque": 52,
+        "picked_opaque": 52,
+        "picked_mixed": 17,
+        "picked_skin": 0
+      }
+    },
+    {
+      "id": "curl/CROSS",
+      "source": "curl",
+      "case": "CROSS",
+      "source_sha256": "0d4249d6b390de1138d0e4ec7c9145e60399f7b4b719296509c8dd35fc0ecdfd",
+      "frame_sha256": "de37fb54b82792e46558e2ffb844662dcd629ad6c9ce9b269fbe20714cb74109",
+      "truth_sha256": "6c5b80f93cc1620089d4687d980cdc7636642139e267677b8838acf251150623",
+      "roi_xyxy": [
+        155,
+        139,
+        179,
+        156
+      ],
+      "opaque": 70,
+      "picked_opaque": 0,
+      "picked_mixed": 0,
+      "picked_skin": 0,
+      "ungated_diagnostic": {
+        "opaque": 70,
+        "picked_opaque": 70,
+        "picked_mixed": 11,
+        "picked_skin": 0
+      }
+    },
+    {
+      "id": "curl/WARM",
+      "source": "curl",
+      "case": "WARM",
+      "source_sha256": "0d4249d6b390de1138d0e4ec7c9145e60399f7b4b719296509c8dd35fc0ecdfd",
+      "frame_sha256": "0a41ff7a413f5e00250ef02447f9ee7881e29961b9a39b773517d681dc325fe1",
+      "truth_sha256": "a980d49fa9681a3285e2a3e15be802b4eb4f789ebd7e5779aba131d41e325bbe",
+      "roi_xyxy": [
+        155,
+        139,
+        179,
+        156
+      ],
+      "opaque": 68,
+      "picked_opaque": 0,
+      "picked_mixed": 0,
+      "picked_skin": 0,
+      "ungated_diagnostic": {
+        "opaque": 68,
+        "picked_opaque": 59,
+        "picked_mixed": 1,
+        "picked_skin": 0
+      }
+    },
+    {
+      "id": "curl/WIDE",
+      "source": "curl",
+      "case": "WIDE",
+      "source_sha256": "0d4249d6b390de1138d0e4ec7c9145e60399f7b4b719296509c8dd35fc0ecdfd",
+      "frame_sha256": "ea0ee5e943e8b3fcd391009966254000f344c8f9948fde5626ea256da964f1d2",
+      "truth_sha256": "8fded2f6aca0478d39dd57e92245255d5c545f7df9a65df3bfb550367f41a1f9",
+      "roi_xyxy": [
+        155,
+        139,
+        179,
+        156
+      ],
+      "opaque": 129,
+      "picked_opaque": 0,
+      "picked_mixed": 0,
+      "picked_skin": 0,
+      "ungated_diagnostic": {
+        "opaque": 129,
+        "picked_opaque": 117,
+        "picked_mixed": 5,
+        "picked_skin": 0
+      }
+    },
+    {
+      "id": "curl/SKIN_MARK",
+      "source": "curl",
+      "case": "SKIN_MARK",
+      "source_sha256": "0d4249d6b390de1138d0e4ec7c9145e60399f7b4b719296509c8dd35fc0ecdfd",
+      "frame_sha256": "39e261f0e52d1fceca6bb130f92bb536ee6c4d04df2a7d595c895c1019439a83",
+      "truth_sha256": "c76903cde8580d1c809ac5352aab33af5a310ad05126294d66e06db880c463ed",
+      "roi_xyxy": [
+        155,
+        139,
+        179,
+        156
+      ],
+      "opaque": 0,
+      "picked_opaque": 0,
+      "picked_mixed": 0,
+      "picked_skin": 0,
+      "ungated_diagnostic": {
+        "opaque": 0,
+        "picked_opaque": 0,
+        "picked_mixed": 0,
+        "picked_skin": 69
+      }
+    },
+    {
+      "id": "curl/CLEAN",
+      "source": "curl",
+      "case": "CLEAN",
+      "source_sha256": "0d4249d6b390de1138d0e4ec7c9145e60399f7b4b719296509c8dd35fc0ecdfd",
+      "frame_sha256": "0d4249d6b390de1138d0e4ec7c9145e60399f7b4b719296509c8dd35fc0ecdfd",
+      "truth_sha256": "c76903cde8580d1c809ac5352aab33af5a310ad05126294d66e06db880c463ed",
+      "roi_xyxy": [
+        155,
+        139,
+        179,
+        156
+      ],
+      "opaque": 0,
+      "picked_opaque": 0,
+      "picked_mixed": 0,
+      "picked_skin": 0,
+      "ungated_diagnostic": {
+        "opaque": 0,
+        "picked_opaque": 0,
+        "picked_mixed": 0,
+        "picked_skin": 0
+      }
+    },
+    {
+      "id": "curl/AMBIGUOUS_TWIN",
+      "source": "curl",
+      "case": "AMBIGUOUS_TWIN",
+      "source_sha256": "0d4249d6b390de1138d0e4ec7c9145e60399f7b4b719296509c8dd35fc0ecdfd",
+      "frame_sha256": "aa8810c005efae75dfa4fe571881cf003b5de9ac4145d8f59486f0567e5bf38e",
+      "truth_sha256": "c76903cde8580d1c809ac5352aab33af5a310ad05126294d66e06db880c463ed",
+      "roi_xyxy": [
+        155,
+        139,
+        179,
+        156
+      ],
+      "opaque": 0,
+      "picked_opaque": 0,
+      "picked_mixed": 0,
+      "picked_skin": 2,
+      "ungated_diagnostic": {
+        "opaque": 0,
+        "picked_opaque": 0,
+        "picked_mixed": 0,
+        "picked_skin": 54
+      }
+    },
+    {
+      "id": "portrait-fixture/FINE",
+      "source": "portrait-fixture",
+      "case": "FINE",
+      "source_sha256": "02eb599edcffb6d4d0fb073f5215012d8f93b2e7748f05f5ab0d653b2449591b",
+      "frame_sha256": "503f4926ecc5357f14669e5f5ad586d44285c537775e1556b16b09ab78c50f34",
+      "truth_sha256": "014a6c96f38abb3f6d9a0c398a8867053d06d888ff5e98b211ab31d04b450fd5",
+      "roi_xyxy": [
+        228,
+        63,
+        287,
+        91
+      ],
+      "opaque": 56,
+      "picked_opaque": 34,
+      "picked_mixed": 0,
+      "picked_skin": 0,
+      "ungated_diagnostic": {
+        "opaque": 56,
+        "picked_opaque": 56,
+        "picked_mixed": 50,
+        "picked_skin": 0
+      }
+    },
+    {
+      "id": "portrait-fixture/DIM",
+      "source": "portrait-fixture",
+      "case": "DIM",
+      "source_sha256": "02eb599edcffb6d4d0fb073f5215012d8f93b2e7748f05f5ab0d653b2449591b",
+      "frame_sha256": "2fbb2c73d949d19f1e471ccab90f44078c9e5e9cdf42d4a5156fb65563cb5710",
+      "truth_sha256": "e81c228aac728a3786805eda8b3e2555d00f756799ddd3923b85faead91a5f79",
+      "roi_xyxy": [
+        228,
+        63,
+        287,
+        91
+      ],
+      "opaque": 84,
+      "picked_opaque": 0,
+      "picked_mixed": 0,
+      "picked_skin": 0,
+      "ungated_diagnostic": {
+        "opaque": 84,
+        "picked_opaque": 84,
+        "picked_mixed": 49,
+        "picked_skin": 0
+      }
+    },
+    {
+      "id": "portrait-fixture/CROSS",
+      "source": "portrait-fixture",
+      "case": "CROSS",
+      "source_sha256": "02eb599edcffb6d4d0fb073f5215012d8f93b2e7748f05f5ab0d653b2449591b",
+      "frame_sha256": "fca90925e5ddc0ec401d5a23ac960a090f6bb2a9d7f5fc6354da380e2eb26e97",
+      "truth_sha256": "98f6b3d7eb51a65f9c21819cc0efc7b05e00baf6004494b2ae37616b00c95905",
+      "roi_xyxy": [
+        228,
+        63,
+        287,
+        91
+      ],
+      "opaque": 121,
+      "picked_opaque": 2,
+      "picked_mixed": 0,
+      "picked_skin": 0,
+      "ungated_diagnostic": {
+        "opaque": 121,
+        "picked_opaque": 121,
+        "picked_mixed": 28,
+        "picked_skin": 0
+      }
+    },
+    {
+      "id": "portrait-fixture/WARM",
+      "source": "portrait-fixture",
+      "case": "WARM",
+      "source_sha256": "02eb599edcffb6d4d0fb073f5215012d8f93b2e7748f05f5ab0d653b2449591b",
+      "frame_sha256": "020b388422a87c6a3bf2204f5eda229a9d6b76042161af566b36a4eab54e2897",
+      "truth_sha256": "8af9636a959f6de284f7519a93784724b95147c491414f9e9d7c3fa34132d409",
+      "roi_xyxy": [
+        228,
+        63,
+        287,
+        91
+      ],
+      "opaque": 112,
+      "picked_opaque": 0,
+      "picked_mixed": 0,
+      "picked_skin": 0,
+      "ungated_diagnostic": {
+        "opaque": 112,
+        "picked_opaque": 111,
+        "picked_mixed": 23,
+        "picked_skin": 0
+      }
+    },
+    {
+      "id": "portrait-fixture/WIDE",
+      "source": "portrait-fixture",
+      "case": "WIDE",
+      "source_sha256": "02eb599edcffb6d4d0fb073f5215012d8f93b2e7748f05f5ab0d653b2449591b",
+      "frame_sha256": "9c7ee6cfc2701ed026e7f04d93221b53cbfa8b5730293db8fbbac9d22ee5afc2",
+      "truth_sha256": "9ba93456780ed5fe86366a7ea29d3405852531c506892c29d4abf28ca34196a6",
+      "roi_xyxy": [
+        228,
+        63,
+        287,
+        91
+      ],
+      "opaque": 212,
+      "picked_opaque": 0,
+      "picked_mixed": 0,
+      "picked_skin": 0,
+      "ungated_diagnostic": {
+        "opaque": 212,
+        "picked_opaque": 212,
+        "picked_mixed": 26,
+        "picked_skin": 0
+      }
+    },
+    {
+      "id": "portrait-fixture/SKIN_MARK",
+      "source": "portrait-fixture",
+      "case": "SKIN_MARK",
+      "source_sha256": "02eb599edcffb6d4d0fb073f5215012d8f93b2e7748f05f5ab0d653b2449591b",
+      "frame_sha256": "45e58f4695a2ccdfbd830d11e0d1e15e77afb31ce835a938f562a0ac215c3040",
+      "truth_sha256": "081a243f4c4fc6844b2cf554de07ca92187d0859dc5c70633723bfb959723b1e",
+      "roi_xyxy": [
+        228,
+        63,
+        287,
+        91
+      ],
+      "opaque": 0,
+      "picked_opaque": 0,
+      "picked_mixed": 0,
+      "picked_skin": 1,
+      "ungated_diagnostic": {
+        "opaque": 0,
+        "picked_opaque": 0,
+        "picked_mixed": 0,
+        "picked_skin": 122
+      }
+    },
+    {
+      "id": "portrait-fixture/CLEAN",
+      "source": "portrait-fixture",
+      "case": "CLEAN",
+      "source_sha256": "02eb599edcffb6d4d0fb073f5215012d8f93b2e7748f05f5ab0d653b2449591b",
+      "frame_sha256": "02eb599edcffb6d4d0fb073f5215012d8f93b2e7748f05f5ab0d653b2449591b",
+      "truth_sha256": "081a243f4c4fc6844b2cf554de07ca92187d0859dc5c70633723bfb959723b1e",
+      "roi_xyxy": [
+        228,
+        63,
+        287,
+        91
+      ],
+      "opaque": 0,
+      "picked_opaque": 0,
+      "picked_mixed": 0,
+      "picked_skin": 0,
+      "ungated_diagnostic": {
+        "opaque": 0,
+        "picked_opaque": 0,
+        "picked_mixed": 0,
+        "picked_skin": 0
+      }
+    },
+    {
+      "id": "portrait-fixture/AMBIGUOUS_TWIN",
+      "source": "portrait-fixture",
+      "case": "AMBIGUOUS_TWIN",
+      "source_sha256": "02eb599edcffb6d4d0fb073f5215012d8f93b2e7748f05f5ab0d653b2449591b",
+      "frame_sha256": "503f4926ecc5357f14669e5f5ad586d44285c537775e1556b16b09ab78c50f34",
+      "truth_sha256": "081a243f4c4fc6844b2cf554de07ca92187d0859dc5c70633723bfb959723b1e",
+      "roi_xyxy": [
+        228,
+        63,
+        287,
+        91
+      ],
+      "opaque": 0,
+      "picked_opaque": 0,
+      "picked_mixed": 0,
+      "picked_skin": 34,
+      "ungated_diagnostic": {
+        "opaque": 0,
+        "picked_opaque": 0,
+        "picked_mixed": 0,
+        "picked_skin": 106
+      }
+    }
+  ],
+  "synthetic_gate": "NO_GO",
+  "failed": [
+    "curl/FINE",
+    "curl/DIM",
+    "curl/CROSS",
+    "curl/WARM",
+    "curl/WIDE",
+    "curl/AMBIGUOUS_TWIN",
+    "portrait-fixture/FINE",
+    "portrait-fixture/DIM",
+    "portrait-fixture/CROSS",
+    "portrait-fixture/WARM",
+    "portrait-fixture/WIDE",
+    "portrait-fixture/SKIN_MARK",
+    "portrait-fixture/AMBIGUOUS_TWIN"
+  ],
+  "real_media": false,
+  "render_executed": false,
+  "customer_release_authorized": false,
+  "phase_07_accepted": false
+}

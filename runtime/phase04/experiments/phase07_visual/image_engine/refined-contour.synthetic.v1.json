@@ -1,0 +1,194 @@
+{
+  "scope": "CPU_LOCAL_SYNTHETIC_ONLY",
+  "baseline": "e0c86a3dd25320ccfdaee8cf5fbac2d20e0336b4",
+  "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+  "runtime": {
+    "mediapipe": "0.10.32",
+    "delegate": "CPU"
+  },
+  "models": {
+    "hair-binary-v1": "2628cf3ce5f695f604cbea2841e00befcaa3624bf80caf3664bef2656d59bf84",
+    "selfie-multiclass-256-v1": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"
+  },
+  "rows": [
+    {
+      "fixture": "portrait-fixture",
+      "input_sha256": "02eb599edcffb6d4d0fb073f5215012d8f93b2e7748f05f5ab0d653b2449591b",
+      "technical_status": "UNAVAILABLE",
+      "technical_reason": "MATERIAL_BOUNDARY_DISAGREEMENT",
+      "regional_status": "WITHHELD",
+      "changed_locked": null,
+      "changed_outside": null,
+      "zones": [],
+      "signed_replay": null
+    },
+    {
+      "fixture": "light",
+      "input_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "technical_status": "REVIEW_ONLY",
+      "technical_reason": "INDEPENDENT_LOCK_SYNTHETIC_CANDIDATE",
+      "regional_status": "SYNTHETIC_REGIONAL_CHECK_PASS",
+      "changed_locked": 0,
+      "changed_outside": 0,
+      "zones": [
+        {
+          "region": "crown",
+          "eligible": 4462,
+          "before": 4335,
+          "after": 4411,
+          "after_coverage": 0.9886,
+          "after_pass": true,
+          "model_locked": 1,
+          "missing_proposal": 3,
+          "insufficient": 47
+        },
+        {
+          "region": "left_edge",
+          "eligible": 3592,
+          "before": 2974,
+          "after": 3183,
+          "after_coverage": 0.8861,
+          "after_pass": true,
+          "model_locked": 141,
+          "missing_proposal": 90,
+          "insufficient": 178
+        },
+        {
+          "region": "right_edge",
+          "eligible": 3839,
+          "before": 3822,
+          "after": 3830,
+          "after_coverage": 0.9977,
+          "after_pass": true,
+          "model_locked": 0,
+          "missing_proposal": 3,
+          "insufficient": 6
+        },
+        {
+          "region": "roots",
+          "eligible": 2690,
+          "before": 2239,
+          "after": 2372,
+          "after_coverage": 0.8818,
+          "after_pass": true,
+          "model_locked": 228,
+          "missing_proposal": 0,
+          "insufficient": 90
+        },
+        {
+          "region": "tips",
+          "eligible": 6785,
+          "before": 5893,
+          "after": 6070,
+          "after_coverage": 0.8946,
+          "after_pass": true,
+          "model_locked": 286,
+          "missing_proposal": 264,
+          "insufficient": 165
+        }
+      ],
+      "signed_replay": {
+        "acquisition_status": "REVIEW_BOUND",
+        "status": "REVIEW_ONLY",
+        "reason": "INDEPENDENT_LOCK_SYNTHETIC_CANDIDATE",
+        "changed_reference_locked": 0,
+        "changed_outside_reference": 0,
+        "independent_reference_passed": true,
+        "customer_release_authorized": false
+      }
+    },
+    {
+      "fixture": "curl",
+      "input_sha256": "0d4249d6b390de1138d0e4ec7c9145e60399f7b4b719296509c8dd35fc0ecdfd",
+      "technical_status": "UNAVAILABLE",
+      "technical_reason": "MATERIAL_BOUNDARY_DISAGREEMENT",
+      "regional_status": "WITHHELD",
+      "changed_locked": null,
+      "changed_outside": null,
+      "zones": [],
+      "signed_replay": null
+    },
+    {
+      "fixture": "fringe",
+      "input_sha256": "5a9d4bf19b1c958dd4c633bf3169da621c0b0cefe65fa3bdd4b34c97ee155154",
+      "technical_status": "REVIEW_ONLY",
+      "technical_reason": "INDEPENDENT_LOCK_SYNTHETIC_CANDIDATE",
+      "regional_status": "WITHHELD",
+      "changed_locked": 0,
+      "changed_outside": 0,
+      "zones": [
+        {
+          "region": "crown",
+          "eligible": 92,
+          "before": 87,
+          "after": 88,
+          "after_coverage": 0.9565,
+          "after_pass": true,
+          "model_locked": 0,
+          "missing_proposal": 0,
+          "insufficient": 4
+        },
+        {
+          "region": "left_edge",
+          "eligible": 1987,
+          "before": 1492,
+          "after": 1492,
+          "after_coverage": 0.7509,
+          "after_pass": false,
+          "model_locked": 205,
+          "missing_proposal": 164,
+          "insufficient": 126
+        },
+        {
+          "region": "right_edge",
+          "eligible": 1227,
+          "before": 769,
+          "after": 769,
+          "after_coverage": 0.6267,
+          "after_pass": false,
+          "model_locked": 122,
+          "missing_proposal": 186,
+          "insufficient": 150
+        },
+        {
+          "region": "roots",
+          "eligible": 1758,
+          "before": 899,
+          "after": 900,
+          "after_coverage": 0.5119,
+          "after_pass": false,
+          "model_locked": 749,
+          "missing_proposal": 35,
+          "insufficient": 74
+        },
+        {
+          "region": "tips",
+          "eligible": 3360,
+          "before": 2733,
+          "after": 2734,
+          "after_coverage": 0.8137,
+          "after_pass": false,
+          "model_locked": 442,
+          "missing_proposal": 94,
+          "insufficient": 90
+        }
+      ],
+      "signed_replay": null
+    },
+    {
+      "fixture": "negative-blank",
+      "input_sha256": "ebe2897ae3193fba5867ce9a2750b31387c52838516634060156b39b2e8da51f",
+      "technical_status": "NO_PROPOSAL",
+      "technical_reason": "MODEL_REGION_NOT_QUALIFIED",
+      "regional_status": null,
+      "changed_locked": null,
+      "changed_outside": null,
+      "zones": [],
+      "signed_replay": null
+    }
+  ],
+  "overall_appearance_gate": "NO_GO",
+  "customer_release_authorized": false,
+  "iphone_candidate_tested": false,
+  "phase_07_accepted": false
+}

@@ -31,12 +31,20 @@ function distances(editable, width, height) {
   return distance;
 }
 
-function composeAsh(rgb, opacity, distance, adaptive=false) {
+function composeAsh(rgb, opacity, distance, adaptive=false, favorFineEdge=false) {
   const output = new Uint8Array(rgb);
   for(let i=0;i<opacity.length;i++){
     if(!distance[i]) continue;
     const coverage=opacity[i]/255;
-    const a=Math.min(adaptive?Math.pow(coverage,.75):coverage,smoothstep(Math.min(1,distance[i]/(adaptive?4:GUARD_DISTANCE))));
+    const t=Math.min(1,distance[i]/(adaptive?4:GUARD_DISTANCE));
+    let edge=smoothstep(t);
+    // Ordinary feathering can exhaust the useful effect in narrow, confidently
+    // matted strands. Recover a fraction of that attenuation inside the mask
+    // only. A genuinely mixed pixel retains the original falloff.
+    if(favorFineEdge && t<1 && coverage>.625) {
+      edge+=smoothstep(Math.min(1,(coverage-.625)/.375))*.80*(Math.max(Math.sqrt(t),edge)-edge);
+    }
+    const a=Math.min(adaptive?Math.pow(coverage,.75):coverage,edge);
     const p=3*i,r=rgb[p],g=rgb[p+1],b=rgb[p+2];
     const y=luma(r,g,b)/255;
     // Neutralize existing warm chroma without painting neutral highlights blue.
@@ -125,6 +133,56 @@ function verify(source, output, editable, locked, width, height) {
     passed:isolation.passed && maxLumaDrift<=LUMA_LIMIT && seamPairs>=16 && maxAddedSeam<=SEAM_LIMIT};
 }
 
+// A second pass proposes corrections only in the transition band of the
+// qualified matte. Its scratch buffer never changes editable membership.
+function refineTransitionBand(rgb, output, opacity, distance, editable, locked, width, height) {
+  const target=composeAsh(rgb,opacity,distance,true,true);
+  const candidate=new Uint8Array(output);
+  const shift=(buffer,p)=>warmth(rgb[p],rgb[p+1],rgb[p+2])-
+    warmth(buffer[p],buffer[p+1],buffer[p+2]);
+  let changed=false;
+  try {
+    for(let i=0;i<editable.length;i++){
+      if(distance[i]<1||distance[i]>GUARD_DISTANCE||opacity[i]<=96)continue;
+      const p=3*i;
+      const previous=shift(candidate,p), desired=shift(target,p);
+      if(desired-previous<1)continue;
+      // Same source similarity rule as byte-level verification. A pixel only
+      // moves toward cooler chroma and respects already committed neighbors.
+      let ceiling=Infinity;
+      const bound=j=>{
+        const q=3*j;
+        if(Math.abs(rgb[p]-rgb[q])+Math.abs(rgb[p+1]-rgb[q+1])+
+            Math.abs(rgb[p+2]-rgb[q+2])<=21)
+          ceiling=Math.min(ceiling,shift(candidate,q)+SEAM_LIMIT);
+      };
+      if(i%width)bound(i-1);
+      if(i%width+1<width)bound(i+1);
+      if(i>=width)bound(i-width);
+      if(i+width<editable.length)bound(i+width);
+      if(ceiling-previous<1)continue;
+      // Check the rounded RGB, not the unquantized interpolation.
+      for(let step=4;step>=1;step--){
+        const blend=step/4;
+        const r=Math.round(output[p]+blend*(target[p]-output[p]));
+        const g=Math.round(output[p+1]+blend*(target[p+1]-output[p+1]));
+        const b=Math.round(output[p+2]+blend*(target[p+2]-output[p+2]));
+        const proposed=warmth(rgb[p]-r,rgb[p+1]-g,rgb[p+2]-b);
+        if(proposed-previous<1||proposed>ceiling||
+            Math.abs(luma(rgb[p]-r,rgb[p+1]-g,rgb[p+2]-b))>LUMA_LIMIT)continue;
+        candidate[p]=r;candidate[p+1]=g;candidate[p+2]=b;
+        changed=true;
+        break;
+      }
+    }
+    if(!changed)return null;
+    const qa=verify(rgb,candidate,editable,locked,width,height);
+    if(!qa.passed)return null;
+    output.set(candidate);
+    return qa;
+  } finally {target.fill(0);candidate.fill(0);}
+}
+
 export function renderNaturalAsh(input) {
   if(input?.contract!==ASH_CONTRACT) return reject("UNSUPPORTED_CONTRACT");
   const {rgb,width,height,matte,support,locked,confidence}=input;
@@ -174,8 +232,10 @@ export function renderNaturalAsh(input) {
         adopted=true;
       }
     }finally{target.fill(0);}
+    const edgeQA=refineTransitionBand(rgb,output,opacity,distance,editable,locked,width,height);
+    if(edgeQA)qa=edgeQA;
     const pixels=output; output=null;
-    return {status:"REVIEW_ONLY",reason:"BOUNDED_ASH_COMPOSITE",pixels,qa:{...qa,adaptive_profile_adopted:adopted},
+    return {status:"REVIEW_ONLY",reason:"BOUNDED_ASH_COMPOSITE",pixels,qa:{...qa,adaptive_profile_adopted:adopted,fine_edge_adopted:edgeQA!==null},
       customer_release_authorized:false};
   } finally {
     distance.fill(0); editable.fill(0); opacity.fill(0); output?.fill(0);

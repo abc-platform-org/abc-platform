@@ -99,3 +99,25 @@ for(const {name,width,height,rgb,matte,locked,support} of synthetic) {
     assert.deepEqual(renderNaturalAsh(f).pixels,result.pixels);
   });
 }
+
+test("dense fine strands recover color without tinting identical pixels beyond the certified matte",()=>{
+  const f=fixture(112,94,"straight",0);
+  // An auxiliary strand just six pixels wide has no pixel far from an edge.
+  // Fixed masks are the oracle even though RGB is continuous into the background.
+  for(let y=44;y<68;y++)for(let x=53;x<59;x++){
+    const i=y*f.width+x;
+    f.support[i]=1; f.locked[i]=0; f.matte[i]=235;
+  }
+  const r=renderNaturalAsh(f);
+  assert.equal(r.status,"REVIEW_ONLY");
+  assert.equal(r.qa.fine_edge_adopted,true);
+  let stronger=0;
+  for(let y=48;y<64;y++)for(let x=53;x<59;x++){
+    const i=y*f.width+x;
+    if(warmth(copy3(f.rgb,i))-warmth(copy3(r.pixels,i))>=10)stronger++;
+  }
+  assert.ok(stronger>=40,`only ${stronger} strand pixels recovered`);
+  assert.equal(r.qa.isolation.changed_protected,0);
+  assert.equal(r.qa.isolation.changed_outside,0);
+  assert.ok(r.qa.max_luma_drift<=1&&r.qa.max_added_seam<=10);
+});

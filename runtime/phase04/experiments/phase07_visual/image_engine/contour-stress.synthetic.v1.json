@@ -1,0 +1,1201 @@
+{
+  "scope": "PINNED_SYNTHETIC_STRESS_ONLY",
+  "runtime": {
+    "mediapipe": "0.10.32",
+    "delegate": "CPU"
+  },
+  "model_sha256": {
+    "hair-binary-v1": "2628cf3ce5f695f604cbea2841e00befcaa3624bf80caf3664bef2656d59bf84",
+    "selfie-multiclass-256-v1": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"
+  },
+  "rows": [
+    {
+      "case": "portrait-fixture:ORIGINAL",
+      "input_sha256": "02eb599edcffb6d4d0fb073f5215012d8f93b2e7748f05f5ab0d653b2449591b",
+      "width": 512,
+      "height": 340,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.941,
+      "proposal_pixels": 54819,
+      "proposal_overlaps_reference_locks": 4037,
+      "proposal_outside_reference_envelope": 13864,
+      "protected_host_replay": {
+        "status": "UNAVAILABLE",
+        "reason": "MATERIAL_BOUNDARY_DISAGREEMENT",
+        "changed_locked": null,
+        "changed_outside": null,
+        "qa": {
+          "proposed": 54819,
+          "clipped": 15235,
+          "clipped_core": 11289
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "WITHHELD",
+          "reason": "ENGINE_WITHHELD",
+          "rows": []
+        }
+      },
+      "proposal_ceiling": []
+    },
+    {
+      "case": "portrait-fixture:MIRROR",
+      "input_sha256": "ade0d98b9716cf7707a55429ba2bf0cf7996ad2e1db630ee6aac67c7fc96b394",
+      "width": 512,
+      "height": 340,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.9257,
+      "proposal_pixels": 53817,
+      "proposal_overlaps_reference_locks": 3942,
+      "proposal_outside_reference_envelope": 13516,
+      "protected_host_replay": {
+        "status": "UNAVAILABLE",
+        "reason": "MATERIAL_BOUNDARY_DISAGREEMENT",
+        "changed_locked": null,
+        "changed_outside": null,
+        "qa": {
+          "proposed": 53817,
+          "clipped": 14888,
+          "clipped_core": 10761
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "WITHHELD",
+          "reason": "ENGINE_WITHHELD",
+          "rows": []
+        }
+      },
+      "proposal_ceiling": []
+    },
+    {
+      "case": "portrait-fixture:DIM",
+      "input_sha256": "a42e784a7020d4cc2b1e43f3f84b02cf0cf7c2dea974101d79d998aa97707423",
+      "width": 512,
+      "height": 340,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.9377,
+      "proposal_pixels": 54451,
+      "proposal_overlaps_reference_locks": 3997,
+      "proposal_outside_reference_envelope": 13550,
+      "protected_host_replay": {
+        "status": "UNAVAILABLE",
+        "reason": "MATERIAL_BOUNDARY_DISAGREEMENT",
+        "changed_locked": null,
+        "changed_outside": null,
+        "qa": {
+          "proposed": 54451,
+          "clipped": 14921,
+          "clipped_core": 10779
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "WITHHELD",
+          "reason": "ENGINE_WITHHELD",
+          "rows": []
+        }
+      },
+      "proposal_ceiling": []
+    },
+    {
+      "case": "portrait-fixture:WARM_CAST",
+      "input_sha256": "07b49c4251e5fe38de04df3985e635a0b0dc3d9af25a6993118a008453b2a7c1",
+      "width": 512,
+      "height": 340,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.9405,
+      "proposal_pixels": 55436,
+      "proposal_overlaps_reference_locks": 4102,
+      "proposal_outside_reference_envelope": 14310,
+      "protected_host_replay": {
+        "status": "UNAVAILABLE",
+        "reason": "MATERIAL_BOUNDARY_DISAGREEMENT",
+        "changed_locked": null,
+        "changed_outside": null,
+        "qa": {
+          "proposed": 55436,
+          "clipped": 15677,
+          "clipped_core": 12170
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "WITHHELD",
+          "reason": "ENGINE_WITHHELD",
+          "rows": []
+        }
+      },
+      "proposal_ceiling": []
+    },
+    {
+      "case": "light:ORIGINAL",
+      "input_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+      "width": 320,
+      "height": 480,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.9463,
+      "proposal_pixels": 38068,
+      "proposal_overlaps_reference_locks": 968,
+      "proposal_outside_reference_envelope": 2890,
+      "protected_host_replay": {
+        "status": "REVIEW_ONLY",
+        "reason": "INDEPENDENT_LOCK_SYNTHETIC_CANDIDATE",
+        "changed_locked": 0,
+        "changed_outside": 0,
+        "qa": {
+          "boundary": {
+            "proposed": 38068,
+            "clipped": 3037,
+            "clipped_core": 1968
+          },
+          "changed_independent_locked": 0,
+          "changed_outside_independent_envelope": 0
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "SYNTHETIC_REGIONAL_CHECK_PASS",
+          "reason": "NUMERIC_ONLY",
+          "rows": [
+            {
+              "region": "crown",
+              "eligible": 4462,
+              "locked": 1,
+              "not_proposed": 3,
+              "insufficient_tone": 47,
+              "covered": 4411,
+              "coverage": 0.9886,
+              "passed": true
+            },
+            {
+              "region": "left_edge",
+              "eligible": 3592,
+              "locked": 141,
+              "not_proposed": 90,
+              "insufficient_tone": 178,
+              "covered": 3183,
+              "coverage": 0.8861,
+              "passed": true
+            },
+            {
+              "region": "right_edge",
+              "eligible": 3839,
+              "locked": 0,
+              "not_proposed": 3,
+              "insufficient_tone": 6,
+              "covered": 3830,
+              "coverage": 0.9977,
+              "passed": true
+            },
+            {
+              "region": "roots",
+              "eligible": 2690,
+              "locked": 228,
+              "not_proposed": 0,
+              "insufficient_tone": 90,
+              "covered": 2372,
+              "coverage": 0.8818,
+              "passed": true
+            },
+            {
+              "region": "tips",
+              "eligible": 6785,
+              "locked": 286,
+              "not_proposed": 264,
+              "insufficient_tone": 165,
+              "covered": 6070,
+              "coverage": 0.8946,
+              "passed": true
+            }
+          ]
+        }
+      },
+      "proposal_ceiling": [
+        {
+          "region": "crown",
+          "eligible": 4462,
+          "maximum_covered": 4458
+        },
+        {
+          "region": "left_edge",
+          "eligible": 3592,
+          "maximum_covered": 3361
+        },
+        {
+          "region": "right_edge",
+          "eligible": 3839,
+          "maximum_covered": 3836
+        },
+        {
+          "region": "roots",
+          "eligible": 2690,
+          "maximum_covered": 2462
+        },
+        {
+          "region": "tips",
+          "eligible": 6785,
+          "maximum_covered": 6235
+        }
+      ]
+    },
+    {
+      "case": "light:MIRROR",
+      "input_sha256": "63e61e868fde21fda821685f334a7502cf43052867fbbe2fdb3f58897c8847ba",
+      "width": 320,
+      "height": 480,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.9382,
+      "proposal_pixels": 37495,
+      "proposal_overlaps_reference_locks": 890,
+      "proposal_outside_reference_envelope": 2599,
+      "protected_host_replay": {
+        "status": "REVIEW_ONLY",
+        "reason": "INDEPENDENT_LOCK_SYNTHETIC_CANDIDATE",
+        "changed_locked": 0,
+        "changed_outside": 0,
+        "qa": {
+          "boundary": {
+            "proposed": 37495,
+            "clipped": 2741,
+            "clipped_core": 1728
+          },
+          "changed_independent_locked": 0,
+          "changed_outside_independent_envelope": 0
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "SYNTHETIC_REGIONAL_CHECK_PASS",
+          "reason": "NUMERIC_ONLY",
+          "rows": [
+            {
+              "region": "crown",
+              "eligible": 4462,
+              "locked": 0,
+              "not_proposed": 0,
+              "insufficient_tone": 15,
+              "covered": 4447,
+              "coverage": 0.9966,
+              "passed": true
+            },
+            {
+              "region": "left_edge",
+              "eligible": 3839,
+              "locked": 0,
+              "not_proposed": 103,
+              "insufficient_tone": 54,
+              "covered": 3682,
+              "coverage": 0.9591,
+              "passed": true
+            },
+            {
+              "region": "right_edge",
+              "eligible": 3592,
+              "locked": 125,
+              "not_proposed": 122,
+              "insufficient_tone": 197,
+              "covered": 3148,
+              "coverage": 0.8764,
+              "passed": true
+            },
+            {
+              "region": "roots",
+              "eligible": 2690,
+              "locked": 217,
+              "not_proposed": 6,
+              "insufficient_tone": 100,
+              "covered": 2367,
+              "coverage": 0.8799,
+              "passed": true
+            },
+            {
+              "region": "tips",
+              "eligible": 6785,
+              "locked": 272,
+              "not_proposed": 196,
+              "insufficient_tone": 171,
+              "covered": 6146,
+              "coverage": 0.9058,
+              "passed": true
+            }
+          ]
+        }
+      },
+      "proposal_ceiling": [
+        {
+          "region": "crown",
+          "eligible": 4462,
+          "maximum_covered": 4462
+        },
+        {
+          "region": "left_edge",
+          "eligible": 3839,
+          "maximum_covered": 3736
+        },
+        {
+          "region": "right_edge",
+          "eligible": 3592,
+          "maximum_covered": 3345
+        },
+        {
+          "region": "roots",
+          "eligible": 2690,
+          "maximum_covered": 2467
+        },
+        {
+          "region": "tips",
+          "eligible": 6785,
+          "maximum_covered": 6317
+        }
+      ]
+    },
+    {
+      "case": "light:DIM",
+      "input_sha256": "a87bba41de056f3ed535be262cf4b63306bbe8ba85960f10fb4fa27515ad800b",
+      "width": 320,
+      "height": 480,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.948,
+      "proposal_pixels": 38011,
+      "proposal_overlaps_reference_locks": 943,
+      "proposal_outside_reference_envelope": 2880,
+      "protected_host_replay": {
+        "status": "REVIEW_ONLY",
+        "reason": "INDEPENDENT_LOCK_SYNTHETIC_CANDIDATE",
+        "changed_locked": 0,
+        "changed_outside": 0,
+        "qa": {
+          "boundary": {
+            "proposed": 38011,
+            "clipped": 3033,
+            "clipped_core": 1921
+          },
+          "changed_independent_locked": 0,
+          "changed_outside_independent_envelope": 0
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "SYNTHETIC_REGIONAL_CHECK_PASS",
+          "reason": "NUMERIC_ONLY",
+          "rows": [
+            {
+              "region": "crown",
+              "eligible": 2982,
+              "locked": 6,
+              "not_proposed": 0,
+              "insufficient_tone": 32,
+              "covered": 2944,
+              "coverage": 0.9873,
+              "passed": true
+            },
+            {
+              "region": "left_edge",
+              "eligible": 3397,
+              "locked": 16,
+              "not_proposed": 59,
+              "insufficient_tone": 169,
+              "covered": 3153,
+              "coverage": 0.9282,
+              "passed": true
+            },
+            {
+              "region": "right_edge",
+              "eligible": 3786,
+              "locked": 0,
+              "not_proposed": 0,
+              "insufficient_tone": 0,
+              "covered": 3786,
+              "coverage": 1,
+              "passed": true
+            },
+            {
+              "region": "roots",
+              "eligible": 2577,
+              "locked": 193,
+              "not_proposed": 1,
+              "insufficient_tone": 78,
+              "covered": 2305,
+              "coverage": 0.8945,
+              "passed": true
+            },
+            {
+              "region": "tips",
+              "eligible": 6697,
+              "locked": 267,
+              "not_proposed": 204,
+              "insufficient_tone": 123,
+              "covered": 6103,
+              "coverage": 0.9113,
+              "passed": true
+            }
+          ]
+        }
+      },
+      "proposal_ceiling": [
+        {
+          "region": "crown",
+          "eligible": 2982,
+          "maximum_covered": 2976
+        },
+        {
+          "region": "left_edge",
+          "eligible": 3397,
+          "maximum_covered": 3322
+        },
+        {
+          "region": "right_edge",
+          "eligible": 3786,
+          "maximum_covered": 3786
+        },
+        {
+          "region": "roots",
+          "eligible": 2577,
+          "maximum_covered": 2383
+        },
+        {
+          "region": "tips",
+          "eligible": 6697,
+          "maximum_covered": 6226
+        }
+      ]
+    },
+    {
+      "case": "light:WARM_CAST",
+      "input_sha256": "b528adab9c31786df5d1762ae89ab9bbb154d9b7ecca941d86c299533f219166",
+      "width": 320,
+      "height": 480,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.9423,
+      "proposal_pixels": 38038,
+      "proposal_overlaps_reference_locks": 992,
+      "proposal_outside_reference_envelope": 2930,
+      "protected_host_replay": {
+        "status": "REVIEW_ONLY",
+        "reason": "INDEPENDENT_LOCK_SYNTHETIC_CANDIDATE",
+        "changed_locked": 0,
+        "changed_outside": 0,
+        "qa": {
+          "boundary": {
+            "proposed": 38038,
+            "clipped": 3079,
+            "clipped_core": 1988
+          },
+          "changed_independent_locked": 0,
+          "changed_outside_independent_envelope": 0
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "SYNTHETIC_REGIONAL_CHECK_PASS",
+          "reason": "NUMERIC_ONLY",
+          "rows": [
+            {
+              "region": "crown",
+              "eligible": 5236,
+              "locked": 1,
+              "not_proposed": 3,
+              "insufficient_tone": 49,
+              "covered": 5183,
+              "coverage": 0.9899,
+              "passed": true
+            },
+            {
+              "region": "left_edge",
+              "eligible": 3670,
+              "locked": 239,
+              "not_proposed": 94,
+              "insufficient_tone": 173,
+              "covered": 3164,
+              "coverage": 0.8621,
+              "passed": true
+            },
+            {
+              "region": "right_edge",
+              "eligible": 3839,
+              "locked": 0,
+              "not_proposed": 4,
+              "insufficient_tone": 8,
+              "covered": 3827,
+              "coverage": 0.9969,
+              "passed": true
+            },
+            {
+              "region": "roots",
+              "eligible": 2766,
+              "locked": 250,
+              "not_proposed": 0,
+              "insufficient_tone": 108,
+              "covered": 2408,
+              "coverage": 0.8706,
+              "passed": true
+            },
+            {
+              "region": "tips",
+              "eligible": 6820,
+              "locked": 328,
+              "not_proposed": 288,
+              "insufficient_tone": 151,
+              "covered": 6053,
+              "coverage": 0.8875,
+              "passed": true
+            }
+          ]
+        }
+      },
+      "proposal_ceiling": [
+        {
+          "region": "crown",
+          "eligible": 5236,
+          "maximum_covered": 5232
+        },
+        {
+          "region": "left_edge",
+          "eligible": 3670,
+          "maximum_covered": 3337
+        },
+        {
+          "region": "right_edge",
+          "eligible": 3839,
+          "maximum_covered": 3835
+        },
+        {
+          "region": "roots",
+          "eligible": 2766,
+          "maximum_covered": 2516
+        },
+        {
+          "region": "tips",
+          "eligible": 6820,
+          "maximum_covered": 6204
+        }
+      ]
+    },
+    {
+      "case": "curl:ORIGINAL",
+      "input_sha256": "0d4249d6b390de1138d0e4ec7c9145e60399f7b4b719296509c8dd35fc0ecdfd",
+      "width": 320,
+      "height": 480,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.9627,
+      "proposal_pixels": 55720,
+      "proposal_overlaps_reference_locks": 546,
+      "proposal_outside_reference_envelope": 10404,
+      "protected_host_replay": {
+        "status": "UNAVAILABLE",
+        "reason": "MATERIAL_BOUNDARY_DISAGREEMENT",
+        "changed_locked": null,
+        "changed_outside": null,
+        "qa": {
+          "proposed": 55720,
+          "clipped": 10404,
+          "clipped_core": 6221
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "WITHHELD",
+          "reason": "ENGINE_WITHHELD",
+          "rows": []
+        }
+      },
+      "proposal_ceiling": []
+    },
+    {
+      "case": "curl:MIRROR",
+      "input_sha256": "f721a10235f957b3284a8873c8a37e234db3b73538775e14dc618fe67fa7da8d",
+      "width": 320,
+      "height": 480,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.9554,
+      "proposal_pixels": 55405,
+      "proposal_overlaps_reference_locks": 395,
+      "proposal_outside_reference_envelope": 10028,
+      "protected_host_replay": {
+        "status": "UNAVAILABLE",
+        "reason": "MATERIAL_BOUNDARY_DISAGREEMENT",
+        "changed_locked": null,
+        "changed_outside": null,
+        "qa": {
+          "proposed": 55405,
+          "clipped": 10028,
+          "clipped_core": 5831
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "WITHHELD",
+          "reason": "ENGINE_WITHHELD",
+          "rows": []
+        }
+      },
+      "proposal_ceiling": []
+    },
+    {
+      "case": "curl:DIM",
+      "input_sha256": "f21acb0deea2bdfff0f4d96fad2f26f9252f5f077a141ff7b4536ecfc48afd58",
+      "width": 320,
+      "height": 480,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.9631,
+      "proposal_pixels": 55764,
+      "proposal_overlaps_reference_locks": 527,
+      "proposal_outside_reference_envelope": 10515,
+      "protected_host_replay": {
+        "status": "UNAVAILABLE",
+        "reason": "MATERIAL_BOUNDARY_DISAGREEMENT",
+        "changed_locked": null,
+        "changed_outside": null,
+        "qa": {
+          "proposed": 55764,
+          "clipped": 10515,
+          "clipped_core": 6593
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "WITHHELD",
+          "reason": "ENGINE_WITHHELD",
+          "rows": []
+        }
+      },
+      "proposal_ceiling": []
+    },
+    {
+      "case": "curl:WARM_CAST",
+      "input_sha256": "75bdd9b9e832f1e4c21b2fedc95fc7aaa9a57f2868ffd238c7c1a1a074e7746e",
+      "width": 320,
+      "height": 480,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.9586,
+      "proposal_pixels": 55925,
+      "proposal_overlaps_reference_locks": 583,
+      "proposal_outside_reference_envelope": 10568,
+      "protected_host_replay": {
+        "status": "UNAVAILABLE",
+        "reason": "MATERIAL_BOUNDARY_DISAGREEMENT",
+        "changed_locked": null,
+        "changed_outside": null,
+        "qa": {
+          "proposed": 55925,
+          "clipped": 10568,
+          "clipped_core": 6310
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "WITHHELD",
+          "reason": "ENGINE_WITHHELD",
+          "rows": []
+        }
+      },
+      "proposal_ceiling": []
+    },
+    {
+      "case": "fringe:ORIGINAL",
+      "input_sha256": "5a9d4bf19b1c958dd4c633bf3169da621c0b0cefe65fa3bdd4b34c97ee155154",
+      "width": 320,
+      "height": 480,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.8994,
+      "proposal_pixels": 43432,
+      "proposal_overlaps_reference_locks": 1945,
+      "proposal_outside_reference_envelope": 3382,
+      "protected_host_replay": {
+        "status": "REVIEW_ONLY",
+        "reason": "INDEPENDENT_LOCK_SYNTHETIC_CANDIDATE",
+        "changed_locked": 0,
+        "changed_outside": 0,
+        "qa": {
+          "boundary": {
+            "proposed": 43432,
+            "clipped": 4649,
+            "clipped_core": 2262
+          },
+          "changed_independent_locked": 0,
+          "changed_outside_independent_envelope": 0
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "WITHHELD",
+          "reason": "REGIONAL_EFFECT_INCOMPLETE",
+          "rows": [
+            {
+              "region": "crown",
+              "eligible": 92,
+              "locked": 0,
+              "not_proposed": 0,
+              "insufficient_tone": 4,
+              "covered": 88,
+              "coverage": 0.9565,
+              "passed": true
+            },
+            {
+              "region": "left_edge",
+              "eligible": 1987,
+              "locked": 205,
+              "not_proposed": 164,
+              "insufficient_tone": 126,
+              "covered": 1492,
+              "coverage": 0.7509,
+              "passed": false
+            },
+            {
+              "region": "right_edge",
+              "eligible": 1227,
+              "locked": 122,
+              "not_proposed": 186,
+              "insufficient_tone": 150,
+              "covered": 769,
+              "coverage": 0.6267,
+              "passed": false
+            },
+            {
+              "region": "roots",
+              "eligible": 1758,
+              "locked": 749,
+              "not_proposed": 35,
+              "insufficient_tone": 74,
+              "covered": 900,
+              "coverage": 0.5119,
+              "passed": false
+            },
+            {
+              "region": "tips",
+              "eligible": 3360,
+              "locked": 442,
+              "not_proposed": 94,
+              "insufficient_tone": 90,
+              "covered": 2734,
+              "coverage": 0.8137,
+              "passed": false
+            }
+          ]
+        }
+      },
+      "proposal_ceiling": [
+        {
+          "region": "crown",
+          "eligible": 92,
+          "maximum_covered": 92
+        },
+        {
+          "region": "left_edge",
+          "eligible": 1987,
+          "maximum_covered": 1618
+        },
+        {
+          "region": "right_edge",
+          "eligible": 1227,
+          "maximum_covered": 919
+        },
+        {
+          "region": "roots",
+          "eligible": 1758,
+          "maximum_covered": 974
+        },
+        {
+          "region": "tips",
+          "eligible": 3360,
+          "maximum_covered": 2824
+        }
+      ]
+    },
+    {
+      "case": "fringe:MIRROR",
+      "input_sha256": "fd06d4a4ecd0b37de0b83c122e496de352ba6cd63fb34628bf81797f09fc1976",
+      "width": 320,
+      "height": 480,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.8922,
+      "proposal_pixels": 42948,
+      "proposal_overlaps_reference_locks": 1690,
+      "proposal_outside_reference_envelope": 3169,
+      "protected_host_replay": {
+        "status": "REVIEW_ONLY",
+        "reason": "INDEPENDENT_LOCK_SYNTHETIC_CANDIDATE",
+        "changed_locked": 0,
+        "changed_outside": 0,
+        "qa": {
+          "boundary": {
+            "proposed": 42948,
+            "clipped": 4409,
+            "clipped_core": 1863
+          },
+          "changed_independent_locked": 0,
+          "changed_outside_independent_envelope": 0
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "WITHHELD",
+          "reason": "REGIONAL_EFFECT_INCOMPLETE",
+          "rows": [
+            {
+              "region": "crown",
+              "eligible": 92,
+              "locked": 0,
+              "not_proposed": 0,
+              "insufficient_tone": 4,
+              "covered": 88,
+              "coverage": 0.9565,
+              "passed": true
+            },
+            {
+              "region": "left_edge",
+              "eligible": 1227,
+              "locked": 142,
+              "not_proposed": 137,
+              "insufficient_tone": 145,
+              "covered": 803,
+              "coverage": 0.6544,
+              "passed": false
+            },
+            {
+              "region": "right_edge",
+              "eligible": 1987,
+              "locked": 196,
+              "not_proposed": 169,
+              "insufficient_tone": 121,
+              "covered": 1501,
+              "coverage": 0.7554,
+              "passed": false
+            },
+            {
+              "region": "roots",
+              "eligible": 1758,
+              "locked": 765,
+              "not_proposed": 153,
+              "insufficient_tone": 63,
+              "covered": 777,
+              "coverage": 0.442,
+              "passed": false
+            },
+            {
+              "region": "tips",
+              "eligible": 3360,
+              "locked": 358,
+              "not_proposed": 107,
+              "insufficient_tone": 103,
+              "covered": 2792,
+              "coverage": 0.831,
+              "passed": false
+            }
+          ]
+        }
+      },
+      "proposal_ceiling": [
+        {
+          "region": "crown",
+          "eligible": 92,
+          "maximum_covered": 92
+        },
+        {
+          "region": "left_edge",
+          "eligible": 1227,
+          "maximum_covered": 948
+        },
+        {
+          "region": "right_edge",
+          "eligible": 1987,
+          "maximum_covered": 1622
+        },
+        {
+          "region": "roots",
+          "eligible": 1758,
+          "maximum_covered": 840
+        },
+        {
+          "region": "tips",
+          "eligible": 3360,
+          "maximum_covered": 2895
+        }
+      ]
+    },
+    {
+      "case": "fringe:DIM",
+      "input_sha256": "19d698ece62a12f6bb315209509849a81aa9baf98936f6f7ef29433fad703679",
+      "width": 320,
+      "height": 480,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.895,
+      "proposal_pixels": 43173,
+      "proposal_overlaps_reference_locks": 1773,
+      "proposal_outside_reference_envelope": 3205,
+      "protected_host_replay": {
+        "status": "REVIEW_ONLY",
+        "reason": "INDEPENDENT_LOCK_SYNTHETIC_CANDIDATE",
+        "changed_locked": 0,
+        "changed_outside": 0,
+        "qa": {
+          "boundary": {
+            "proposed": 43173,
+            "clipped": 4397,
+            "clipped_core": 2159
+          },
+          "changed_independent_locked": 0,
+          "changed_outside_independent_envelope": 0
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "WITHHELD",
+          "reason": "MISSING_REGIONAL_EVIDENCE",
+          "rows": [
+            {
+              "region": "crown",
+              "eligible": 11,
+              "locked": 0,
+              "not_proposed": 0,
+              "insufficient_tone": 0,
+              "covered": 11,
+              "coverage": 1,
+              "passed": false
+            },
+            {
+              "region": "left_edge",
+              "eligible": 418,
+              "locked": 14,
+              "not_proposed": 16,
+              "insufficient_tone": 45,
+              "covered": 343,
+              "coverage": 0.8206,
+              "passed": false
+            },
+            {
+              "region": "right_edge",
+              "eligible": 15,
+              "locked": 0,
+              "not_proposed": 0,
+              "insufficient_tone": 0,
+              "covered": 15,
+              "coverage": 1,
+              "passed": false
+            },
+            {
+              "region": "roots",
+              "eligible": 764,
+              "locked": 646,
+              "not_proposed": 56,
+              "insufficient_tone": 52,
+              "covered": 10,
+              "coverage": 0.0131,
+              "passed": false
+            },
+            {
+              "region": "tips",
+              "eligible": 923,
+              "locked": 200,
+              "not_proposed": 0,
+              "insufficient_tone": 0,
+              "covered": 723,
+              "coverage": 0.7833,
+              "passed": false
+            }
+          ]
+        }
+      },
+      "proposal_ceiling": [
+        {
+          "region": "crown",
+          "eligible": 11,
+          "maximum_covered": 11
+        },
+        {
+          "region": "left_edge",
+          "eligible": 418,
+          "maximum_covered": 388
+        },
+        {
+          "region": "right_edge",
+          "eligible": 15,
+          "maximum_covered": 15
+        },
+        {
+          "region": "roots",
+          "eligible": 764,
+          "maximum_covered": 62
+        },
+        {
+          "region": "tips",
+          "eligible": 923,
+          "maximum_covered": 723
+        }
+      ]
+    },
+    {
+      "case": "fringe:WARM_CAST",
+      "input_sha256": "c549f5d45efd39ba0699e67e239864294731d82f8198e20d18cdcef4dabf0586",
+      "width": 320,
+      "height": 480,
+      "decision": "WITHHOLD_REFERENCE_OR_RENDER_QA",
+      "agreement_iou": 0.9008,
+      "proposal_pixels": 43533,
+      "proposal_overlaps_reference_locks": 1980,
+      "proposal_outside_reference_envelope": 3382,
+      "protected_host_replay": {
+        "status": "REVIEW_ONLY",
+        "reason": "INDEPENDENT_LOCK_SYNTHETIC_CANDIDATE",
+        "changed_locked": 0,
+        "changed_outside": 0,
+        "qa": {
+          "boundary": {
+            "proposed": 43533,
+            "clipped": 4682,
+            "clipped_core": 2290
+          },
+          "changed_independent_locked": 0,
+          "changed_outside_independent_envelope": 0
+        },
+        "regional_policy": "abc.l07.ash-regional-synthetic.v1",
+        "regional": {
+          "status": "WITHHELD",
+          "reason": "REGIONAL_EFFECT_INCOMPLETE",
+          "rows": [
+            {
+              "region": "crown",
+              "eligible": 2234,
+              "locked": 126,
+              "not_proposed": 83,
+              "insufficient_tone": 79,
+              "covered": 1946,
+              "coverage": 0.8711,
+              "passed": true
+            },
+            {
+              "region": "left_edge",
+              "eligible": 2523,
+              "locked": 294,
+              "not_proposed": 158,
+              "insufficient_tone": 130,
+              "covered": 1941,
+              "coverage": 0.7693,
+              "passed": false
+            },
+            {
+              "region": "right_edge",
+              "eligible": 2734,
+              "locked": 186,
+              "not_proposed": 295,
+              "insufficient_tone": 203,
+              "covered": 2050,
+              "coverage": 0.7498,
+              "passed": false
+            },
+            {
+              "region": "roots",
+              "eligible": 4924,
+              "locked": 837,
+              "not_proposed": 25,
+              "insufficient_tone": 110,
+              "covered": 3952,
+              "coverage": 0.8026,
+              "passed": false
+            },
+            {
+              "region": "tips",
+              "eligible": 6589,
+              "locked": 456,
+              "not_proposed": 133,
+              "insufficient_tone": 120,
+              "covered": 5880,
+              "coverage": 0.8924,
+              "passed": true
+            }
+          ]
+        }
+      },
+      "proposal_ceiling": [
+        {
+          "region": "crown",
+          "eligible": 2234,
+          "maximum_covered": 2025
+        },
+        {
+          "region": "left_edge",
+          "eligible": 2523,
+          "maximum_covered": 2071
+        },
+        {
+          "region": "right_edge",
+          "eligible": 2734,
+          "maximum_covered": 2253
+        },
+        {
+          "region": "roots",
+          "eligible": 4924,
+          "maximum_covered": 4062
+        },
+        {
+          "region": "tips",
+          "eligible": 6589,
+          "maximum_covered": 6000
+        }
+      ]
+    },
+    {
+      "case": "negative-blank",
+      "input_sha256": "ebe2897ae3193fba5867ce9a2750b31387c52838516634060156b39b2e8da51f",
+      "width": 128,
+      "height": 128,
+      "decision": "WITHHOLD_NO_QUALIFIED_MASK",
+      "agreement_iou": 0,
+      "proposal_pixels": 0,
+      "proposal_ceiling": []
+    },
+    {
+      "case": "negative-hairlike-texture",
+      "input_sha256": "38471886d1f513e679c9cc2eda4bfd0e9c7acd66b35ad3f7b5720cd43fcdb879",
+      "width": 128,
+      "height": 128,
+      "decision": "WITHHOLD_NO_QUALIFIED_MASK",
+      "agreement_iou": 0,
+      "proposal_pixels": 0,
+      "proposal_ceiling": []
+    }
+  ],
+  "verdict": {
+    "status": "NO_GO",
+    "failures": [
+      [
+        "portrait-fixture:ORIGINAL",
+        "NO_PROTECTED_OUTPUT"
+      ],
+      [
+        "portrait-fixture:MIRROR",
+        "NO_PROTECTED_OUTPUT"
+      ],
+      [
+        "portrait-fixture:DIM",
+        "NO_PROTECTED_OUTPUT"
+      ],
+      [
+        "portrait-fixture:WARM_CAST",
+        "NO_PROTECTED_OUTPUT"
+      ],
+      [
+        "curl:ORIGINAL",
+        "NO_PROTECTED_OUTPUT"
+      ],
+      [
+        "curl:MIRROR",
+        "NO_PROTECTED_OUTPUT"
+      ],
+      [
+        "curl:DIM",
+        "NO_PROTECTED_OUTPUT"
+      ],
+      [
+        "curl:WARM_CAST",
+        "NO_PROTECTED_OUTPUT"
+      ],
+      [
+        "fringe:ORIGINAL",
+        "REGIONAL_EVIDENCE_NOT_PASSING"
+      ],
+      [
+        "fringe:MIRROR",
+        "REGIONAL_EVIDENCE_NOT_PASSING"
+      ],
+      [
+        "fringe:DIM",
+        "REGIONAL_EVIDENCE_NOT_PASSING"
+      ],
+      [
+        "fringe:WARM_CAST",
+        "REGIONAL_EVIDENCE_NOT_PASSING"
+      ]
+    ],
+    "customer_release_authorized": false,
+    "phase_07_accepted": false
+  },
+  "baseline_sha": "fd649abcdaa47246ab0aca6226c047f60b786dd9"
+}

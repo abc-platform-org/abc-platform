@@ -1,0 +1,241 @@
+{
+  "baseline": "6028493c172c48858df301b2b2399b34e725b981",
+  "paired_layer": {
+    "scope": "SYNTHETIC_PAIRED_LAYER_FIXTURES_ONLY",
+    "single_photo_validated": false,
+    "phase_07_accepted": false,
+    "customer_release_authorized": false,
+    "rows": [
+      {
+        "scene": "STRAIGHT",
+        "witness_status": "SYNTHETIC_REFERENCE_ONLY",
+        "witness_counts": {
+          "locked": 2216,
+          "opaque": 131,
+          "mixed": 197,
+          "backdrop": 2576,
+          "disputed": 0
+        },
+        "audit": {
+          "status": "SYNTHETIC_ISOLATION_PASS",
+          "counts": {
+            "eligible": 131,
+            "recolored": 131,
+            "changedMixed": 0,
+            "changedBackdrop": 0,
+            "changedHardLock": 0
+          },
+          "customer_release_authorized": false
+        }
+      },
+      {
+        "scene": "CROSSED",
+        "witness_status": "SYNTHETIC_REFERENCE_ONLY",
+        "witness_counts": {
+          "locked": 2216,
+          "opaque": 201,
+          "mixed": 286,
+          "backdrop": 2417,
+          "disputed": 0
+        },
+        "audit": {
+          "status": "SYNTHETIC_ISOLATION_PASS",
+          "counts": {
+            "eligible": 201,
+            "recolored": 201,
+            "changedMixed": 0,
+            "changedBackdrop": 0,
+            "changedHardLock": 0
+          },
+          "customer_release_authorized": false
+        }
+      },
+      {
+        "scene": "DIM",
+        "witness_status": "SYNTHETIC_REFERENCE_ONLY",
+        "witness_counts": {
+          "locked": 2216,
+          "opaque": 131,
+          "mixed": 197,
+          "backdrop": 2576,
+          "disputed": 0
+        },
+        "audit": {
+          "status": "SYNTHETIC_ISOLATION_PASS",
+          "counts": {
+            "eligible": 131,
+            "recolored": 131,
+            "changedMixed": 0,
+            "changedBackdrop": 0,
+            "changedHardLock": 0
+          },
+          "customer_release_authorized": false
+        }
+      },
+      {
+        "scene": "WARM_SIMILAR",
+        "witness_status": "SYNTHETIC_REFERENCE_ONLY",
+        "witness_counts": {
+          "locked": 2216,
+          "opaque": 131,
+          "mixed": 197,
+          "backdrop": 2576,
+          "disputed": 0
+        },
+        "audit": {
+          "status": "SYNTHETIC_ISOLATION_PASS",
+          "counts": {
+            "eligible": 131,
+            "recolored": 131,
+            "changedMixed": 0,
+            "changedBackdrop": 0,
+            "changedHardLock": 0
+          },
+          "customer_release_authorized": false
+        }
+      },
+      {
+        "scene": "MIRRORED",
+        "witness_status": "SYNTHETIC_REFERENCE_ONLY",
+        "witness_counts": {
+          "locked": 2216,
+          "opaque": 131,
+          "mixed": 197,
+          "backdrop": 2576,
+          "disputed": 0
+        },
+        "audit": {
+          "status": "SYNTHETIC_ISOLATION_PASS",
+          "counts": {
+            "eligible": 131,
+            "recolored": 131,
+            "changedMixed": 0,
+            "changedBackdrop": 0,
+            "changedHardLock": 0
+          },
+          "customer_release_authorized": false
+        }
+      },
+      {
+        "scene": "NO_HAIR",
+        "witness_status": "WITHHELD",
+        "witness_counts": {
+          "locked": 2216,
+          "opaque": 0,
+          "mixed": 0,
+          "backdrop": 2904,
+          "disputed": 0
+        },
+        "audit": {
+          "status": "WITHHELD",
+          "counts": {
+            "eligible": 0,
+            "recolored": 0,
+            "changedMixed": 0,
+            "changedBackdrop": 0,
+            "changedHardLock": 0
+          },
+          "customer_release_authorized": false
+        }
+      }
+    ]
+  },
+  "single_frame": {
+    "scope": "SYNTHETIC_FOREHEAD_OVERLAY_ONLY",
+    "runtime": {
+      "mediapipe": "0.10.32",
+      "delegate": "CPU"
+    },
+    "model_sha256": {
+      "hair-binary-v1": "2628cf3ce5f695f604cbea2841e00befcaa3624bf80caf3664bef2656d59bf84",
+      "selfie-multiclass-256-v1": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"
+    },
+    "original_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+    "roi_xyxy": [
+      126,
+      139,
+      186,
+      172
+    ],
+    "rows": [
+      {
+        "case": "CLEAN",
+        "frame_sha256": "13ccab5138bfc0a02f201d6b0ae97c3330ca75dd55b072b4cc5e5c5e96885368",
+        "model_result": "PROPOSAL_REVIEW_ONLY",
+        "opaque": 0,
+        "mixed": 0,
+        "skin": 1980,
+        "proposed_opaque": 0,
+        "proposed_mixed": 0,
+        "proposed_skin": 0,
+        "model_locked_opaque": 0
+      },
+      {
+        "case": "FINE",
+        "frame_sha256": "07c2eb9660bbeae1cd7ca44778734c5c96ce5fb4f5a3d07de11dcdeecc1f06d5",
+        "model_result": "PROPOSAL_REVIEW_ONLY",
+        "opaque": 60,
+        "mixed": 132,
+        "skin": 1788,
+        "proposed_opaque": 0,
+        "proposed_mixed": 0,
+        "proposed_skin": 0,
+        "model_locked_opaque": 7
+      },
+      {
+        "case": "MEDIUM",
+        "frame_sha256": "5a336f8a855fdea0f25b05bdcbfd05500ee38a42b15ee4e1174337dfc39fab76",
+        "model_result": "PROPOSAL_REVIEW_ONLY",
+        "opaque": 172,
+        "mixed": 131,
+        "skin": 1677,
+        "proposed_opaque": 0,
+        "proposed_mixed": 0,
+        "proposed_skin": 0,
+        "model_locked_opaque": 84
+      },
+      {
+        "case": "WIDE",
+        "frame_sha256": "1a32c32eac8dfeef93ea99df7f4eadf52edcb6676116519a1502b9f81c491937",
+        "model_result": "PROPOSAL_REVIEW_ONLY",
+        "opaque": 342,
+        "mixed": 130,
+        "skin": 1508,
+        "proposed_opaque": 0,
+        "proposed_mixed": 0,
+        "proposed_skin": 0,
+        "model_locked_opaque": 334
+      },
+      {
+        "case": "FINE_DIM",
+        "frame_sha256": "384659543d191b7ef324991bd4877349cc230f4a8d390b623fb3af2ac875182a",
+        "model_result": "PROPOSAL_REVIEW_ONLY",
+        "opaque": 60,
+        "mixed": 132,
+        "skin": 1788,
+        "proposed_opaque": 0,
+        "proposed_mixed": 0,
+        "proposed_skin": 0,
+        "model_locked_opaque": 10
+      },
+      {
+        "case": "WIDE_DIM",
+        "frame_sha256": "7d308837e8fc9e1e5ecd7f237b7edd0effebc1870e042b51e83d133614649edf",
+        "model_result": "PROPOSAL_REVIEW_ONLY",
+        "opaque": 342,
+        "mixed": 130,
+        "skin": 1508,
+        "proposed_opaque": 0,
+        "proposed_mixed": 0,
+        "proposed_skin": 0,
+        "model_locked_opaque": 342
+      }
+    ],
+    "render_executed": false,
+    "customer_release_authorized": false,
+    "phase_07_accepted": false
+  },
+  "overall_decision": "NO_GO",
+  "phase_07_accepted": false,
+  "customer_release_authorized": false
+}

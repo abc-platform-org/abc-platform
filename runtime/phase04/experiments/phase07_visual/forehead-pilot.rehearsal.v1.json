@@ -1,0 +1,90 @@
+{
+  "scope": "METADATA_REHEARSAL_NO_IMAGE_BYTES",
+  "production_ready": false,
+  "independent_originals_verified": false,
+  "preparation_complete": true,
+  "representative_pilot_executed": false,
+  "phase_07_accepted": false,
+  "closure_blockers": [
+    "NO_AUTHORIZED_PARTICIPANT_COHORT",
+    "NO_VERIFIED_INDEPENDENT_REVIEWERS",
+    "NO_VERIFIED_REAL_DATA_DEVICE_SESSION"
+  ],
+  "rows": [
+    {
+      "case": "COMPLETE_SYNTHETIC",
+      "status": "HOLD",
+      "blockers": {
+        "SYNTHETIC_ONLY": 1
+      },
+      "samples": 8,
+      "heldout_observations": 4,
+      "training_authorized": false,
+      "real_media_ingest_authorized": false,
+      "phase_07_accepted": false,
+      "customer_release_authorized": false
+    },
+    {
+      "case": "REVOKED",
+      "status": "HOLD",
+      "blockers": {
+        "REVOCATION_RECORDED": 1,
+        "SYNTHETIC_ONLY": 1
+      },
+      "samples": 8,
+      "heldout_observations": 4,
+      "training_authorized": false,
+      "real_media_ingest_authorized": false,
+      "phase_07_accepted": false,
+      "customer_release_authorized": false
+    },
+    {
+      "case": "PROTECTED_PIXEL",
+      "status": "HOLD",
+      "blockers": {
+        "SYNTHETIC_ONLY": 1,
+        "UNSAFE_PIXEL_CHANGE": 1
+      },
+      "samples": 8,
+      "heldout_observations": 4,
+      "training_authorized": false,
+      "real_media_ingest_authorized": false,
+      "phase_07_accepted": false,
+      "customer_release_authorized": false
+    },
+    {
+      "case": "INCOMPLETE_DELETE",
+      "status": "HOLD",
+      "blockers": {
+        "CONTROL_NOT_CONFIRMED": 1,
+        "SYNTHETIC_ONLY": 1
+      },
+      "samples": 8,
+      "heldout_observations": 4,
+      "training_authorized": false,
+      "real_media_ingest_authorized": false,
+      "phase_07_accepted": false,
+      "customer_release_authorized": false
+    },
+    {
+      "case": "HOLDOUT_IDENTITY_LEAK",
+      "status": "HOLD",
+      "blockers": {
+        "BLIND_REVIEW_UNBOUND": 16,
+        "INSUFFICIENT_DISTINCT_SUBJECTS": 2,
+        "MISSING_BLIND_REVIEW": 1,
+        "MISSING_HELDOUT_OBSERVATIONS": 1,
+        "OBSERVATION_NOT_BOUND_OR_NOT_HELD_OUT": 4,
+        "RATIFICATION_BINDING_MISMATCH": 1,
+        "SUBJECT_SPLIT_LEAKAGE": 1,
+        "SYNTHETIC_ONLY": 1
+      },
+      "samples": 8,
+      "heldout_observations": 0,
+      "training_authorized": false,
+      "real_media_ingest_authorized": false,
+      "phase_07_accepted": false,
+      "customer_release_authorized": false
+    }
+  ]
+}

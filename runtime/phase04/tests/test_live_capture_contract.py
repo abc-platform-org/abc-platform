@@ -1,4 +1,5 @@
 """Run Phase 7 fresh-raster guards in the existing local foundation suite."""
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,10 +13,27 @@ class LiveCaptureContractTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "Node not available for browser contract tests")
     def test_node_capture_and_matte_contracts(self):
         result = subprocess.run(
-            ["node", "--test", str(LIVE / "session.test.mjs"), str(LIVE / "matte.test.mjs")],
+            ["node", "--test", str(LIVE / "session.test.mjs"), str(LIVE / "matte.test.mjs"),
+             str(LIVE / "boundary.test.mjs")],
             cwd=LIVE,
             capture_output=True,
             text=True,
             timeout=45,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+    def test_rejected_boundary_experiments_remain_outside_studio(self):
+        # The rehearsal is not permission to replace the on-device preview.
+        for name in ("build.py", "shell.js"):
+            source = (LIVE / name).read_text(encoding="utf-8")
+            for lab in ("boundary.mjs", "refineBoundary", "crop-evidence.mjs", "fuseCrop"):
+                self.assertNotIn(lab, source)
+        report = json.loads((LIVE / "boundary-replay.v3.json").read_text(encoding="utf-8"))
+        self.assertIs(report["releaseAccepted"], False)
+        self.assertIs(report["routedInStudio"], False)
+        self.assertEqual(report["qualityStatus"], "REJECTED_FOR_CUSTOMER")
+        self.assertEqual(len(report["results"]), report["counts"]["variants"])
+        for name in ("candidate", "multiScale"):
+            self.assertGreater(report["arms"][name]["skin_failure_cases_any_palette"], 0)
+            self.assertGreater(report["arms"][name]["ash_fringe_cases_below_target"], 0)

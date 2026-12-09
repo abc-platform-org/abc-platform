@@ -1,0 +1,48 @@
+/* Headless browser acceptance using one operator-provided, licensed fake-camera
+ * video only. No actual camera/device or person is enrolled by this test. */
+const fs=require('node:fs');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const assert=require('node:assert/strict');
+const dep=process.env.ABC_BROWSER_DEPS||'/tmp/abc-live-browser/node_modules';
+const {chromium}=require(path.join(dep,'playwright-core'));
+const executable=require(path.join(dep,'@sparticuz/chromium'));
+
+(async()=>{
+ const html=process.env.ABC_LIVE_CAPTURE_HTML, clip=process.env.ABC_CAMERA_Y4M;
+ if(!html||!clip||!fs.existsSync(html)||!fs.existsSync(clip))throw Error('provide compiled HTML and a separately authorized Y4M fixture');
+ const browser=await chromium.launch({executablePath:await executable.executablePath(),headless:true,
+  args:executable.args.filter(x=>!x.includes('disable-webgl')).concat(['--use-angle=swiftshader','--enable-webgl','--enable-unsafe-swiftshader',
+  '--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--use-file-for-fake-video-capture='+clip])});
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  const net=[],err=[];
+  await page.route(/^https?:/,(route)=>{net.push(route.request().url());return route.abort();});
+  page.on('pageerror',e=>err.push(e.message));
+  await page.goto(pathToFileURL(path.resolve(html)).href,{waitUntil:'load',timeout:90000});
+  assert.equal(await page.locator('#begin').isDisabled(),true);
+  await page.locator('#prepare').click();
+  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('مدل محلی آماده است'));
+  assert.equal(await page.locator('#begin').isDisabled(),true);
+  await page.locator('#consent').check();
+  await page.locator('#begin').click();
+  await page.waitForFunction(()=>!document.querySelector('#capture').disabled);
+  await page.locator('#capture').click();
+  await page.locator('#report').waitFor({state:'visible',timeout:30000});
+  const q=JSON.parse(await page.locator('#report').textContent());
+  assert.equal(q.captureAccepted,true); assert.equal(q.analysisExecuted,true);
+  assert.equal(q.decision,'WITHHELD');assert.equal(q.releaseAccepted,false);assert.equal(q.recolorExecuted,false);
+  assert.equal(q.reason,'QUALITY_VALIDATION_PENDING');assert.ok(q.corePixels>100);
+  assert.equal(await page.locator('#view').evaluate(x=>x.srcObject===null),true);
+  assert.equal(await page.locator('canvas').count(),0);
+  await page.locator('#consent').uncheck();
+  assert.equal(await page.locator('#report').isHidden(),true);
+  assert.equal(await page.locator('#begin').isDisabled(),true);
+  assert.equal(await page.locator('#capture').isDisabled(),true);
+  assert.deepEqual(net,[]);assert.deepEqual(err,[]);
+  const storage=await page.evaluate(()=>({local:localStorage.length,session:sessionStorage.length}));
+  assert.deepEqual(storage,{local:0,session:0});
+  console.log(JSON.stringify({viewport:[390,844],capture_source:'BROWSER_FAKE_CAMERA_PUBLIC_FIXTURE',physical_iphone:false,
+    requests:net.length,storage,checks:'consent-camera-single-shot-report-stop-no-image-no-release',details:q},null,2));
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

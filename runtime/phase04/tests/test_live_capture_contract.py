@@ -15,7 +15,7 @@ class LiveCaptureContractTests(unittest.TestCase):
         result = subprocess.run(
             ["node", "--test", str(LIVE / "session.test.mjs"), str(LIVE / "matte.test.mjs"),
              str(LIVE / "boundary.test.mjs"), str(LIVE / "skin-field.test.mjs"),
-             str(LIVE / "patch-strand.test.mjs")],
+             str(LIVE / "patch-strand.test.mjs"), str(LIVE / "head-context.test.mjs")],
             cwd=LIVE,
             capture_output=True,
             text=True,
@@ -28,7 +28,7 @@ class LiveCaptureContractTests(unittest.TestCase):
         # The rehearsal is not permission to replace the on-device preview.
         for name in ("build.py", "shell.js"):
             source = (LIVE / name).read_text(encoding="utf-8")
-            for lab in ("boundary.mjs", "refineBoundary", "crop-evidence.mjs", "fuseCrop", "skin-field.mjs", "rebuildContact", "patch-strand.mjs", "compilePatchModel"):
+            for lab in ("boundary.mjs", "refineBoundary", "crop-evidence.mjs", "fuseCrop", "skin-field.mjs", "rebuildContact", "patch-strand.mjs", "compilePatchModel", "head-context.mjs", "headContext"):
                 self.assertNotIn(lab, source)
         report = json.loads((LIVE / "boundary-replay.v3.json").read_text(encoding="utf-8"))
         self.assertIs(report["releaseAccepted"], False)
@@ -58,3 +58,15 @@ class LiveCaptureContractTests(unittest.TestCase):
         self.assertEqual(report["calibrationTotals"]["skinPredictedHair"], 0)
         self.assertGreater(report["heldoutStrictTotals"]["skinPredictedHair"], 0)
         self.assertEqual(report["jsRuntimePort"]["matchedClassification"], 60)
+
+    def test_head_context_uses_matched_comparison_and_keeps_failed_model_out(self):
+        report = json.loads((LIVE / "head-context-replay.v6.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["detectorRequests"], 0)
+        self.assertIs(report["routedInStudio"], False)
+        self.assertIs(report["releaseAccepted"], False)
+        baseline = report["arms"]["patch"]["heldoutStrict"]
+        for name in ("patch", "wholeHead", "fusion"):
+            arm = report["arms"][name]
+            self.assertEqual(arm["admission"]["engineeringStatus"], "REJECTED")
+            self.assertEqual([(r["id"], r["variant"]) for r in baseline],
+                             [(r["id"], r["variant"]) for r in arm["heldoutStrict"]])

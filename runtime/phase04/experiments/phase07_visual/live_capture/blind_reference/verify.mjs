@@ -6,7 +6,7 @@ import {agreement,checkedCase} from './reference.mjs';
 const SHA=/^[a-f0-9]{64}$/;
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const digest=key=>hash(key.export({type:'spki',format:'der'}));
-export function verifyPair(c,cohortSha,registry,packets,source){
+function authenticate(c,cohortSha,registry,packets,source){
  checkedCase(c);assert(SHA.test(cohortSha));
  if(!source||hash(source)!==c.photoSha256)throw Error('PHOTO_DIGEST_MISMATCH');
  if(!Array.isArray(registry)||registry.length!==2||registry[0].reviewer===registry[1].reviewer||
@@ -37,5 +37,18 @@ export function verifyPair(c,cohortSha,registry,packets,source){
  // independence; trust in role assignment remains a coordinator decision.
  const reasons=human?m.reasons:[...m.reasons,'SYNTHETIC_OR_UNATTESTED_REVIEWER'];
  return {status:reasons.length?'PENDING_OR_REJECTED':'REFERENCE_ELIGIBLE_FOR_QUALITY_TEST',
-    caseId:c.id,counts:m.count,reasons,releaseAccepted:false};
+    caseId:c.id,counts:m.count,reasons,releaseAccepted:false,consensus:m.consensus};
+}
+
+// Preserve the original summary-only API: receipts never expose label pixels.
+export function verifyPair(...args){
+ const {consensus,...receipt}=authenticate(...args);
+ consensus.fill(0);
+ return receipt;
+}
+// Only the local blinded scorer uses this path; reference masks never enter the renderer.
+export function verifyPairForScoring(...args){
+ const r=authenticate(...args);
+ if(r.reasons.length){r.consensus.fill(0);throw Error('REFERENCE_NOT_ELIGIBLE');}
+ return r.consensus;
 }

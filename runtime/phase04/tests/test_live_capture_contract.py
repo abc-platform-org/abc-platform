@@ -14,7 +14,7 @@ class LiveCaptureContractTests(unittest.TestCase):
     def test_node_capture_and_matte_contracts(self):
         result = subprocess.run(
             ["node", "--test", str(LIVE / "session.test.mjs"), str(LIVE / "matte.test.mjs"),
-             str(LIVE / "boundary.test.mjs")],
+             str(LIVE / "boundary.test.mjs"), str(LIVE / "skin-field.test.mjs")],
             cwd=LIVE,
             capture_output=True,
             text=True,
@@ -27,7 +27,7 @@ class LiveCaptureContractTests(unittest.TestCase):
         # The rehearsal is not permission to replace the on-device preview.
         for name in ("build.py", "shell.js"):
             source = (LIVE / name).read_text(encoding="utf-8")
-            for lab in ("boundary.mjs", "refineBoundary", "crop-evidence.mjs", "fuseCrop"):
+            for lab in ("boundary.mjs", "refineBoundary", "crop-evidence.mjs", "fuseCrop", "skin-field.mjs", "rebuildContact"):
                 self.assertNotIn(lab, source)
         report = json.loads((LIVE / "boundary-replay.v3.json").read_text(encoding="utf-8"))
         self.assertIs(report["releaseAccepted"], False)
@@ -37,3 +37,14 @@ class LiveCaptureContractTests(unittest.TestCase):
         for name in ("candidate", "multiScale"):
             self.assertGreater(report["arms"][name]["skin_failure_cases_any_palette"], 0)
             self.assertGreater(report["arms"][name]["ash_fringe_cases_below_target"], 0)
+
+    def test_skin_field_does_not_enter_studio_on_failed_photographic_replay(self):
+        report = json.loads((LIVE / "skin-field-replay.v4.json").read_text(encoding="utf-8"))
+        self.assertIs(report["releaseAccepted"], False)
+        self.assertIs(report["routedInStudio"], False)
+        self.assertIs(report["privateCameraTest"]["details"]["releaseAccepted"], False)
+        self.assertEqual(report["networkRequests"], 0)
+        self.assertEqual(len(report["results"]), 39)
+        for name in ("fieldCautious", "fieldTrace"):
+            self.assertGreater(report["arms"][name]["skinFailureCases"], 0)
+            self.assertGreater(report["arms"][name]["ashBelow85Percent"], 0)

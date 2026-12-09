@@ -16,7 +16,8 @@ class LiveCaptureContractTests(unittest.TestCase):
             ["node", "--test", str(LIVE / "session.test.mjs"), str(LIVE / "matte.test.mjs"),
              str(LIVE / "boundary.test.mjs"), str(LIVE / "skin-field.test.mjs"),
              str(LIVE / "patch-strand.test.mjs"), str(LIVE / "head-context.test.mjs"),
-             str(LIVE / "blind_reference" / "blind.test.mjs")],
+             str(LIVE / "blind_reference" / "blind.test.mjs"),
+             str(LIVE / "internal_reference" / "continuity.test.mjs")],
             cwd=LIVE,
             capture_output=True,
             text=True,
@@ -82,3 +83,22 @@ class LiveCaptureContractTests(unittest.TestCase):
         self.assertEqual(r["browserRehearsal"]["networkRequests"], 0)
         shell = (LIVE / "build.py").read_text(encoding="utf-8")
         self.assertNotIn("blind_reference", shell)
+
+    def test_internal_reference_reports_rejections_and_stays_outside_studio(self):
+        lab = LIVE / "internal_reference"
+        report = json.loads((lab / "replay.v8.json").read_text(encoding="utf-8"))
+        for flag in ("releaseAccepted", "physicalIphone", "independentReview"):
+            self.assertIs(report[flag], False)
+        self.assertEqual(report["networkRequests"], 0)
+        self.assertEqual(len(report["results"]), 5)
+        photos = [r for r in report["results"] if r["expected"] == "portrait"]
+        rendered = [r for r in photos if r["status"] == "REPLAYED"]
+        self.assertEqual(len(rendered), 2)
+        for arm in ("baseline", "edgeOnly", "toneOnly", "combined", "guardedTone"):
+            self.assertTrue(any(r[arm]["skinChanged"] > 0 for r in rendered))
+            self.assertTrue(all(r[arm]["strandChanged"] / r[arm]["strand"] < .85 for r in rendered))
+        self.assertEqual(sum(r["baseline"]["unsupportedWarm"] for r in rendered), 124)
+        for script in ("build.py", "shell.js"):
+            product = (LIVE / script).read_text(encoding="utf-8")
+            for lab_only in ("internal_reference", "continuousAsh", "vetoSkinLookalikes"):
+                self.assertNotIn(lab_only, product)

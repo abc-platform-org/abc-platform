@@ -14,7 +14,8 @@ class LiveCaptureContractTests(unittest.TestCase):
     def test_node_capture_and_matte_contracts(self):
         result = subprocess.run(
             ["node", "--test", str(LIVE / "session.test.mjs"), str(LIVE / "matte.test.mjs"),
-             str(LIVE / "boundary.test.mjs"), str(LIVE / "skin-field.test.mjs")],
+             str(LIVE / "boundary.test.mjs"), str(LIVE / "skin-field.test.mjs"),
+             str(LIVE / "patch-strand.test.mjs")],
             cwd=LIVE,
             capture_output=True,
             text=True,
@@ -27,7 +28,7 @@ class LiveCaptureContractTests(unittest.TestCase):
         # The rehearsal is not permission to replace the on-device preview.
         for name in ("build.py", "shell.js"):
             source = (LIVE / name).read_text(encoding="utf-8")
-            for lab in ("boundary.mjs", "refineBoundary", "crop-evidence.mjs", "fuseCrop", "skin-field.mjs", "rebuildContact"):
+            for lab in ("boundary.mjs", "refineBoundary", "crop-evidence.mjs", "fuseCrop", "skin-field.mjs", "rebuildContact", "patch-strand.mjs", "compilePatchModel"):
                 self.assertNotIn(lab, source)
         report = json.loads((LIVE / "boundary-replay.v3.json").read_text(encoding="utf-8"))
         self.assertIs(report["releaseAccepted"], False)
@@ -48,3 +49,12 @@ class LiveCaptureContractTests(unittest.TestCase):
         for name in ("fieldCautious", "fieldTrace"):
             self.assertGreater(report["arms"][name]["skinFailureCases"], 0)
             self.assertGreater(report["arms"][name]["ashBelow85Percent"], 0)
+
+    def test_trained_patch_model_failed_and_was_not_routed(self):
+        report = json.loads((LIVE / "patch-replay.v5.json").read_text(encoding="utf-8"))
+        self.assertIs(report["releaseAccepted"], False)
+        self.assertIs(report["routedInStudio"], False)
+        self.assertEqual(report["acceptance"]["engineeringStatus"], "REJECTED")
+        self.assertEqual(report["calibrationTotals"]["skinPredictedHair"], 0)
+        self.assertGreater(report["heldoutStrictTotals"]["skinPredictedHair"], 0)
+        self.assertEqual(report["jsRuntimePort"]["matchedClassification"], 60)

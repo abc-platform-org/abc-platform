@@ -15,7 +15,8 @@ class LiveCaptureContractTests(unittest.TestCase):
         result = subprocess.run(
             ["node", "--test", str(LIVE / "session.test.mjs"), str(LIVE / "matte.test.mjs"),
              str(LIVE / "boundary.test.mjs"), str(LIVE / "skin-field.test.mjs"),
-             str(LIVE / "patch-strand.test.mjs"), str(LIVE / "head-context.test.mjs")],
+             str(LIVE / "patch-strand.test.mjs"), str(LIVE / "head-context.test.mjs"),
+             str(LIVE / "blind_reference" / "blind.test.mjs")],
             cwd=LIVE,
             capture_output=True,
             text=True,
@@ -70,3 +71,14 @@ class LiveCaptureContractTests(unittest.TestCase):
             self.assertEqual(arm["admission"]["engineeringStatus"], "REJECTED")
             self.assertEqual([(r["id"], r["variant"]) for r in baseline],
                              [(r["id"], r["variant"]) for r in arm["heldoutStrict"]])
+
+    def test_blind_rehearsal_does_not_assert_customer_or_independent_acceptance(self):
+        d = LIVE / "blind_reference"
+        r = json.loads((d / "blind-rehearsal.v7.json").read_text(encoding="utf-8"))
+        self.assertEqual(r["signedIndependentLabelPairs"], 0)
+        self.assertIs(r["independentReferenceReady"], False)
+        self.assertIs(r["releaseAccepted"], False)
+        self.assertIs(r["browserRehearsal"]["physicalIphone"], False)
+        self.assertEqual(r["browserRehearsal"]["networkRequests"], 0)
+        shell = (LIVE / "build.py").read_text(encoding="utf-8")
+        self.assertNotIn("blind_reference", shell)

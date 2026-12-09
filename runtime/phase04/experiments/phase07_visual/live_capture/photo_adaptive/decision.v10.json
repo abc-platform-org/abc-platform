@@ -1,0 +1,131 @@
+{
+  "id": "ABC-L07-DEVELOPMENT-QUALITY-10",
+  "inputSha256": "0ac45b3f13b211b5fbb3b0f4c1c016f6839e833f1df0d76dc787c3551bf6e1cf",
+  "rules": {
+    "strandMinPercent": 85,
+    "skinMaxWrites": 0,
+    "warmMaxRemaining": 0
+  },
+  "summary": {
+    "baseline": {
+      "status": "REJECTED",
+      "findings": [
+        {
+          "id": "D01",
+          "status": "REPLAYED",
+          "reasons": [
+            "STRANDS_BELOW_85_PERCENT",
+            "WARM_RESIDUAL_ON_MARKED_HAIR"
+          ]
+        },
+        {
+          "id": "D02",
+          "status": "RETAKE_REQUIRED",
+          "reasons": []
+        },
+        {
+          "id": "D03",
+          "status": "RETAKE_REQUIRED",
+          "reasons": [
+            "EXPECTED_PORTRAIT_NOT_RENDERED"
+          ]
+        },
+        {
+          "id": "D04",
+          "status": "RETAKE_REQUIRED",
+          "reasons": []
+        },
+        {
+          "id": "D05",
+          "status": "REPLAYED",
+          "reasons": [
+            "SKIN_CHANGED",
+            "STRANDS_BELOW_85_PERCENT",
+            "WARM_RESIDUAL_ON_MARKED_HAIR"
+          ]
+        }
+      ]
+    },
+    "conservative": {
+      "status": "REJECTED",
+      "findings": [
+        {
+          "id": "D01",
+          "status": "REPLAYED",
+          "reasons": [
+            "STRANDS_BELOW_85_PERCENT",
+            "WARM_RESIDUAL_ON_MARKED_HAIR"
+          ]
+        },
+        {
+          "id": "D02",
+          "status": "RETAKE_REQUIRED",
+          "reasons": []
+        },
+        {
+          "id": "D03",
+          "status": "RETAKE_REQUIRED",
+          "reasons": [
+            "EXPECTED_PORTRAIT_NOT_RENDERED"
+          ]
+        },
+        {
+          "id": "D04",
+          "status": "RETAKE_REQUIRED",
+          "reasons": []
+        },
+        {
+          "id": "D05",
+          "status": "REPLAYED",
+          "reasons": [
+            "SKIN_CHANGED",
+            "STRANDS_BELOW_85_PERCENT",
+            "WARM_RESIDUAL_ON_MARKED_HAIR"
+          ]
+        }
+      ]
+    },
+    "balanced": {
+      "status": "REJECTED",
+      "findings": [
+        {
+          "id": "D01",
+          "status": "REPLAYED",
+          "reasons": [
+            "STRANDS_BELOW_85_PERCENT",
+            "WARM_RESIDUAL_ON_MARKED_HAIR"
+          ]
+        },
+        {
+          "id": "D02",
+          "status": "RETAKE_REQUIRED",
+          "reasons": []
+        },
+        {
+          "id": "D03",
+          "status": "RETAKE_REQUIRED",
+          "reasons": [
+            "EXPECTED_PORTRAIT_NOT_RENDERED"
+          ]
+        },
+        {
+          "id": "D04",
+          "status": "RETAKE_REQUIRED",
+          "reasons": []
+        },
+        {
+          "id": "D05",
+          "status": "REPLAYED",
+          "reasons": [
+            "SKIN_CHANGED",
+            "STRANDS_BELOW_85_PERCENT",
+            "WARM_RESIDUAL_ON_MARKED_HAIR"
+          ]
+        }
+      ]
+    }
+  },
+  "releaseAccepted": false,
+  "independentReview": "NOT_EVALUATED",
+  "physicalIphone": "NOT_EVALUATED"
+}

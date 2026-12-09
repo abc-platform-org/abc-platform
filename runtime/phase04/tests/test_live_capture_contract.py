@@ -18,7 +18,8 @@ class LiveCaptureContractTests(unittest.TestCase):
              str(LIVE / "patch-strand.test.mjs"), str(LIVE / "head-context.test.mjs"),
              str(LIVE / "blind_reference" / "blind.test.mjs"),
              str(LIVE / "internal_reference" / "continuity.test.mjs"),
-             str(LIVE / "geodesic_reference" / "geodesic.test.mjs")],
+             str(LIVE / "geodesic_reference" / "geodesic.test.mjs"),
+             str(LIVE / "photo_adaptive" / "quality.test.mjs")],
             cwd=LIVE,
             capture_output=True,
             text=True,
@@ -116,3 +117,14 @@ class LiveCaptureContractTests(unittest.TestCase):
             code = (LIVE / filename).read_text(encoding="utf-8")
             for identifier in ("separateContact", "contact-geodesic", "geodesic_reference"):
                 self.assertNotIn(identifier, code)
+
+    def test_photo_adaptation_requires_exact_local_gate_and_is_off_route(self):
+        lab = LIVE / "photo_adaptive"
+        decision = json.loads((lab / "decision.v10.json").read_text(encoding="utf-8"))
+        self.assertIs(decision["releaseAccepted"], False)
+        self.assertEqual(decision["independentReview"], "NOT_EVALUATED")
+        self.assertEqual(decision["physicalIphone"], "NOT_EVALUATED")
+        self.assertTrue(all(arm["status"] == "REJECTED" for arm in decision["summary"].values()))
+        for file in ("build.py", "shell.js"):
+            for lab_only in ("photo_adaptive", "inferAppearance", "evaluateDevelopment"):
+                self.assertNotIn(lab_only, (LIVE / file).read_text(encoding="utf-8"))

@@ -17,7 +17,8 @@ class LiveCaptureContractTests(unittest.TestCase):
              str(LIVE / "boundary.test.mjs"), str(LIVE / "skin-field.test.mjs"),
              str(LIVE / "patch-strand.test.mjs"), str(LIVE / "head-context.test.mjs"),
              str(LIVE / "blind_reference" / "blind.test.mjs"),
-             str(LIVE / "internal_reference" / "continuity.test.mjs")],
+             str(LIVE / "internal_reference" / "continuity.test.mjs"),
+             str(LIVE / "geodesic_reference" / "geodesic.test.mjs")],
             cwd=LIVE,
             capture_output=True,
             text=True,
@@ -102,3 +103,16 @@ class LiveCaptureContractTests(unittest.TestCase):
             product = (LIVE / script).read_text(encoding="utf-8")
             for lab_only in ("internal_reference", "continuousAsh", "vetoSkinLookalikes"):
                 self.assertNotIn(lab_only, product)
+
+    def test_geodesic_replay_keeps_failed_recovery_out_of_studio(self):
+        folder = LIVE / "geodesic_reference"
+        evidence = json.loads((folder / "replay.v9.json").read_text(encoding="utf-8"))
+        self.assertIs(evidence["releaseAccepted"], False)
+        self.assertIs(evidence["routedInStudio"], False)
+        cases = {r["id"]: r for r in evidence["results"]}
+        self.assertGreater(cases["D05"]["balanced"]["skinChanged"], cases["D05"]["baseline"]["skinChanged"])
+        self.assertEqual(cases["D03"]["status"], "RETAKE_REQUIRED")
+        for filename in ("build.py", "shell.js"):
+            code = (LIVE / filename).read_text(encoding="utf-8")
+            for identifier in ("separateContact", "contact-geodesic", "geodesic_reference"):
+                self.assertNotIn(identifier, code)

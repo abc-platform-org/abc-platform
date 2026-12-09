@@ -31,18 +31,43 @@ const executable=require(path.join(dep,'@sparticuz/chromium'));
   await page.locator('#report').waitFor({state:'visible',timeout:30000});
   const q=JSON.parse(await page.locator('#report').textContent());
   assert.equal(q.captureAccepted,true); assert.equal(q.analysisExecuted,true);
-  assert.equal(q.decision,'WITHHELD');assert.equal(q.releaseAccepted,false);assert.equal(q.recolorExecuted,false);
-  assert.equal(q.reason,'QUALITY_VALIDATION_PENDING');assert.ok(q.corePixels>100);
+  const expected=process.env.ABC_EXPECT_CAMERA_RESULT||'intake-only';
+  console.error(JSON.stringify(q));
+  const rendered=expected==='render'||(expected==='observe'&&q.recolorExecuted);
+  assert.equal(q.decision,'WITHHELD');assert.equal(q.releaseAccepted,false);
+  const review=page.locator('#review');
+  if(rendered){
+   assert.equal(q.recolorExecuted,true);assert.equal(q.privateReviewOnly,true);
+   assert.equal(q.reason,'QUALITY_VALIDATION_PENDING');
+   assert.equal(await review.isVisible(),true);
+   const read=()=>page.locator('#comparison').evaluate(c=>{
+    const data=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    // Return a signature only, not the source or recolored frame.
+    let hash=2166136261;
+    for(const v of data)hash=Math.imul(hash^v,16777619);
+    return [c.width,c.height,hash];
+   });
+   const color=await read();await page.locator('#before').click();const original=await read();
+   assert.notEqual(color[2],original[2]);
+   await page.locator('#detail').click();assert.ok((await read())[0]<original[0]);
+   await page.locator('#after').click();assert.equal(await page.locator('#after').getAttribute('aria-pressed'),'true');
+  }else{
+   assert.equal(q.recolorExecuted,false);assert.equal(await review.isHidden(),true);
+   if(expected==='intake-only'){assert.equal(q.reason,'QUALITY_VALIDATION_PENDING');assert.ok(q.corePixels>100);}
+   else if(expected==='retake')assert.notEqual(q.reason,'QUALITY_VALIDATION_PENDING');
+  }
   assert.equal(await page.locator('#view').evaluate(x=>x.srcObject===null),true);
-  assert.equal(await page.locator('canvas').count(),0);
+  if(!rendered)assert.equal(await page.locator('#comparison').evaluate(c=>c.width*c.height),1);
   await page.locator('#consent').uncheck();
   assert.equal(await page.locator('#report').isHidden(),true);
+  assert.equal(await review.isHidden(),true);
+  assert.equal(await page.locator('#comparison').evaluate(c=>c.width*c.height),1);
   assert.equal(await page.locator('#begin').isDisabled(),true);
   assert.equal(await page.locator('#capture').isDisabled(),true);
   assert.deepEqual(net,[]);assert.deepEqual(err,[]);
   const storage=await page.evaluate(()=>({local:localStorage.length,session:sessionStorage.length}));
   assert.deepEqual(storage,{local:0,session:0});
   console.log(JSON.stringify({viewport:[390,844],capture_source:'BROWSER_FAKE_CAMERA_PUBLIC_FIXTURE',physical_iphone:false,
-    requests:net.length,storage,checks:'consent-camera-single-shot-report-stop-no-image-no-release',details:q},null,2));
+    requests:net.length,storage,checks:expected,details:q},null,2));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

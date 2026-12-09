@@ -1,3 +1,4 @@
+import {traceStrand} from './strand.mjs';
 /* ABC-L07: only diagnostic analysis; customer output must be independently admitted.
  * This port separates confident whole-head geometry, dark strand opacity, and protected skin. */
 const Q=new Float32Array(256);
@@ -39,7 +40,7 @@ function valid(a,n){
 }
 function boxAllowed(b,w,h){return b&&['x','y','width','height'].every(k=>Number.isInteger(b[k]))&&
  b.x>=0&&b.y>=0&&b.width>=40&&b.height>=40&&b.x+b.width<=w&&b.y+b.height<=h;}
-export function buildMatte({rgba,width:w,height:h,hair,skin,other,face}){
+export function buildMatte({rgba,width:w,height:h,hair,skin,other,face,strands=false}){
  const n=w*h;
  if(!Number.isInteger(w)||!Number.isInteger(h)||w<96||h<96||w>768||h>768||
    !(rgba instanceof Uint8ClampedArray)||rgba.length!==4*n||![hair,skin,other].every(v=>valid(v,n))||!boxAllowed(face,w,h))
@@ -57,11 +58,30 @@ export function buildMatte({rgba,width:w,height:h,hair,skin,other,face}){
   const protectedCenter=(x>x0+.15*fw&&x<x0+.85*fw&&y>y0+.28*fh&&y<y0+1.12*fh);
   if(skin[i]>.76&&hair[i]<.25){s[i]=1;nSkin++;}
   if(s[i]||skin[i]>.69||protectedCenter||(other[i]>.78&&hair[i]<.52)){l[i]=1;continue;}
-  if(head(x,y)&&hair[i]>=.68&&skin[i]<.22&&other[i]<.48){c[i]=1;nCore++;}
+  if(head(x,y)&&(!strands||y<=y0+.66*fh)&&hair[i]>=.68&&skin[i]<.22&&other[i]<.48){c[i]=1;nCore++;}
+ }
+ if(strands){
+  // Start only from hair anchored at the crown/temples; allow connected
+  // high-confidence lengths below the face, not detached clothes or objects.
+  const queue=new Int32Array(n);let tail=0;
+  for(let i=0;i<n;i++)if(c[i])queue[tail++]=i;
+  for(let j=0;j<tail;j++){
+   const i=queue[j],x=i%w,y=i/w|0;
+   for(const [dx,dy] of [[1,0],[-1,0],[0,-1],[0,1]]){
+    const xx=x+dx,yy=y+dy,q=yy*w+xx;
+    if(xx<0||xx>=w||yy<y0||yy>=h||c[q]||l[q]||hair[q]<.74||skin[q]>.16||other[q]>.28)continue;
+    c[q]=1;queue[tail++]=q;nCore++;
+   }
+  }
  }
  if(nSkin<100||nCore<150) throw Error('UNRESOLVED_HAIR_OR_SKIN');
  const nearC=near(c,w,h,Math.round(Math.min(.125*min,56)));
  const nearS=near(s,w,h,Math.round(Math.min(.075*min,36)));
+ // The low-resolution model should not decide whether two neighboring
+ // samples are individual skin pixels. This permissive flank mask is used
+ // only for reference colors; the stricter lock still controls all writes.
+ const flanks=strands?new Uint8Array(n):null;
+ if(flanks)for(let i=0;i<n;i++)if(s[i]||(skin[i]>=.29&&other[i]<.5&&!c[i]))flanks[i]=1;
  const density=neighborDensity(c,w,h);
  let recoveredCrown=0,matteBoundary=0;
  for(let i=0;i<n;i++){
@@ -77,6 +97,11 @@ export function buildMatte({rgba,width:w,height:h,hair,skin,other,face}){
     a[i]=.975;src[i]=i;recoveredCrown++;continue;
   }
   if(nearS.at[i]<0||other[i]>.66||hair[i]<.105)continue;
+  if(strands){
+   const alpha=traceStrand({rgba,width:w,height:h},i,flanks,c,nearC.at[i],nearS.at[i]);
+   if(alpha===null){uncertain++;continue;}
+   a[i]=alpha;src[i]=nearC.at[i];matteBoundary++;continue;
+  }
   const F=rgb(rgba,nearC.at[i]);const B=rgb(rgba,nearS.at[i]);const X=rgb(rgba,i);
   const V=F.map((v,j)=>v-B[j]),step=X.map((v,j)=>v-B[j]);
   const d=dot(V,V);

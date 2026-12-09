@@ -45,3 +45,41 @@ test('no-face/malformed fields and input alpha cannot run',()=>{
  f.hair[3]=NaN;assert.throws(()=>buildMatte(f),/INVALID_LIVE_MATTE_INPUT/);
  f.hair[3]=0;f.rgba[3]=12;assert.throws(()=>buildMatte(f),/OPAQUE_INPUT_REQUIRED/);
 });
+
+test('candidate follows a strand through a crisp pair of exposed skin flanks',()=>{
+ const f=frame(),id=(x,y)=>y*f.width+x;
+ // Remove the broad old tip; replace with a single partially transparent
+ // strand and a similarly colored isolated dot (negative).
+ for(let y=54;y<=68;y++)for(let x=53;x<=61;x++){
+  const j=id(x,y);f.rgba.set([224,177,150,255],4*j);
+  f.hair[j]=.02;f.skin[j]=.95;f.other[j]=.08;
+ }
+ function dark(x,y){
+  const j=id(x,y);f.rgba.set([190,140,119,255],4*j);
+  f.hair[j]=.32;f.skin[j]=.42;f.other[j]=.12;return j;
+ }
+ const j=dark(56,59);dark(56,60);dark(56,61);const dot=dark(61,60);
+ const m=buildMatte({...f,strands:true});
+ assert.ok(m.alpha[j]>.15&&m.alpha[j]<.90);
+ assert.equal(m.alpha[dot],0);
+ const out=renderDiagnostic(f.rgba,m,'espresso').pixels;
+ for(const x of [54,55,57,58,61]){
+  const n=id(x,59)*4;
+  assert.deepEqual(out.slice(n,n+4),f.rgba.slice(n,n+4));
+ }
+ assert.notDeepEqual(out.slice(4*j,4*j+4),f.rgba.slice(4*j,4*j+4));
+});
+
+test('candidate follows connected long hair past the face, never the detached dark object',()=>{
+ const f=frame(),id=(x,y)=>y*f.width+x;
+ function swatch(x,y){
+  const i=id(x,y);
+  f.rgba.set([152,73,35,255],i*4);f.hair[i]=.88;f.skin[i]=.06;f.other[i]=.14;
+ }
+ for(let y=50;y<155;y++)for(let x=24;x<28;x++)swatch(x,y);
+ for(let y=144;y<150;y++)for(let x=39;x<46;x++)swatch(x,y);
+ const m=buildMatte({...f,strands:true});
+ assert.equal(m.alpha[id(25,153)],1);
+ assert.equal(m.alpha[id(42,147)],0);
+ assert.equal(m.alpha[id(44,104)],0);
+});

@@ -6,6 +6,7 @@ TABLE={'module':'mjs','loader':'js','wasm':'wasm','face':'tflite','hair':'tflite
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--assets',required=True,type=Path);p.add_argument('--out',required=True,type=Path)
+ p.add_argument('--private-review',action='store_true',help='Explicitly compile a local reviewer build; never authorizes release')
  a=p.parse_args()
  pins=json.loads((P/'asset-lock.json').read_text())
  for k,s in pins.items():
@@ -15,8 +16,10 @@ def main():
   s.pop('url',None)
  def module(file,name,e):
   source=re.sub(r'^export ', '',(P/file).read_text(),flags=re.M)
+  source=re.sub(r"^import \{traceStrand\} from './strand.mjs';\n", "const {traceStrand}=ABCStrand;\n",source)
   return 'const '+name+'=(()=>{'+source+'\nreturn {'+e+'};})();\n'
- script=''.join([module('session.mjs','ABCSession','createLiveCaptureSession'),
+ script='const ABC_PRIVATE_REVIEW='+str(a.private_review).lower()+';\n'+''.join([module('session.mjs','ABCSession','createLiveCaptureSession'),
+        module('strand.mjs','ABCStrand','traceStrand'),
         module('matte.mjs','ABCMatte','buildMatte,renderDiagnostic,disposeMatte'),
         module('vision.mjs','ABCVision','createVision'),(P/'shell.js').read_text()])
  marker='<!-- ABC_BUILD_INJECTION -->'; html=(P/'index.html').read_text()

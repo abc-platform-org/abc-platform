@@ -211,5 +211,15 @@
     "Known public portraits are engineering fixtures, not a new holdout",
     "No customer photo or paid API used",
     "No customer release allowed"
-  ]
+  ],
+  "visualSpotCheck": {
+    "case": "H07",
+    "method": "Direct inspection of full-frame before/after canvases from the same camera session (not independent)",
+    "decision": "FAIL_CUSTOMER_APPEARANCE",
+    "observed": [
+      "Unchanged copper border remains around updo and several detached wisps",
+      "Forehead paint boundary remains too abrupt; not reliably strand-level"
+    ],
+    "nextGate": "Reject visual admission; screen on frozen real portrait annotations for foreground coverage and mapped skin preservation before mobile quality review"
+  }
 }

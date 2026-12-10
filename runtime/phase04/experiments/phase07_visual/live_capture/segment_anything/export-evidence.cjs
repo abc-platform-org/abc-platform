@@ -46,7 +46,7 @@ window.detectorFields=async(image)=>{
   await page.goto(pathToFileURL(path.resolve(temp)).href,{waitUntil:'load',timeout:90000});
   const input=fs.readFileSync(manifest);
   for(const r of JSON.parse(input).cases){
-   assert.match(r.id,/^D\d\d$/);assert.equal(path.basename(r.source),r.source);
+   assert.match(r.id,/^[DE]\d\d$/);assert.equal(path.basename(r.source),r.source);
    const file=fs.readFileSync(path.join(path.dirname(manifest),r.source));assert.equal(sha(file),r.sha256);
    const q=await page.evaluate(b=>window.detectorFields(b),file.toString('base64'));
    fs.writeFileSync(path.join(out,r.id+'.json'),JSON.stringify({...q,photoSha256:r.sha256,manifestSha256:sha(input)}));

@@ -218,3 +218,19 @@ class LiveCaptureContractTests(unittest.TestCase):
             self.assertEqual(rows[id_]["status"], "WITHHELD")
         for name in ("build.py", "shell.js"):
             self.assertNotIn("prelock", (LIVE / name).read_text())
+
+    def test_four_class_real_reference_is_disjoint_and_requires_fractional_coverage(self):
+        folder = LIVE / "real_contact_reference"
+        manifest = json.loads((folder / "sources.v18.json").read_text())
+        blind = json.loads((LIVE / "blind_reference" / "public-pilot.cohort.v7.json").read_text())
+        self.assertFalse({r["originalSha256"] for r in manifest["cases"]} &
+                         {r["originalSha256"] for r in blind["cases"] + blind["controls"]})
+        replay = json.loads((folder / "replay.v18.json").read_text())
+        d = [r["diagnostic"] for r in replay["results"] if "diagnostic" in r]
+        self.assertEqual(sum(x["counts"]["mixed"] for x in d), 131)
+        self.assertEqual(sum(x["usableFractionalMixed"] for x in d), 4)
+        self.assertEqual(sum(x["lockedMixed"] for x in d), 80)
+        self.assertEqual(sum(x["bareProposed"] for x in d), 21)
+        self.assertEqual(sum(r["status"] == "RETAKE_REQUIRED" for r in replay["results"]), 2)
+        for flag in ("releaseAccepted", "physicalIphone", "independentReview", "routedInStudio"):
+            self.assertIs(replay[flag], False)

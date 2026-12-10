@@ -74,7 +74,7 @@ def score(pred,labels,lock):
                 strandsProposed=int((pred&strand).sum()),crown=int(core.sum()),crownProposed=int((pred&core).sum()),
                 lockedProposed=int((pred&lock).sum()))
 
-def run(a):
+def run(a, evaluate_edge=None):
     import onnxruntime as ort
     ort.set_default_logger_severity(3); ort.disable_telemetry_events()
     if any(hash_file(a.weights/f)!=digest for f,digest in FILES.items()):
@@ -118,10 +118,33 @@ def run(a):
         if chosen is not None:
             pred=masks[chosen]
             proposed.update(samProtected=pred&~lock,intersection=pred&base&~lock)
+        edge=None
+        if evaluate_edge is not None and chosen is not None:
+            # The optional lab callback sees no developer mask or scoring data.
+            edge=evaluate_edge(picture,fields,masks[chosen],ref["face"])
         mask=a.manifest.parent/row["mask"]
         if hash_file(mask)!=row["maskSha256"]:raise ValueError("Label digest mismatch")
         labels=np.asarray(Image.open(mask).convert("L"))
         fixed["scores"]={n:score(p,labels,lock) for n,p in proposed.items()}
+        if edge:
+            fixed["fractional"]={n:{**score(alpha>=.10,labels,lock),
+                "partialOnStrand":int(((alpha>=.10)&(alpha<.95)&(labels==96)).sum()),
+                "meanProposedStrandAlpha":round(float(alpha[labels==96].mean()),6)}
+                for n,alpha in edge["masks"].items()}
+            avail=edge["anchoring"]
+            classes=("outside","unknown","opaqueAnchor","backgroundAnchor","originalLock")
+            fixed["strandAnchoring"]={name:int(((avail==i)&(labels==96)).sum()) for i,name in enumerate(classes)}
+            y,x=np.mgrid[:h,:w]
+            f=ref["face"];fx,fy,fw,fh=(f[k] for k in ("x","y","width","height"))
+            on_locked=(avail==4)&(labels==96)
+            semantic=fields["skin"]>.69
+            center=(x>fx+.15*fw)&(x<fx+.85*fw)&(y>fy+.28*fh)&(y<fy+1.12*fh)
+            other=(fields["other"]>.78)&(fields["hair"]<.52)
+            fixed["lockedStrandSignals"]={"semanticSkin":int((on_locked&semantic).sum()),
+                "faceCenter":int((on_locked&center).sum()),"other":int((on_locked&other).sum()),
+                "unexplainedAfterQuantization":int((on_locked&~(semantic|center|other)).sum())}
+            for alpha in edge["masks"].values():alpha.fill(0)
+            avail.fill(0)
         rows.append(fixed)
     return dict(id="ABC-L07-SLIMSAM-15",revision=REV,modelLicense="Apache-2.0 per ONNX publisher",
       modelSha256=FILES,inputSha256=hash_file(a.manifest),onnxruntime=ort.__version__,evidence="LOCAL_MASK_PROPOSAL_ONLY",

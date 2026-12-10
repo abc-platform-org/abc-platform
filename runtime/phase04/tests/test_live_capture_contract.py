@@ -185,3 +185,21 @@ class LiveCaptureContractTests(unittest.TestCase):
                 self.assertLess(100 * score["strandsProposed"], 85 * score["strands"])
         for filename in ("build.py", "shell.js"):
             self.assertNotIn("segment_anything", (LIVE / filename).read_text())
+
+    def test_fractional_solver_rejects_material_failure_and_logs_anchor_starvation(self):
+        d = LIVE / "fractional_edge"
+        report = json.loads((d / "replay.v16.json").read_text())
+        self.assertEqual(report["evidence"], "REAL_DEVELOPMENT_ALPHA_PROPOSAL_ONLY")
+        self.assertIs(report["releaseAccepted"], False)
+        rows = {x["id"]: x for x in report["results"]}
+        for ident in ("D02", "D03", "D04"):
+            self.assertEqual(rows[ident]["status"], "INTAKE_WITHHELD")
+        for ident, locked, unknown in (("D01", 18, 0), ("D05", 12, 1)):
+            self.assertEqual(rows[ident]["lockedStrandSignals"]["semanticSkin"], locked)
+            self.assertEqual(rows[ident]["strandAnchoring"]["unknown"], unknown)
+            for a in rows[ident]["fractional"].values():
+                self.assertEqual(a["lockedProposed"], 0)
+                self.assertLess(a["strandsProposed"] * 100, a["strands"] * 85)
+        self.assertEqual(rows["D05"]["fractional"]["agreement"]["skinProposed"], 123)
+        for name in ("build.py", "shell.js"):
+            self.assertNotIn("fractional_edge", (LIVE / name).read_text())

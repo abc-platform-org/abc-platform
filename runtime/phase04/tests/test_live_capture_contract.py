@@ -203,3 +203,18 @@ class LiveCaptureContractTests(unittest.TestCase):
         self.assertEqual(rows["D05"]["fractional"]["agreement"]["skinProposed"], 123)
         for name in ("build.py", "shell.js"):
             self.assertNotIn("fractional_edge", (LIVE / name).read_text())
+
+    def test_prelock_real_photos_keep_product_lock_unchanged(self):
+        report = json.loads((LIVE / "prelock" / "replay.v17.json").read_text())
+        self.assertEqual(report["evidence"], "MASK_COUNTERFACTUAL_ONLY")
+        self.assertIs(report["productionLockUnchanged"], True)
+        for flag in ("releaseAccepted", "physicalIphone", "independentReview", "routedInStudio"):
+            self.assertIs(report[flag], False)
+        rows = {r["id"]: r for r in report["results"]}
+        self.assertEqual(rows["D01"]["extraLockedStrand"], 0)
+        self.assertEqual(rows["D05"]["extraLockedStrand"], 0)
+        self.assertEqual(rows["D05"]["extraLockedSkin"], 4)
+        for id_ in ("D02", "D03", "D04"):
+            self.assertEqual(rows[id_]["status"], "WITHHELD")
+        for name in ("build.py", "shell.js"):
+            self.assertNotIn("prelock", (LIVE / name).read_text())

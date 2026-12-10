@@ -36,6 +36,7 @@ const executable=require(path.join(dep,'@sparticuz/chromium'));
   const rendered=expected==='render'||(expected==='observe'&&q.recolorExecuted);
   assert.equal(q.decision,'WITHHELD');assert.equal(q.releaseAccepted,false);
   const review=page.locator('#review');
+  let targetSwitches=0;
   if(rendered){
    assert.equal(q.recolorExecuted,true);assert.equal(q.privateReviewOnly,true);
    assert.equal(q.reason,'QUALITY_VALIDATION_PENDING');
@@ -49,6 +50,19 @@ const executable=require(path.join(dep,'@sparticuz/chromium'));
    });
    const color=await read();await page.locator('#before').click();const original=await read();
    assert.notEqual(color[2],original[2]);
+   await page.locator('#after').click();
+   const switchTo=async swatch=>{
+    await page.locator('#custom-shade').fill(swatch);
+    return (await read())[2];
+   };
+   const plum=await switchTo('#6844B4'),teal=await switchTo('#037C70');
+   assert.notEqual(plum,teal);assert.notEqual(teal,color[2]);assert.notEqual(teal,original[2]);
+   assert.equal(await switchTo('#654c41'),color[2]); // deterministic rerender of the same frame
+   targetSwitches=3;
+   await page.locator('#before').click();assert.deepEqual(await read(),original);
+   assert.equal(await page.locator('#view').evaluate(x=>x.srcObject===null),true);
+   { const note=JSON.parse(await page.locator('#report').textContent());
+    assert.deepEqual(note,q); } // changes do not rerun or mutate the capture receipt
    await page.locator('#detail').click();assert.ok((await read())[0]<original[0]);
    await page.locator('#after').click();assert.equal(await page.locator('#after').getAttribute('aria-pressed'),'true');
   }else{
@@ -68,6 +82,6 @@ const executable=require(path.join(dep,'@sparticuz/chromium'));
   const storage=await page.evaluate(()=>({local:localStorage.length,session:sessionStorage.length}));
   assert.deepEqual(storage,{local:0,session:0});
   console.log(JSON.stringify({viewport:[390,844],capture_source:'BROWSER_FAKE_CAMERA_PUBLIC_FIXTURE',physical_iphone:false,
-    requests:net.length,storage,checks:expected,details:q},null,2));
+    requests:net.length,storage,checks:expected,targetSwitches,details:q},null,2));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -5,13 +5,14 @@ const $=id=>document.getElementById(id);
 let ready=null, vision=null, stream=null, ticket=null, gen=0, timer=null, openedAt=0, busy=false;
 const reviewBuild=ABC_PRIVATE_REVIEW===true;
 let review=null,reviewTimer=null,showAfter=true,zoom=false;
+const presetTargets=Object.freeze({'ash-brown':'#654C41',espresso:'#332320',copper:'#A84C25',plum:'#653856'});
 if(reviewBuild){
  $('mode').textContent='نسخهٔ آزمون خصوصی. پیش‌نمایش روی همان عکس تازه و همین دستگاه ساخته می‌شود؛ برای مشتری فعال نیست.';
  $('palette').hidden=false;$('file-path').hidden=true;$('file-note').hidden=true;
 }
 function clearPreview(){
  clearTimeout(reviewTimer);reviewTimer=null;
- review?.original.fill(0);review?.result.fill(0);review=null;
+ review?.original.fill(0);review?.result.fill(0);review?.color.dispose();review=null;
  const c=$('comparison');c.width=c.height=1;$('review').hidden=true;
 }
 function display(){
@@ -35,6 +36,18 @@ function display(){
 $('before').onclick=()=>{showAfter=false;display();};
 $('after').onclick=()=>{showAfter=true;display();};
 $('detail').onclick=()=>{zoom=!zoom;display();};
+function recolor(){
+ if(!reviewBuild||!review||busy||ticket||document.hidden||!$('consent').checked)return;
+ try{
+  const next=review.color.render($('custom-shade').value);
+  review.result.fill(0);review.result=next.pixels;showAfter=true;display();
+ }catch{cancel('پیش‌نمایش این رنگ در دسترس نیست.');}
+}
+$('shade').onchange=()=>{
+ $('custom-shade').value=presetTargets[$('shade').value];
+ recolor();
+};
+$('custom-shade').onchange=recolor;
 const REPORT_REASONS=new Set(['QUALITY_VALIDATION_PENDING','RETAKE_REQUIRED','NO_RELIABLE_FACE',
  'FACE_TOO_DISTANT_FOR_STRANDS','NO_RELIABLE_HAIR_CORE','MULTIPLE_RELIABLE_FACES']);
 const say=s=>{$('status').textContent=s;};
@@ -48,6 +61,7 @@ function controls(){
  $('begin').disabled=!vision||!$('consent').checked||busy;
  $('fresh').disabled=!active||reviewBuild;
  $('shade').disabled=!!ticket||busy;
+ $('custom-shade').disabled=!!ticket||busy;
  $('capture').disabled=!active||!stream||$('view').readyState<2;
 }
 function clearReport(){$('report').textContent='';$('report').hidden=true;}
@@ -58,10 +72,10 @@ function cancel(message){
 }
 const session=ABCSession.createLiveCaptureSession({analyze:async(frame,{signal})=>{
  const start=performance.now();
- let model=null,mat=null;
+ let model=null,mat=null,color=null;
  const metrics=(reason,core=0,unknown=0)=>({decision:'WITHHELD',reason,elapsedMs:Math.round(performance.now()-start),
                                           leftProtected:true,corePixels:core,uncertainPixels:unknown});
- const g=gen;const shade=$('shade').value;
+ const g=gen;const shade=$('custom-shade').value;
  if(!vision||signal.aborted)return metrics('RETAKE_REQUIRED');
  try{
   model=vision.read(frame);
@@ -73,7 +87,8 @@ const session=ABCSession.createLiveCaptureSession({analyze:async(frame,{signal})
    if(mat.corePixels<.018*frame.width*frame.height||
        mat.matteBoundary<12||mat.uncertainPixels>.12*mat.corePixels)
     return metrics('RETAKE_REQUIRED',mat.corePixels,mat.uncertainPixels);
-   const rendered=ABCMatte.renderDiagnostic(frame.rgba,mat,shade);
+   color=ABCColor.prepareColorFrame(frame.rgba,mat);
+   const rendered=color.render(shade);
    if(signal.aborted||gen!==g||document.hidden||!$('consent').checked||
        performance.now()-start>14000||rendered.changedPixels<150){
     rendered.pixels.fill(0);return metrics('RETAKE_REQUIRED');
@@ -81,7 +96,8 @@ const session=ABCSession.createLiveCaptureSession({analyze:async(frame,{signal})
    // Neither raster leaves this closure or enters the metrics-only receipt.
    // The verified capture result below still must allow the canvas handoff.
    review={original:new Uint8ClampedArray(frame.rgba),result:rendered.pixels,
-           width:frame.width,height:frame.height,face:model.face};
+           width:frame.width,height:frame.height,face:model.face,color};
+   color=null; // review owns it until consent withdrawal, expiry, or recapture.
   }
   return metrics('QUALITY_VALIDATION_PENDING',mat.corePixels,mat.uncertainPixels);
  }catch(e){
@@ -90,7 +106,7 @@ const session=ABCSession.createLiveCaptureSession({analyze:async(frame,{signal})
   return metrics(reason);
  }finally{
   if(model)for(const key of ['hair','skin','other'])model[key].fill(0);
-  ABCMatte.disposeMatte(mat);
+  ABCMatte.disposeMatte(mat);color?.dispose();
  }
 }});
 function raster(src,width,height){

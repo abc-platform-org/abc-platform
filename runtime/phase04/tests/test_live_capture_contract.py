@@ -20,7 +20,7 @@ class LiveCaptureContractTests(unittest.TestCase):
              str(LIVE / "internal_reference" / "continuity.test.mjs"),
              str(LIVE / "geodesic_reference" / "geodesic.test.mjs"),
              str(LIVE / "photo_adaptive" / "quality.test.mjs"),
-             str(LIVE / "visual_gate" / "visual.test.mjs")],
+             str(LIVE / "visual_gate" / "visual.test.mjs"), str(LIVE / "target-color.test.mjs")],
             cwd=LIVE,
             capture_output=True,
             text=True,
@@ -129,3 +129,19 @@ class LiveCaptureContractTests(unittest.TestCase):
         for file in ("build.py", "shell.js"):
             for lab_only in ("photo_adaptive", "inferAppearance", "evaluateDevelopment"):
                 self.assertNotIn(lab_only, (LIVE / file).read_text(encoding="utf-8"))
+
+    def test_arbitrary_color_is_private_and_does_not_promote_hair_mask(self):
+        d = json.loads((LIVE / "target-color-replay.v12.json").read_text())
+        self.assertIs(d["productionRelease"], False)
+        self.assertIs(d["independentReview"], False)
+        self.assertIs(d["physicalIphone"], False)
+        self.assertEqual(len(d["swatches"]), 16)
+        for r in [r for r in d["results"] if r["status"] == "REPLAYED"]:
+            self.assertEqual(r["buildMatteCalls"], 1)
+            self.assertEqual(len({q["eligible"] for q in r["cases"].values()}), 1)
+            self.assertTrue(all(q["lockedChanged"] == 0 for q in r["cases"].values()))
+        c = json.loads((LIVE / "target-color-camera.v12.json").read_text())["rows"]
+        self.assertEqual(c["positive"]["targetSwitches"], 3)
+        for k in ("negative", "default"):
+            self.assertIs(c[k]["details"]["recolorExecuted"], False)
+        self.assertTrue(all(row["requests"] == 0 for row in c.values()))

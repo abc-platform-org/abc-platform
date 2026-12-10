@@ -21,7 +21,9 @@ def main():
  script='const ABC_PRIVATE_REVIEW='+str(a.private_review).lower()+';\n'+''.join([module('session.mjs','ABCSession','createLiveCaptureSession'),
         module('strand.mjs','ABCStrand','traceStrand'),
         module('matte.mjs','ABCMatte','buildMatte,renderDiagnostic,disposeMatte'),
-        module('vision.mjs','ABCVision','createVision'),(P/'shell.js').read_text()])
+        module('vision.mjs','ABCVision','createVision'),
+        module('target-color.mjs','ABCColor','prepareColorFrame') if a.private_review else 'const ABCColor=null;\n',
+        (P/'shell.js').read_text()])
  marker='<!-- ABC_BUILD_INJECTION -->'; html=(P/'index.html').read_text()
  if html.count(marker)!=1:raise SystemExit('invalid assembly marker')
  payload='<script type="application/json" id="local-assets">'+json.dumps(pins,separators=(',',':')).replace('<','\\u003c')+'</script>'

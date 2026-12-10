@@ -1,0 +1,176 @@
+{
+  "id": "ABC-L07-PAIRED-SKIN-DESIGN-20",
+  "scope": "DESIGN_ONLY_NO_CUSTOMER_IMAGES",
+  "sources": [
+    {
+      "id": "T01",
+      "developmentHistory": "H02",
+      "page": "https://commons.wikimedia.org/wiki/File:Young_woman%27s_face_%28Unsplash%29.jpg",
+      "author": "Eddie Kopp",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/0/07/Young_woman%27s_face_%28Unsplash%29.jpg",
+      "originalSha256": "3e515e8dcc0649f97fc7c403ec42ec4bc149f26722b20597728134bfe913b36c",
+      "frameSha256": "53bf9c3f50073ad411771ad4c4183cbaafc1f3ed9ae4f0d792625233d856d300",
+      "width": 640,
+      "height": 427,
+      "patches": [
+        {
+          "box": [
+            163,
+            22,
+            249,
+            71
+          ],
+          "kind": "side-lit forehead; skin texture and shadow"
+        },
+        {
+          "box": [
+            231,
+            185,
+            285,
+            238
+          ],
+          "kind": "side-lit cheek, shadow transition"
+        }
+      ],
+      "partition": "design"
+    },
+    {
+      "id": "T02",
+      "developmentHistory": "H03",
+      "page": "https://commons.wikimedia.org/wiki/File:Gray-haired_man_portrait_%28Unsplash%29.jpg",
+      "author": "Foto Sushi",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Gray-haired_man_portrait_%28Unsplash%29.jpg",
+      "originalSha256": "15e384a8cc53322ddefeff1a7182feb1036e9fc24283c38459e1527a4f771e86",
+      "frameSha256": "6d83f52a027bde98815d93e75488cef0cd64b342c23b59355a63fbebbfe80654",
+      "width": 640,
+      "height": 427,
+      "patches": [
+        {
+          "box": [
+            324,
+            137,
+            378,
+            165
+          ],
+          "kind": "forehead folds, neutral indoor light"
+        },
+        {
+          "box": [
+            356,
+            201,
+            378,
+            220
+          ],
+          "kind": "aged cheek, near frame shadow but no spectacle edge"
+        }
+      ],
+      "partition": "calibration"
+    },
+    {
+      "id": "T04",
+      "developmentHistory": "H07",
+      "page": "https://commons.wikimedia.org/wiki/File:Smile_with_Freckles_%28Unsplash%29.jpg",
+      "author": "Gabriel Silv\u00e9rio",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Smile_with_Freckles_%28Unsplash%29.jpg",
+      "originalSha256": "7f0cb62c97571f206efa5dd0906796d004c4390f8961293279149a85ddae6d1b",
+      "frameSha256": "8aeecba13e8a43f65d483503e26ec628f973097d4c5bcb14d03ad89ec0930d09",
+      "width": 427,
+      "height": 640,
+      "patches": [
+        {
+          "box": [
+            153,
+            272,
+            290,
+            305
+          ],
+          "kind": "freckles and light forehead creases"
+        },
+        {
+          "box": [
+            271,
+            379,
+            316,
+            411
+          ],
+          "kind": "pigmentation around cheek and side shadow"
+        }
+      ],
+      "partition": "design"
+    },
+    {
+      "id": "T08",
+      "developmentHistory": "N10",
+      "page": "https://commons.wikimedia.org/wiki/File:Confident_Eye_Contact_%28Unsplash%29.jpg",
+      "author": "Tanja Heffner",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Confident_Eye_Contact_%28Unsplash%29.jpg",
+      "originalSha256": "7c3c187a91a0b4933e0932d6cc1066de631e56a818162c6412db35edbd6e5b49",
+      "frameSha256": "36210151d2c95af6c9203088a47b035bf05868249fb1d1588a969220fe17a1ca",
+      "width": 640,
+      "height": 427,
+      "patches": [
+        {
+          "box": [
+            335,
+            110,
+            365,
+            145
+          ],
+          "kind": "forehead under directional highlight"
+        },
+        {
+          "box": [
+            306,
+            198,
+            349,
+            220
+          ],
+          "kind": "side cheek, deep skin tone and soft shadow"
+        }
+      ],
+      "partition": "design"
+    },
+    {
+      "id": "T09",
+      "developmentHistory": "N12",
+      "page": "https://commons.wikimedia.org/wiki/File:Woman_with_bindi_smiles_%28Unsplash%29.jpg",
+      "author": "Oriol Casas",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/8/80/Woman_with_bindi_smiles_%28Unsplash%29.jpg",
+      "originalSha256": "5d91fb3d77d911c08db3af497d3020a0c93e12272ed3719c5b7a4987510a3da5",
+      "frameSha256": "80aba9045f5c39d57a7990f8d81261a153cafc2306a2e378c354c171d454cb0c",
+      "width": 427,
+      "height": 640,
+      "patches": [
+        {
+          "box": [
+            163,
+            244,
+            240,
+            269
+          ],
+          "kind": "outdoor forehead, warm local pigmentation and light falloff"
+        },
+        {
+          "box": [
+            233,
+            318,
+            268,
+            346
+          ],
+          "kind": "smile-line shadow on cheek"
+        }
+      ],
+      "partition": "challenge"
+    }
+  ]
+}

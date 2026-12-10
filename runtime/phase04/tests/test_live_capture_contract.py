@@ -249,3 +249,20 @@ class LiveCaptureContractTests(unittest.TestCase):
             self.assertIs(q[k], False)
         for name in ("build.py", "shell.js"):
             self.assertNotIn("contact_classifier", (LIVE / name).read_text())
+
+    def test_paired_design_pack_preserves_source_split_and_held_out_references(self):
+        folder = LIVE / "paired_skin_design"
+        d = json.loads((folder / "pairs.v20.json").read_text())
+        audit = json.loads((folder / "audit.v20.json").read_text())
+        self.assertEqual(d["matchedPairs"], 60)
+        self.assertEqual(d["pairsPerSourcePartition"], {"design": 36, "calibration": 12, "challenge": 12})
+        groups = {}
+        for row in d["pairs"]:
+            self.assertEqual(groups.setdefault(row["source"], row["partition"]), row["partition"])
+        self.assertEqual(len(groups), 5)
+        self.assertEqual(d["positivePixels"]["2"], 19861)
+        self.assertEqual(audit["counts"]["shadowPixelsWithStrandLikeContrast"], 17526)
+        self.assertIs(d["modelTrained"], False)
+        self.assertIs(d["releaseAccepted"], False)
+        for file in ("build.py", "shell.js"):
+            self.assertNotIn("paired_skin_design", (LIVE / file).read_text())

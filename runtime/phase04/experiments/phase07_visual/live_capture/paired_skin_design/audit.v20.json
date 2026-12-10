@@ -1,0 +1,15 @@
+{
+  "id": "ABC-L07-PAIRED-SKIN-DESIGN-AUDIT-20",
+  "evidence": "CONTROLLED_DESIGN_ONLY",
+  "modelTrained": false,
+  "releaseAccepted": false,
+  "counts": {
+    "referencePairs": 60,
+    "allPartitionedBySource": true,
+    "positiveMixedVeryLowContrast": 237,
+    "positiveMixedPixels": 19861,
+    "shadowPixelsWithStrandLikeContrast": 17526,
+    "shadowPixelsWithContrast": 23401,
+    "hardNegativePixels": 96000
+  }
+}

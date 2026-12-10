@@ -234,3 +234,18 @@ class LiveCaptureContractTests(unittest.TestCase):
         self.assertEqual(sum(r["status"] == "RETAKE_REQUIRED" for r in replay["results"]), 2)
         for flag in ("releaseAccepted", "physicalIphone", "independentReview", "routedInStudio"):
             self.assertIs(replay[flag], False)
+
+    def test_four_class_candidate_fails_joint_gate_and_does_not_touch_production(self):
+        q = json.loads((LIVE / "contact_classifier" / "replay.v19.json").read_text())
+        self.assertEqual(q["designTrainingAdmission"], "REJECTED")
+        self.assertIsNone(q["jointDesignCut"])
+        self.assertTrue(all(x["mixedProposed"] == 0 and x["skinProposed"] == 0 for x in q["folds"]))
+        eligible = [r for r in q["results"] if r["status"] == "COMPARED"]
+        self.assertEqual(sum(r["eligibleMixed"] for r in eligible), 126)
+        self.assertEqual(sum(r["calibrated"]["bareProposed"] for r in eligible), 233)
+        self.assertTrue(all(r["calibrated"]["mixedProposed"] == 0 for r in eligible))
+        self.assertIs(q["productionLocksUnchanged"], True)
+        for k in ("independentReview", "physicalIphone", "routedInStudio", "releaseAccepted"):
+            self.assertIs(q[k], False)
+        for name in ("build.py", "shell.js"):
+            self.assertNotIn("contact_classifier", (LIVE / name).read_text())

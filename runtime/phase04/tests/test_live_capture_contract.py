@@ -20,7 +20,8 @@ class LiveCaptureContractTests(unittest.TestCase):
              str(LIVE / "internal_reference" / "continuity.test.mjs"),
              str(LIVE / "geodesic_reference" / "geodesic.test.mjs"),
              str(LIVE / "photo_adaptive" / "quality.test.mjs"),
-             str(LIVE / "visual_gate" / "visual.test.mjs"), str(LIVE / "target-color.test.mjs")],
+             str(LIVE / "visual_gate" / "visual.test.mjs"), str(LIVE / "target-color.test.mjs"),
+             str(LIVE / "mirror_evidence" / "mirror.test.mjs")],
             cwd=LIVE,
             capture_output=True,
             text=True,
@@ -145,3 +146,7 @@ class LiveCaptureContractTests(unittest.TestCase):
         for k in ("negative", "default"):
             self.assertIs(c[k]["details"]["recolorExecuted"], False)
         self.assertTrue(all(row["requests"] == 0 for row in c.values()))
+
+    def test_same_frame_voting_is_not_a_studio_fallback(self):
+        for file in ("build.py", "shell.js"):
+            self.assertNotIn("mirror_evidence", (LIVE / file).read_text())

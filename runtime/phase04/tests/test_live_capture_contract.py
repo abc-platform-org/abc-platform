@@ -166,3 +166,22 @@ class LiveCaptureContractTests(unittest.TestCase):
             self.assertIs(result[flag], False)
         for file in ("build.py", "shell.js"):
             self.assertNotIn("layer_truth", (LIVE / file).read_text())
+
+    def test_slimsam_real_mask_report_does_not_claim_render_or_acceptance(self):
+        folder = LIVE / "segment_anything"
+        r = json.loads((folder / "replay.v15.json").read_text())
+        self.assertEqual(r["evidence"], "LOCAL_MASK_PROPOSAL_ONLY")
+        for flag in ("releaseAccepted", "physicalIphone", "routedInStudio", "independentReview"):
+            self.assertIs(r[flag], False)
+        rows = {x["id"]: x for x in r["results"]}
+        for ident in ("D02", "D03", "D04"):
+            self.assertEqual(rows[ident]["status"], "INTAKE_WITHHELD")
+            self.assertNotIn("scores", rows[ident])
+        self.assertEqual(rows["D05"]["scores"]["samProtected"]["skinProposed"], 70)
+        self.assertGreater(rows["D01"]["scores"]["samProtected"]["crownProposed"],
+                           rows["D01"]["scores"]["baseline"]["crownProposed"])
+        for ident in ("D01", "D05"):
+            for score in rows[ident]["scores"].values():
+                self.assertLess(100 * score["strandsProposed"], 85 * score["strands"])
+        for filename in ("build.py", "shell.js"):
+            self.assertNotIn("segment_anything", (LIVE / filename).read_text())

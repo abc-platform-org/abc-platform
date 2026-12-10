@@ -150,3 +150,19 @@ class LiveCaptureContractTests(unittest.TestCase):
     def test_same_frame_voting_is_not_a_studio_fallback(self):
         for file in ("build.py", "shell.js"):
             self.assertNotIn("mirror_evidence", (LIVE / file).read_text())
+
+    def test_known_layer_truth_is_control_not_customer_acceptance(self):
+        folder = LIVE / "layer_truth"
+        result = json.loads((folder / "replay.v14.json").read_text())
+        self.assertEqual((result["train"], result["calibration"], result["testing"]), (72, 16, 32))
+        self.assertEqual(len(result["paletteControls"]), 5)
+        self.assertEqual(len({r["seed"] for r in result["rows"]}), 32)
+        self.assertTrue(result["ambiguityControl"]["observableEqual"])
+        self.assertEqual(result["passesPerPositiveScene"],
+                         {"coarse": 0, "learned": 0, "calibrated": 0, "known": 24})
+        self.assertEqual(result["totals"]["known"]["skinRendered"], 0)
+        self.assertGreater(result["totals"]["calibrated"]["skinRendered"], 0)
+        for flag in ("routedInStudio", "releaseAccepted", "independentReview", "physicalIphone"):
+            self.assertIs(result[flag], False)
+        for file in ("build.py", "shell.js"):
+            self.assertNotIn("layer_truth", (LIVE / file).read_text())

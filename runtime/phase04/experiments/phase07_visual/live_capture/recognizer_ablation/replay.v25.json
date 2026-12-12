@@ -1,0 +1,658 @@
+{
+  "id": "ABC-L07-RECOGNIZER-ABLATION-25",
+  "baselineMatched": true,
+  "sourceSha256": "abf501b0312764405fe91afcc08a4ece5dd2fd2fac730c9e1adc5da1f1e061cf",
+  "traceSha256": "09b080afce28aaf343fda5ab8389307747873d35e87c9a9eab7dc6360177f4fa",
+  "rows": [
+    {
+      "id": "E41",
+      "role": "fresh-eligible-positive",
+      "passesOfKnownBaselineLock": [
+        {
+          "id": "E41-F1",
+          "available": 24,
+          "hits": 20,
+          "longestRun": 14
+        },
+        {
+          "id": "E41-F2",
+          "available": 22,
+          "hits": 20,
+          "longestRun": 14
+        }
+      ],
+      "realMatte": {
+        "hair": {
+          "anyAlpha": {
+            "strands": [
+              {
+                "id": "E41-F1",
+                "available": 24,
+                "hits": 7,
+                "longestRun": 7
+              },
+              {
+                "id": "E41-F2",
+                "available": 22,
+                "hits": 5,
+                "longestRun": 2
+              }
+            ],
+            "skin": 53,
+            "protected": 0,
+            "uncertain": 120
+          },
+          "fractional": {
+            "strands": [
+              {
+                "id": "E41-F1",
+                "available": 24,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E41-F2",
+                "available": 22,
+                "hits": 1,
+                "longestRun": 1
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 12
+          },
+          "existingLockPixelsProposed": 0
+        },
+        "binary": {
+          "anyAlpha": {
+            "strands": [
+              {
+                "id": "E41-F1",
+                "available": 24,
+                "hits": 7,
+                "longestRun": 7
+              },
+              {
+                "id": "E41-F2",
+                "available": 22,
+                "hits": 5,
+                "longestRun": 2
+              }
+            ],
+            "skin": 53,
+            "protected": 0,
+            "uncertain": 120
+          },
+          "fractional": {
+            "strands": [
+              {
+                "id": "E41-F1",
+                "available": 24,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E41-F2",
+                "available": 22,
+                "hits": 1,
+                "longestRun": 1
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 12
+          },
+          "existingLockPixelsProposed": 0
+        },
+        "multiclass": {
+          "anyAlpha": {
+            "strands": [
+              {
+                "id": "E41-F1",
+                "available": 24,
+                "hits": 10,
+                "longestRun": 10
+              },
+              {
+                "id": "E41-F2",
+                "available": 22,
+                "hits": 5,
+                "longestRun": 2
+              }
+            ],
+            "skin": 95,
+            "protected": 0,
+            "uncertain": 120
+          },
+          "fractional": {
+            "strands": [
+              {
+                "id": "E41-F1",
+                "available": 24,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E41-F2",
+                "available": 22,
+                "hits": 1,
+                "longestRun": 1
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 12
+          },
+          "existingLockPixelsProposed": 0
+        }
+      },
+      "optimisticConfidenceOnly": {
+        "hair": {
+          "threshold": 233,
+          "beforeExistingLock": {
+            "strands": [
+              {
+                "id": "E41-F1",
+                "available": 24,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E41-F2",
+                "available": 22,
+                "hits": 0,
+                "longestRun": 0
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "afterExistingLock": {
+            "strands": [
+              {
+                "id": "E41-F1",
+                "available": 24,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E41-F2",
+                "available": 22,
+                "hits": 0,
+                "longestRun": 0
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "thresholdWithExistingLock": 233
+        },
+        "binary": {
+          "threshold": 256,
+          "beforeExistingLock": {
+            "strands": [
+              {
+                "id": "E41-F1",
+                "available": 24,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E41-F2",
+                "available": 22,
+                "hits": 0,
+                "longestRun": 0
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "afterExistingLock": {
+            "strands": [
+              {
+                "id": "E41-F1",
+                "available": 24,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E41-F2",
+                "available": 22,
+                "hits": 0,
+                "longestRun": 0
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "thresholdWithExistingLock": 256
+        },
+        "multiclass": {
+          "threshold": 233,
+          "beforeExistingLock": {
+            "strands": [
+              {
+                "id": "E41-F1",
+                "available": 24,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E41-F2",
+                "available": 22,
+                "hits": 0,
+                "longestRun": 0
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "afterExistingLock": {
+            "strands": [
+              {
+                "id": "E41-F1",
+                "available": 24,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E41-F2",
+                "available": 22,
+                "hits": 0,
+                "longestRun": 0
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "thresholdWithExistingLock": 233
+        }
+      }
+    },
+    {
+      "id": "E42",
+      "role": "fresh-eligible-positive",
+      "passesOfKnownBaselineLock": [
+        {
+          "id": "E42-F1",
+          "available": 29,
+          "hits": 0,
+          "longestRun": 0
+        },
+        {
+          "id": "E42-F2",
+          "available": 38,
+          "hits": 12,
+          "longestRun": 12
+        }
+      ],
+      "realMatte": {
+        "hair": {
+          "anyAlpha": {
+            "strands": [
+              {
+                "id": "E42-F1",
+                "available": 29,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E42-F2",
+                "available": 38,
+                "hits": 2,
+                "longestRun": 2
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 11
+          },
+          "fractional": {
+            "strands": [
+              {
+                "id": "E42-F1",
+                "available": 29,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E42-F2",
+                "available": 38,
+                "hits": 2,
+                "longestRun": 2
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 11
+          },
+          "existingLockPixelsProposed": 0
+        },
+        "binary": {
+          "anyAlpha": {
+            "strands": [
+              {
+                "id": "E42-F1",
+                "available": 29,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E42-F2",
+                "available": 38,
+                "hits": 0,
+                "longestRun": 0
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 3
+          },
+          "fractional": {
+            "strands": [
+              {
+                "id": "E42-F1",
+                "available": 29,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E42-F2",
+                "available": 38,
+                "hits": 0,
+                "longestRun": 0
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 3
+          },
+          "existingLockPixelsProposed": 0
+        },
+        "multiclass": {
+          "anyAlpha": {
+            "strands": [
+              {
+                "id": "E42-F1",
+                "available": 29,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E42-F2",
+                "available": 38,
+                "hits": 2,
+                "longestRun": 2
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 11
+          },
+          "fractional": {
+            "strands": [
+              {
+                "id": "E42-F1",
+                "available": 29,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E42-F2",
+                "available": 38,
+                "hits": 2,
+                "longestRun": 2
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 11
+          },
+          "existingLockPixelsProposed": 0
+        }
+      },
+      "optimisticConfidenceOnly": {
+        "hair": {
+          "threshold": 217,
+          "beforeExistingLock": {
+            "strands": [
+              {
+                "id": "E42-F1",
+                "available": 29,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E42-F2",
+                "available": 38,
+                "hits": 0,
+                "longestRun": 0
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "afterExistingLock": {
+            "strands": [
+              {
+                "id": "E42-F1",
+                "available": 29,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E42-F2",
+                "available": 38,
+                "hits": 0,
+                "longestRun": 0
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "thresholdWithExistingLock": 130
+        },
+        "binary": {
+          "threshold": 239,
+          "beforeExistingLock": {
+            "strands": [
+              {
+                "id": "E42-F1",
+                "available": 29,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E42-F2",
+                "available": 38,
+                "hits": 0,
+                "longestRun": 0
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "afterExistingLock": {
+            "strands": [
+              {
+                "id": "E42-F1",
+                "available": 29,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E42-F2",
+                "available": 38,
+                "hits": 0,
+                "longestRun": 0
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "thresholdWithExistingLock": 225
+        },
+        "multiclass": {
+          "threshold": 217,
+          "beforeExistingLock": {
+            "strands": [
+              {
+                "id": "E42-F1",
+                "available": 29,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E42-F2",
+                "available": 38,
+                "hits": 0,
+                "longestRun": 0
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "afterExistingLock": {
+            "strands": [
+              {
+                "id": "E42-F1",
+                "available": 29,
+                "hits": 0,
+                "longestRun": 0
+              },
+              {
+                "id": "E42-F2",
+                "available": 38,
+                "hits": 0,
+                "longestRun": 0
+              }
+            ],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "thresholdWithExistingLock": 130
+        }
+      }
+    },
+    {
+      "id": "E48",
+      "role": "ambiguous-control",
+      "passesOfKnownBaselineLock": [],
+      "realMatte": {
+        "hair": {
+          "anyAlpha": {
+            "strands": [],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 162
+          },
+          "fractional": {
+            "strands": [],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 41
+          },
+          "existingLockPixelsProposed": 0
+        },
+        "binary": {
+          "anyAlpha": {
+            "strands": [],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 165
+          },
+          "fractional": {
+            "strands": [],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 40
+          },
+          "existingLockPixelsProposed": 0
+        },
+        "multiclass": {
+          "anyAlpha": {
+            "strands": [],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 194
+          },
+          "fractional": {
+            "strands": [],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 42
+          },
+          "existingLockPixelsProposed": 0
+        }
+      },
+      "optimisticConfidenceOnly": {
+        "hair": {
+          "threshold": 228,
+          "beforeExistingLock": {
+            "strands": [],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "afterExistingLock": {
+            "strands": [],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "thresholdWithExistingLock": 228
+        },
+        "binary": {
+          "threshold": 254,
+          "beforeExistingLock": {
+            "strands": [],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "afterExistingLock": {
+            "strands": [],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "thresholdWithExistingLock": 254
+        },
+        "multiclass": {
+          "threshold": 228,
+          "beforeExistingLock": {
+            "strands": [],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "afterExistingLock": {
+            "strands": [],
+            "skin": 0,
+            "protected": 0,
+            "uncertain": 0
+          },
+          "thresholdWithExistingLock": 228
+        }
+      }
+    }
+  ],
+  "releaseAccepted": false,
+  "independentReview": false,
+  "physicalIphone": false,
+  "rendered": false,
+  "training": false,
+  "routedInStudio": false
+}

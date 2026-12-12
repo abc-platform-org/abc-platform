@@ -1,0 +1,61 @@
+{
+  "id": "ABC-L07-STRAND-SEGMENT-24",
+  "materialImagesDistributed": false,
+  "subjectIndependenceVerified": false,
+  "cases": [
+    {
+      "id": "E41",
+      "title": "2026JanuaryAsha.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/2026JanuaryAsha.jpg",
+      "source": "E41.png",
+      "originalSha256": "fa8f8e7faa90671ae51f3d9123f788d5bdb8c80e441105bebcb665652bdbaf33",
+      "sha256": "77fbd0b8c97d052c43d4d48d4d23ba68d734e22fa07b2f65e3a77fd83ceb8770",
+      "size": [
+        466,
+        768
+      ],
+      "author": "MLuz99",
+      "license": "CC-BY-SA-4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "evidence": "https://commons.wikimedia.org/wiki/File:2026JanuaryAsha.jpg",
+      "provenance": "own work by photographer; 2026 outdoor portrait",
+      "role": "fresh-eligible-positive"
+    },
+    {
+      "id": "E42",
+      "title": "Fringe2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Fringe2.jpg",
+      "source": "E42.png",
+      "originalSha256": "e93f0ca5f0ea028cb124711ee9f018e26a14353f851c19c0f975724246dcee07",
+      "sha256": "b95e904a45096f93a41013d49b2af4b175f74a10ddb1be23da012e9c6f8d679a",
+      "size": [
+        699,
+        768
+      ],
+      "author": "Rachel Titiriga",
+      "license": "CC-BY-2.0",
+      "licenseURL": "https://creativecommons.org/licenses/by/2.0/",
+      "evidence": "https://commons.wikimedia.org/wiki/File:Fringe2.jpg",
+      "provenance": "Flickr asset 5145384076; self-captioned fresh haircut",
+      "role": "fresh-eligible-positive"
+    },
+    {
+      "id": "E48",
+      "title": "VirginiaPoundstone Photobooth.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/VirginiaPoundstone_Photobooth.jpg",
+      "source": "E48.png",
+      "originalSha256": "9185fceae4e73a23bcb2f30f533e551f1b5b97e09ad88e8bfe5664d4008ce16d",
+      "sha256": "94646cf31862fa26331874cbd2437b059442dfe27b6f746f40f58c9fa1185917",
+      "size": [
+        400,
+        400
+      ],
+      "author": "VPoundstone-WMF",
+      "license": "CC-BY-SA-4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "evidence": "https://commons.wikimedia.org/wiki/File:VirginiaPoundstone_Photobooth.jpg",
+      "provenance": "own work, photo booth, brown sepia; ambiguity control",
+      "role": "ambiguous-control"
+    }
+  ]
+}

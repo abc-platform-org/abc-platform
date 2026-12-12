@@ -1,0 +1,431 @@
+{
+  "id": "ABC-L07-INDEPENDENT-PHOTO-REFERENCE-28",
+  "sourcesSha256": "84dc2a3a927f51e822d6ff979c124227db6d7d0f17e597f64f6b19c78565f8fc",
+  "labelsSha256": "5a83f5347aea17266e2a22cdaac3d02f88f27e4b2c4f88885ef4999efacc7f1f",
+  "rows": [
+    {
+      "id": "E51",
+      "role": "control-short-hair",
+      "status": "FROZEN_FIELDS",
+      "marks": {
+        "litSkin": 1975,
+        "shadedSkin": 420,
+        "protected": 220,
+        "uncertain": 770
+      },
+      "any": {
+        "segments": [],
+        "proposed": {
+          "litSkin": 0,
+          "shadedSkin": 0,
+          "protected": 0,
+          "uncertain": 364
+        }
+      },
+      "fractional": {
+        "segments": [],
+        "proposed": {
+          "litSkin": 0,
+          "shadedSkin": 0,
+          "protected": 0,
+          "uncertain": 0
+        }
+      },
+      "frozenV26": {
+        "headOnly": {
+          "any": {
+            "segments": [],
+            "proposed": {
+              "litSkin": 0,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 364
+            }
+          },
+          "fractional": {
+            "segments": [],
+            "proposed": {
+              "litSkin": 0,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 0
+            }
+          }
+        },
+        "headAndDetail": {
+          "any": {
+            "segments": [],
+            "proposed": {
+              "litSkin": 0,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 377
+            }
+          },
+          "fractional": {
+            "segments": [],
+            "proposed": {
+              "litSkin": 0,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "E53",
+      "role": "control-directional-light",
+      "status": "FROZEN_FIELDS",
+      "marks": {
+        "litSkin": 532,
+        "shadedSkin": 626,
+        "protected": 328,
+        "uncertain": 320
+      },
+      "any": {
+        "segments": [],
+        "proposed": {
+          "litSkin": 0,
+          "shadedSkin": 0,
+          "protected": 0,
+          "uncertain": 16
+        }
+      },
+      "fractional": {
+        "segments": [],
+        "proposed": {
+          "litSkin": 0,
+          "shadedSkin": 0,
+          "protected": 0,
+          "uncertain": 0
+        }
+      },
+      "frozenV26": {
+        "headOnly": {
+          "any": {
+            "segments": [],
+            "proposed": {
+              "litSkin": 0,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 8
+            }
+          },
+          "fractional": {
+            "segments": [],
+            "proposed": {
+              "litSkin": 0,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 0
+            }
+          }
+        },
+        "headAndDetail": {
+          "any": {
+            "segments": [],
+            "proposed": {
+              "litSkin": 0,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 10
+            }
+          },
+          "fractional": {
+            "segments": [],
+            "proposed": {
+              "litSkin": 0,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "E61",
+      "role": "visible-contact-positive",
+      "status": "FROZEN_FIELDS",
+      "marks": {
+        "litSkin": 548,
+        "shadedSkin": 152,
+        "protected": 320,
+        "uncertain": 323
+      },
+      "any": {
+        "segments": [
+          {
+            "id": "E61-A",
+            "totalSamples": 36,
+            "scoreableSamples": 36,
+            "excludedSamples": 0,
+            "supportedSamples": 4,
+            "longestSupportedRun": 4,
+            "recall": 0.1111111111111111,
+            "longestRunFraction": 0.1111111111111111
+          }
+        ],
+        "proposed": {
+          "litSkin": 0,
+          "shadedSkin": 0,
+          "protected": 0,
+          "uncertain": 80
+        }
+      },
+      "fractional": {
+        "segments": [
+          {
+            "id": "E61-A",
+            "totalSamples": 36,
+            "scoreableSamples": 36,
+            "excludedSamples": 0,
+            "supportedSamples": 4,
+            "longestSupportedRun": 4,
+            "recall": 0.1111111111111111,
+            "longestRunFraction": 0.1111111111111111
+          }
+        ],
+        "proposed": {
+          "litSkin": 0,
+          "shadedSkin": 0,
+          "protected": 0,
+          "uncertain": 7
+        }
+      },
+      "frozenV26": {
+        "headOnly": {
+          "any": {
+            "segments": [
+              {
+                "id": "E61-A",
+                "totalSamples": 36,
+                "scoreableSamples": 36,
+                "excludedSamples": 0,
+                "supportedSamples": 4,
+                "longestSupportedRun": 4,
+                "recall": 0.1111111111111111,
+                "longestRunFraction": 0.1111111111111111
+              }
+            ],
+            "proposed": {
+              "litSkin": 0,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 73
+            }
+          },
+          "fractional": {
+            "segments": [
+              {
+                "id": "E61-A",
+                "totalSamples": 36,
+                "scoreableSamples": 36,
+                "excludedSamples": 0,
+                "supportedSamples": 4,
+                "longestSupportedRun": 4,
+                "recall": 0.1111111111111111,
+                "longestRunFraction": 0.1111111111111111
+              }
+            ],
+            "proposed": {
+              "litSkin": 0,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 9
+            }
+          }
+        },
+        "headAndDetail": {
+          "any": {
+            "segments": [
+              {
+                "id": "E61-A",
+                "totalSamples": 36,
+                "scoreableSamples": 36,
+                "excludedSamples": 0,
+                "supportedSamples": 6,
+                "longestSupportedRun": 4,
+                "recall": 0.16666666666666666,
+                "longestRunFraction": 0.1111111111111111
+              }
+            ],
+            "proposed": {
+              "litSkin": 0,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 75
+            }
+          },
+          "fractional": {
+            "segments": [
+              {
+                "id": "E61-A",
+                "totalSamples": 36,
+                "scoreableSamples": 36,
+                "excludedSamples": 0,
+                "supportedSamples": 6,
+                "longestSupportedRun": 4,
+                "recall": 0.16666666666666666,
+                "longestRunFraction": 0.1111111111111111
+              }
+            ],
+            "proposed": {
+              "litSkin": 0,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 8
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "E64",
+      "role": "visible-contact-positive",
+      "status": "FROZEN_FIELDS",
+      "marks": {
+        "litSkin": 533,
+        "shadedSkin": 96,
+        "protected": 218,
+        "uncertain": 154
+      },
+      "any": {
+        "segments": [
+          {
+            "id": "E64-A",
+            "totalSamples": 28,
+            "scoreableSamples": 28,
+            "excludedSamples": 0,
+            "supportedSamples": 5,
+            "longestSupportedRun": 5,
+            "recall": 0.17857142857142858,
+            "longestRunFraction": 0.17857142857142858
+          }
+        ],
+        "proposed": {
+          "litSkin": 10,
+          "shadedSkin": 0,
+          "protected": 0,
+          "uncertain": 127
+        }
+      },
+      "fractional": {
+        "segments": [
+          {
+            "id": "E64-A",
+            "totalSamples": 28,
+            "scoreableSamples": 28,
+            "excludedSamples": 0,
+            "supportedSamples": 0,
+            "longestSupportedRun": 0,
+            "recall": 0.0,
+            "longestRunFraction": 0.0
+          }
+        ],
+        "proposed": {
+          "litSkin": 10,
+          "shadedSkin": 0,
+          "protected": 0,
+          "uncertain": 0
+        }
+      },
+      "frozenV26": {
+        "headOnly": {
+          "any": {
+            "segments": [
+              {
+                "id": "E64-A",
+                "totalSamples": 28,
+                "scoreableSamples": 28,
+                "excludedSamples": 0,
+                "supportedSamples": 6,
+                "longestSupportedRun": 6,
+                "recall": 0.21428571428571427,
+                "longestRunFraction": 0.21428571428571427
+              }
+            ],
+            "proposed": {
+              "litSkin": 13,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 137
+            }
+          },
+          "fractional": {
+            "segments": [
+              {
+                "id": "E64-A",
+                "totalSamples": 28,
+                "scoreableSamples": 28,
+                "excludedSamples": 0,
+                "supportedSamples": 0,
+                "longestSupportedRun": 0,
+                "recall": 0.0,
+                "longestRunFraction": 0.0
+              }
+            ],
+            "proposed": {
+              "litSkin": 12,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 0
+            }
+          }
+        },
+        "headAndDetail": {
+          "any": {
+            "segments": [
+              {
+                "id": "E64-A",
+                "totalSamples": 28,
+                "scoreableSamples": 28,
+                "excludedSamples": 0,
+                "supportedSamples": 6,
+                "longestSupportedRun": 6,
+                "recall": 0.21428571428571427,
+                "longestRunFraction": 0.21428571428571427
+              }
+            ],
+            "proposed": {
+              "litSkin": 8,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 138
+            }
+          },
+          "fractional": {
+            "segments": [
+              {
+                "id": "E64-A",
+                "totalSamples": 28,
+                "scoreableSamples": 28,
+                "excludedSamples": 0,
+                "supportedSamples": 0,
+                "longestSupportedRun": 0,
+                "recall": 0.0,
+                "longestRunFraction": 0.0
+              }
+            ],
+            "proposed": {
+              "litSkin": 8,
+              "shadedSkin": 0,
+              "protected": 0,
+              "uncertain": 0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "eligiblePositives": 2,
+  "admission": "LOCAL_PILOT_MINIMUM_MET",
+  "physicallyMeasuredAlpha": false,
+  "independentReviewer": false,
+  "releaseAccepted": false,
+  "trainingAllowed": false,
+  "routedInStudio": false,
+  "rendered": false
+}

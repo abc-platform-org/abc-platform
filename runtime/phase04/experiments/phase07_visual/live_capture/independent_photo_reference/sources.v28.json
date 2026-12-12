@@ -1,0 +1,79 @@
+{
+  "independence": "DISJOINT_ORIGINALS_AND_DOCUMENTED_SESSIONS_NOT_BLIND_OR_IMAGE_SUBJECT_LEVEL_PROOF",
+  "cases": [
+    {
+      "id": "E51",
+      "source": "E51.png",
+      "sha256": "4de2b2b4d2e86b15d3e4c19a334b95f883b8b0dd2b668c6791e2c1b77b90768f",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Self_portrait_2.jpg",
+      "size": [
+        568,
+        768
+      ],
+      "originalSha256": "4cd4cbbb77de0e7c1c96e1b9f61cbf072f5d8ce015733700c7572b93bd04c4f9",
+      "author": "Rachel Black",
+      "license": "CC-BY-SA-2.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "capture": "Rachel Black / self-portrait 2007",
+      "role": "control-short-hair",
+      "intendedUse": "LOCAL_INTERNAL_EVALUATION_ONLY",
+      "evidence": "https://commons.wikimedia.org/wiki/File:Self_portrait_2.jpg"
+    },
+    {
+      "id": "E53",
+      "source": "E53.png",
+      "sha256": "b4f6d283bd17b4568d9d17fec8a2707aaf663a78fe430c5942c8428c32b7a68b",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Candid_Self_Portrait.jpg",
+      "size": [
+        495,
+        768
+      ],
+      "originalSha256": "7e83c7bc49cee86638066ea2ebc9569071dc9d9d6f6c79d600f5acfc1b74351b",
+      "author": "Unununium272",
+      "license": "CC-BY-SA-3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "capture": "Unununium272 / self-portrait test lighting",
+      "role": "control-directional-light",
+      "intendedUse": "LOCAL_INTERNAL_EVALUATION_ONLY",
+      "evidence": "https://commons.wikimedia.org/wiki/File:Candid_Self_Portrait.jpg"
+    },
+    {
+      "id": "E61",
+      "source": "E61.png",
+      "sha256": "d00550e4341bd9f840e4c607964bc0801e0d30b3998d2fca04e0db5b9a113ce0",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Judy_Chu_official_portrait.jpg",
+      "size": [
+        500,
+        753
+      ],
+      "originalSha256": "cfacbfd1b6a9348d44cd83fc9859a5790dc89ebdca333c85079454852ced9142",
+      "author": "United States Congress",
+      "license": "PD-USGov-Congress",
+      "licenseURL": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "capture": "Judy Chu official House capture 2009",
+      "role": "visible-contact-positive",
+      "intendedUse": "LOCAL_INTERNAL_EVALUATION_ONLY",
+      "evidence": "https://commons.wikimedia.org/wiki/File:Judy_Chu_official_portrait.jpg",
+      "officialProvenance": "http://chu.house.gov/images/RepChu_withflag.jpg"
+    },
+    {
+      "id": "E64",
+      "source": "E64.png",
+      "sha256": "38a46418f365f1466c81fd30b9b7be2c6ccdedcb5b4a898edda88d7305f06734",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Susan_Collins_official_Senate_photo.jpg",
+      "size": [
+        738,
+        768
+      ],
+      "originalSha256": "c6e254f6e9cbbe5054c9144628f35695b9c68372b40687702afd9f5c5e54c0ba",
+      "author": "United States Congress",
+      "license": "PD-USGov-Congress",
+      "licenseURL": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "capture": "Susan Collins official Senate capture",
+      "role": "visible-contact-positive",
+      "intendedUse": "LOCAL_INTERNAL_EVALUATION_ONLY",
+      "evidence": "https://commons.wikimedia.org/wiki/File:Susan_Collins_official_Senate_photo.jpg",
+      "officialProvenance": "https://web.archive.org/web/20150217015527/http://www.collins.senate.gov/public/index.cfm/official-photo"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "ABC-L07-REAL-FIBER-22-TRANSFER",
+  "inputSha256": "89b9b215191afefc3070e1045a91d451efb1599597e7aacf382000cc8e929c54",
+  "proxyReplaySha256": "c50cc30b4b03d8a6784d2e98278cd0e7c56e245d9b27e8243a3128d9ab70c572",
+  "frozenThresholds": {
+    "point": 2.5175037384033203,
+    "path": 1.4095942974090576
+  },
+  "tracking": "DEVELOPMENT_ONLY_NOT_CAPTURE",
+  "independentReview": false,
+  "rendered": false,
+  "routedInStudio": false,
+  "releaseAccepted": false,
+  "results": [
+    {
+      "id": "E03",
+      "mixed": 37,
+      "bare": 9400,
+      "point": {
+        "bareProposed": 0,
+        "mixedProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "bareProposed": 0,
+        "mixedProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "E04",
+      "mixed": 50,
+      "bare": 1967,
+      "point": {
+        "bareProposed": 0,
+        "mixedProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "bareProposed": 0,
+        "mixedProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "E05",
+      "mixed": 44,
+      "bare": 3508,
+      "point": {
+        "bareProposed": 0,
+        "mixedProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "bareProposed": 0,
+        "mixedProposed": 0,
+        "uncertainProposed": 0
+      }
+    }
+  ]
+}

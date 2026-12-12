@@ -1,0 +1,125 @@
+{
+  "id": "ABC-L07-REAL-CONTACT-CLASSIFIER-19",
+  "testSha256": "89b9b215191afefc3070e1045a91d451efb1599597e7aacf382000cc8e929c54",
+  "trainSha256": "0ac45b3f13b211b5fbb3b0f4c1c016f6839e833f1df0d76dc787c3551bf6e1cf",
+  "sklearn": "1.8.0",
+  "skinOnlyDiagnosticCut": 0.45,
+  "jointDesignCut": null,
+  "designTrainingAdmission": "REJECTED",
+  "folds": [
+    {
+      "id": "D01",
+      "skin": 600,
+      "mixed": 24,
+      "mixedProposed": 0,
+      "skinProposed": 0
+    },
+    {
+      "id": "D03",
+      "skin": 600,
+      "mixed": 40,
+      "mixedProposed": 0,
+      "skinProposed": 0
+    },
+    {
+      "id": "D05",
+      "skin": 600,
+      "mixed": 14,
+      "mixedProposed": 0,
+      "skinProposed": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "E01",
+      "status": "WITHHELD",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "E02",
+      "status": "WITHHELD",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "E03",
+      "status": "COMPARED",
+      "bare": 9400,
+      "mixed": 37,
+      "baselineFractional": 0,
+      "baselineOpaque": 1,
+      "baselineBareAny": 0,
+      "exploratory": {
+        "mixedProposed": 0,
+        "bareProposed": 77,
+        "unknownProposed": 0,
+        "mixedPreviouslyLocked": 0
+      },
+      "calibrated": {
+        "mixedProposed": 0,
+        "bareProposed": 233,
+        "unknownProposed": 4,
+        "mixedPreviouslyLocked": 0
+      },
+      "eligibleMixed": 32,
+      "eligibleBare": 1117,
+      "maximumMixedScore": 0.335104,
+      "maximumSkinScore": 0.80009
+    },
+    {
+      "id": "E04",
+      "status": "COMPARED",
+      "bare": 1967,
+      "mixed": 50,
+      "baselineFractional": 4,
+      "baselineOpaque": 17,
+      "baselineBareAny": 21,
+      "exploratory": {
+        "mixedProposed": 0,
+        "bareProposed": 0,
+        "unknownProposed": 0,
+        "mixedPreviouslyLocked": 0
+      },
+      "calibrated": {
+        "mixedProposed": 0,
+        "bareProposed": 0,
+        "unknownProposed": 13,
+        "mixedPreviouslyLocked": 0
+      },
+      "eligibleMixed": 50,
+      "eligibleBare": 946,
+      "maximumMixedScore": 0.35443,
+      "maximumSkinScore": 0.425539
+    },
+    {
+      "id": "E05",
+      "status": "COMPARED",
+      "bare": 3508,
+      "mixed": 44,
+      "baselineFractional": 0,
+      "baselineOpaque": 0,
+      "baselineBareAny": 0,
+      "exploratory": {
+        "mixedProposed": 0,
+        "bareProposed": 0,
+        "unknownProposed": 53,
+        "mixedPreviouslyLocked": 0
+      },
+      "calibrated": {
+        "mixedProposed": 0,
+        "bareProposed": 0,
+        "unknownProposed": 151,
+        "mixedPreviouslyLocked": 0
+      },
+      "eligibleMixed": 44,
+      "eligibleBare": 693,
+      "maximumMixedScore": 0.413688,
+      "maximumSkinScore": 0.06133
+    }
+  ],
+  "inferenceClaims": "CLASS_PROPOSAL_ONLY_NOT_ALPHA",
+  "productionLocksUnchanged": true,
+  "independentReview": false,
+  "physicalIphone": false,
+  "routedInStudio": false,
+  "releaseAccepted": false
+}

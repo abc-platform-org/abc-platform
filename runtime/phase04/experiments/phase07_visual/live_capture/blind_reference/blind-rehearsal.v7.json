@@ -1,0 +1,35 @@
+{
+  "id": "ABC-L07-BLIND-REVIEW-07",
+  "version": "0.7",
+  "date": "2026-12-09",
+  "owner": "ABC Engineering",
+  "cohortSha256": "4c051e2ac423415e0519d706809c2a97229864a7739b46bd6142286a1e43524d",
+  "publicPilotPhotos": 6,
+  "distantControls": 1,
+  "signedIndependentLabelPairs": 0,
+  "customerPhotoUsed": false,
+  "independentReferenceReady": false,
+  "releaseAccepted": false,
+  "status": "READY_FOR_AUTHORIZED_INDEPENDENT_LABELING",
+  "unitTestsPassed": 5,
+  "browserRehearsal": {
+    "viewport": [
+      390,
+      844
+    ],
+    "browser": "Chromium",
+    "photos": "licensed_public_fixture_only",
+    "result": "PASS_TECHNICAL_REHEARSAL",
+    "physicalIphone": false,
+    "independentSignedReviews": 0,
+    "networkRequests": 0,
+    "checks": [
+      "locked frame accepted",
+      "wrong frame stopped",
+      "mark export contains no image",
+      "wipe",
+      "no storage",
+      "no network"
+    ]
+  }
+}

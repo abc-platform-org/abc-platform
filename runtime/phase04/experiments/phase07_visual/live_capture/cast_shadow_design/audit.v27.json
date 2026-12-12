@@ -1,0 +1,578 @@
+{
+  "id": "ABC-L07-CAST-SHADOW-DESIGN-27",
+  "sensor": [
+    72,
+    64
+  ],
+  "supersample": 4,
+  "totals": {
+    "design": {
+      "scenes": 24,
+      "families": [
+        "straight",
+        "s-bend"
+      ],
+      "mixedHair": 4982,
+      "shadowOnly": 9305,
+      "uncertainMixed": 291,
+      "darkHair": 2438,
+      "brightHair": 1995,
+      "rowsWithHair": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "matchedOutsideFiber": true
+    },
+    "calibration": {
+      "scenes": 12,
+      "families": [
+        "lateral-sweep"
+      ],
+      "mixedHair": 2398,
+      "shadowOnly": 4118,
+      "uncertainMixed": 111,
+      "darkHair": 770,
+      "brightHair": 1376,
+      "rowsWithHair": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "matchedOutsideFiber": true
+    },
+    "challenge": {
+      "scenes": 24,
+      "families": [
+        "tight-wave",
+        "converging"
+      ],
+      "mixedHair": 6345,
+      "shadowOnly": 8202,
+      "uncertainMixed": 412,
+      "darkHair": 2108,
+      "brightHair": 3605,
+      "rowsWithHair": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "matchedOutsideFiber": true
+    }
+  },
+  "content": [
+    {
+      "id": 27000,
+      "split": "design",
+      "topology": "straight",
+      "sha256": "a3047d0fb22527d2b8e3a229aa9f79f537a8c35dc8cb6a9d83a266c7fedd77d6"
+    },
+    {
+      "id": 27001,
+      "split": "design",
+      "topology": "s-bend",
+      "sha256": "728cca3ef20a7e549cd52bc8f7fa281b8b932d9a18c461e862fe9d157137a470"
+    },
+    {
+      "id": 27002,
+      "split": "design",
+      "topology": "straight",
+      "sha256": "80a7ce7a4efa23a2e97bde5a911f7154b2e2b903cfcedf12eff931f609cfcf31"
+    },
+    {
+      "id": 27003,
+      "split": "design",
+      "topology": "s-bend",
+      "sha256": "6fc4df18384771bf33eb2163ab7ca46be47b4fe6670b31d670ddfda953deef32"
+    },
+    {
+      "id": 27004,
+      "split": "design",
+      "topology": "straight",
+      "sha256": "8fddea8cc5cc6131045f2a9f8cb41041beb391ef4bae1d511797210d49b75446"
+    },
+    {
+      "id": 27005,
+      "split": "design",
+      "topology": "s-bend",
+      "sha256": "9618bf5d5760031e4add64d57de2426774352a72c000ac0871ea23e3469ba783"
+    },
+    {
+      "id": 27006,
+      "split": "design",
+      "topology": "straight",
+      "sha256": "6fa2dfe810d12df3d97aecf79a37da91efcddf26f0d5157f01e6fa7be955a464"
+    },
+    {
+      "id": 27007,
+      "split": "design",
+      "topology": "s-bend",
+      "sha256": "bd0ac8c3eec20d00c5e1a6ba779525f7208c6877c3b3bf02f861275ad163efac"
+    },
+    {
+      "id": 27008,
+      "split": "design",
+      "topology": "straight",
+      "sha256": "3fab437d63cfad8aa426daa56d3e2f6b40af58f8ef19113723b7c8eb23283839"
+    },
+    {
+      "id": 27009,
+      "split": "design",
+      "topology": "s-bend",
+      "sha256": "28ce8d9cc807b5ae447ead8e259c253465e40dc611a3411b504d404d226ccd19"
+    },
+    {
+      "id": 27010,
+      "split": "design",
+      "topology": "straight",
+      "sha256": "4dc29270e23ef1c4c3a524a63f204b3b2bc587b3799b133b5fa86bb979f84554"
+    },
+    {
+      "id": 27011,
+      "split": "design",
+      "topology": "s-bend",
+      "sha256": "11853ae2dee19e24b74de31d6552cbd3a915fa406f1dd81d4d0446e0289fb72c"
+    },
+    {
+      "id": 27012,
+      "split": "design",
+      "topology": "straight",
+      "sha256": "c7f00e7cb63f03d0370cdf48f461f6f2a87f0c0aa3e9fc6abd7f4867e276e065"
+    },
+    {
+      "id": 27013,
+      "split": "design",
+      "topology": "s-bend",
+      "sha256": "fba2ad6809e45af10231ddd15d9e746de6fff061706dc1a5237a1fd1db333c65"
+    },
+    {
+      "id": 27014,
+      "split": "design",
+      "topology": "straight",
+      "sha256": "f03157717c1fa6cf6743b2a3f3b45c295a653f2c5e9ec30d0ed182d2f2e3210b"
+    },
+    {
+      "id": 27015,
+      "split": "design",
+      "topology": "s-bend",
+      "sha256": "4c56eb9ef1caf1202a3caaf8609c77fb2b95388c667bd0baf84a756aa0923ffa"
+    },
+    {
+      "id": 27016,
+      "split": "design",
+      "topology": "straight",
+      "sha256": "73e33a24e83db80b5c53ed0722ca777972dbdcf53993f5e55738629a5f016083"
+    },
+    {
+      "id": 27017,
+      "split": "design",
+      "topology": "s-bend",
+      "sha256": "f70de48fc893c20aa5807dfbd01df5f86c2f62398d56814e98dd860fd7206f3b"
+    },
+    {
+      "id": 27018,
+      "split": "design",
+      "topology": "straight",
+      "sha256": "22711b4bd449803f777e42fcbcdf7fde76197b730fedb6a2487875b6948b5e8c"
+    },
+    {
+      "id": 27019,
+      "split": "design",
+      "topology": "s-bend",
+      "sha256": "3745b267f3611f79912c1d5859d0722bb90ee5f98fd5f65df7a35a8b81b081f9"
+    },
+    {
+      "id": 27020,
+      "split": "design",
+      "topology": "straight",
+      "sha256": "d3fb5fb0c960f952034370ed597d47eddab7707db744d405dcac851b1e3aa87c"
+    },
+    {
+      "id": 27021,
+      "split": "design",
+      "topology": "s-bend",
+      "sha256": "e9527ff77bb5553c587ccf9029a1338ea2e7e39f6d9e1f5f81c320898a132b67"
+    },
+    {
+      "id": 27022,
+      "split": "design",
+      "topology": "straight",
+      "sha256": "794a8e21f3687f5fb1f48a0a064bf20c1e96723c17880045f256356b7816dedf"
+    },
+    {
+      "id": 27023,
+      "split": "design",
+      "topology": "s-bend",
+      "sha256": "b75a2829b1cf4e2473d9ae7648b048823f3802f76b99fd86754a0e1e6cc5f958"
+    },
+    {
+      "id": 27100,
+      "split": "calibration",
+      "topology": "lateral-sweep",
+      "sha256": "a6defea96c33ea61455cd0888ce29cdd41052c6aca66378a73a31d0a08c2cf7e"
+    },
+    {
+      "id": 27101,
+      "split": "calibration",
+      "topology": "lateral-sweep",
+      "sha256": "ca2615e352a8fc8625c09e0c53c54522f25bc51bea0f2640dd4cfcd25cb3371a"
+    },
+    {
+      "id": 27102,
+      "split": "calibration",
+      "topology": "lateral-sweep",
+      "sha256": "8d098edae087b155484ec262149c529293c06324c664ddd7df68229e74bb7c44"
+    },
+    {
+      "id": 27103,
+      "split": "calibration",
+      "topology": "lateral-sweep",
+      "sha256": "905f27ed17262fadae42f997d73abe1b201f340743a4c318bc6ef7906548211b"
+    },
+    {
+      "id": 27104,
+      "split": "calibration",
+      "topology": "lateral-sweep",
+      "sha256": "51337e501cb825e4aac15c7e7a4a3fc9acee55f7a6c4704b6ffabe4d9d17adac"
+    },
+    {
+      "id": 27105,
+      "split": "calibration",
+      "topology": "lateral-sweep",
+      "sha256": "517e0e44620ba65192a74bade458e25782b5d7f7beb876620e56de89c2f2857b"
+    },
+    {
+      "id": 27106,
+      "split": "calibration",
+      "topology": "lateral-sweep",
+      "sha256": "f11bedd7470e9302aec05e80e6737fbc92b207c83f35f9ddec709fb5c6d7ba6d"
+    },
+    {
+      "id": 27107,
+      "split": "calibration",
+      "topology": "lateral-sweep",
+      "sha256": "0e2ebecd811d5946992bb2595f13efa5f0de7c3d4a68e0201437aa78f1bc0526"
+    },
+    {
+      "id": 27108,
+      "split": "calibration",
+      "topology": "lateral-sweep",
+      "sha256": "dfd03f7beef35f22c12756c050937b5be83ccccb475147a9210353d598ed8de3"
+    },
+    {
+      "id": 27109,
+      "split": "calibration",
+      "topology": "lateral-sweep",
+      "sha256": "1221ecebe734c2c47baf70de4be6ce39fbacc1af35bfb6fdb2b1765f7ac9f1a2"
+    },
+    {
+      "id": 27110,
+      "split": "calibration",
+      "topology": "lateral-sweep",
+      "sha256": "ca07882278dba7098e5ae49e3dabba333d95210e478300a82860db974b0e1987"
+    },
+    {
+      "id": 27111,
+      "split": "calibration",
+      "topology": "lateral-sweep",
+      "sha256": "e05e73f43e5012ee1cbe058e8ec65fa06c220d07ce92a17fd668b95fe48dfdca"
+    },
+    {
+      "id": 27200,
+      "split": "challenge",
+      "topology": "tight-wave",
+      "sha256": "9e6914a1679ca9a3b689dea6ef33f7a222da468c44f755c019d9c835498f49db"
+    },
+    {
+      "id": 27201,
+      "split": "challenge",
+      "topology": "converging",
+      "sha256": "efc128cab52af1bd694b47e047ac4563c9460d4657c46dd338f894bfefc4e37f"
+    },
+    {
+      "id": 27202,
+      "split": "challenge",
+      "topology": "tight-wave",
+      "sha256": "5471e4d1c36e3fc5180049be4da23ce41e9b504a31472918a4001cdec26b816c"
+    },
+    {
+      "id": 27203,
+      "split": "challenge",
+      "topology": "converging",
+      "sha256": "5e44e4a67f75676ae938785c9bfd2e419bc305d67de3ef538d4f99f2e6ab21cc"
+    },
+    {
+      "id": 27204,
+      "split": "challenge",
+      "topology": "tight-wave",
+      "sha256": "ff32fc20eaa69c54811f5d4dfffb418e591d464438367006c4523ff2b93b3ac5"
+    },
+    {
+      "id": 27205,
+      "split": "challenge",
+      "topology": "converging",
+      "sha256": "43d49c0a1d1e940479f2e8280f0d6e8aaf5a5fe369f542978dbbeb861b0579fc"
+    },
+    {
+      "id": 27206,
+      "split": "challenge",
+      "topology": "tight-wave",
+      "sha256": "9c2a4ad68b8772e9f324af78a78731d303f7dd9c2da26866736780617ec08b9e"
+    },
+    {
+      "id": 27207,
+      "split": "challenge",
+      "topology": "converging",
+      "sha256": "37c5d93903d08eaf67602a242bd984f58e6b6aa1fac0010f5fec0fc52d10a0df"
+    },
+    {
+      "id": 27208,
+      "split": "challenge",
+      "topology": "tight-wave",
+      "sha256": "e0252b5cce2110c6666c5ceb807774d31913ce1000cc7c465970157396d6f66f"
+    },
+    {
+      "id": 27209,
+      "split": "challenge",
+      "topology": "converging",
+      "sha256": "be56b2360fece4d3c2b2ddf38eadf27f2ce2d2ade2f0a5cea9f20e9c27eedb69"
+    },
+    {
+      "id": 27210,
+      "split": "challenge",
+      "topology": "tight-wave",
+      "sha256": "ecb5f4edfd4d158dd76c767eb9e0f872e908f92489da465ad4da8820c7fd1dff"
+    },
+    {
+      "id": 27211,
+      "split": "challenge",
+      "topology": "converging",
+      "sha256": "95f59356b2eede741b61629e06c6d92bf8c53886efd4f8d58e3aa1db73d984a5"
+    },
+    {
+      "id": 27212,
+      "split": "challenge",
+      "topology": "tight-wave",
+      "sha256": "90cc4d54a53d2f298867edcc42c75d330bc02c6cd02b0381e0cb76b2ab1e6cc9"
+    },
+    {
+      "id": 27213,
+      "split": "challenge",
+      "topology": "converging",
+      "sha256": "91e4d1c5d0af28fe9e02075812dbf69e898047631241ebf8cd23ee63477d4ba5"
+    },
+    {
+      "id": 27214,
+      "split": "challenge",
+      "topology": "tight-wave",
+      "sha256": "9474048b930eb5e65722e8fb1b8c60ffcab138353e5a9b8bd3c1feb651f6d1a8"
+    },
+    {
+      "id": 27215,
+      "split": "challenge",
+      "topology": "converging",
+      "sha256": "e13654f63f23ff496e946fbae1512699591158bd0a03b8e89864e029358b8638"
+    },
+    {
+      "id": 27216,
+      "split": "challenge",
+      "topology": "tight-wave",
+      "sha256": "4dac085dc70c02a44ea990f8ced7a217c5ef4d8598fa3b367d1db7e0bc23d42d"
+    },
+    {
+      "id": 27217,
+      "split": "challenge",
+      "topology": "converging",
+      "sha256": "e6e65231c70fdbc7d0b82a806f2282b81b19c7afdf4ce0c6bb2f3d4addd7b504"
+    },
+    {
+      "id": 27218,
+      "split": "challenge",
+      "topology": "tight-wave",
+      "sha256": "3f773ac9e4701b1c1615872e46bf0f7715c011400ab27b561eed2e9bf6c01fcf"
+    },
+    {
+      "id": 27219,
+      "split": "challenge",
+      "topology": "converging",
+      "sha256": "c8e4c8bbe227f51be462befa3796fff1d5ea6a19f669dab443930f4d16899c3d"
+    },
+    {
+      "id": 27220,
+      "split": "challenge",
+      "topology": "tight-wave",
+      "sha256": "a4047ff676fb5389658f2fdc5a35cf5a4398c781392f8d040cfcca084a9adb8d"
+    },
+    {
+      "id": 27221,
+      "split": "challenge",
+      "topology": "converging",
+      "sha256": "cff07f0b0f538832babf1aadb94ec6e7996c85ece1063182ffbc3c800f9f1887"
+    },
+    {
+      "id": 27222,
+      "split": "challenge",
+      "topology": "tight-wave",
+      "sha256": "d8ef14d6629f5d713a95bd69e436e28d57aa501c1c040aebe2c7b8e4d6e948ec"
+    },
+    {
+      "id": 27223,
+      "split": "challenge",
+      "topology": "converging",
+      "sha256": "1d3e1a87207e8eaf549484e6bdcb5c76ccc5b50308b33feaad3d4d0f837ed993"
+    }
+  ],
+  "ambiguity": {
+    "rgb": [
+      164,
+      130,
+      107
+    ],
+    "sameObservedBytes": true,
+    "distinctHairCoverage": [
+      0.4,
+      0.0
+    ],
+    "requiredDisposition": "UNCERTAIN"
+  },
+  "source": "ORIGINAL_ANALYTIC_2_5D_NO_THIRD_PARTY_ASSETS",
+  "realPhotoUsed": false,
+  "trained": false,
+  "routedInStudio": false,
+  "releaseAccepted": false
+}

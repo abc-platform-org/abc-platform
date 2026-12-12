@@ -1,0 +1,26 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "capture_source": "BROWSER_FAKE_CAMERA_PUBLIC_FIXTURE",
+  "physical_iphone": false,
+  "requests": 0,
+  "storage": {
+    "local": 0,
+    "session": 0
+  },
+  "checks": "consent-camera-single-shot-report-stop-no-image-no-release",
+  "details": {
+    "decision": "WITHHELD",
+    "reason": "QUALITY_VALIDATION_PENDING",
+    "elapsedMs": 1825,
+    "leftProtected": true,
+    "corePixels": 50189,
+    "uncertainPixels": 2407,
+    "analysisExecuted": true,
+    "captureAccepted": true,
+    "recolorExecuted": false,
+    "releaseAccepted": false
+  }
+}

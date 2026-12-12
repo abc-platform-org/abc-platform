@@ -1,0 +1,9 @@
+{
+  "scope": "Single developer visual reference frozen before inspecting alpha, not measured physical alpha or independently reviewed",
+  "cases": {
+    "E51": {"litSkin": [[225,213,265,237],[292,253,341,271]], "shadedSkin": [[365,212,385,231]], "protected": [[252,290,271,300]], "uncertain": [[170,204,191,238]], "segments": []},
+    "E53": {"litSkin": [[272,221,293,236],[254,183,265,197]], "shadedSkin": [[249,102,268,117],[289,115,306,131]], "protected": [[232,139,250,146],[279,153,300,160]], "uncertain": [[319,99,334,118]], "segments": []},
+    "E61": {"litSkin": [[247,239,269,254],[240,262,259,270]], "shadedSkin": [[170,293,188,300]], "protected": [[252,307,283,316]], "uncertain": [[148,296,166,312]], "segments": [{"id":"E61-A","vertices":[[226,246],[220,257],[213,266],[208,274],[204,278]],"gaps":[]}]},
+    "E64": {"litSkin": [[351,149,369,161],[372,143,393,155]], "shadedSkin": [[316,161,331,166]], "protected": [[322,169,336,176],[381,168,394,174]], "uncertain": [[419,143,429,156]], "segments": [{"id":"E64-A","vertices":[[351,133],[347,138],[343,144],[337,149],[330,152]],"gaps":[]}]}
+  }
+}

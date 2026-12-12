@@ -1,0 +1,213 @@
+{
+  "id": "ABC-L07-SINGLE-FRAME-GEODESIC-09",
+  "status": "DIAGNOSTIC_ONLY",
+  "routedInStudio": false,
+  "renderer": "UNCHANGED_ASH_BROWN",
+  "independentReview": false,
+  "physicalIphone": false,
+  "releaseAccepted": false,
+  "networkRequests": 0,
+  "inputSha256": "0ac45b3f13b211b5fbb3b0f4c1c016f6839e833f1df0d76dc787c3551bf6e1cf",
+  "results": [
+    {
+      "id": "D01",
+      "expected": "portrait",
+      "labels": {
+        "0": 396075,
+        "24": 3683,
+        "48": 5015,
+        "72": 24,
+        "96": 51,
+        "144": 4752
+      },
+      "status": "REPLAYED",
+      "baseline": {
+        "skin": 5015,
+        "skinChanged": 0,
+        "strand": 51,
+        "strandChanged": 30,
+        "crown": 4752,
+        "sourceWarm": 3101,
+        "warmRemaining": 77,
+        "largestWarmRegion": 76,
+        "uncertain": 3683,
+        "uncertainChanged": 999,
+        "maxLocalLumaLoss": 9.98,
+        "mixed": 24,
+        "mixedChanged": 0,
+        "mixedAssignedSoft": 0,
+        "unsupportedWarm": 77,
+        "protectedWrites": 0
+      },
+      "conservative": {
+        "skin": 5015,
+        "skinChanged": 0,
+        "strand": 51,
+        "strandChanged": 30,
+        "crown": 4752,
+        "sourceWarm": 3101,
+        "warmRemaining": 77,
+        "largestWarmRegion": 76,
+        "uncertain": 3683,
+        "uncertainChanged": 994,
+        "maxLocalLumaLoss": 9.98,
+        "mixed": 24,
+        "mixedChanged": 0,
+        "mixedAssignedSoft": 0,
+        "unsupportedWarm": 77,
+        "protectedWrites": 0
+      },
+      "balanced": {
+        "skin": 5015,
+        "skinChanged": 0,
+        "strand": 51,
+        "strandChanged": 30,
+        "crown": 4752,
+        "sourceWarm": 3101,
+        "warmRemaining": 75,
+        "largestWarmRegion": 74,
+        "uncertain": 3683,
+        "uncertainChanged": 1129,
+        "maxLocalLumaLoss": 9.98,
+        "mixed": 24,
+        "mixedChanged": 6,
+        "mixedAssignedSoft": 6,
+        "unsupportedWarm": 24,
+        "protectedWrites": 0
+      },
+      "changes": {
+        "conservative": {
+          "skinSuppressed": 19,
+          "mixedAdmitted": 0,
+          "coreRestored": 0
+        },
+        "balanced": {
+          "skinSuppressed": 19,
+          "mixedAdmitted": 643,
+          "coreRestored": 7
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "expected": "withhold",
+      "labels": {
+        "0": 273280,
+        "24": 0,
+        "48": 0,
+        "72": 0,
+        "96": 0,
+        "144": 0
+      },
+      "status": "RETAKE_REQUIRED",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D03",
+      "expected": "portrait",
+      "labels": {
+        "0": 232818,
+        "24": 42228,
+        "48": 7223,
+        "72": 40,
+        "96": 109,
+        "144": 6862
+      },
+      "status": "RETAKE_REQUIRED",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D04",
+      "expected": "withhold",
+      "labels": {
+        "0": 273280,
+        "24": 0,
+        "48": 0,
+        "72": 0,
+        "96": 0,
+        "144": 0
+      },
+      "status": "RETAKE_REQUIRED",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D05",
+      "expected": "portrait",
+      "labels": {
+        "0": 88741,
+        "24": 2673,
+        "48": 1679,
+        "72": 14,
+        "96": 46,
+        "144": 5394
+      },
+      "status": "REPLAYED",
+      "baseline": {
+        "skin": 1679,
+        "skinChanged": 87,
+        "strand": 46,
+        "strandChanged": 34,
+        "crown": 5394,
+        "sourceWarm": 163,
+        "warmRemaining": 47,
+        "largestWarmRegion": 27,
+        "uncertain": 2673,
+        "uncertainChanged": 1810,
+        "maxLocalLumaLoss": 1.86,
+        "mixed": 14,
+        "mixedChanged": 14,
+        "mixedAssignedSoft": 0,
+        "unsupportedWarm": 47,
+        "protectedWrites": 0
+      },
+      "conservative": {
+        "skin": 1679,
+        "skinChanged": 86,
+        "strand": 46,
+        "strandChanged": 34,
+        "crown": 5394,
+        "sourceWarm": 163,
+        "warmRemaining": 47,
+        "largestWarmRegion": 27,
+        "uncertain": 2673,
+        "uncertainChanged": 1808,
+        "maxLocalLumaLoss": 1.86,
+        "mixed": 14,
+        "mixedChanged": 14,
+        "mixedAssignedSoft": 0,
+        "unsupportedWarm": 47,
+        "protectedWrites": 0
+      },
+      "balanced": {
+        "skin": 1679,
+        "skinChanged": 117,
+        "strand": 46,
+        "strandChanged": 34,
+        "crown": 5394,
+        "sourceWarm": 163,
+        "warmRemaining": 47,
+        "largestWarmRegion": 27,
+        "uncertain": 2673,
+        "uncertainChanged": 1955,
+        "maxLocalLumaLoss": 1.86,
+        "mixed": 14,
+        "mixedChanged": 14,
+        "mixedAssignedSoft": 0,
+        "unsupportedWarm": 47,
+        "protectedWrites": 0
+      },
+      "changes": {
+        "conservative": {
+          "skinSuppressed": 4,
+          "mixedAdmitted": 0,
+          "coreRestored": 0
+        },
+        "balanced": {
+          "skinSuppressed": 4,
+          "mixedAdmitted": 291,
+          "coreRestored": 2
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "id": "ABC-L07-INTERNAL-REPLAY-08",
+  "status": "DIAGNOSTIC_ONLY",
+  "baselinedProduct": false,
+  "independentReview": false,
+  "physicalIphone": false,
+  "releaseAccepted": false,
+  "networkRequests": 0,
+  "inputSha256": "765255ae6fc44369441b185fd03c4e54c177bd0c287633517a9c6ef14cdc50ed",
+  "results": [
+    {
+      "id": "D01",
+      "expected": "portrait",
+      "labels": {
+        "0": 396098,
+        "24": 3684,
+        "48": 5015,
+        "96": 51,
+        "144": 4752
+      },
+      "status": "REPLAYED",
+      "baseline": {
+        "skin": 5015,
+        "skinChanged": 0,
+        "strand": 51,
+        "strandChanged": 30,
+        "crown": 4752,
+        "sourceWarm": 3101,
+        "warmRemaining": 77,
+        "largestWarmRegion": 76,
+        "uncertain": 3684,
+        "uncertainChanged": 999,
+        "maxLocalLumaLoss": 9.98,
+        "unsupportedWarm": 77,
+        "faults": []
+      },
+      "edgeOnly": {
+        "skin": 5015,
+        "skinChanged": 0,
+        "strand": 51,
+        "strandChanged": 30,
+        "crown": 4752,
+        "sourceWarm": 3101,
+        "warmRemaining": 80,
+        "largestWarmRegion": 79,
+        "uncertain": 3684,
+        "uncertainChanged": 999,
+        "maxLocalLumaLoss": 9.98,
+        "unsupportedWarm": 77,
+        "faults": []
+      },
+      "toneOnly": {
+        "skin": 5015,
+        "skinChanged": 0,
+        "strand": 51,
+        "strandChanged": 33,
+        "crown": 4752,
+        "sourceWarm": 3101,
+        "warmRemaining": 77,
+        "largestWarmRegion": 76,
+        "uncertain": 3684,
+        "uncertainChanged": 999,
+        "maxLocalLumaLoss": 8.91,
+        "unsupportedWarm": 77,
+        "faults": []
+      },
+      "combined": {
+        "skin": 5015,
+        "skinChanged": 0,
+        "strand": 51,
+        "strandChanged": 33,
+        "crown": 4752,
+        "sourceWarm": 3101,
+        "warmRemaining": 80,
+        "largestWarmRegion": 79,
+        "uncertain": 3684,
+        "uncertainChanged": 999,
+        "maxLocalLumaLoss": 8.91,
+        "unsupportedWarm": 77,
+        "faults": []
+      },
+      "guardedTone": {
+        "skin": 5015,
+        "skinChanged": 0,
+        "strand": 51,
+        "strandChanged": 33,
+        "crown": 4752,
+        "sourceWarm": 3101,
+        "warmRemaining": 77,
+        "largestWarmRegion": 76,
+        "uncertain": 3684,
+        "uncertainChanged": 999,
+        "maxLocalLumaLoss": 8.91,
+        "unsupportedWarm": 77,
+        "faults": []
+      },
+      "vetoed": 27
+    },
+    {
+      "id": "D02",
+      "expected": "withhold",
+      "labels": {
+        "0": 273280,
+        "24": 0,
+        "48": 0,
+        "96": 0,
+        "144": 0
+      },
+      "status": "RETAKE_REQUIRED",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D03",
+      "expected": "portrait",
+      "labels": {
+        "0": 232818,
+        "24": 42268,
+        "48": 7223,
+        "96": 109,
+        "144": 6862
+      },
+      "status": "RETAKE_REQUIRED",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D04",
+      "expected": "withhold",
+      "labels": {
+        "0": 273280,
+        "24": 0,
+        "48": 0,
+        "96": 0,
+        "144": 0
+      },
+      "status": "RETAKE_REQUIRED",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D05",
+      "expected": "portrait",
+      "labels": {
+        "0": 88755,
+        "24": 2673,
+        "48": 1679,
+        "96": 46,
+        "144": 5394
+      },
+      "status": "REPLAYED",
+      "baseline": {
+        "skin": 1679,
+        "skinChanged": 87,
+        "strand": 46,
+        "strandChanged": 34,
+        "crown": 5394,
+        "sourceWarm": 163,
+        "warmRemaining": 47,
+        "largestWarmRegion": 27,
+        "uncertain": 2673,
+        "uncertainChanged": 1810,
+        "maxLocalLumaLoss": 1.86,
+        "unsupportedWarm": 47,
+        "faults": [
+          {
+            "alpha": 1,
+            "hair": 0.726,
+            "skin": 0.08
+          },
+          {
+            "alpha": 1,
+            "hair": 0.821,
+            "skin": 0.066
+          },
+          {
+            "alpha": 1,
+            "hair": 0.909,
+            "skin": 0.024
+          }
+        ]
+      },
+      "edgeOnly": {
+        "skin": 1679,
+        "skinChanged": 87,
+        "strand": 46,
+        "strandChanged": 34,
+        "crown": 5394,
+        "sourceWarm": 163,
+        "warmRemaining": 47,
+        "largestWarmRegion": 27,
+        "uncertain": 2673,
+        "uncertainChanged": 1810,
+        "maxLocalLumaLoss": 1.86,
+        "unsupportedWarm": 47,
+        "faults": [
+          {
+            "alpha": 1,
+            "hair": 0.726,
+            "skin": 0.08
+          },
+          {
+            "alpha": 1,
+            "hair": 0.821,
+            "skin": 0.066
+          },
+          {
+            "alpha": 1,
+            "hair": 0.909,
+            "skin": 0.024
+          }
+        ]
+      },
+      "toneOnly": {
+        "skin": 1679,
+        "skinChanged": 87,
+        "strand": 46,
+        "strandChanged": 34,
+        "crown": 5394,
+        "sourceWarm": 163,
+        "warmRemaining": 47,
+        "largestWarmRegion": 27,
+        "uncertain": 2673,
+        "uncertainChanged": 1810,
+        "maxLocalLumaLoss": 1.79,
+        "unsupportedWarm": 47,
+        "faults": [
+          {
+            "alpha": 1,
+            "hair": 0.726,
+            "skin": 0.08
+          },
+          {
+            "alpha": 1,
+            "hair": 0.821,
+            "skin": 0.066
+          },
+          {
+            "alpha": 1,
+            "hair": 0.909,
+            "skin": 0.024
+          }
+        ]
+      },
+      "combined": {
+        "skin": 1679,
+        "skinChanged": 87,
+        "strand": 46,
+        "strandChanged": 34,
+        "crown": 5394,
+        "sourceWarm": 163,
+        "warmRemaining": 47,
+        "largestWarmRegion": 27,
+        "uncertain": 2673,
+        "uncertainChanged": 1810,
+        "maxLocalLumaLoss": 1.79,
+        "unsupportedWarm": 47,
+        "faults": [
+          {
+            "alpha": 1,
+            "hair": 0.726,
+            "skin": 0.08
+          },
+          {
+            "alpha": 1,
+            "hair": 0.821,
+            "skin": 0.066
+          },
+          {
+            "alpha": 1,
+            "hair": 0.909,
+            "skin": 0.024
+          }
+        ]
+      },
+      "guardedTone": {
+        "skin": 1679,
+        "skinChanged": 85,
+        "strand": 46,
+        "strandChanged": 34,
+        "crown": 5394,
+        "sourceWarm": 163,
+        "warmRemaining": 47,
+        "largestWarmRegion": 27,
+        "uncertain": 2673,
+        "uncertainChanged": 1806,
+        "maxLocalLumaLoss": 1.79,
+        "unsupportedWarm": 47,
+        "faults": [
+          {
+            "alpha": 1,
+            "hair": 0.726,
+            "skin": 0.08
+          },
+          {
+            "alpha": 1,
+            "hair": 0.821,
+            "skin": 0.066
+          },
+          {
+            "alpha": 1,
+            "hair": 0.909,
+            "skin": 0.024
+          }
+        ]
+      },
+      "vetoed": 8
+    }
+  ]
+}

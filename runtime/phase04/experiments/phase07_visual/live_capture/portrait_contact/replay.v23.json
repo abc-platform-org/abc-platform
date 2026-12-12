@@ -1,0 +1,222 @@
+{
+  "id": "ABC-L07-PORTRAIT-CONTACT-23",
+  "protocol": {
+    "skinSeed": 0.78,
+    "hairSeed": 0.82,
+    "minimumSeeds": 160,
+    "illuminationGap": 0.012,
+    "maxMixtureError": 0.035,
+    "minAlpha": 0.11,
+    "maxAlpha": 0.85,
+    "perPhotoContactRecall": 0.85
+  },
+  "photoManifestSha256": "f253cc8202ad8faea245850c48e238078bf2c525319563c02ede4b1f2e659875",
+  "verdict": {
+    "eligibleMarkedChallengeImages": 0,
+    "minimumChallengeImages": 2,
+    "heldMarkedSkinOrProtectedProposals": 0,
+    "heldUnresolvedProposals": 2,
+    "noHeldPositiveCoverage": true,
+    "result": "DEVELOPMENT_GATE_NOT_MET"
+  },
+  "freshDevelopment": [
+    {
+      "id": "E31",
+      "partition": "design",
+      "status": "RETAKE_REQUIRED",
+      "markedContacts": 149,
+      "markedSkin": 386,
+      "markedProtected": 14,
+      "markedUnresolved": 168,
+      "reason": "FACE_TOO_DISTANT_FOR_STRANDS"
+    },
+    {
+      "id": "E32",
+      "partition": "design",
+      "status": "FROZEN_FIELDS",
+      "markedContacts": 60,
+      "markedSkin": 759,
+      "markedProtected": 46,
+      "markedUnresolved": 238,
+      "baselineAny": {
+        "skin": 0,
+        "contact": 36,
+        "opaque": 968,
+        "unresolved": 9,
+        "protected": 0
+      },
+      "baselineFractional": {
+        "skin": 0,
+        "contact": 0,
+        "opaque": 0,
+        "unresolved": 9,
+        "protected": 0
+      },
+      "alternative": {
+        "skin": 0,
+        "contact": 0,
+        "opaque": 0,
+        "unresolved": 0,
+        "protected": 0
+      },
+      "lockedAlternative": {
+        "skin": 0,
+        "contact": 0,
+        "opaque": 0,
+        "unresolved": 0,
+        "protected": 0
+      },
+      "support": {
+        "hairSeeds": 66407,
+        "skinSeeds": 26221,
+        "eligibility": 29508,
+        "reason": "EVALUATED"
+      }
+    },
+    {
+      "id": "E33",
+      "partition": "design",
+      "status": "FROZEN_FIELDS",
+      "markedContacts": 0,
+      "markedSkin": 524,
+      "markedProtected": 383,
+      "markedUnresolved": 268,
+      "baselineAny": {
+        "skin": 0,
+        "contact": 0,
+        "opaque": 736,
+        "unresolved": 77,
+        "protected": 0
+      },
+      "baselineFractional": {
+        "skin": 0,
+        "contact": 0,
+        "opaque": 0,
+        "unresolved": 8,
+        "protected": 0
+      },
+      "alternative": {
+        "skin": 0,
+        "contact": 0,
+        "opaque": 0,
+        "unresolved": 2,
+        "protected": 0
+      },
+      "lockedAlternative": {
+        "skin": 0,
+        "contact": 0,
+        "opaque": 0,
+        "unresolved": 0,
+        "protected": 0
+      },
+      "support": {
+        "hairSeeds": 13027,
+        "skinSeeds": 47542,
+        "eligibility": 49100,
+        "reason": "EVALUATED"
+      }
+    },
+    {
+      "id": "E34",
+      "partition": "challenge",
+      "status": "RETAKE_REQUIRED",
+      "markedContacts": 103,
+      "markedSkin": 479,
+      "markedProtected": 115,
+      "markedUnresolved": 141,
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "E35",
+      "partition": "challenge",
+      "status": "FROZEN_FIELDS",
+      "markedContacts": 0,
+      "markedSkin": 699,
+      "markedProtected": 63,
+      "markedUnresolved": 186,
+      "baselineAny": {
+        "skin": 0,
+        "contact": 0,
+        "opaque": 45,
+        "unresolved": 0,
+        "protected": 0
+      },
+      "baselineFractional": {
+        "skin": 0,
+        "contact": 0,
+        "opaque": 0,
+        "unresolved": 0,
+        "protected": 0
+      },
+      "alternative": {
+        "skin": 0,
+        "contact": 0,
+        "opaque": 0,
+        "unresolved": 2,
+        "protected": 0
+      },
+      "lockedAlternative": {
+        "skin": 0,
+        "contact": 0,
+        "opaque": 0,
+        "unresolved": 0,
+        "protected": 0
+      },
+      "support": {
+        "hairSeeds": 1791,
+        "skinSeeds": 7058,
+        "eligibility": 7797,
+        "reason": "EVALUATED"
+      }
+    },
+    {
+      "id": "E36",
+      "partition": "challenge",
+      "status": "FROZEN_FIELDS",
+      "markedContacts": 0,
+      "markedSkin": 351,
+      "markedProtected": 80,
+      "markedUnresolved": 129,
+      "baselineAny": {
+        "skin": 0,
+        "contact": 0,
+        "opaque": 1120,
+        "unresolved": 117,
+        "protected": 0
+      },
+      "baselineFractional": {
+        "skin": 0,
+        "contact": 0,
+        "opaque": 0,
+        "unresolved": 0,
+        "protected": 0
+      },
+      "alternative": {
+        "skin": 0,
+        "contact": 0,
+        "opaque": 0,
+        "unresolved": 0,
+        "protected": 0
+      },
+      "lockedAlternative": {
+        "skin": 0,
+        "contact": 0,
+        "opaque": 0,
+        "unresolved": 0,
+        "protected": 0
+      },
+      "support": {
+        "hairSeeds": 10249,
+        "skinSeeds": 5641,
+        "eligibility": 6834,
+        "reason": "EVALUATED"
+      }
+    }
+  ],
+  "fixedV18": null,
+  "rendered": false,
+  "productLocksUntouched": true,
+  "independentReview": false,
+  "physicalIphone": false,
+  "releaseAccepted": false
+}

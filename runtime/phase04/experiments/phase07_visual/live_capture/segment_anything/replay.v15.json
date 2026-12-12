@@ -1,0 +1,157 @@
+{
+  "id": "ABC-L07-SLIMSAM-15",
+  "revision": "5850ab45f587c112167512ffef949107115e26a0",
+  "modelLicense": "Apache-2.0 per ONNX publisher",
+  "modelSha256": {
+    "vision_encoder_quantized.onnx": "cce23c7b2e5d4f330932738fb67ba518e04b0d99ccdd1cccd22a7da4e01f2971",
+    "prompt_encoder_mask_decoder_quantized.onnx": "cb90b279f549d2cab7fd6e20c38522438c65d84bdcca3d2a764cff7d857fdce2",
+    "preprocessor_config.json": "225545a743c654e3c495ec6f545a0eaba57c8ba3fbbd8483b3cb1c0fc58db517"
+  },
+  "inputSha256": "765255ae6fc44369441b185fd03c4e54c177bd0c287633517a9c6ef14cdc50ed",
+  "onnxruntime": "1.32.0",
+  "evidence": "LOCAL_MASK_PROPOSAL_ONLY",
+  "routedInStudio": false,
+  "independentReview": false,
+  "physicalIphone": false,
+  "releaseAccepted": false,
+  "results": [
+    {
+      "id": "D01",
+      "expected": "portrait",
+      "status": "COMPARED",
+      "positiveSeeds": 6,
+      "negativeSeeds": 8,
+      "candidateSummary": [
+        [
+          0,
+          6,
+          0,
+          0.9981464318813716,
+          0.956773
+        ],
+        [
+          1,
+          6,
+          0,
+          0.995156805883584,
+          0.948336
+        ],
+        [
+          2,
+          6,
+          0,
+          0.8544052139077402,
+          0.875253
+        ]
+      ],
+      "chosen": 0,
+      "scores": {
+        "baseline": {
+          "skin": 5015,
+          "skinProposed": 0,
+          "strands": 51,
+          "strandsProposed": 33,
+          "crown": 4752,
+          "crownProposed": 4675,
+          "lockedProposed": 0
+        },
+        "samProtected": {
+          "skin": 5015,
+          "skinProposed": 0,
+          "strands": 51,
+          "strandsProposed": 33,
+          "crown": 4752,
+          "crownProposed": 4749,
+          "lockedProposed": 0
+        },
+        "intersection": {
+          "skin": 5015,
+          "skinProposed": 0,
+          "strands": 51,
+          "strandsProposed": 33,
+          "crown": 4752,
+          "crownProposed": 4675,
+          "lockedProposed": 0
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "expected": "withhold",
+      "status": "INTAKE_WITHHELD",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D03",
+      "expected": "portrait",
+      "status": "INTAKE_WITHHELD",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D04",
+      "expected": "withhold",
+      "status": "INTAKE_WITHHELD",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D05",
+      "expected": "portrait",
+      "status": "COMPARED",
+      "positiveSeeds": 6,
+      "negativeSeeds": 8,
+      "candidateSummary": [
+        [
+          0,
+          6,
+          0,
+          0.9943983296837603,
+          0.987009
+        ],
+        [
+          1,
+          6,
+          0,
+          0.9877272495798747,
+          0.991132
+        ],
+        [
+          2,
+          6,
+          0,
+          0.9838570046341091,
+          0.986417
+        ]
+      ],
+      "chosen": 1,
+      "scores": {
+        "baseline": {
+          "skin": 1679,
+          "skinProposed": 87,
+          "strands": 46,
+          "strandsProposed": 34,
+          "crown": 5394,
+          "crownProposed": 5343,
+          "lockedProposed": 0
+        },
+        "samProtected": {
+          "skin": 1679,
+          "skinProposed": 70,
+          "strands": 46,
+          "strandsProposed": 34,
+          "crown": 5394,
+          "crownProposed": 5342,
+          "lockedProposed": 0
+        },
+        "intersection": {
+          "skin": 1679,
+          "skinProposed": 70,
+          "strands": 46,
+          "strandsProposed": 34,
+          "crown": 5394,
+          "crownProposed": 5340,
+          "lockedProposed": 0
+        }
+      }
+    }
+  ]
+}

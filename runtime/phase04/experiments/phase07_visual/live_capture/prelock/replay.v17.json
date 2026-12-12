@@ -1,0 +1,57 @@
+{
+  "id": "ABC-L07-PRELOCK-ROOTED-17",
+  "inputSha256": "765255ae6fc44369441b185fd03c4e54c177bd0c287633517a9c6ef14cdc50ed",
+  "evidence": "MASK_COUNTERFACTUAL_ONLY",
+  "productionLockUnchanged": true,
+  "routedInStudio": false,
+  "independentReview": false,
+  "physicalIphone": false,
+  "releaseAccepted": false,
+  "results": [
+    {
+      "id": "D01",
+      "status": "COMPARED",
+      "skin": 5015,
+      "strand": 51,
+      "baselineSkin": 0,
+      "baselineStrand": 33,
+      "matchedBeforeTopology": 838,
+      "rootedProposals": 0,
+      "extraSkin": 0,
+      "extraStrand": 0,
+      "extraLockedSkin": 0,
+      "extraLockedStrand": 0,
+      "markedStrandHeldUncertain": 2
+    },
+    {
+      "id": "D02",
+      "status": "WITHHELD",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D03",
+      "status": "WITHHELD",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D04",
+      "status": "WITHHELD",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D05",
+      "status": "COMPARED",
+      "skin": 1679,
+      "strand": 46,
+      "baselineSkin": 87,
+      "baselineStrand": 34,
+      "matchedBeforeTopology": 20,
+      "rootedProposals": 8,
+      "extraSkin": 4,
+      "extraStrand": 0,
+      "extraLockedSkin": 4,
+      "extraLockedStrand": 0,
+      "markedStrandHeldUncertain": 0
+    }
+  ]
+}

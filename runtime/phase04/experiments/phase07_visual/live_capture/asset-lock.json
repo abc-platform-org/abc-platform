@@ -1,0 +1,50 @@
+{
+  "module": {
+    "url": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/vision_bundle.mjs",
+    "size": 137160,
+    "hash": "de83c48ff329717a27aeb528d5ef5f47f077c628a5302dc483aca5b513e7464b",
+    "type": "text/javascript"
+  },
+  "loader": {
+    "url": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/wasm/vision_wasm_nosimd_internal.js",
+    "size": 204669,
+    "hash": "9f8fc960e363f0fb2f42f7937b97ae9cf9a5630490f71031fa90caa9bb121938",
+    "type": "text/javascript"
+  },
+  "wasm": {
+    "url": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/wasm/vision_wasm_nosimd_internal.wasm",
+    "size": 10647962,
+    "hash": "924274fcd5ac8985f6570a8573e7971b7bd2d580ba1b8f3beb0ba8f95db6347c",
+    "type": "application/wasm"
+  },
+  "hair": {
+    "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/hair_segmenter/float32/1/hair_segmenter.tflite",
+    "hash": "2628cf3ce5f695f604cbea2841e00befcaa3624bf80caf3664bef2656d59bf84",
+    "size": 781618,
+    "type": "application/octet-stream",
+    "labels": [
+      "background",
+      "hair"
+    ]
+  },
+  "multi": {
+    "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite",
+    "hash": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
+    "size": 16371837,
+    "type": "application/octet-stream",
+    "labels": [
+      "background",
+      "hair",
+      "body-skin",
+      "face-skin",
+      "clothes",
+      "others"
+    ]
+  },
+  "face": {
+    "url": "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite",
+    "hash": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f",
+    "size": 229746,
+    "type": "application/octet-stream"
+  }
+}

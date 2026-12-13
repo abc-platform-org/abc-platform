@@ -1,0 +1,440 @@
+{
+  "id": "ABC-L07-NATIVE-HEAD-CONTEXT-26",
+  "baselineMatched": true,
+  "sourceSha256": "abf501b0312764405fe91afcc08a4ece5dd2fd2fac730c9e1adc5da1f1e061cf",
+  "traceSha256": "09b080afce28aaf343fda5ab8389307747873d35e87c9a9eab7dc6360177f4fa",
+  "rows": [
+    {
+      "id": "E41",
+      "role": "fresh-eligible-positive",
+      "geometry": {
+        "head": {
+          "x": 0,
+          "y": 0,
+          "width": 466,
+          "height": 575
+        },
+        "forehead": {
+          "x": 79,
+          "y": 42,
+          "width": 387,
+          "height": 332
+        }
+      },
+      "modes": {
+        "headOnly": {
+          "status": "SCORED",
+          "rawProposalsBlockedByOriginalLock": 0,
+          "anyAlpha": {
+            "tolerancePx": 1.0,
+            "segments": [
+              {
+                "id": "E41-F1",
+                "totalSamples": 24,
+                "scoreableSamples": 24,
+                "excludedSamples": 0,
+                "supportedSamples": 5,
+                "longestSupportedRun": 5,
+                "recall": 0.20833333333333334,
+                "longestRunFraction": 0.20833333333333334
+              },
+              {
+                "id": "E41-F2",
+                "totalSamples": 22,
+                "scoreableSamples": 22,
+                "excludedSamples": 0,
+                "supportedSamples": 3,
+                "longestSupportedRun": 2,
+                "recall": 0.13636363636363635,
+                "longestRunFraction": 0.09090909090909091
+              }
+            ],
+            "missedSegments": 0,
+            "scoreableSegments": 2,
+            "unknownSegments": 0,
+            "protectedProposed": 0,
+            "uncertainProposed": 119,
+            "ambiguousCrossingProposed": 0,
+            "releaseAccepted": false,
+            "skinProposed": 0,
+            "protectedNonScalpProposed": 0
+          },
+          "fractionalAlpha": {
+            "tolerancePx": 1.0,
+            "segments": [
+              {
+                "id": "E41-F1",
+                "totalSamples": 24,
+                "scoreableSamples": 24,
+                "excludedSamples": 0,
+                "supportedSamples": 0,
+                "longestSupportedRun": 0,
+                "recall": 0.0,
+                "longestRunFraction": 0.0
+              },
+              {
+                "id": "E41-F2",
+                "totalSamples": 22,
+                "scoreableSamples": 22,
+                "excludedSamples": 0,
+                "supportedSamples": 1,
+                "longestSupportedRun": 1,
+                "recall": 0.045454545454545456,
+                "longestRunFraction": 0.045454545454545456
+              }
+            ],
+            "missedSegments": 1,
+            "scoreableSegments": 2,
+            "unknownSegments": 0,
+            "protectedProposed": 0,
+            "uncertainProposed": 12,
+            "ambiguousCrossingProposed": 0,
+            "releaseAccepted": false,
+            "skinProposed": 0,
+            "protectedNonScalpProposed": 0
+          }
+        },
+        "headAndDetail": {
+          "status": "SCORED",
+          "rawProposalsBlockedByOriginalLock": 0,
+          "anyAlpha": {
+            "tolerancePx": 1.0,
+            "segments": [
+              {
+                "id": "E41-F1",
+                "totalSamples": 24,
+                "scoreableSamples": 24,
+                "excludedSamples": 0,
+                "supportedSamples": 6,
+                "longestSupportedRun": 6,
+                "recall": 0.25,
+                "longestRunFraction": 0.25
+              },
+              {
+                "id": "E41-F2",
+                "totalSamples": 22,
+                "scoreableSamples": 22,
+                "excludedSamples": 0,
+                "supportedSamples": 3,
+                "longestSupportedRun": 2,
+                "recall": 0.13636363636363635,
+                "longestRunFraction": 0.09090909090909091
+              }
+            ],
+            "missedSegments": 0,
+            "scoreableSegments": 2,
+            "unknownSegments": 0,
+            "protectedProposed": 0,
+            "uncertainProposed": 119,
+            "ambiguousCrossingProposed": 0,
+            "releaseAccepted": false,
+            "skinProposed": 0,
+            "protectedNonScalpProposed": 0
+          },
+          "fractionalAlpha": {
+            "tolerancePx": 1.0,
+            "segments": [
+              {
+                "id": "E41-F1",
+                "totalSamples": 24,
+                "scoreableSamples": 24,
+                "excludedSamples": 0,
+                "supportedSamples": 0,
+                "longestSupportedRun": 0,
+                "recall": 0.0,
+                "longestRunFraction": 0.0
+              },
+              {
+                "id": "E41-F2",
+                "totalSamples": 22,
+                "scoreableSamples": 22,
+                "excludedSamples": 0,
+                "supportedSamples": 1,
+                "longestSupportedRun": 1,
+                "recall": 0.045454545454545456,
+                "longestRunFraction": 0.045454545454545456
+              }
+            ],
+            "missedSegments": 1,
+            "scoreableSegments": 2,
+            "unknownSegments": 0,
+            "protectedProposed": 0,
+            "uncertainProposed": 12,
+            "ambiguousCrossingProposed": 0,
+            "releaseAccepted": false,
+            "skinProposed": 0,
+            "protectedNonScalpProposed": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "E42",
+      "role": "fresh-eligible-positive",
+      "geometry": {
+        "head": {
+          "x": 0,
+          "y": 0,
+          "width": 699,
+          "height": 768
+        },
+        "forehead": {
+          "x": 0,
+          "y": 0,
+          "width": 699,
+          "height": 657
+        }
+      },
+      "modes": {
+        "headOnly": {
+          "status": "SCORED",
+          "rawProposalsBlockedByOriginalLock": 0,
+          "anyAlpha": {
+            "tolerancePx": 1.0,
+            "segments": [
+              {
+                "id": "E42-F1",
+                "totalSamples": 31,
+                "scoreableSamples": 29,
+                "excludedSamples": 2,
+                "supportedSamples": 0,
+                "longestSupportedRun": 0,
+                "recall": 0.0,
+                "longestRunFraction": 0.0
+              },
+              {
+                "id": "E42-F2",
+                "totalSamples": 38,
+                "scoreableSamples": 38,
+                "excludedSamples": 0,
+                "supportedSamples": 2,
+                "longestSupportedRun": 2,
+                "recall": 0.05263157894736842,
+                "longestRunFraction": 0.05263157894736842
+              }
+            ],
+            "missedSegments": 1,
+            "scoreableSegments": 2,
+            "unknownSegments": 0,
+            "protectedProposed": 0,
+            "uncertainProposed": 11,
+            "ambiguousCrossingProposed": 0,
+            "releaseAccepted": false,
+            "skinProposed": 0,
+            "protectedNonScalpProposed": 0
+          },
+          "fractionalAlpha": {
+            "tolerancePx": 1.0,
+            "segments": [
+              {
+                "id": "E42-F1",
+                "totalSamples": 31,
+                "scoreableSamples": 29,
+                "excludedSamples": 2,
+                "supportedSamples": 0,
+                "longestSupportedRun": 0,
+                "recall": 0.0,
+                "longestRunFraction": 0.0
+              },
+              {
+                "id": "E42-F2",
+                "totalSamples": 38,
+                "scoreableSamples": 38,
+                "excludedSamples": 0,
+                "supportedSamples": 2,
+                "longestSupportedRun": 2,
+                "recall": 0.05263157894736842,
+                "longestRunFraction": 0.05263157894736842
+              }
+            ],
+            "missedSegments": 1,
+            "scoreableSegments": 2,
+            "unknownSegments": 0,
+            "protectedProposed": 0,
+            "uncertainProposed": 11,
+            "ambiguousCrossingProposed": 0,
+            "releaseAccepted": false,
+            "skinProposed": 0,
+            "protectedNonScalpProposed": 0
+          }
+        },
+        "headAndDetail": {
+          "status": "SCORED",
+          "rawProposalsBlockedByOriginalLock": 0,
+          "anyAlpha": {
+            "tolerancePx": 1.0,
+            "segments": [
+              {
+                "id": "E42-F1",
+                "totalSamples": 31,
+                "scoreableSamples": 29,
+                "excludedSamples": 2,
+                "supportedSamples": 0,
+                "longestSupportedRun": 0,
+                "recall": 0.0,
+                "longestRunFraction": 0.0
+              },
+              {
+                "id": "E42-F2",
+                "totalSamples": 38,
+                "scoreableSamples": 38,
+                "excludedSamples": 0,
+                "supportedSamples": 2,
+                "longestSupportedRun": 2,
+                "recall": 0.05263157894736842,
+                "longestRunFraction": 0.05263157894736842
+              }
+            ],
+            "missedSegments": 1,
+            "scoreableSegments": 2,
+            "unknownSegments": 0,
+            "protectedProposed": 0,
+            "uncertainProposed": 12,
+            "ambiguousCrossingProposed": 0,
+            "releaseAccepted": false,
+            "skinProposed": 0,
+            "protectedNonScalpProposed": 0
+          },
+          "fractionalAlpha": {
+            "tolerancePx": 1.0,
+            "segments": [
+              {
+                "id": "E42-F1",
+                "totalSamples": 31,
+                "scoreableSamples": 29,
+                "excludedSamples": 2,
+                "supportedSamples": 0,
+                "longestSupportedRun": 0,
+                "recall": 0.0,
+                "longestRunFraction": 0.0
+              },
+              {
+                "id": "E42-F2",
+                "totalSamples": 38,
+                "scoreableSamples": 38,
+                "excludedSamples": 0,
+                "supportedSamples": 2,
+                "longestSupportedRun": 2,
+                "recall": 0.05263157894736842,
+                "longestRunFraction": 0.05263157894736842
+              }
+            ],
+            "missedSegments": 1,
+            "scoreableSegments": 2,
+            "unknownSegments": 0,
+            "protectedProposed": 0,
+            "uncertainProposed": 12,
+            "ambiguousCrossingProposed": 0,
+            "releaseAccepted": false,
+            "skinProposed": 0,
+            "protectedNonScalpProposed": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "E48",
+      "role": "ambiguous-control",
+      "geometry": {
+        "head": {
+          "x": 0,
+          "y": 0,
+          "width": 400,
+          "height": 400
+        },
+        "forehead": {
+          "x": 37,
+          "y": 0,
+          "width": 345,
+          "height": 296
+        }
+      },
+      "modes": {
+        "headOnly": {
+          "status": "SCORED",
+          "rawProposalsBlockedByOriginalLock": 0,
+          "anyAlpha": {
+            "tolerancePx": 1.0,
+            "segments": [],
+            "missedSegments": 0,
+            "scoreableSegments": 0,
+            "unknownSegments": 0,
+            "protectedProposed": 0,
+            "uncertainProposed": 162,
+            "ambiguousCrossingProposed": 0,
+            "releaseAccepted": false,
+            "skinProposed": 0,
+            "protectedNonScalpProposed": 0
+          },
+          "fractionalAlpha": {
+            "tolerancePx": 1.0,
+            "segments": [],
+            "missedSegments": 0,
+            "scoreableSegments": 0,
+            "unknownSegments": 0,
+            "protectedProposed": 0,
+            "uncertainProposed": 41,
+            "ambiguousCrossingProposed": 0,
+            "releaseAccepted": false,
+            "skinProposed": 0,
+            "protectedNonScalpProposed": 0
+          }
+        },
+        "headAndDetail": {
+          "status": "SCORED",
+          "rawProposalsBlockedByOriginalLock": 0,
+          "anyAlpha": {
+            "tolerancePx": 1.0,
+            "segments": [],
+            "missedSegments": 0,
+            "scoreableSegments": 0,
+            "unknownSegments": 0,
+            "protectedProposed": 0,
+            "uncertainProposed": 89,
+            "ambiguousCrossingProposed": 0,
+            "releaseAccepted": false,
+            "skinProposed": 0,
+            "protectedNonScalpProposed": 0
+          },
+          "fractionalAlpha": {
+            "tolerancePx": 1.0,
+            "segments": [],
+            "missedSegments": 0,
+            "scoreableSegments": 0,
+            "unknownSegments": 0,
+            "protectedProposed": 0,
+            "uncertainProposed": 32,
+            "ambiguousCrossingProposed": 0,
+            "releaseAccepted": false,
+            "skinProposed": 0,
+            "protectedNonScalpProposed": 0
+          }
+        }
+      }
+    }
+  ],
+  "acceptance": {
+    "headOnly": {
+      "passesByPhoto": [
+        false,
+        false,
+        false
+      ],
+      "jointDevelopmentGate": false
+    },
+    "headAndDetail": {
+      "passesByPhoto": [
+        false,
+        false,
+        false
+      ],
+      "jointDevelopmentGate": false
+    }
+  },
+  "trained": false,
+  "rendered": false,
+  "independentReview": false,
+  "physicalIphone": false,
+  "routedInStudio": false,
+  "releaseAccepted": false
+}

@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "id": "D01",
+      "expected": "portrait",
+      "variant": "native",
+      "source": "D01.png",
+      "sha256": "f6602305c2901ca2d88b715d80b305726cb2dc7f2469f060a2266009c453fb9c",
+      "labels": {
+        "0": 396075,
+        "24": 3683,
+        "48": 5015,
+        "72": 24,
+        "96": 51,
+        "144": 4752
+      },
+      "mask": "D01-mixed.png",
+      "maskSha256": "a398fe431f3cc46309e3e755dfca2997c93bd0971ec0429b20f9ee71e50021eb"
+    },
+    {
+      "id": "D02",
+      "expected": "withhold",
+      "variant": "native",
+      "source": "D02.png",
+      "sha256": "0565bbcf2a6bcd698c64d8a3125b8fd5e509f14b7e6d673dd1d23b13d8ab6691",
+      "labels": {
+        "0": 273280,
+        "24": 0,
+        "48": 0,
+        "72": 0,
+        "96": 0,
+        "144": 0
+      },
+      "mask": "D02-mixed.png",
+      "maskSha256": "7b9b5a2be555e63a3ca992ae3b38af091e30232a047d58f5128874b7b9a88c53"
+    },
+    {
+      "id": "D03",
+      "expected": "portrait",
+      "variant": "native",
+      "source": "D03.png",
+      "sha256": "cae850e550a30211a9a0200180cc44fa39752c6e85b4a137cc5b558dbd2935b1",
+      "labels": {
+        "0": 232818,
+        "24": 42228,
+        "48": 7223,
+        "72": 40,
+        "96": 109,
+        "144": 6862
+      },
+      "mask": "D03-mixed.png",
+      "maskSha256": "814b22d06e4c949b8f842fa43b46cbf895f4914998b2446945ca1b679fde9860"
+    },
+    {
+      "id": "D04",
+      "expected": "withhold",
+      "variant": "native",
+      "source": "D04.png",
+      "sha256": "030caf53a5af55c8048c59ef5e458a262664abb4d6aed5958d7f276e3cb65dcf",
+      "labels": {
+        "0": 273280,
+        "24": 0,
+        "48": 0,
+        "72": 0,
+        "96": 0,
+        "144": 0
+      },
+      "mask": "D04-mixed.png",
+      "maskSha256": "7b9b5a2be555e63a3ca992ae3b38af091e30232a047d58f5128874b7b9a88c53"
+    },
+    {
+      "id": "D05",
+      "expected": "portrait",
+      "variant": "native",
+      "source": "D05.png",
+      "sha256": "6e51d8806005c2d514f2d33991e359dfb98b5a03e8e34c92e6e9abb9798f9afa",
+      "labels": {
+        "0": 88741,
+        "24": 2673,
+        "48": 1679,
+        "72": 14,
+        "96": 46,
+        "144": 5394
+      },
+      "mask": "D05-mixed.png",
+      "maskSha256": "f5c73b27d5604fd3afa0a1ab1f5a90a3643ffb064e22ff712a6c62259896f827"
+    }
+  ]
+}

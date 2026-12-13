@@ -1,0 +1,414 @@
+{
+  "id": "ABC-L07-ARBITRARY-SRGB-12",
+  "inputSha256": "765255ae6fc44369441b185fd03c4e54c177bd0c287633517a9c6ef14cdc50ed",
+  "swatches": [
+    "#231815",
+    "#49302D",
+    "#654C41",
+    "#774937",
+    "#A84C25",
+    "#9D7652",
+    "#B5956F",
+    "#D3B38C",
+    "#DCCFC3",
+    "#8D9396",
+    "#653856",
+    "#A32E54",
+    "#6844B4",
+    "#294E9F",
+    "#037C70",
+    "#546C2A"
+  ],
+  "networkRequests": 0,
+  "productionRelease": false,
+  "independentReview": false,
+  "physicalIphone": false,
+  "results": [
+    {
+      "id": "D01",
+      "expected": "portrait",
+      "status": "REPLAYED",
+      "buildMatteCalls": 1,
+      "cases": {
+        "#231815": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 33,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33527,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        },
+        "#49302D": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 32,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33526,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        },
+        "#654C41": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 33,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33527,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        },
+        "#774937": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 33,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33527,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        },
+        "#A84C25": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 33,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33527,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        },
+        "#9D7652": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 33,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33527,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        },
+        "#B5956F": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 33,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33527,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        },
+        "#D3B38C": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 33,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33527,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        },
+        "#DCCFC3": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 33,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33527,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        },
+        "#8D9396": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 33,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33527,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        },
+        "#653856": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 33,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33527,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        },
+        "#A32E54": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 33,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33527,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        },
+        "#6844B4": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 33,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33527,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        },
+        "#294E9F": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 33,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33527,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        },
+        "#037C70": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 33,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33527,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        },
+        "#546C2A": {
+          "skin": 5015,
+          "skinChanged": 0,
+          "strand": 51,
+          "strandChanged": 33,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 33527,
+          "eligible": 33527,
+          "mixedWithheld": 0
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "expected": "withhold",
+      "status": "RETAKE_REQUIRED",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D03",
+      "expected": "portrait",
+      "status": "RETAKE_REQUIRED",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D04",
+      "expected": "withhold",
+      "status": "RETAKE_REQUIRED",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D05",
+      "expected": "portrait",
+      "status": "REPLAYED",
+      "buildMatteCalls": 1,
+      "cases": {
+        "#231815": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        },
+        "#49302D": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        },
+        "#654C41": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        },
+        "#774937": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        },
+        "#A84C25": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        },
+        "#9D7652": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        },
+        "#B5956F": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        },
+        "#D3B38C": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        },
+        "#DCCFC3": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        },
+        "#8D9396": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        },
+        "#653856": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        },
+        "#A32E54": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        },
+        "#6844B4": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        },
+        "#294E9F": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        },
+        "#037C70": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        },
+        "#546C2A": {
+          "skin": 1679,
+          "skinChanged": 87,
+          "strand": 46,
+          "strandChanged": 34,
+          "lockedChanged": 0,
+          "alphaChanged": 0,
+          "changed": 19665,
+          "eligible": 19665,
+          "mixedWithheld": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "id": "ABC-L07-REAL-FIBER-22",
+  "domain": "DERMOSCOPY_BINARY_OPTICAL_PROXY",
+  "manifestSha256": "c5744c4acdd2c4d55fb106a2d2c9033faa9828b0edb5f8a3845d9f749369c9e6",
+  "frozenThresholds": {
+    "point": 2.5175037384033203,
+    "path": 1.4095942974090576
+  },
+  "minimumThinRecall": 0.85,
+  "passing": {
+    "point": {
+      "calibration": 0,
+      "challenge": 0
+    },
+    "path": {
+      "calibration": 0,
+      "challenge": 0
+    }
+  },
+  "results": [
+    {
+      "id": "ISIC_0016019",
+      "partition": "calibration",
+      "thinScoreable": true,
+      "point": {
+        "thinOracleUpperBound": 205,
+        "hair": 26774,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 18667,
+        "thinCoveredWithin1px": 0,
+        "bare": 69601,
+        "bareProposed": 0,
+        "nearBare": 54319,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 87,
+        "hair": 26774,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 18667,
+        "thinCoveredWithin1px": 0,
+        "bare": 69601,
+        "bareProposed": 0,
+        "nearBare": 54319,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "ISIC_0009946",
+      "partition": "calibration",
+      "thinScoreable": true,
+      "point": {
+        "thinOracleUpperBound": 0,
+        "hair": 3619,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 3484,
+        "thinCoveredWithin1px": 0,
+        "bare": 109597,
+        "bareProposed": 0,
+        "nearBare": 24592,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 0,
+        "hair": 3619,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 3484,
+        "thinCoveredWithin1px": 0,
+        "bare": 109597,
+        "bareProposed": 0,
+        "nearBare": 24592,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "ISIC_0000164",
+      "partition": "calibration",
+      "thinScoreable": true,
+      "point": {
+        "thinOracleUpperBound": 2802,
+        "hair": 3929,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 3723,
+        "thinCoveredWithin1px": 0,
+        "bare": 106997,
+        "bareProposed": 0,
+        "nearBare": 33847,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 2206,
+        "hair": 3929,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 3723,
+        "thinCoveredWithin1px": 0,
+        "bare": 106997,
+        "bareProposed": 0,
+        "nearBare": 33847,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "ISIC_0012464",
+      "partition": "calibration",
+      "thinScoreable": true,
+      "point": {
+        "thinOracleUpperBound": 806,
+        "hair": 72736,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 33702,
+        "thinCoveredWithin1px": 0,
+        "bare": 17630,
+        "bareProposed": 0,
+        "nearBare": 17215,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 828,
+        "hair": 72736,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 33702,
+        "thinCoveredWithin1px": 0,
+        "bare": 17630,
+        "bareProposed": 0,
+        "nearBare": 17215,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "ISIC_0013958",
+      "partition": "calibration",
+      "thinScoreable": true,
+      "point": {
+        "thinOracleUpperBound": 0,
+        "hair": 67362,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 26681,
+        "thinCoveredWithin1px": 0,
+        "bare": 26756,
+        "bareProposed": 0,
+        "nearBare": 21573,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 32,
+        "hair": 67362,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 26681,
+        "thinCoveredWithin1px": 0,
+        "bare": 26756,
+        "bareProposed": 0,
+        "nearBare": 21573,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "ISIC_0011219",
+      "partition": "calibration",
+      "thinScoreable": true,
+      "point": {
+        "thinOracleUpperBound": 0,
+        "hair": 8094,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 7206,
+        "thinCoveredWithin1px": 0,
+        "bare": 99932,
+        "bareProposed": 0,
+        "nearBare": 42319,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 0,
+        "hair": 8094,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 7206,
+        "thinCoveredWithin1px": 0,
+        "bare": 99932,
+        "bareProposed": 0,
+        "nearBare": 42319,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "ISIC_0000542",
+      "partition": "calibration",
+      "thinScoreable": true,
+      "point": {
+        "thinOracleUpperBound": 189,
+        "hair": 715,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 643,
+        "thinCoveredWithin1px": 0,
+        "bare": 116511,
+        "bareProposed": 0,
+        "nearBare": 7483,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 58,
+        "hair": 715,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 643,
+        "thinCoveredWithin1px": 0,
+        "bare": 116511,
+        "bareProposed": 0,
+        "nearBare": 7483,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "ISIC_0000215",
+      "partition": "calibration",
+      "thinScoreable": true,
+      "point": {
+        "thinOracleUpperBound": 8,
+        "hair": 5619,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 3965,
+        "thinCoveredWithin1px": 0,
+        "bare": 107856,
+        "bareProposed": 0,
+        "nearBare": 22042,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 1,
+        "hair": 5619,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 3965,
+        "thinCoveredWithin1px": 0,
+        "bare": 107856,
+        "bareProposed": 0,
+        "nearBare": 22042,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "ISIC_0002871",
+      "partition": "challenge",
+      "thinScoreable": true,
+      "point": {
+        "thinOracleUpperBound": 6512,
+        "hair": 21510,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 19012,
+        "thinCoveredWithin1px": 0,
+        "bare": 67297,
+        "bareProposed": 0,
+        "nearBare": 49419,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 4379,
+        "hair": 21510,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 19012,
+        "thinCoveredWithin1px": 0,
+        "bare": 67297,
+        "bareProposed": 0,
+        "nearBare": 49419,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "ISIC_0013147",
+      "partition": "challenge",
+      "thinScoreable": true,
+      "point": {
+        "thinOracleUpperBound": 0,
+        "hair": 41564,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 24613,
+        "thinCoveredWithin1px": 0,
+        "bare": 51341,
+        "bareProposed": 0,
+        "nearBare": 42279,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 41,
+        "hair": 41564,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 24613,
+        "thinCoveredWithin1px": 0,
+        "bare": 51341,
+        "bareProposed": 0,
+        "nearBare": 42279,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "ISIC_0014522",
+      "partition": "challenge",
+      "thinScoreable": true,
+      "point": {
+        "thinOracleUpperBound": 0,
+        "hair": 5728,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 5481,
+        "thinCoveredWithin1px": 0,
+        "bare": 104269,
+        "bareProposed": 0,
+        "nearBare": 34760,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 0,
+        "hair": 5728,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 5481,
+        "thinCoveredWithin1px": 0,
+        "bare": 104269,
+        "bareProposed": 0,
+        "nearBare": 34760,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "ISIC_0012879",
+      "partition": "challenge",
+      "thinScoreable": true,
+      "point": {
+        "thinOracleUpperBound": 0,
+        "hair": 97,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 97,
+        "thinCoveredWithin1px": 0,
+        "bare": 118046,
+        "bareProposed": 0,
+        "nearBare": 1378,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 0,
+        "hair": 97,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 97,
+        "thinCoveredWithin1px": 0,
+        "bare": 118046,
+        "bareProposed": 0,
+        "nearBare": 1378,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "ISIC_0018917",
+      "partition": "challenge",
+      "thinScoreable": true,
+      "point": {
+        "thinOracleUpperBound": 2546,
+        "hair": 6596,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 3485,
+        "thinCoveredWithin1px": 0,
+        "bare": 107487,
+        "bareProposed": 0,
+        "nearBare": 18786,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 2532,
+        "hair": 6596,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 3485,
+        "thinCoveredWithin1px": 0,
+        "bare": 107487,
+        "bareProposed": 0,
+        "nearBare": 18786,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "ISIC_0036099",
+      "partition": "challenge",
+      "thinScoreable": false,
+      "point": {
+        "thinOracleUpperBound": 0,
+        "hair": 0,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 0,
+        "thinCoveredWithin1px": 0,
+        "bare": 118336,
+        "bareProposed": 0,
+        "nearBare": 0,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 0,
+        "hair": 0,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 0,
+        "thinCoveredWithin1px": 0,
+        "bare": 118336,
+        "bareProposed": 0,
+        "nearBare": 0,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "ISIC_0013597",
+      "partition": "challenge",
+      "thinScoreable": false,
+      "point": {
+        "thinOracleUpperBound": 0,
+        "hair": 0,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 0,
+        "thinCoveredWithin1px": 0,
+        "bare": 118336,
+        "bareProposed": 0,
+        "nearBare": 0,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 0,
+        "hair": 0,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 0,
+        "thinCoveredWithin1px": 0,
+        "bare": 118336,
+        "bareProposed": 0,
+        "nearBare": 0,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    },
+    {
+      "id": "ISIC_0013918",
+      "partition": "challenge",
+      "thinScoreable": true,
+      "point": {
+        "thinOracleUpperBound": 1044,
+        "hair": 10408,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 6288,
+        "thinCoveredWithin1px": 0,
+        "bare": 100341,
+        "bareProposed": 0,
+        "nearBare": 29357,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      },
+      "path": {
+        "thinOracleUpperBound": 1467,
+        "hair": 10408,
+        "exact": 0,
+        "coveredWithin1px": 0,
+        "thin": 6288,
+        "thinCoveredWithin1px": 0,
+        "bare": 100341,
+        "bareProposed": 0,
+        "nearBare": 29357,
+        "nearBareProposed": 0,
+        "uncertainProposed": 0
+      }
+    }
+  ],
+  "trained": false,
+  "physicalIphone": false,
+  "customerPortrait": false,
+  "subjectIndependenceVerified": false,
+  "alphaGroundTruth": false,
+  "routedInStudio": false,
+  "releaseAccepted": false
+}

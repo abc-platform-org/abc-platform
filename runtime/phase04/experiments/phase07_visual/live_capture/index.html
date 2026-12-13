@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; connect-src blob:; img-src blob:; media-src blob:; worker-src blob:; form-action 'none'; frame-src 'none'; base-uri 'none'">
+<title>ABC Studio | ثبت زنده و خصوصی</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#191725;color:#fff1e5;font:16px/1.75 system-ui,sans-serif}main{max-width:47rem;margin:auto;padding:24px 16px}.panel{border:1px solid #665168;background:#252130;border-radius:16px;margin:14px 0;padding:15px}h1{font-size:clamp(1.6rem,6vw,2.3rem);margin:0}.tag{font-size:.8rem;color:#edb987;letter-spacing:.12em}button,select,input{font:inherit}button,select{min-height:44px;border:1px solid #8d6f7b;border-radius:10px;padding:.35rem .8rem;background:#393045;color:#fff1e5}.gold{background:#eabf8a;color:#291914;font-weight:600}.row{display:flex;flex-wrap:wrap;gap:.55rem}button[disabled],input[disabled]{opacity:.5}video{width:100%;max-height:48vh;object-fit:contain;border-radius:10px;margin-top:8px}canvas{display:block;width:100%;height:auto;max-height:64vh;object-fit:contain;margin:.6rem 0;border-radius:10px;background:#15121b}[hidden]{display:none!important}pre{font-size:.8rem;white-space:pre-wrap;word-break:break-word;color:#d8cde8}small{color:#ddcbd9}
+</style></head><body><main>
+<div class="tag" dir="ltr">ABC STUDIO / LIVE PHOTO</div><h1>ثبت زندهٔ عکس مشتری</h1>
+<p id="mode">نسخهٔ خصوصیِ پیش‌ازپذیرش؛ پردازش روی همین دستگاه انجام می‌شود. هیچ پیش‌نمایش رنگی به مشتری نمایش داده نمی‌شود.</p>
+<section class="panel">
+<label><input id="consent" type="checkbox"> فردِ بزرگسال برای همین بررسیِ محلی رضایت دارد؛ عکس ارسال، ذخیره یا برای آموزش استفاده نمی‌شود.</label>
+<div class="row"><button id="prepare">آماده‌سازی مدل محلی</button><button id="begin" disabled>باز کردن دوربین</button>
+<button id="capture" class="gold" disabled>گرفتن همین عکس</button><button id="reset">توقف و پاک کردن</button></div>
+<video id="view" hidden muted autoplay playsinline aria-label="منظره‌یاب موقت دوربین"></video>
+</section>
+<section class="panel">
+<label id="file-path">یا انتخاب فایل همین عکس، پس از آغاز جلسه <input type="file" id="fresh" accept="image/jpeg,image/png,image/heic,image/heif" disabled></label>
+<p id="palette" hidden><label>رنگ پیشنهادی <select id="shade"><option value="ash-brown">قهوه‌ای دودی</option><option value="espresso">اسپرسو</option><option value="copper">مسی</option><option value="plum">آلویی</option></select></label> <label>رنگ دلخواه <input id="custom-shade" type="color" value="#654C41"></label></p>
+<small id="file-note">زمان فایل نشانهٔ تازگی قطعی نیست؛ مسیر اصلی، گرفتن عکس مستقیم از دوربین است.</small>
+</section>
+<div id="status" class="panel" role="status" aria-live="polite">هنوز عکسی گرفته نشده است.</div>
+<section id="review" class="panel" hidden aria-label="مقایسهٔ خصوصی عکس همین جلسه">
+<div class="row"><button id="before" aria-pressed="false">قبل</button><button id="after" aria-pressed="true">بعد</button>
+<button id="detail" aria-pressed="false">بزرگ‌نمایی خط مو</button></div>
+<canvas id="comparison" width="1" height="1" role="img" aria-label="تصویر همین جلسه برای بازبینی"></canvas>
+<small>این خروجی برای بازبینی است و برای نشان دادن به مشتری تأیید نشده. با خروج، پس‌گرفتن رضایت یا بعد از دو دقیقه پاک می‌شود.</small>
+</section>
+<pre id="report" dir="ltr" hidden></pre><noscript>جاوااسکریپت محلی برای اجرای صفحه لازم است.</noscript>
+<!-- ABC_BUILD_INJECTION -->
+</main></body></html>

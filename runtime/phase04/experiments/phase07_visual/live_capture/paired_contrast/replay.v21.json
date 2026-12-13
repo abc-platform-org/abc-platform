@@ -1,0 +1,90 @@
+{
+  "id": "ABC-L07-PAIRED-CONTRAST-21",
+  "verdict": "REJECT_DESIGN_GATE",
+  "freeze": {
+    "cut": 2.503059549623985,
+    "weightsSha256": "d0909dd418d3cfdf95459223288e20f8dee6d059480dd0f22735d018843847c4",
+    "minimumMixedRecovery": 0.85
+  },
+  "ambiguity": {
+    "identicalBytes": true,
+    "acceptedPixels": 0
+  },
+  "paired": {
+    "calibration": {
+      "mixed": 2807,
+      "mixedRecovered": 12,
+      "bareProposed": 0,
+      "shadowProposed": 0,
+      "alphaAbsError": 0.8766329161943252
+    },
+    "heldSourceSameGenerator": {
+      "mixed": 3027,
+      "mixedRecovered": 1606,
+      "bareProposed": 1288,
+      "shadowProposed": 149,
+      "alphaAbsError": 545.5792478569512
+    },
+    "heldSourceIndependentGenerator": {
+      "mixed": 2832,
+      "mixedRecovered": 2306,
+      "bareProposed": 359,
+      "shadowProposed": 274,
+      "alphaAbsError": 1000.720007566427
+    }
+  },
+  "realDevelopment": [
+    {
+      "id": "E01",
+      "status": "RETAKE_REQUIRED"
+    },
+    {
+      "id": "E02",
+      "status": "RETAKE_REQUIRED"
+    },
+    {
+      "id": "E03",
+      "status": "FROZEN_FIELDS",
+      "bare": 9400,
+      "mixed": 37,
+      "eligibleMixed": 32,
+      "baselineBareAny": 0,
+      "baselineMixedFractional": 0,
+      "experimentalBare": 0,
+      "experimentalMixed": 0,
+      "experimentalUncertain": 0,
+      "experimentalLockedMixed": 0
+    },
+    {
+      "id": "E04",
+      "status": "FROZEN_FIELDS",
+      "bare": 1967,
+      "mixed": 50,
+      "eligibleMixed": 50,
+      "baselineBareAny": 21,
+      "baselineMixedFractional": 4,
+      "experimentalBare": 0,
+      "experimentalMixed": 2,
+      "experimentalUncertain": 631,
+      "experimentalLockedMixed": 0
+    },
+    {
+      "id": "E05",
+      "status": "FROZEN_FIELDS",
+      "bare": 3508,
+      "mixed": 44,
+      "eligibleMixed": 44,
+      "baselineBareAny": 0,
+      "baselineMixedFractional": 0,
+      "experimentalBare": 0,
+      "experimentalMixed": 18,
+      "experimentalUncertain": 1007,
+      "experimentalLockedMixed": 8
+    }
+  ],
+  "realDiagnosticOnly": true,
+  "independentReview": false,
+  "physicalIphone": false,
+  "routedInStudio": false,
+  "releaseAccepted": false
+}

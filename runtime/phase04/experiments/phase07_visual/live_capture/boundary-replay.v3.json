@@ -1,0 +1,3376 @@
+{
+  "id": "ABC-L07-BOUNDARY-REPLAY-03",
+  "version": "0.3",
+  "owner": "ABC Engineering",
+  "date": "2026-12-09",
+  "baselineCommit": "da63c50e123b98dd1cff701c305bd79e43f08632",
+  "qualityStatus": "REJECTED_FOR_CUSTOMER",
+  "routedInStudio": false,
+  "criteria": {
+    "allowedChangedMarkedSkinPixelsAnyPalette": 0,
+    "requiredAshFringeCoveragePerNormalPortrait": 0.85,
+    "visualReviewRequired": true,
+    "independentQualityAndPhysicalSafariRequired": true
+  },
+  "counts": {
+    "publicPortraits": 10,
+    "variants": 30,
+    "unitTestsPassed": 23,
+    "stops": 6,
+    "stopsByPhoto": {
+      "H01": "NO_RELIABLE_FACE",
+      "H06": "FACE_TOO_DISTANT_FOR_STRANDS"
+    }
+  },
+  "arms": {
+    "baseline": {
+      "evaluated": 24,
+      "skin_failure_cases_any_palette": 8,
+      "ash_fringe_cases_below_target": 21,
+      "ash_fringe_cases_scored": 24
+    },
+    "candidate": {
+      "evaluated": 24,
+      "skin_failure_cases_any_palette": 8,
+      "ash_fringe_cases_below_target": 21,
+      "ash_fringe_cases_scored": 24
+    },
+    "multiScale": {
+      "evaluated": 21,
+      "skin_failure_cases_any_palette": 7,
+      "ash_fringe_cases_below_target": 17,
+      "ash_fringe_cases_scored": 21
+    }
+  },
+  "visualReview": {
+    "case": "H07-native",
+    "independent": false,
+    "result": "REJECTED",
+    "detail": "Slight reduction of the warm border and softer trace in places; residual copper on the updo and an unnatural boundary on the forehead remain."
+  },
+  "frozenSources": [
+    {
+      "id": "H01",
+      "variant": "native",
+      "source": "H01-native.png",
+      "mask": "H01-mask.png",
+      "sha256": "e6452600ec9f3993c4a08a3bec422893662a16024aad5be6b481be8aa50daeef",
+      "maskSha256": "e8e9ecb878a42bd1f7ebe14850ab4e963e79deac0a877739f73f50c5c4e39edc",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Bangsfringe.jpg",
+      "license": "CC BY 3.0",
+      "author": "Boblover64"
+    },
+    {
+      "id": "H01",
+      "variant": "jpeg45",
+      "source": "H01-jpeg45.png",
+      "mask": "H01-mask.png",
+      "sha256": "1d72861268b67565cbad4016d4fb272ce60be0e088633dea2553b9305819164f",
+      "maskSha256": "e8e9ecb878a42bd1f7ebe14850ab4e963e79deac0a877739f73f50c5c4e39edc",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Bangsfringe.jpg",
+      "license": "CC BY 3.0",
+      "author": "Boblover64"
+    },
+    {
+      "id": "H01",
+      "variant": "dim28",
+      "source": "H01-dim28.png",
+      "mask": "H01-mask.png",
+      "sha256": "8bad6e6ef7cfa3a6bf39ddf0e9d087c6dbb8762dde100d29955be9a3cda61163",
+      "maskSha256": "e8e9ecb878a42bd1f7ebe14850ab4e963e79deac0a877739f73f50c5c4e39edc",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Bangsfringe.jpg",
+      "license": "CC BY 3.0",
+      "author": "Boblover64"
+    },
+    {
+      "id": "H02",
+      "variant": "native",
+      "source": "H02-native.png",
+      "mask": "H02-mask.png",
+      "sha256": "b8fd7541185245c9b9135347c3c72ff1e48252dd4d7e0a9848d78036a54fc806",
+      "maskSha256": "b656b31dc2abe9017814d0cb588041abc7c0c2d8da20e262b3a0511370309224",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Young_woman%27s_face_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Eddie Kopp"
+    },
+    {
+      "id": "H02",
+      "variant": "jpeg45",
+      "source": "H02-jpeg45.png",
+      "mask": "H02-mask.png",
+      "sha256": "d7d4602d5a3153f31ef7a495c2da9d9d377264f9982123e94d994da5d500fa10",
+      "maskSha256": "b656b31dc2abe9017814d0cb588041abc7c0c2d8da20e262b3a0511370309224",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Young_woman%27s_face_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Eddie Kopp"
+    },
+    {
+      "id": "H02",
+      "variant": "dim28",
+      "source": "H02-dim28.png",
+      "mask": "H02-mask.png",
+      "sha256": "af8aa179e67b41c28733aa9fb3fe853471d9d8ea86bcaf82febfaeac04a350ca",
+      "maskSha256": "b656b31dc2abe9017814d0cb588041abc7c0c2d8da20e262b3a0511370309224",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Young_woman%27s_face_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Eddie Kopp"
+    },
+    {
+      "id": "H03",
+      "variant": "native",
+      "source": "H03-native.png",
+      "mask": "H03-mask.png",
+      "sha256": "6461156cb4eccdf9603e6d6325578f36c1eb4ea1b432e4dde67425d675575baf",
+      "maskSha256": "8af620e11becfeefa75c73660401c27086eab111d4904bd3221f7a9261a2743f",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Gray-haired_man_portrait_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Foto Sushi"
+    },
+    {
+      "id": "H03",
+      "variant": "jpeg45",
+      "source": "H03-jpeg45.png",
+      "mask": "H03-mask.png",
+      "sha256": "d62605922d21cb5e240e9e7feba5e8072f6e18a4b5971bb20ea2bac0014c8b8c",
+      "maskSha256": "8af620e11becfeefa75c73660401c27086eab111d4904bd3221f7a9261a2743f",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Gray-haired_man_portrait_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Foto Sushi"
+    },
+    {
+      "id": "H03",
+      "variant": "dim28",
+      "source": "H03-dim28.png",
+      "mask": "H03-mask.png",
+      "sha256": "a3b173c108fb309a8898cc23a40aba247b39e10c0bf875a0d02cfbcb4856ab4e",
+      "maskSha256": "8af620e11becfeefa75c73660401c27086eab111d4904bd3221f7a9261a2743f",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Gray-haired_man_portrait_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Foto Sushi"
+    },
+    {
+      "id": "H06",
+      "variant": "native",
+      "source": "H06-native.png",
+      "mask": "H06-mask.png",
+      "sha256": "6a20ace111e561a1ea722df473c5f8df1033a5ba5fbb04e8ae9972c3d2e457d1",
+      "maskSha256": "e0fa3b3d4557dd9d879d71758e4f0fbd0801322391e23d6fbf2ea576d39ae5dc",
+      "expected": "withhold",
+      "page": "https://commons.wikimedia.org/wiki/File:Brunette_woman_near_brick_wall_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Martin Miranda"
+    },
+    {
+      "id": "H06",
+      "variant": "jpeg45",
+      "source": "H06-jpeg45.png",
+      "mask": "H06-mask.png",
+      "sha256": "59b45badb78012d260a3ead127842ce386ebb21923fee8cf36a770697f6ffe06",
+      "maskSha256": "e0fa3b3d4557dd9d879d71758e4f0fbd0801322391e23d6fbf2ea576d39ae5dc",
+      "expected": "withhold",
+      "page": "https://commons.wikimedia.org/wiki/File:Brunette_woman_near_brick_wall_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Martin Miranda"
+    },
+    {
+      "id": "H06",
+      "variant": "dim28",
+      "source": "H06-dim28.png",
+      "mask": "H06-mask.png",
+      "sha256": "db5650d16cf3363347a4f72ff2fafbdd7f8d31bcc2e1e55558b285e51dd2c2b8",
+      "maskSha256": "e0fa3b3d4557dd9d879d71758e4f0fbd0801322391e23d6fbf2ea576d39ae5dc",
+      "expected": "withhold",
+      "page": "https://commons.wikimedia.org/wiki/File:Brunette_woman_near_brick_wall_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Martin Miranda"
+    },
+    {
+      "id": "H07",
+      "variant": "native",
+      "source": "H07-native.png",
+      "mask": "H07-mask.png",
+      "sha256": "6feee1ae0153e17c0bd38460adf84df9bd7ae820067ee0ab5d44eba21dc51322",
+      "maskSha256": "d1c90d9cc468f1203180deb36e38fc3831ed37e7dca7c3cfa7bc87105d4053a2",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Smile_with_Freckles_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Gabriel Silvério"
+    },
+    {
+      "id": "H07",
+      "variant": "jpeg45",
+      "source": "H07-jpeg45.png",
+      "mask": "H07-mask.png",
+      "sha256": "394e9d131c9d02add6d7522605b731ed9f53e5a7d55076cd64f745f6b963a1ee",
+      "maskSha256": "d1c90d9cc468f1203180deb36e38fc3831ed37e7dca7c3cfa7bc87105d4053a2",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Smile_with_Freckles_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Gabriel Silvério"
+    },
+    {
+      "id": "H07",
+      "variant": "dim28",
+      "source": "H07-dim28.png",
+      "mask": "H07-mask.png",
+      "sha256": "3a46d31d36a84cc589e97b78852dd4d8344d64c39f718e3cb2831d18826181cb",
+      "maskSha256": "d1c90d9cc468f1203180deb36e38fc3831ed37e7dca7c3cfa7bc87105d4053a2",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Smile_with_Freckles_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Gabriel Silvério"
+    },
+    {
+      "id": "F01",
+      "variant": "native",
+      "source": "F01-native.png",
+      "mask": "F01-mask.png",
+      "sha256": "b95e904a45096f93a41013d49b2af4b175f74a10ddb1be23da012e9c6f8d679a",
+      "maskSha256": "01008551c2cbb8baa622783e36cde55034c6c95495e0da238e5dc36f4a312b38",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Fringe2.jpg",
+      "license": "CC BY 2.0",
+      "author": "Rachel Titiriga"
+    },
+    {
+      "id": "F01",
+      "variant": "jpeg45",
+      "source": "F01-jpeg45.png",
+      "mask": "F01-mask.png",
+      "sha256": "07e5bc4958ac23704f9570d0cc6b30a8d62553524f4b0f9b632fbd4ba0b04437",
+      "maskSha256": "01008551c2cbb8baa622783e36cde55034c6c95495e0da238e5dc36f4a312b38",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Fringe2.jpg",
+      "license": "CC BY 2.0",
+      "author": "Rachel Titiriga"
+    },
+    {
+      "id": "F01",
+      "variant": "dim28",
+      "source": "F01-dim28.png",
+      "mask": "F01-mask.png",
+      "sha256": "ba843b3b2a172ebf717949006285bb4fa7f54194bd8174cde685b0eaadd83944",
+      "maskSha256": "01008551c2cbb8baa622783e36cde55034c6c95495e0da238e5dc36f4a312b38",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Fringe2.jpg",
+      "license": "CC BY 2.0",
+      "author": "Rachel Titiriga"
+    },
+    {
+      "id": "F03",
+      "variant": "native",
+      "source": "F03-native.png",
+      "mask": "F03-mask.png",
+      "sha256": "6804f37c53baedeed9e43c01b7c407961da916e98ef63f42fa7f5423b2a34edc",
+      "maskSha256": "c4650f324833ee74cc1de31033fb67429c72fffac03a8954670e6fd5b757c7b9",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Daring_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Alex Lambley"
+    },
+    {
+      "id": "F03",
+      "variant": "jpeg45",
+      "source": "F03-jpeg45.png",
+      "mask": "F03-mask.png",
+      "sha256": "9c3a30005bb146381af05d17a345b3f7ca25c605b02d369e39485f1e12a859ef",
+      "maskSha256": "c4650f324833ee74cc1de31033fb67429c72fffac03a8954670e6fd5b757c7b9",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Daring_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Alex Lambley"
+    },
+    {
+      "id": "F03",
+      "variant": "dim28",
+      "source": "F03-dim28.png",
+      "mask": "F03-mask.png",
+      "sha256": "db6c39e02d06f7de14f28c2d5895d3049ba3adc2f4d5ff9e7f5f9ff974ecba45",
+      "maskSha256": "c4650f324833ee74cc1de31033fb67429c72fffac03a8954670e6fd5b757c7b9",
+      "expected": "eligible",
+      "page": "https://commons.wikimedia.org/wiki/File:Daring_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Alex Lambley"
+    },
+    {
+      "id": "N02",
+      "variant": "native",
+      "source": "N02-native.png",
+      "mask": "N02-mask.png",
+      "sha256": "fe7ae45e6a0193d67dadd2ff94b322fbdf51f05912a9d90c45f1660be1d9cb4b",
+      "maskSha256": "1e99dc0e09c7317ffa38b0806761f6d5039be8f15da6e2302556d7cf5b3809ed",
+      "expected": "eligible_or_stress",
+      "page": "https://commons.wikimedia.org/wiki/File:Hair_In_Wind.jpg",
+      "license": "CC0",
+      "author": "Petr Kratochvil"
+    },
+    {
+      "id": "N02",
+      "variant": "jpeg45",
+      "source": "N02-jpeg45.png",
+      "mask": "N02-mask.png",
+      "sha256": "9a69b0cd1af9eb70c1082fce0a5493399134d2e13f5ec351b87af9987467fc49",
+      "maskSha256": "1e99dc0e09c7317ffa38b0806761f6d5039be8f15da6e2302556d7cf5b3809ed",
+      "expected": "eligible_or_stress",
+      "page": "https://commons.wikimedia.org/wiki/File:Hair_In_Wind.jpg",
+      "license": "CC0",
+      "author": "Petr Kratochvil"
+    },
+    {
+      "id": "N02",
+      "variant": "dim28",
+      "source": "N02-dim28.png",
+      "mask": "N02-mask.png",
+      "sha256": "6ad072571e09552cb8059d4bc80093cf2b84da115e772a928d54f8f1f9027824",
+      "maskSha256": "1e99dc0e09c7317ffa38b0806761f6d5039be8f15da6e2302556d7cf5b3809ed",
+      "expected": "eligible_or_stress",
+      "page": "https://commons.wikimedia.org/wiki/File:Hair_In_Wind.jpg",
+      "license": "CC0",
+      "author": "Petr Kratochvil"
+    },
+    {
+      "id": "N09",
+      "variant": "native",
+      "source": "N09-native.png",
+      "mask": "N09-mask.png",
+      "sha256": "f28b1114af47ff86f83f4f2b1cb88aae0766687cd7f370e2991c6821d2282fc7",
+      "maskSha256": "404f6676111cb894abd78c58296551278a56133f06ceff1086cb79099f647776",
+      "expected": "eligible_or_stress",
+      "page": "https://commons.wikimedia.org/wiki/File:Into_the_Deep_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "JD Mason"
+    },
+    {
+      "id": "N09",
+      "variant": "jpeg45",
+      "source": "N09-jpeg45.png",
+      "mask": "N09-mask.png",
+      "sha256": "8ea43df367310add8532a98f27d1a8ba245d1419d6c3d21ea012127a7634af88",
+      "maskSha256": "404f6676111cb894abd78c58296551278a56133f06ceff1086cb79099f647776",
+      "expected": "eligible_or_stress",
+      "page": "https://commons.wikimedia.org/wiki/File:Into_the_Deep_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "JD Mason"
+    },
+    {
+      "id": "N09",
+      "variant": "dim28",
+      "source": "N09-dim28.png",
+      "mask": "N09-mask.png",
+      "sha256": "4593b04cd6fe035d060214ef1b91982b86e9217dde3743a5057b886421e47dbb",
+      "maskSha256": "404f6676111cb894abd78c58296551278a56133f06ceff1086cb79099f647776",
+      "expected": "eligible_or_stress",
+      "page": "https://commons.wikimedia.org/wiki/File:Into_the_Deep_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "JD Mason"
+    },
+    {
+      "id": "N10",
+      "variant": "native",
+      "source": "N10-native.png",
+      "mask": "N10-mask.png",
+      "sha256": "94ca4b8232a9f9f5c29287149418bbfae035f2854c76688b3a31a18c763f8af6",
+      "maskSha256": "6ed681c9fef0036fa99cddac566870be8281ba6779c9981b7d11066134bae9ce",
+      "expected": "eligible_or_stress",
+      "page": "https://commons.wikimedia.org/wiki/File:Confident_Eye_Contact_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Tanja Heffner"
+    },
+    {
+      "id": "N10",
+      "variant": "jpeg45",
+      "source": "N10-jpeg45.png",
+      "mask": "N10-mask.png",
+      "sha256": "503f48d1112adac57691548c6693d2609ec0652efa0b67b19ad1d2c3b9f4e2e2",
+      "maskSha256": "6ed681c9fef0036fa99cddac566870be8281ba6779c9981b7d11066134bae9ce",
+      "expected": "eligible_or_stress",
+      "page": "https://commons.wikimedia.org/wiki/File:Confident_Eye_Contact_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Tanja Heffner"
+    },
+    {
+      "id": "N10",
+      "variant": "dim28",
+      "source": "N10-dim28.png",
+      "mask": "N10-mask.png",
+      "sha256": "a4562d94897176aa623017f0b3e98733cd666e815cb38df3313ea5ab3e69fa52",
+      "maskSha256": "6ed681c9fef0036fa99cddac566870be8281ba6779c9981b7d11066134bae9ce",
+      "expected": "eligible_or_stress",
+      "page": "https://commons.wikimedia.org/wiki/File:Confident_Eye_Contact_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Tanja Heffner"
+    }
+  ],
+  "origin": "BROWSER_FROZEN_PHOTOGRAPHIC_REPLAY",
+  "physicalIphone": false,
+  "independentReview": false,
+  "releaseAccepted": false,
+  "networkRequests": 0,
+  "manifestSha256": "c11a8de9d3dba1912fb30dc4135e0b0a12bd44ac3404ef2cd0ff3339634516aa",
+  "results": [
+    {
+      "id": "H01",
+      "variant": "native",
+      "expected": "eligible",
+      "status": "RETAKE_REQUIRED",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "H01",
+      "variant": "jpeg45",
+      "expected": "eligible",
+      "status": "RETAKE_REQUIRED",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "H01",
+      "variant": "dim28",
+      "expected": "eligible",
+      "status": "RETAKE_REQUIRED",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "H02",
+      "variant": "native",
+      "expected": "eligible",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 339,
+        "recovered": 601,
+        "removed": 1
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "H02",
+      "variant": "jpeg45",
+      "expected": "eligible",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 347,
+        "recovered": 480,
+        "removed": 1
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 20,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 20,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 20,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 20,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 20,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 20,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 20,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 20,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 20,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 20,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 20,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 20,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "H02",
+      "variant": "dim28",
+      "expected": "eligible",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 43,
+        "recovered": 748,
+        "removed": 0
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1301,
+          "skinChanged": 0,
+          "fringe": 35,
+          "fringeChanged": 25,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "H03",
+      "variant": "native",
+      "expected": "eligible",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 55,
+        "recovered": 281,
+        "removed": 0
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "H03",
+      "variant": "jpeg45",
+      "expected": "eligible",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 88,
+        "recovered": 350,
+        "removed": 0
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 76,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 76,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 76,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 76,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 76,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 76,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 76,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 76,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 78,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 78,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 78,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 78,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "H03",
+      "variant": "dim28",
+      "expected": "eligible",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 47,
+        "recovered": 325,
+        "removed": 0
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 76,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 76,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 76,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 409,
+          "skinChanged": 0,
+          "fringe": 91,
+          "fringeChanged": 76,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "H06",
+      "variant": "native",
+      "expected": "withhold",
+      "status": "RETAKE_REQUIRED",
+      "reason": "FACE_TOO_DISTANT_FOR_STRANDS"
+    },
+    {
+      "id": "H06",
+      "variant": "jpeg45",
+      "expected": "withhold",
+      "status": "RETAKE_REQUIRED",
+      "reason": "FACE_TOO_DISTANT_FOR_STRANDS"
+    },
+    {
+      "id": "H06",
+      "variant": "dim28",
+      "expected": "withhold",
+      "status": "RETAKE_REQUIRED",
+      "reason": "FACE_TOO_DISTANT_FOR_STRANDS"
+    },
+    {
+      "id": "H07",
+      "variant": "native",
+      "expected": "eligible",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 666,
+        "recovered": 2799,
+        "removed": 31
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 1703,
+          "skinChanged": 16,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1266,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1703,
+          "skinChanged": 16,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1377,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1703,
+          "skinChanged": 16,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 8078,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1703,
+          "skinChanged": 16,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1266,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 1703,
+          "skinChanged": 15,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1190,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1703,
+          "skinChanged": 15,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1364,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1703,
+          "skinChanged": 15,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 8077,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1703,
+          "skinChanged": 15,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1141,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 1703,
+          "skinChanged": 6,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1190,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1703,
+          "skinChanged": 6,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1364,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1703,
+          "skinChanged": 6,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 8077,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1703,
+          "skinChanged": 6,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1141,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "H07",
+      "variant": "jpeg45",
+      "expected": "eligible",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 618,
+        "recovered": 2556,
+        "removed": 14
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 1703,
+          "skinChanged": 9,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1506,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1703,
+          "skinChanged": 9,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1594,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1703,
+          "skinChanged": 9,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 8151,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1703,
+          "skinChanged": 9,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1506,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 1703,
+          "skinChanged": 9,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1471,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1703,
+          "skinChanged": 9,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1593,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1703,
+          "skinChanged": 9,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 8151,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1703,
+          "skinChanged": 9,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1440,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 1703,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1471,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1703,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1593,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1703,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 8151,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1703,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 1440,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "H07",
+      "variant": "dim28",
+      "expected": "eligible",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 543,
+        "recovered": 2327,
+        "removed": 24
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 1703,
+          "skinChanged": 5,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 11,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1703,
+          "skinChanged": 5,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 11,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1703,
+          "skinChanged": 5,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 6186,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1703,
+          "skinChanged": 5,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 11,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 1703,
+          "skinChanged": 2,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 10,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1703,
+          "skinChanged": 2,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 10,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1703,
+          "skinChanged": 2,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 6186,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1703,
+          "skinChanged": 2,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 10,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 1703,
+          "skinChanged": 2,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 10,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 1703,
+          "skinChanged": 2,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 10,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 1703,
+          "skinChanged": 2,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 6186,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 1703,
+          "skinChanged": 2,
+          "fringe": 104,
+          "fringeChanged": 104,
+          "crown": 9423,
+          "warmCrown": 10,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "F01",
+      "variant": "native",
+      "expected": "eligible",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 124,
+        "recovered": 213,
+        "removed": 0
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "F01",
+      "variant": "jpeg45",
+      "expected": "eligible",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 172,
+        "recovered": 215,
+        "removed": 1
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "F01",
+      "variant": "dim28",
+      "expected": "eligible",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 157,
+        "recovered": 193,
+        "removed": 11
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 985,
+          "skinChanged": 0,
+          "fringe": 104,
+          "fringeChanged": 0,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "F03",
+      "variant": "native",
+      "expected": "eligible",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 229,
+        "recovered": 325,
+        "removed": 0
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 889,
+          "skinChanged": 1,
+          "fringe": 232,
+          "fringeChanged": 193,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 889,
+          "skinChanged": 1,
+          "fringe": 232,
+          "fringeChanged": 193,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 889,
+          "skinChanged": 1,
+          "fringe": 232,
+          "fringeChanged": 186,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 889,
+          "skinChanged": 1,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 889,
+          "skinChanged": 1,
+          "fringe": 232,
+          "fringeChanged": 193,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 889,
+          "skinChanged": 1,
+          "fringe": 232,
+          "fringeChanged": 193,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 889,
+          "skinChanged": 1,
+          "fringe": 232,
+          "fringeChanged": 185,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 889,
+          "skinChanged": 1,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 889,
+          "skinChanged": 1,
+          "fringe": 232,
+          "fringeChanged": 193,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 889,
+          "skinChanged": 1,
+          "fringe": 232,
+          "fringeChanged": 193,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 889,
+          "skinChanged": 1,
+          "fringe": 232,
+          "fringeChanged": 184,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 889,
+          "skinChanged": 1,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "F03",
+      "variant": "jpeg45",
+      "expected": "eligible",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 203,
+        "recovered": 353,
+        "removed": 2
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 889,
+          "skinChanged": 17,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 889,
+          "skinChanged": 17,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 889,
+          "skinChanged": 17,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 889,
+          "skinChanged": 17,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 889,
+          "skinChanged": 17,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 889,
+          "skinChanged": 17,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 889,
+          "skinChanged": 17,
+          "fringe": 232,
+          "fringeChanged": 191,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 889,
+          "skinChanged": 17,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 889,
+          "skinChanged": 17,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 889,
+          "skinChanged": 17,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 889,
+          "skinChanged": 17,
+          "fringe": 232,
+          "fringeChanged": 191,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 889,
+          "skinChanged": 17,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "F03",
+      "variant": "dim28",
+      "expected": "eligible",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 238,
+        "recovered": 320,
+        "removed": 4
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 889,
+          "skinChanged": 0,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 889,
+          "skinChanged": 0,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 889,
+          "skinChanged": 0,
+          "fringe": 232,
+          "fringeChanged": 172,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 889,
+          "skinChanged": 0,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 889,
+          "skinChanged": 0,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 889,
+          "skinChanged": 0,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 889,
+          "skinChanged": 0,
+          "fringe": 232,
+          "fringeChanged": 170,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 889,
+          "skinChanged": 0,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 889,
+          "skinChanged": 0,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 889,
+          "skinChanged": 0,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 889,
+          "skinChanged": 0,
+          "fringe": 232,
+          "fringeChanged": 171,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 889,
+          "skinChanged": 0,
+          "fringe": 232,
+          "fringeChanged": 192,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "N02",
+      "variant": "native",
+      "expected": "eligible_or_stress",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 62,
+        "recovered": 377,
+        "removed": 1
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 5990,
+          "skinChanged": 22,
+          "fringe": 599,
+          "fringeChanged": 467,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 5990,
+          "skinChanged": 22,
+          "fringe": 599,
+          "fringeChanged": 467,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 5990,
+          "skinChanged": 22,
+          "fringe": 599,
+          "fringeChanged": 467,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 5990,
+          "skinChanged": 22,
+          "fringe": 599,
+          "fringeChanged": 467,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 5990,
+          "skinChanged": 22,
+          "fringe": 599,
+          "fringeChanged": 466,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 5990,
+          "skinChanged": 22,
+          "fringe": 599,
+          "fringeChanged": 466,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 5990,
+          "skinChanged": 22,
+          "fringe": 599,
+          "fringeChanged": 466,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 5990,
+          "skinChanged": 22,
+          "fringe": 599,
+          "fringeChanged": 466,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 5990,
+          "skinChanged": 23,
+          "fringe": 599,
+          "fringeChanged": 468,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 5990,
+          "skinChanged": 23,
+          "fringe": 599,
+          "fringeChanged": 468,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 5990,
+          "skinChanged": 23,
+          "fringe": 599,
+          "fringeChanged": 467,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 5990,
+          "skinChanged": 23,
+          "fringe": 599,
+          "fringeChanged": 468,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "N02",
+      "variant": "jpeg45",
+      "expected": "eligible_or_stress",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 88,
+        "recovered": 394,
+        "removed": 0
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 5990,
+          "skinChanged": 8,
+          "fringe": 599,
+          "fringeChanged": 477,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 5990,
+          "skinChanged": 8,
+          "fringe": 599,
+          "fringeChanged": 477,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 5990,
+          "skinChanged": 8,
+          "fringe": 599,
+          "fringeChanged": 477,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 5990,
+          "skinChanged": 8,
+          "fringe": 599,
+          "fringeChanged": 477,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 5990,
+          "skinChanged": 8,
+          "fringe": 599,
+          "fringeChanged": 477,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 5990,
+          "skinChanged": 8,
+          "fringe": 599,
+          "fringeChanged": 477,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 5990,
+          "skinChanged": 8,
+          "fringe": 599,
+          "fringeChanged": 477,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 5990,
+          "skinChanged": 8,
+          "fringe": 599,
+          "fringeChanged": 477,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 5990,
+          "skinChanged": 21,
+          "fringe": 599,
+          "fringeChanged": 504,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 5990,
+          "skinChanged": 21,
+          "fringe": 599,
+          "fringeChanged": 504,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 5990,
+          "skinChanged": 21,
+          "fringe": 599,
+          "fringeChanged": 504,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 5990,
+          "skinChanged": 21,
+          "fringe": 599,
+          "fringeChanged": 504,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "N02",
+      "variant": "dim28",
+      "expected": "eligible_or_stress",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 145,
+        "recovered": 323,
+        "removed": 10
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 5990,
+          "skinChanged": 38,
+          "fringe": 599,
+          "fringeChanged": 469,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 5990,
+          "skinChanged": 38,
+          "fringe": 599,
+          "fringeChanged": 469,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 5990,
+          "skinChanged": 38,
+          "fringe": 599,
+          "fringeChanged": 464,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 5990,
+          "skinChanged": 38,
+          "fringe": 599,
+          "fringeChanged": 469,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 5990,
+          "skinChanged": 38,
+          "fringe": 599,
+          "fringeChanged": 468,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 5990,
+          "skinChanged": 38,
+          "fringe": 599,
+          "fringeChanged": 468,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 5990,
+          "skinChanged": 38,
+          "fringe": 599,
+          "fringeChanged": 463,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 5990,
+          "skinChanged": 38,
+          "fringe": 599,
+          "fringeChanged": 468,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 5990,
+          "skinChanged": 36,
+          "fringe": 599,
+          "fringeChanged": 470,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 5990,
+          "skinChanged": 36,
+          "fringe": 599,
+          "fringeChanged": 470,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 5990,
+          "skinChanged": 36,
+          "fringe": 599,
+          "fringeChanged": 465,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 5990,
+          "skinChanged": 36,
+          "fringe": 599,
+          "fringeChanged": 470,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "N09",
+      "variant": "native",
+      "expected": "eligible_or_stress",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 17,
+        "recovered": 986,
+        "removed": 0
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 101,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 115,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 104,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 103,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 229,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 243,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 232,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 231,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": null,
+      "cropFailure": "NO_USEFUL_DETAIL_CROP"
+    },
+    {
+      "id": "N09",
+      "variant": "jpeg45",
+      "expected": "eligible_or_stress",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 13,
+        "recovered": 1465,
+        "removed": 6
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 75,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 83,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 73,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 76,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 182,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 190,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 180,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 183,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": null,
+      "cropFailure": "NO_USEFUL_DETAIL_CROP"
+    },
+    {
+      "id": "N09",
+      "variant": "dim28",
+      "expected": "eligible_or_stress",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 0,
+        "recovered": 817,
+        "removed": 0
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 58,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 58,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 58,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 58,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 176,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 176,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 176,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 8767,
+          "skinChanged": 0,
+          "fringe": 968,
+          "fringeChanged": 176,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": null,
+      "cropFailure": "NO_USEFUL_DETAIL_CROP"
+    },
+    {
+      "id": "N10",
+      "variant": "native",
+      "expected": "eligible_or_stress",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 54,
+        "recovered": 481,
+        "removed": 0
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 295,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 296,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 286,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 295,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 295,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 296,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 285,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 295,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 307,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 308,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 297,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 307,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "N10",
+      "variant": "jpeg45",
+      "expected": "eligible_or_stress",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 53,
+        "recovered": 487,
+        "removed": 0
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 299,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 299,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 295,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 299,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 299,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 299,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 295,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 299,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 299,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 299,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 295,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 299,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    },
+    {
+      "id": "N10",
+      "variant": "dim28",
+      "expected": "eligible_or_stress",
+      "status": "REPLAYED",
+      "refined": {
+        "softened": 19,
+        "recovered": 411,
+        "removed": 0
+      },
+      "baseline": {
+        "ash-brown": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 290,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 290,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 286,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 290,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "candidate": {
+        "ash-brown": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 288,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 289,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 284,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 288,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "multiScale": {
+        "ash-brown": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 290,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "espresso": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 291,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "copper": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 285,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        },
+        "plum": {
+          "skin": 3296,
+          "skinChanged": 0,
+          "fringe": 741,
+          "fringeChanged": 290,
+          "crown": 0,
+          "warmCrown": 0,
+          "lockViolations": 0
+        }
+      },
+      "cropFailure": null
+    }
+  ]
+}

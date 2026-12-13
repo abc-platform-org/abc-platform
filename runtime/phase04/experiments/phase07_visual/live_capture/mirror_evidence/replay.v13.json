@@ -1,0 +1,441 @@
+{
+  "id": "ABC-L07-SAME-FRAME-VOTE-13",
+  "inputSha256": "765255ae6fc44369441b185fd03c4e54c177bd0c287633517a9c6ef14cdc50ed",
+  "swatches": [
+    "#654C41",
+    "#A84C25",
+    "#DCCFC3",
+    "#6844B4",
+    "#037C70"
+  ],
+  "networkRequests": 0,
+  "productionRelease": false,
+  "independentReview": false,
+  "physicalIphone": false,
+  "results": [
+    {
+      "id": "D01",
+      "expected": "portrait",
+      "status": "REPLAYED",
+      "arms": {
+        "baseline": {
+          "#654C41": {
+            "skin": 5015,
+            "skinChanged": 0,
+            "strand": 51,
+            "strandChanged": 33,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 33527,
+            "eligible": 33527,
+            "mixedWithheld": 0
+          },
+          "#A84C25": {
+            "skin": 5015,
+            "skinChanged": 0,
+            "strand": 51,
+            "strandChanged": 33,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 33527,
+            "eligible": 33527,
+            "mixedWithheld": 0
+          },
+          "#DCCFC3": {
+            "skin": 5015,
+            "skinChanged": 0,
+            "strand": 51,
+            "strandChanged": 33,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 33527,
+            "eligible": 33527,
+            "mixedWithheld": 0
+          },
+          "#6844B4": {
+            "skin": 5015,
+            "skinChanged": 0,
+            "strand": 51,
+            "strandChanged": 33,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 33527,
+            "eligible": 33527,
+            "mixedWithheld": 0
+          },
+          "#037C70": {
+            "skin": 5015,
+            "skinChanged": 0,
+            "strand": 51,
+            "strandChanged": 33,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 33527,
+            "eligible": 33527,
+            "mixedWithheld": 0
+          }
+        },
+        "restrict": {
+          "#654C41": {
+            "skin": 5015,
+            "skinChanged": 0,
+            "strand": 51,
+            "strandChanged": 30,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 31565,
+            "eligible": 31565,
+            "mixedWithheld": 0
+          },
+          "#A84C25": {
+            "skin": 5015,
+            "skinChanged": 0,
+            "strand": 51,
+            "strandChanged": 30,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 31565,
+            "eligible": 31565,
+            "mixedWithheld": 0
+          },
+          "#DCCFC3": {
+            "skin": 5015,
+            "skinChanged": 0,
+            "strand": 51,
+            "strandChanged": 30,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 31565,
+            "eligible": 31565,
+            "mixedWithheld": 0
+          },
+          "#6844B4": {
+            "skin": 5015,
+            "skinChanged": 0,
+            "strand": 51,
+            "strandChanged": 30,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 31565,
+            "eligible": 31565,
+            "mixedWithheld": 0
+          },
+          "#037C70": {
+            "skin": 5015,
+            "skinChanged": 0,
+            "strand": 51,
+            "strandChanged": 30,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 31565,
+            "eligible": 31565,
+            "mixedWithheld": 0
+          }
+        },
+        "fusion": {
+          "#654C41": {
+            "skin": 5015,
+            "skinChanged": 0,
+            "strand": 51,
+            "strandChanged": 33,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 33009,
+            "eligible": 33009,
+            "mixedWithheld": 0
+          },
+          "#A84C25": {
+            "skin": 5015,
+            "skinChanged": 0,
+            "strand": 51,
+            "strandChanged": 33,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 33009,
+            "eligible": 33009,
+            "mixedWithheld": 0
+          },
+          "#DCCFC3": {
+            "skin": 5015,
+            "skinChanged": 0,
+            "strand": 51,
+            "strandChanged": 33,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 33009,
+            "eligible": 33009,
+            "mixedWithheld": 0
+          },
+          "#6844B4": {
+            "skin": 5015,
+            "skinChanged": 0,
+            "strand": 51,
+            "strandChanged": 33,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 33009,
+            "eligible": 33009,
+            "mixedWithheld": 0
+          },
+          "#037C70": {
+            "skin": 5015,
+            "skinChanged": 0,
+            "strand": 51,
+            "strandChanged": 33,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 33009,
+            "eligible": 33009,
+            "mixedWithheld": 0
+          }
+        }
+      },
+      "evidence": {
+        "mirror": {
+          "status": "FACE",
+          "iou": 0.937
+        },
+        "margin": {
+          "status": "FACE",
+          "iou": 0.973
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "expected": "withhold",
+      "status": "RETAKE_REQUIRED",
+      "reason": "NO_RELIABLE_FACE",
+      "evidence": {
+        "mirror": {
+          "status": "WITHHELD",
+          "reason": "NO_RELIABLE_FACE"
+        },
+        "margin": {
+          "status": "WITHHELD",
+          "reason": "NO_RELIABLE_FACE"
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "expected": "portrait",
+      "status": "RETAKE_REQUIRED",
+      "reason": "NO_RELIABLE_FACE",
+      "evidence": {
+        "mirror": {
+          "status": "WITHHELD",
+          "reason": "NO_RELIABLE_FACE"
+        },
+        "margin": {
+          "status": "WITHHELD",
+          "reason": "NO_RELIABLE_FACE"
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "expected": "withhold",
+      "status": "RETAKE_REQUIRED",
+      "reason": "NO_RELIABLE_FACE",
+      "evidence": {
+        "mirror": {
+          "status": "WITHHELD",
+          "reason": "NO_RELIABLE_FACE"
+        },
+        "margin": {
+          "status": "WITHHELD",
+          "reason": "NO_RELIABLE_FACE"
+        }
+      }
+    },
+    {
+      "id": "D05",
+      "expected": "portrait",
+      "status": "REPLAYED",
+      "arms": {
+        "baseline": {
+          "#654C41": {
+            "skin": 1679,
+            "skinChanged": 87,
+            "strand": 46,
+            "strandChanged": 34,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 19665,
+            "eligible": 19665,
+            "mixedWithheld": 0
+          },
+          "#A84C25": {
+            "skin": 1679,
+            "skinChanged": 87,
+            "strand": 46,
+            "strandChanged": 34,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 19665,
+            "eligible": 19665,
+            "mixedWithheld": 0
+          },
+          "#DCCFC3": {
+            "skin": 1679,
+            "skinChanged": 87,
+            "strand": 46,
+            "strandChanged": 34,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 19665,
+            "eligible": 19665,
+            "mixedWithheld": 0
+          },
+          "#6844B4": {
+            "skin": 1679,
+            "skinChanged": 87,
+            "strand": 46,
+            "strandChanged": 34,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 19665,
+            "eligible": 19665,
+            "mixedWithheld": 0
+          },
+          "#037C70": {
+            "skin": 1679,
+            "skinChanged": 87,
+            "strand": 46,
+            "strandChanged": 34,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 19665,
+            "eligible": 19665,
+            "mixedWithheld": 0
+          }
+        },
+        "restrict": {
+          "#654C41": {
+            "skin": 1679,
+            "skinChanged": 75,
+            "strand": 46,
+            "strandChanged": 34,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 19208,
+            "eligible": 19208,
+            "mixedWithheld": 0
+          },
+          "#A84C25": {
+            "skin": 1679,
+            "skinChanged": 75,
+            "strand": 46,
+            "strandChanged": 34,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 19208,
+            "eligible": 19208,
+            "mixedWithheld": 0
+          },
+          "#DCCFC3": {
+            "skin": 1679,
+            "skinChanged": 75,
+            "strand": 46,
+            "strandChanged": 34,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 19208,
+            "eligible": 19208,
+            "mixedWithheld": 0
+          },
+          "#6844B4": {
+            "skin": 1679,
+            "skinChanged": 75,
+            "strand": 46,
+            "strandChanged": 34,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 19208,
+            "eligible": 19208,
+            "mixedWithheld": 0
+          },
+          "#037C70": {
+            "skin": 1679,
+            "skinChanged": 75,
+            "strand": 46,
+            "strandChanged": 34,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 19208,
+            "eligible": 19208,
+            "mixedWithheld": 0
+          }
+        },
+        "fusion": {
+          "#654C41": {
+            "skin": 1679,
+            "skinChanged": 85,
+            "strand": 46,
+            "strandChanged": 34,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 19533,
+            "eligible": 19533,
+            "mixedWithheld": 0
+          },
+          "#A84C25": {
+            "skin": 1679,
+            "skinChanged": 85,
+            "strand": 46,
+            "strandChanged": 34,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 19533,
+            "eligible": 19533,
+            "mixedWithheld": 0
+          },
+          "#DCCFC3": {
+            "skin": 1679,
+            "skinChanged": 85,
+            "strand": 46,
+            "strandChanged": 34,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 19533,
+            "eligible": 19533,
+            "mixedWithheld": 0
+          },
+          "#6844B4": {
+            "skin": 1679,
+            "skinChanged": 85,
+            "strand": 46,
+            "strandChanged": 34,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 19533,
+            "eligible": 19533,
+            "mixedWithheld": 0
+          },
+          "#037C70": {
+            "skin": 1679,
+            "skinChanged": 85,
+            "strand": 46,
+            "strandChanged": 34,
+            "lockedChanged": 0,
+            "alphaChanged": 0,
+            "changed": 19533,
+            "eligible": 19533,
+            "mixedWithheld": 0
+          }
+        }
+      },
+      "evidence": {
+        "mirror": {
+          "status": "FACE",
+          "iou": 0.894
+        },
+        "margin": {
+          "status": "FACE",
+          "iou": 0.946
+        }
+      }
+    }
+  ]
+}

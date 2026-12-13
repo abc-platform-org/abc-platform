@@ -1,0 +1,865 @@
+{
+  "id": "ABC-L07-PAIRED-SKIN-DESIGN-20",
+  "status": "DESIGN_PACK_READY_NOT_TRAINED",
+  "sources": 5,
+  "distinctPatches": 10,
+  "matchedPairs": 60,
+  "positivePixels": {
+    "1": 69366,
+    "2": 19861,
+    "3": 3840,
+    "4": 2933
+  },
+  "hardNegativePixels": 96000,
+  "pairsPerSourcePartition": {
+    "design": 36,
+    "calibration": 12,
+    "challenge": 12
+  },
+  "independentReview": false,
+  "physicalIphone": false,
+  "modelTrained": false,
+  "releaseAccepted": false,
+  "pairs": [
+    {
+      "source": "T01",
+      "partition": "design",
+      "patch": 1,
+      "seed": 20031,
+      "sha256": "bf5dddad074599be11962e7637ffeaef3c45d981f54aac379aeaced0413de60c",
+      "positiveCounts": {
+        "1": 1089,
+        "2": 381,
+        "3": 64,
+        "4": 66
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T01",
+      "partition": "design",
+      "patch": 1,
+      "seed": 20032,
+      "sha256": "13e0535f9eb4a833277b1852ae6882ad6f56e7eddb4a288cfcbdc9a5b763e7b3",
+      "positiveCounts": {
+        "1": 1140,
+        "2": 337,
+        "3": 64,
+        "4": 59
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T01",
+      "partition": "design",
+      "patch": 1,
+      "seed": 20033,
+      "sha256": "baf7d18babc45d4adf4990ec1a8970982c0fa62da1b0bd0a0a7447cac4291625",
+      "positiveCounts": {
+        "1": 1120,
+        "2": 364,
+        "3": 64,
+        "4": 52
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T01",
+      "partition": "design",
+      "patch": 1,
+      "seed": 20034,
+      "sha256": "336a59569c61e70f20c575d4ad137b06a766e6ece1f2a94965cd5286ab48c50f",
+      "positiveCounts": {
+        "1": 1175,
+        "2": 316,
+        "3": 64,
+        "4": 45
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T01",
+      "partition": "design",
+      "patch": 1,
+      "seed": 20035,
+      "sha256": "be08fbcbadfcf9fc41e8fc8d35f1b0125a02592f1bcebf559c9cbf96868e93f7",
+      "positiveCounts": {
+        "1": 1221,
+        "2": 273,
+        "3": 64,
+        "4": 42
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T01",
+      "partition": "design",
+      "patch": 1,
+      "seed": 20036,
+      "sha256": "a88cd77c33476548f630e0676e7a1fea05b28ac271b1c9797f0c89414441ba9d",
+      "positiveCounts": {
+        "1": 1177,
+        "2": 315,
+        "3": 64,
+        "4": 44
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T01",
+      "partition": "design",
+      "patch": 2,
+      "seed": 20131,
+      "sha256": "75dee66c567760a55d82119650f1e6c434f202d082bceaa784d49b58ce8f4450",
+      "positiveCounts": {
+        "1": 1152,
+        "2": 337,
+        "3": 64,
+        "4": 47
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T01",
+      "partition": "design",
+      "patch": 2,
+      "seed": 20132,
+      "sha256": "76fc4a4c907b0525ae78f5cc28df50b117edc233816825750d2ddf27ecc28b42",
+      "positiveCounts": {
+        "1": 1235,
+        "2": 264,
+        "3": 64,
+        "4": 37
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T01",
+      "partition": "design",
+      "patch": 2,
+      "seed": 20133,
+      "sha256": "18637b425afa9c3bff4eacafe65d490adc856078b8a007a39e1204b3766f2421",
+      "positiveCounts": {
+        "1": 1086,
+        "2": 372,
+        "3": 64,
+        "4": 78
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T01",
+      "partition": "design",
+      "patch": 2,
+      "seed": 20134,
+      "sha256": "7437cb07a1c0862d2c5b22d3a62d30dc43fa1c2b9662b73e11305841019fddf8",
+      "positiveCounts": {
+        "1": 1129,
+        "2": 337,
+        "3": 64,
+        "4": 70
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T01",
+      "partition": "design",
+      "patch": 2,
+      "seed": 20135,
+      "sha256": "d320f7ebb26da6a8915088a1ba3a5e448ec4db160eb66cd3fabe9550120030bb",
+      "positiveCounts": {
+        "1": 1212,
+        "2": 289,
+        "3": 64,
+        "4": 35
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T01",
+      "partition": "design",
+      "patch": 2,
+      "seed": 20136,
+      "sha256": "18c72f603539cad9bd1f846972f098cff3f7411e4a191b24934a51f18b9215c8",
+      "positiveCounts": {
+        "1": 1190,
+        "2": 288,
+        "3": 64,
+        "4": 58
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T02",
+      "partition": "calibration",
+      "patch": 1,
+      "seed": 20631,
+      "sha256": "45a04482e57da8d8ce01ee532dea9be60fc42be8d794409365b10dda29e1df6d",
+      "positiveCounts": {
+        "1": 1122,
+        "2": 362,
+        "3": 64,
+        "4": 52
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T02",
+      "partition": "calibration",
+      "patch": 1,
+      "seed": 20632,
+      "sha256": "9ccf8cb41fb3bb230ccac246fa6c96218bcd79f2f7adf0c9db1c459b0a8c489d",
+      "positiveCounts": {
+        "1": 1133,
+        "2": 361,
+        "3": 64,
+        "4": 42
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T02",
+      "partition": "calibration",
+      "patch": 1,
+      "seed": 20633,
+      "sha256": "e94a95b6c0fd50aee4850d89b9a4a4450f865b33a6962fa18a7a1f2e5daf7186",
+      "positiveCounts": {
+        "1": 1131,
+        "2": 359,
+        "3": 64,
+        "4": 46
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T02",
+      "partition": "calibration",
+      "patch": 1,
+      "seed": 20634,
+      "sha256": "5dda56e422d4328dad215d15fa6def98b2764d1b1c294e63c34b122d40e9388c",
+      "positiveCounts": {
+        "1": 1142,
+        "2": 337,
+        "3": 64,
+        "4": 57
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T02",
+      "partition": "calibration",
+      "patch": 1,
+      "seed": 20635,
+      "sha256": "620331fde5419de3f9b803359d1babffa85c965cbee86beddba8f2222a843e17",
+      "positiveCounts": {
+        "1": 1158,
+        "2": 331,
+        "3": 64,
+        "4": 47
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T02",
+      "partition": "calibration",
+      "patch": 1,
+      "seed": 20636,
+      "sha256": "ec3bb8244293a2b7c0275207b47ffd514f41c5c2c3f0d21685cf309e1e9b8b99",
+      "positiveCounts": {
+        "1": 1127,
+        "2": 367,
+        "3": 64,
+        "4": 42
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T02",
+      "partition": "calibration",
+      "patch": 2,
+      "seed": 20731,
+      "sha256": "6c83bf5cfa30979fbb793bb5bbc3349890045ccdc757b39ad2c29fc8675c0af6",
+      "positiveCounts": {
+        "1": 1262,
+        "2": 234,
+        "3": 64,
+        "4": 40
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T02",
+      "partition": "calibration",
+      "patch": 2,
+      "seed": 20732,
+      "sha256": "afadfbe5ee59b8b0dbcb953713550a43ea0e8e1f94adc7e93d052ee75288b724",
+      "positiveCounts": {
+        "1": 1176,
+        "2": 311,
+        "3": 64,
+        "4": 49
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T02",
+      "partition": "calibration",
+      "patch": 2,
+      "seed": 20733,
+      "sha256": "69b45da01d378e21ffd56bb12dce907997160226527df279b750d3720472ba8a",
+      "positiveCounts": {
+        "1": 1172,
+        "2": 315,
+        "3": 64,
+        "4": 49
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T02",
+      "partition": "calibration",
+      "patch": 2,
+      "seed": 20734,
+      "sha256": "a1c248750ef9b7ccfe1cdeb394ee0533ce25bb1e69f3c7e15ce021a3e066ac6c",
+      "positiveCounts": {
+        "1": 1154,
+        "2": 319,
+        "3": 64,
+        "4": 63
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T02",
+      "partition": "calibration",
+      "patch": 2,
+      "seed": 20735,
+      "sha256": "557968b7efaaf1892729dac3634552a1d326ff2bd6f3ab085bb5bdfa4f54c35f",
+      "positiveCounts": {
+        "1": 1129,
+        "2": 357,
+        "3": 64,
+        "4": 50
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T02",
+      "partition": "calibration",
+      "patch": 2,
+      "seed": 20736,
+      "sha256": "f1a7882f17369bf9970dfaac6edc7dbb8cc121cbc94444c9245939222b2dfcec",
+      "positiveCounts": {
+        "1": 1149,
+        "2": 346,
+        "3": 64,
+        "4": 41
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T04",
+      "partition": "design",
+      "patch": 1,
+      "seed": 21231,
+      "sha256": "a354b89188d98e204bf423da22f133ae3089f27368b47940c61bcc6a6bac509b",
+      "positiveCounts": {
+        "1": 1116,
+        "2": 346,
+        "3": 64,
+        "4": 74
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T04",
+      "partition": "design",
+      "patch": 1,
+      "seed": 21232,
+      "sha256": "f86136ca59ed888e336c3e8654209eb481d24932657fa90e15d25d50bd73c7f6",
+      "positiveCounts": {
+        "1": 1186,
+        "2": 301,
+        "3": 64,
+        "4": 49
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T04",
+      "partition": "design",
+      "patch": 1,
+      "seed": 21233,
+      "sha256": "107b0c34819a2d4de79fad7cfa0ec91a8915b4b72fda2019cfea3c3eb0876d5c",
+      "positiveCounts": {
+        "1": 1106,
+        "2": 377,
+        "3": 64,
+        "4": 53
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T04",
+      "partition": "design",
+      "patch": 1,
+      "seed": 21234,
+      "sha256": "2c4f2250353023c814fb558d7af3734ff184d230bc797ee2730d13e7d08636ac",
+      "positiveCounts": {
+        "1": 1230,
+        "2": 269,
+        "3": 64,
+        "4": 37
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T04",
+      "partition": "design",
+      "patch": 1,
+      "seed": 21235,
+      "sha256": "38a97fada8b67c116b39cf147606bdacc46813cf47f6256cc10cf69bb32ed6f3",
+      "positiveCounts": {
+        "1": 1127,
+        "2": 343,
+        "3": 64,
+        "4": 66
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T04",
+      "partition": "design",
+      "patch": 1,
+      "seed": 21236,
+      "sha256": "e19830139dd438c9a4d34ca3b87a0b39cbbff8bef29fbdfd7eee022a6432e98f",
+      "positiveCounts": {
+        "1": 1146,
+        "2": 325,
+        "3": 64,
+        "4": 65
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T04",
+      "partition": "design",
+      "patch": 2,
+      "seed": 21331,
+      "sha256": "cc32c546f5d1952f63a7ce4edc0609dbfaa0d6c3b2de56f9b4a0c701d0e4f997",
+      "positiveCounts": {
+        "1": 1168,
+        "2": 319,
+        "3": 64,
+        "4": 49
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T04",
+      "partition": "design",
+      "patch": 2,
+      "seed": 21332,
+      "sha256": "ce20c1fbb7113dd7bfde452bc51e628aab88a8571ea7f8fc990b940e666cb059",
+      "positiveCounts": {
+        "1": 1153,
+        "2": 330,
+        "3": 64,
+        "4": 53
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T04",
+      "partition": "design",
+      "patch": 2,
+      "seed": 21333,
+      "sha256": "e3a62d915a77d0e6f7000488e3771d532ef361e4bb29d72d5c79b61d99b891fb",
+      "positiveCounts": {
+        "1": 1131,
+        "2": 358,
+        "3": 64,
+        "4": 47
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T04",
+      "partition": "design",
+      "patch": 2,
+      "seed": 21334,
+      "sha256": "4cb6d06b41e957e5eec08e463397bb35e34288d6790184c754ecbe4dcd267c3d",
+      "positiveCounts": {
+        "1": 1276,
+        "2": 235,
+        "3": 64,
+        "4": 25
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T04",
+      "partition": "design",
+      "patch": 2,
+      "seed": 21335,
+      "sha256": "b895b53941413886379027cc4b28bc0c8c5baeb5a058e06135e10a465d5008d5",
+      "positiveCounts": {
+        "1": 1144,
+        "2": 349,
+        "3": 64,
+        "4": 43
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T04",
+      "partition": "design",
+      "patch": 2,
+      "seed": 21336,
+      "sha256": "761ccc355fe3f5a20bbcde41a7196bb0594acb42c7f7216695db4493c2996ba1",
+      "positiveCounts": {
+        "1": 1050,
+        "2": 439,
+        "3": 64,
+        "4": 47
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T08",
+      "partition": "design",
+      "patch": 1,
+      "seed": 21831,
+      "sha256": "016497954e850919e72f353d0050d5e43ba91e4ed84d0c2ff6f98d8abbad8183",
+      "positiveCounts": {
+        "1": 1137,
+        "2": 334,
+        "3": 64,
+        "4": 65
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T08",
+      "partition": "design",
+      "patch": 1,
+      "seed": 21832,
+      "sha256": "3134797fefc780b7cfc1ce58fc7adcb3c377ae464ac410814b972e36ece41b57",
+      "positiveCounts": {
+        "1": 1236,
+        "2": 262,
+        "3": 64,
+        "4": 38
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T08",
+      "partition": "design",
+      "patch": 1,
+      "seed": 21833,
+      "sha256": "d550ffcc14e45c46b7b1179f82dbd504c75987a9feea2efdd0f5dcbdc4cbeb3c",
+      "positiveCounts": {
+        "1": 1176,
+        "2": 327,
+        "3": 64,
+        "4": 33
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T08",
+      "partition": "design",
+      "patch": 1,
+      "seed": 21834,
+      "sha256": "f6e67f13924b74693f50c3e71b98d56218d09664e204a0a7954942f477138bd6",
+      "positiveCounts": {
+        "1": 1170,
+        "2": 329,
+        "3": 64,
+        "4": 37
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T08",
+      "partition": "design",
+      "patch": 1,
+      "seed": 21835,
+      "sha256": "4de75f9abe4ab1bdb334e6da5ecd603823d79958c12b17fcf12fa0bc69df1752",
+      "positiveCounts": {
+        "1": 1163,
+        "2": 326,
+        "3": 64,
+        "4": 47
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T08",
+      "partition": "design",
+      "patch": 1,
+      "seed": 21836,
+      "sha256": "70a5555a0b0b40efc8dc18b62ee2d3854253ef34a9328c08774c9a3612d71049",
+      "positiveCounts": {
+        "1": 1135,
+        "2": 350,
+        "3": 64,
+        "4": 51
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T08",
+      "partition": "design",
+      "patch": 2,
+      "seed": 21931,
+      "sha256": "2b4aa36b4ae0c3ae526bdac7c6d88c272456291e75d6763ecaa0adfd5f908c89",
+      "positiveCounts": {
+        "1": 1172,
+        "2": 327,
+        "3": 64,
+        "4": 37
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T08",
+      "partition": "design",
+      "patch": 2,
+      "seed": 21932,
+      "sha256": "badf683e0074cb6c4a5bb17b0028b643e91f3e6175a48b2c841f7a4c4ed965f2",
+      "positiveCounts": {
+        "1": 1193,
+        "2": 302,
+        "3": 64,
+        "4": 41
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T08",
+      "partition": "design",
+      "patch": 2,
+      "seed": 21933,
+      "sha256": "fc9ffa86f4444b7a40075d374ec2c7c3753d2e38562181f1c125f5bd8f444a4f",
+      "positiveCounts": {
+        "1": 1154,
+        "2": 341,
+        "3": 64,
+        "4": 41
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T08",
+      "partition": "design",
+      "patch": 2,
+      "seed": 21934,
+      "sha256": "fd11944d9b21ffe486a8067b241dc3930e01fe6147f1c04e7c2f8302338d6f10",
+      "positiveCounts": {
+        "1": 1152,
+        "2": 337,
+        "3": 64,
+        "4": 47
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T08",
+      "partition": "design",
+      "patch": 2,
+      "seed": 21935,
+      "sha256": "d564fcbdef3badf8274e4076871e112b356829d0bec9ecaa43cd4d413811602c",
+      "positiveCounts": {
+        "1": 1092,
+        "2": 404,
+        "3": 64,
+        "4": 40
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T08",
+      "partition": "design",
+      "patch": 2,
+      "seed": 21936,
+      "sha256": "1c18edf59b627994c0542bd16e16e05fe1d3714216ffc10528660fc84f884644",
+      "positiveCounts": {
+        "1": 1168,
+        "2": 327,
+        "3": 64,
+        "4": 41
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T09",
+      "partition": "challenge",
+      "patch": 1,
+      "seed": 22431,
+      "sha256": "a02de43c26a9ad470a5e4f9709c322ab291422fa2429d18af7c49c5563e08d67",
+      "positiveCounts": {
+        "1": 1192,
+        "2": 299,
+        "3": 64,
+        "4": 45
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T09",
+      "partition": "challenge",
+      "patch": 1,
+      "seed": 22432,
+      "sha256": "0aed1d0ce14e7a380bd834e2a7654cd4bc5ebf58fedd6128198653613e313922",
+      "positiveCounts": {
+        "1": 1153,
+        "2": 331,
+        "3": 64,
+        "4": 52
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T09",
+      "partition": "challenge",
+      "patch": 1,
+      "seed": 22433,
+      "sha256": "84109d9f5d651b0d466f5695afd99dac4b17bb140167608d3d32b21384bf6e84",
+      "positiveCounts": {
+        "1": 1258,
+        "2": 252,
+        "3": 64,
+        "4": 26
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T09",
+      "partition": "challenge",
+      "patch": 1,
+      "seed": 22434,
+      "sha256": "cba4283ff7cd16dda6b53cc4cf1f61be9e6a489b4d0134a07cbad81c21b766fc",
+      "positiveCounts": {
+        "1": 1156,
+        "2": 317,
+        "3": 64,
+        "4": 63
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T09",
+      "partition": "challenge",
+      "patch": 1,
+      "seed": 22435,
+      "sha256": "e39d557807bac54f95bd95e8defe63b9c165fd4d7f3bdd2c936df3e178739789",
+      "positiveCounts": {
+        "1": 1135,
+        "2": 357,
+        "3": 64,
+        "4": 44
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T09",
+      "partition": "challenge",
+      "patch": 1,
+      "seed": 22436,
+      "sha256": "4aac6c41ce3bd11168f7737dfca51111fcbd562522d388e96f9ac1a340a9553c",
+      "positiveCounts": {
+        "1": 1052,
+        "2": 416,
+        "3": 64,
+        "4": 68
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T09",
+      "partition": "challenge",
+      "patch": 2,
+      "seed": 22531,
+      "sha256": "5353810ccf7e58d16d80f4baa3215dbf1daefd4981e770712e622a2387eecd43",
+      "positiveCounts": {
+        "1": 1209,
+        "2": 286,
+        "3": 64,
+        "4": 41
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T09",
+      "partition": "challenge",
+      "patch": 2,
+      "seed": 22532,
+      "sha256": "36d6c514c42c834acb572b4dd922cc1be2d850b35dc9a0626c5a0681775fa461",
+      "positiveCounts": {
+        "1": 1173,
+        "2": 326,
+        "3": 64,
+        "4": 37
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T09",
+      "partition": "challenge",
+      "patch": 2,
+      "seed": 22533,
+      "sha256": "c2ef1ffc5150a69291f1281e88a0a14f40a1e6aaf17c25dc04e746008f3d7710",
+      "positiveCounts": {
+        "1": 1093,
+        "2": 394,
+        "3": 64,
+        "4": 49
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T09",
+      "partition": "challenge",
+      "patch": 2,
+      "seed": 22534,
+      "sha256": "f3c3f73ff4d312401ad537b7fd645d15050d9cbc93ff09e56746be0777ce61b0",
+      "positiveCounts": {
+        "1": 1120,
+        "2": 345,
+        "3": 64,
+        "4": 71
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T09",
+      "partition": "challenge",
+      "patch": 2,
+      "seed": 22535,
+      "sha256": "0ad42e832413c512152f4ee5759f0767d5fd00d5472f7275dccac0bf1ed7e7c1",
+      "positiveCounts": {
+        "1": 1110,
+        "2": 377,
+        "3": 64,
+        "4": 49
+      },
+      "hardNegativeBare": 1600
+    },
+    {
+      "source": "T09",
+      "partition": "challenge",
+      "patch": 2,
+      "seed": 22536,
+      "sha256": "c68ee3539801855500c59f17d0ad73a7da5942305e1c2982e4827e2e195a071c",
+      "positiveCounts": {
+        "1": 1153,
+        "2": 332,
+        "3": 64,
+        "4": 51
+      },
+      "hardNegativeBare": 1600
+    }
+  ]
+}

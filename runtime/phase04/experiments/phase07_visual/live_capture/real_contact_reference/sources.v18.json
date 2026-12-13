@@ -1,0 +1,79 @@
+{
+  "id": "ABC-L07-REAL-CONTACT-18",
+  "status": "DEVELOPMENT_ONLY",
+  "releaseAccepted": false,
+  "sourceRelationship": "New four-class annotations; some public source files appeared in older development runs. Source hashes are disjoint from the reserved v7 reviewed cohort and the v8 comparison frames.",
+  "raster": "EXIF transpose, RGB, 640-pixel longest edge Lanczos, PNG with no EXIF; Pillow 13.0.0",
+  "cases": [
+    {
+      "id": "E01",
+      "by": "Marta Boixo",
+      "license": "CC0-1.0",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/2/23/Woman%27s_tousled_hair_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Woman%27s_tousled_hair_%28Unsplash%29.jpg",
+      "originalSha256": "342275bf1d7b8578ade98f8488408dba4d9749f7f63779fa34cba875e8b07426",
+      "frameSha256": "04482e39b5fd743b90f50ef3a3da5e29a68204a414acb90d31db56a3f3024f8d",
+      "width": 640,
+      "height": 482,
+      "expected": "withhold",
+      "assessmentUse": "DEVELOPMENT_ONLY",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "E02",
+      "by": "Allef Vinicius",
+      "license": "CC0-1.0",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/da/Woman_with_red_hair_over_face_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Woman_with_red_hair_over_face_%28Unsplash%29.jpg",
+      "originalSha256": "2eb8676bd13b9db78a62571200043c50676767658818f1bfa90881acffb4ed0c",
+      "frameSha256": "daa16244d44c7e5721cea8b26928046bf76a53d7bc6300821d11cd56dbd35e00",
+      "width": 640,
+      "height": 427,
+      "expected": "withhold",
+      "assessmentUse": "DEVELOPMENT_ONLY",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "E03",
+      "by": "Jeremy Bishop",
+      "license": "CC0-1.0",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/1/16/Curly_hair_and_freckles_man_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Curly_hair_and_freckles_man_%28Unsplash%29.jpg",
+      "originalSha256": "4efa76df3662c193dc16d745f5c64e18b59426993d8cd1708e1fe432794695a7",
+      "frameSha256": "ebe9242afb7149e9dd865345daed4477087ed6dce8856267d257a755be55d36d",
+      "width": 427,
+      "height": 640,
+      "expected": "portrait",
+      "assessmentUse": "DEVELOPMENT_ONLY",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "E04",
+      "by": "AverageSizedMuskrat",
+      "license": "CC-BY-SA-4.0",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/4/41/Photo_of_bangs.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Photo_of_bangs.jpg",
+      "originalSha256": "c48afb4d73b297bf427d92c2a276c8ee2325357d5e4657493a616414921b0f22",
+      "frameSha256": "a5dc6668ea0625335288178083097b7d4c1933c735c2c4b58065bb8fdd35acd7",
+      "width": 443,
+      "height": 640,
+      "expected": "portrait",
+      "assessmentUse": "DEVELOPMENT_ONLY",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "E05",
+      "by": "Petr Kratochvil",
+      "license": "CC0-1.0",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/3/35/Hair_In_Wind.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hair_In_Wind.jpg",
+      "originalSha256": "2f5a9771894d9ba3b499f515b8bd1a3fc12db6333bc15f69ad25328d2e635206",
+      "frameSha256": "160902628a43a6f49df19779001b42fbceccec9f3b1020bcafa7467be531eb3f",
+      "width": 640,
+      "height": 427,
+      "expected": "portrait",
+      "assessmentUse": "DEVELOPMENT_ONLY",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ]
+}

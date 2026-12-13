@@ -1,0 +1,225 @@
+{
+  "id": "ABC-L07-LIVE-PRIVATE-REVIEW-REHEARSAL-02",
+  "owner": "ABC Engineering",
+  "version": 2,
+  "date": "2026-12-09",
+  "status": "TECHNICAL_REHEARSAL_ONLY",
+  "private_build_sha256": "3b494820c07a96b6386609c0ccd5f33d300502b906989049b2d6b95b2266a9af",
+  "counts": {
+    "public_portraits": 5,
+    "private_preview_generated": 3,
+    "public_portraits_withheld": 2,
+    "generated_controls_withheld": 1,
+    "unit_tests_passed": 19
+  },
+  "cases": [
+    {
+      "case": "H01",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Bangsfringe.jpg",
+        "author": "Boblover64",
+        "license": "CC BY 3.0"
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "capture_source": "BROWSER_FAKE_CAMERA_PUBLIC_FIXTURE",
+      "physical_iphone": false,
+      "requests": 0,
+      "storage": {
+        "local": 0,
+        "session": 0
+      },
+      "checks": "observe",
+      "details": {
+        "decision": "WITHHELD",
+        "reason": "NO_RELIABLE_FACE",
+        "elapsedMs": 265,
+        "leftProtected": true,
+        "corePixels": 0,
+        "uncertainPixels": 0,
+        "analysisExecuted": true,
+        "captureAccepted": true,
+        "recolorExecuted": false,
+        "releaseAccepted": false
+      }
+    },
+    {
+      "case": "H03",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Gray-haired_man_portrait_%28Unsplash%29.jpg",
+        "author": "Foto Sushi",
+        "license": "CC0"
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "capture_source": "BROWSER_FAKE_CAMERA_PUBLIC_FIXTURE",
+      "physical_iphone": false,
+      "requests": 0,
+      "storage": {
+        "local": 0,
+        "session": 0
+      },
+      "checks": "observe",
+      "details": {
+        "decision": "WITHHELD",
+        "reason": "RETAKE_REQUIRED",
+        "elapsedMs": 2057,
+        "leftProtected": true,
+        "corePixels": 2263,
+        "uncertainPixels": 1454,
+        "analysisExecuted": true,
+        "captureAccepted": true,
+        "recolorExecuted": false,
+        "releaseAccepted": false
+      }
+    },
+    {
+      "case": "H07",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Smile_with_Freckles_%28Unsplash%29.jpg",
+        "author": "Gabriel Silvério",
+        "license": "CC0"
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "capture_source": "BROWSER_FAKE_CAMERA_PUBLIC_FIXTURE",
+      "physical_iphone": false,
+      "requests": 0,
+      "storage": {
+        "local": 0,
+        "session": 0
+      },
+      "checks": "observe",
+      "details": {
+        "decision": "WITHHELD",
+        "reason": "QUALITY_VALIDATION_PENDING",
+        "elapsedMs": 2093,
+        "leftProtected": true,
+        "corePixels": 50189,
+        "uncertainPixels": 5586,
+        "analysisExecuted": true,
+        "captureAccepted": true,
+        "recolorExecuted": true,
+        "releaseAccepted": false,
+        "privateReviewOnly": true
+      }
+    },
+    {
+      "case": "N02",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Hair_In_Wind.jpg",
+        "author": "Petr Kratochvil",
+        "license": "CC0"
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "capture_source": "BROWSER_FAKE_CAMERA_PUBLIC_FIXTURE",
+      "physical_iphone": false,
+      "requests": 0,
+      "storage": {
+        "local": 0,
+        "session": 0
+      },
+      "checks": "observe",
+      "details": {
+        "decision": "WITHHELD",
+        "reason": "QUALITY_VALIDATION_PENDING",
+        "elapsedMs": 2318,
+        "leftProtected": true,
+        "corePixels": 51190,
+        "uncertainPixels": 3961,
+        "analysisExecuted": true,
+        "captureAccepted": true,
+        "recolorExecuted": true,
+        "releaseAccepted": false,
+        "privateReviewOnly": true
+      }
+    },
+    {
+      "case": "N10",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Confident_Eye_Contact_%28Unsplash%29.jpg",
+        "author": "Tanja Heffner",
+        "license": "CC0"
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "capture_source": "BROWSER_FAKE_CAMERA_PUBLIC_FIXTURE",
+      "physical_iphone": false,
+      "requests": 0,
+      "storage": {
+        "local": 0,
+        "session": 0
+      },
+      "checks": "observe",
+      "details": {
+        "decision": "WITHHELD",
+        "reason": "QUALITY_VALIDATION_PENDING",
+        "elapsedMs": 2301,
+        "leftProtected": true,
+        "corePixels": 103467,
+        "uncertainPixels": 6301,
+        "analysisExecuted": true,
+        "captureAccepted": true,
+        "recolorExecuted": true,
+        "releaseAccepted": false,
+        "privateReviewOnly": true
+      }
+    },
+    {
+      "case": "negative",
+      "source": "generated uniform gray frame",
+      "viewport": [
+        390,
+        844
+      ],
+      "capture_source": "BROWSER_FAKE_CAMERA_PUBLIC_FIXTURE",
+      "physical_iphone": false,
+      "requests": 0,
+      "storage": {
+        "local": 0,
+        "session": 0
+      },
+      "checks": "retake",
+      "details": {
+        "decision": "WITHHELD",
+        "reason": "NO_RELIABLE_FACE",
+        "elapsedMs": 227,
+        "leftProtected": true,
+        "corePixels": 0,
+        "uncertainPixels": 0,
+        "analysisExecuted": true,
+        "captureAccepted": true,
+        "recolorExecuted": false,
+        "releaseAccepted": false
+      }
+    }
+  ],
+  "limits": [
+    "Not independent labeling or visual acceptance",
+    "Not physical iPhone/Safari",
+    "Known public portraits are engineering fixtures, not a new holdout",
+    "No customer photo or paid API used",
+    "No customer release allowed"
+  ],
+  "visualSpotCheck": {
+    "case": "H07",
+    "method": "Direct inspection of full-frame before/after canvases from the same camera session (not independent)",
+    "decision": "FAIL_CUSTOMER_APPEARANCE",
+    "observed": [
+      "Unchanged copper border remains around updo and several detached wisps",
+      "Forehead paint boundary remains too abrupt; not reliably strand-level"
+    ],
+    "nextGate": "Reject visual admission; screen on frozen real portrait annotations for foreground coverage and mapped skin preservation before mobile quality review"
+  }
+}

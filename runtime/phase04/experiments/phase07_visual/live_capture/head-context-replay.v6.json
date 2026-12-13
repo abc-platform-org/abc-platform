@@ -1,0 +1,1944 @@
+{
+  "id": "ABC-L07-HEAD-CONTEXT-FUSION-06",
+  "physicalIphone": false,
+  "independentReview": false,
+  "releaseAccepted": false,
+  "routedInStudio": false,
+  "detectorRequests": 0,
+  "sources": [
+    {
+      "id": "D01",
+      "partition": "train",
+      "source": "D01.png",
+      "labels": "D01-labels.png",
+      "sha256": "909c31cefab3ed6d0804f9dbf5f11514e37a0afc225a5b98b50635a0297295ab",
+      "labelsSha256": "199ed58578828ea8da08a75883cd53a83d9a04681bd24075a6d6ba5b712d8a15",
+      "origin": "89c109ddd3126b3bde605233c15140703e0852701bf58fd8acd2825fab43b135",
+      "license": "CC0-1.0",
+      "author": "Tiko Giorgadze",
+      "page": "https://commons.wikimedia.org/wiki/File:Woman_with_purple_curly_hair_%28Unsplash%29.jpg"
+    },
+    {
+      "id": "D02",
+      "partition": "train",
+      "source": "D02.png",
+      "labels": "D02-labels.png",
+      "sha256": "0db9a5d5d5b576cc3a80698fa1a883353f8d155b11d3c1031329892769b98d69",
+      "labelsSha256": "3d9dcc115d5b89d6e920b014b34c943ca4f51de438364a31ab0b24fa09dcf4a3",
+      "origin": "4f2d438cc092daa0c44e89193ccac53fafa761529ace97814998b77bab7ad5da",
+      "license": "CC0-1.0",
+      "author": "Ayo Ogunseinde",
+      "page": "https://commons.wikimedia.org/wiki/File:Wind_Blown_Hair_%28Unsplash%29.jpg"
+    },
+    {
+      "id": "D03",
+      "partition": "train",
+      "source": "D03.png",
+      "labels": "D03-labels.png",
+      "sha256": "d3396e1c808da9595f340c1b1f457201fb87ed3ad1ee2fcbe3751a700fbb3d0f",
+      "labelsSha256": "e07bc93423f8849e8911afa8469af19b58a7621f82838aee24d9136cf9b47eef",
+      "origin": "4d1fb1379aaa994ce90271abab461627609cfe2316530276e760c104c44a4f5d",
+      "license": "CC0-1.0",
+      "author": "Alex Sheldon",
+      "page": "https://commons.wikimedia.org/wiki/File:Woman_with_spiked_blonde_hair_%28Unsplash%29.jpg"
+    },
+    {
+      "id": "D04",
+      "partition": "train",
+      "source": "D04.png",
+      "labels": "D04-labels.png",
+      "sha256": "6e51d8806005c2d514f2d33991e359dfb98b5a03e8e34c92e6e9abb9798f9afa",
+      "labelsSha256": "131eff0c89fe843ba3972695fc97321ea327743b18febb97c815a869ff3ad2ed",
+      "origin": "a261b647ba160ddc276ecf68e8499735a05e25852d63c2d17faf4b94ec984801",
+      "license": "CC0-1.0",
+      "author": "Lord Valensus",
+      "page": "https://commons.wikimedia.org/wiki/File:Young_man%2C_brown_hair.jpg"
+    },
+    {
+      "id": "N01",
+      "partition": "train",
+      "source": "N01.png",
+      "labels": "N01-labels.png",
+      "sha256": "df376ffde6d2f7b0a4116ce6507be50ff4abe1907c7bb84ba163610a9a21da8a",
+      "labelsSha256": "071397d03d94152e64eb9a0f89e3190cc36d43adb5ff0d74f380c833f7f42b6a",
+      "origin": "https://commons.wikimedia.org/wiki/File:Fringe.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Ileenie",
+      "page": "https://commons.wikimedia.org/wiki/File:Fringe.jpg"
+    },
+    {
+      "id": "N04",
+      "partition": "train",
+      "source": "N04.png",
+      "labels": "N04-labels.png",
+      "sha256": "1f75676a4ef47cddbb204a584f45c6f4840ae58b275a7bad34320c34a3ee1ce8",
+      "labelsSha256": "fb8ca0edee789b2774d282c9d99dba9156d89d96131c64490a0a473f26ee3970",
+      "origin": "https://commons.wikimedia.org/wiki/File:Man-1074936_960_720.png",
+      "license": "CC0",
+      "author": "SilviaP_Design",
+      "page": "https://commons.wikimedia.org/wiki/File:Man-1074936_960_720.png"
+    },
+    {
+      "id": "N13",
+      "partition": "train",
+      "source": "N13.png",
+      "labels": "N13-labels.png",
+      "sha256": "2437cc7a820869d4f117c054b4e69730511750e8165c742a9ac02425024d2367",
+      "labelsSha256": "65e86126a3e4cae4df5158675263fff0466acbeb4e648eb1bd88e165269bb1f9",
+      "origin": "https://commons.wikimedia.org/wiki/File:Shades_of_emotions_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Sharon Christina Rørvik",
+      "page": "https://commons.wikimedia.org/wiki/File:Shades_of_emotions_%28Unsplash%29.jpg"
+    },
+    {
+      "id": "N11",
+      "partition": "calibrate",
+      "source": "N11.png",
+      "labels": "N11-labels.png",
+      "sha256": "670e009c3706d20fb9d7aa3b952da739b718f2d3bf3c3cf957dc75c66defc8a7",
+      "labelsSha256": "93f2609bcd026f9d085d20ae9a71b6432ab94cde0a30c7ff308726f2705844af",
+      "origin": "https://commons.wikimedia.org/wiki/File:Brunette_woman_portrait_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Christopher Campbell",
+      "page": "https://commons.wikimedia.org/wiki/File:Brunette_woman_portrait_%28Unsplash%29.jpg"
+    },
+    {
+      "id": "N14",
+      "partition": "calibrate",
+      "source": "N14.png",
+      "labels": "N14-labels.png",
+      "sha256": "7e03223e895c408b3c2cd8cd84328587bcd40e6c35ca792fda7d34b2b6732437",
+      "labelsSha256": "86dc39f759daea2d58cfd05073d6bb5f03b7bff9645fddb724944cfe8f9a2f25",
+      "origin": "https://commons.wikimedia.org/wiki/File:Mainstream_session_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Maksym Zakharyak",
+      "page": "https://commons.wikimedia.org/wiki/File:Mainstream_session_%28Unsplash%29.jpg"
+    },
+    {
+      "id": "N02",
+      "partition": "test",
+      "source": "N02.png",
+      "labels": "N02-labels.png",
+      "sha256": "fe7ae45e6a0193d67dadd2ff94b322fbdf51f05912a9d90c45f1660be1d9cb4b",
+      "labelsSha256": "1e6d88be39547a45281c68734284be35f3336bca1179facec0fb9007015e5963",
+      "origin": "https://commons.wikimedia.org/wiki/File:Hair_In_Wind.jpg",
+      "license": "CC0",
+      "author": "Petr Kratochvil",
+      "page": "https://commons.wikimedia.org/wiki/File:Hair_In_Wind.jpg"
+    },
+    {
+      "id": "N09",
+      "partition": "test",
+      "source": "N09.png",
+      "labels": "N09-labels.png",
+      "sha256": "f28b1114af47ff86f83f4f2b1cb88aae0766687cd7f370e2991c6821d2282fc7",
+      "labelsSha256": "bd3c294e0da83c2043484b9662d08faed5924c3467e6a7ff82040cb1c130385c",
+      "origin": "https://commons.wikimedia.org/wiki/File:Into_the_Deep_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "JD Mason",
+      "page": "https://commons.wikimedia.org/wiki/File:Into_the_Deep_%28Unsplash%29.jpg"
+    },
+    {
+      "id": "N10",
+      "partition": "test",
+      "source": "N10.png",
+      "labels": "N10-labels.png",
+      "sha256": "94ca4b8232a9f9f5c29287149418bbfae035f2854c76688b3a31a18c763f8af6",
+      "labelsSha256": "79a8c4e4190e02b0a8dae0c9293782da647463d30edf6b6e16773c38e5159c43",
+      "origin": "https://commons.wikimedia.org/wiki/File:Confident_Eye_Contact_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Tanja Heffner",
+      "page": "https://commons.wikimedia.org/wiki/File:Confident_Eye_Contact_%28Unsplash%29.jpg"
+    },
+    {
+      "id": "N12",
+      "partition": "test",
+      "source": "N12.png",
+      "labels": "N12-labels.png",
+      "sha256": "220570cb2083e4e352d7b749500546d2f0c3ea200f06539181131b6210108a7e",
+      "labelsSha256": "50364686f41cef38f896a564c20b0c919750f5b86bfc5d44a82d7fef3504364d",
+      "origin": "https://commons.wikimedia.org/wiki/File:Woman_with_bindi_smiles_%28Unsplash%29.jpg",
+      "license": "CC0",
+      "author": "Oriol Casas",
+      "page": "https://commons.wikimedia.org/wiki/File:Woman_with_bindi_smiles_%28Unsplash%29.jpg"
+    },
+    {
+      "id": "H02",
+      "partition": "test",
+      "source": "H02.png",
+      "labels": "H02-labels.png",
+      "sha256": "b8fd7541185245c9b9135347c3c72ff1e48252dd4d7e0a9848d78036a54fc806",
+      "labelsSha256": "93de666648f11443c32a80cafe8f0a35082033ab0364cc839c625aaf18ed34d0",
+      "origin": "3e515e8dcc0649f97fc7c403ec42ec4bc149f26722b20597728134bfe913b36c",
+      "license": "CC0",
+      "author": "Eddie Kopp",
+      "page": "https://commons.wikimedia.org/wiki/File:Young_woman%27s_face_%28Unsplash%29.jpg"
+    },
+    {
+      "id": "H03",
+      "partition": "test",
+      "source": "H03.png",
+      "labels": "H03-labels.png",
+      "sha256": "6461156cb4eccdf9603e6d6325578f36c1eb4ea1b432e4dde67425d675575baf",
+      "labelsSha256": "e6b987d8cac592fa63fcaf30cc55683913b122b81f45edcb8daf57e4ac83536d",
+      "origin": "15e384a8cc53322ddefeff1a7182feb1036e9fc24283c38459e1527a4f771e86",
+      "license": "CC0",
+      "author": "Foto Sushi",
+      "page": "https://commons.wikimedia.org/wiki/File:Gray-haired_man_portrait_%28Unsplash%29.jpg"
+    },
+    {
+      "id": "H07",
+      "partition": "test",
+      "source": "H07.png",
+      "labels": "H07-labels.png",
+      "sha256": "6feee1ae0153e17c0bd38460adf84df9bd7ae820067ee0ab5d44eba21dc51322",
+      "labelsSha256": "d9538af057d50a7389b4014f436cbd0624134e1169d95d0c82d385683f9595ac",
+      "origin": "7f0cb62c97571f206efa5dd0906796d004c4390f8961293279149a85ddae6d1b",
+      "license": "CC0",
+      "author": "Gabriel Silvério",
+      "page": "https://commons.wikimedia.org/wiki/File:Smile_with_Freckles_%28Unsplash%29.jpg"
+    },
+    {
+      "id": "F01",
+      "partition": "test",
+      "source": "F01.png",
+      "labels": "F01-labels.png",
+      "sha256": "b95e904a45096f93a41013d49b2af4b175f74a10ddb1be23da012e9c6f8d679a",
+      "labelsSha256": "93a168ebe19b525e954afef98d3faa659241d03827392a0fe26ea9284593b553",
+      "origin": "e93f0ca5f0ea028cb124711ee9f018e26a14353f851c19c0f975724246dcee07",
+      "license": "CC BY 2.0",
+      "author": "Rachel Titiriga",
+      "page": "https://commons.wikimedia.org/wiki/File:Fringe2.jpg"
+    },
+    {
+      "id": "F03",
+      "partition": "test",
+      "source": "F03.png",
+      "labels": "F03-labels.png",
+      "sha256": "6804f37c53baedeed9e43c01b7c407961da916e98ef63f42fa7f5423b2a34edc",
+      "labelsSha256": "ce973941e5b22c29451db3947e3c9ac6978e7472061d8b8052527e1f6d05e3ec",
+      "origin": "f4ae8c0b86b3be102ad59c287fcce4bbb2879aab8fba64777d2b3fa7dc2fa7f5",
+      "license": "CC0",
+      "author": "Alex Lambley",
+      "page": "https://commons.wikimedia.org/wiki/File:Daring_%28Unsplash%29.jpg"
+    },
+    {
+      "id": "F04",
+      "partition": "test",
+      "source": "F04.png",
+      "labels": "F04-labels.png",
+      "sha256": "71120c214324f9f4af84c3039746fda8ef87b8e1c414e7d5128597e645be6727",
+      "labelsSha256": "77741f67f13d8369ed48bf8a275ff1c5bc83f45f7e3996cc23d3c140d808e7a9",
+      "origin": "f8554f1b886a222bd582661cc52c8c1c74c12154abf297025f833a77797e6a50",
+      "license": "CC0",
+      "author": "William Stitt",
+      "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_man_%28Unsplash%29.jpg"
+    }
+  ],
+  "frameCounts": {
+    "train": 12,
+    "calibrate": 4,
+    "test": 30
+  },
+  "stops": [
+    {
+      "id": "D01",
+      "variant": "native",
+      "partition": "train",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D01",
+      "variant": "jpeg45",
+      "partition": "train",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D01",
+      "variant": "dim28",
+      "partition": "train",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D03",
+      "variant": "native",
+      "partition": "train",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D03",
+      "variant": "jpeg45",
+      "partition": "train",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "D03",
+      "variant": "dim28",
+      "partition": "train",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "N01",
+      "variant": "native",
+      "partition": "train",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "N01",
+      "variant": "jpeg45",
+      "partition": "train",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "N01",
+      "variant": "dim28",
+      "partition": "train",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "N14",
+      "variant": "jpeg45",
+      "partition": "calibrate",
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "N14",
+      "variant": "dim28",
+      "partition": "calibrate",
+      "reason": "NO_RELIABLE_FACE"
+    }
+  ],
+  "arms": {
+    "patch": {
+      "fitSamples": 17112,
+      "strictLogit": 37.566329671801164,
+      "calibration": [
+        {
+          "id": "N11",
+          "variant": "native",
+          "markedSkin": 2215,
+          "skinPredictedHair": 0,
+          "markedFringe": 513,
+          "fringeFound": 14
+        },
+        {
+          "id": "N11",
+          "variant": "jpeg45",
+          "markedSkin": 2215,
+          "skinPredictedHair": 0,
+          "markedFringe": 513,
+          "fringeFound": 12
+        },
+        {
+          "id": "N11",
+          "variant": "dim28",
+          "markedSkin": 2215,
+          "skinPredictedHair": 0,
+          "markedFringe": 513,
+          "fringeFound": 6
+        },
+        {
+          "id": "N14",
+          "variant": "native",
+          "markedSkin": 627,
+          "skinPredictedHair": 0,
+          "markedFringe": 402,
+          "fringeFound": 183
+        }
+      ],
+      "heldoutStrict": [
+        {
+          "id": "N02",
+          "variant": "native",
+          "markedSkin": 5990,
+          "skinPredictedHair": 13,
+          "markedFringe": 599,
+          "fringeFound": 270
+        },
+        {
+          "id": "N02",
+          "variant": "jpeg45",
+          "markedSkin": 5990,
+          "skinPredictedHair": 6,
+          "markedFringe": 599,
+          "fringeFound": 264
+        },
+        {
+          "id": "N02",
+          "variant": "dim28",
+          "markedSkin": 5990,
+          "skinPredictedHair": 2,
+          "markedFringe": 599,
+          "fringeFound": 221
+        },
+        {
+          "id": "N09",
+          "variant": "native",
+          "markedSkin": 8767,
+          "skinPredictedHair": 0,
+          "markedFringe": 968,
+          "fringeFound": 1
+        },
+        {
+          "id": "N09",
+          "variant": "jpeg45",
+          "markedSkin": 8767,
+          "skinPredictedHair": 0,
+          "markedFringe": 968,
+          "fringeFound": 0
+        },
+        {
+          "id": "N09",
+          "variant": "dim28",
+          "markedSkin": 8767,
+          "skinPredictedHair": 0,
+          "markedFringe": 968,
+          "fringeFound": 0
+        },
+        {
+          "id": "N10",
+          "variant": "native",
+          "markedSkin": 3296,
+          "skinPredictedHair": 0,
+          "markedFringe": 741,
+          "fringeFound": 21
+        },
+        {
+          "id": "N10",
+          "variant": "jpeg45",
+          "markedSkin": 3296,
+          "skinPredictedHair": 0,
+          "markedFringe": 741,
+          "fringeFound": 30
+        },
+        {
+          "id": "N10",
+          "variant": "dim28",
+          "markedSkin": 3296,
+          "skinPredictedHair": 0,
+          "markedFringe": 741,
+          "fringeFound": 4
+        },
+        {
+          "id": "N12",
+          "variant": "native",
+          "markedSkin": 4643,
+          "skinPredictedHair": 75,
+          "markedFringe": 703,
+          "fringeFound": 330
+        },
+        {
+          "id": "N12",
+          "variant": "jpeg45",
+          "markedSkin": 4643,
+          "skinPredictedHair": 63,
+          "markedFringe": 703,
+          "fringeFound": 293
+        },
+        {
+          "id": "N12",
+          "variant": "dim28",
+          "markedSkin": 4643,
+          "skinPredictedHair": 53,
+          "markedFringe": 703,
+          "fringeFound": 226
+        },
+        {
+          "id": "H02",
+          "variant": "native",
+          "markedSkin": 1301,
+          "skinPredictedHair": 0,
+          "markedFringe": 35,
+          "fringeFound": 0
+        },
+        {
+          "id": "H02",
+          "variant": "jpeg45",
+          "markedSkin": 1301,
+          "skinPredictedHair": 0,
+          "markedFringe": 35,
+          "fringeFound": 0
+        },
+        {
+          "id": "H02",
+          "variant": "dim28",
+          "markedSkin": 1301,
+          "skinPredictedHair": 0,
+          "markedFringe": 35,
+          "fringeFound": 0
+        },
+        {
+          "id": "H03",
+          "variant": "native",
+          "markedSkin": 409,
+          "skinPredictedHair": 0,
+          "markedFringe": 91,
+          "fringeFound": 0
+        },
+        {
+          "id": "H03",
+          "variant": "jpeg45",
+          "markedSkin": 409,
+          "skinPredictedHair": 0,
+          "markedFringe": 91,
+          "fringeFound": 0
+        },
+        {
+          "id": "H03",
+          "variant": "dim28",
+          "markedSkin": 409,
+          "skinPredictedHair": 0,
+          "markedFringe": 91,
+          "fringeFound": 0
+        },
+        {
+          "id": "H07",
+          "variant": "native",
+          "markedSkin": 1703,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 0
+        },
+        {
+          "id": "H07",
+          "variant": "jpeg45",
+          "markedSkin": 1703,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 0
+        },
+        {
+          "id": "H07",
+          "variant": "dim28",
+          "markedSkin": 1703,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 0
+        },
+        {
+          "id": "F01",
+          "variant": "native",
+          "markedSkin": 985,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 4
+        },
+        {
+          "id": "F01",
+          "variant": "jpeg45",
+          "markedSkin": 985,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 8
+        },
+        {
+          "id": "F01",
+          "variant": "dim28",
+          "markedSkin": 985,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 0
+        },
+        {
+          "id": "F03",
+          "variant": "native",
+          "markedSkin": 889,
+          "skinPredictedHair": 0,
+          "markedFringe": 232,
+          "fringeFound": 1
+        },
+        {
+          "id": "F03",
+          "variant": "jpeg45",
+          "markedSkin": 889,
+          "skinPredictedHair": 0,
+          "markedFringe": 232,
+          "fringeFound": 0
+        },
+        {
+          "id": "F03",
+          "variant": "dim28",
+          "markedSkin": 889,
+          "skinPredictedHair": 0,
+          "markedFringe": 232,
+          "fringeFound": 0
+        },
+        {
+          "id": "F04",
+          "variant": "native",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 0
+        },
+        {
+          "id": "F04",
+          "variant": "jpeg45",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 0
+        },
+        {
+          "id": "F04",
+          "variant": "dim28",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 0
+        }
+      ],
+      "diagnosticUncalibrated": [
+        {
+          "id": "N02",
+          "variant": "native",
+          "markedSkin": 5990,
+          "skinPredictedHair": 161,
+          "markedFringe": 599,
+          "fringeFound": 561
+        },
+        {
+          "id": "N02",
+          "variant": "jpeg45",
+          "markedSkin": 5990,
+          "skinPredictedHair": 182,
+          "markedFringe": 599,
+          "fringeFound": 572
+        },
+        {
+          "id": "N02",
+          "variant": "dim28",
+          "markedSkin": 5990,
+          "skinPredictedHair": 160,
+          "markedFringe": 599,
+          "fringeFound": 571
+        },
+        {
+          "id": "N09",
+          "variant": "native",
+          "markedSkin": 8767,
+          "skinPredictedHair": 0,
+          "markedFringe": 968,
+          "fringeFound": 328
+        },
+        {
+          "id": "N09",
+          "variant": "jpeg45",
+          "markedSkin": 8767,
+          "skinPredictedHair": 1,
+          "markedFringe": 968,
+          "fringeFound": 248
+        },
+        {
+          "id": "N09",
+          "variant": "dim28",
+          "markedSkin": 8767,
+          "skinPredictedHair": 2,
+          "markedFringe": 968,
+          "fringeFound": 455
+        },
+        {
+          "id": "N10",
+          "variant": "native",
+          "markedSkin": 3296,
+          "skinPredictedHair": 109,
+          "markedFringe": 741,
+          "fringeFound": 563
+        },
+        {
+          "id": "N10",
+          "variant": "jpeg45",
+          "markedSkin": 3296,
+          "skinPredictedHair": 154,
+          "markedFringe": 741,
+          "fringeFound": 552
+        },
+        {
+          "id": "N10",
+          "variant": "dim28",
+          "markedSkin": 3296,
+          "skinPredictedHair": 136,
+          "markedFringe": 741,
+          "fringeFound": 623
+        },
+        {
+          "id": "N12",
+          "variant": "native",
+          "markedSkin": 4643,
+          "skinPredictedHair": 1362,
+          "markedFringe": 703,
+          "fringeFound": 626
+        },
+        {
+          "id": "N12",
+          "variant": "jpeg45",
+          "markedSkin": 4643,
+          "skinPredictedHair": 1379,
+          "markedFringe": 703,
+          "fringeFound": 613
+        },
+        {
+          "id": "N12",
+          "variant": "dim28",
+          "markedSkin": 4643,
+          "skinPredictedHair": 1521,
+          "markedFringe": 703,
+          "fringeFound": 655
+        },
+        {
+          "id": "H02",
+          "variant": "native",
+          "markedSkin": 1301,
+          "skinPredictedHair": 0,
+          "markedFringe": 35,
+          "fringeFound": 10
+        },
+        {
+          "id": "H02",
+          "variant": "jpeg45",
+          "markedSkin": 1301,
+          "skinPredictedHair": 0,
+          "markedFringe": 35,
+          "fringeFound": 12
+        },
+        {
+          "id": "H02",
+          "variant": "dim28",
+          "markedSkin": 1301,
+          "skinPredictedHair": 0,
+          "markedFringe": 35,
+          "fringeFound": 13
+        },
+        {
+          "id": "H03",
+          "variant": "native",
+          "markedSkin": 409,
+          "skinPredictedHair": 0,
+          "markedFringe": 91,
+          "fringeFound": 39
+        },
+        {
+          "id": "H03",
+          "variant": "jpeg45",
+          "markedSkin": 409,
+          "skinPredictedHair": 0,
+          "markedFringe": 91,
+          "fringeFound": 23
+        },
+        {
+          "id": "H03",
+          "variant": "dim28",
+          "markedSkin": 409,
+          "skinPredictedHair": 0,
+          "markedFringe": 91,
+          "fringeFound": 45
+        },
+        {
+          "id": "H07",
+          "variant": "native",
+          "markedSkin": 1703,
+          "skinPredictedHair": 7,
+          "markedFringe": 104,
+          "fringeFound": 21
+        },
+        {
+          "id": "H07",
+          "variant": "jpeg45",
+          "markedSkin": 1703,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 21
+        },
+        {
+          "id": "H07",
+          "variant": "dim28",
+          "markedSkin": 1703,
+          "skinPredictedHair": 6,
+          "markedFringe": 104,
+          "fringeFound": 35
+        },
+        {
+          "id": "F01",
+          "variant": "native",
+          "markedSkin": 985,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 47
+        },
+        {
+          "id": "F01",
+          "variant": "jpeg45",
+          "markedSkin": 985,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 47
+        },
+        {
+          "id": "F01",
+          "variant": "dim28",
+          "markedSkin": 985,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 61
+        },
+        {
+          "id": "F03",
+          "variant": "native",
+          "markedSkin": 889,
+          "skinPredictedHair": 0,
+          "markedFringe": 232,
+          "fringeFound": 157
+        },
+        {
+          "id": "F03",
+          "variant": "jpeg45",
+          "markedSkin": 889,
+          "skinPredictedHair": 0,
+          "markedFringe": 232,
+          "fringeFound": 172
+        },
+        {
+          "id": "F03",
+          "variant": "dim28",
+          "markedSkin": 889,
+          "skinPredictedHair": 0,
+          "markedFringe": 232,
+          "fringeFound": 166
+        },
+        {
+          "id": "F04",
+          "variant": "native",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 119
+        },
+        {
+          "id": "F04",
+          "variant": "jpeg45",
+          "markedSkin": 1285,
+          "skinPredictedHair": 1,
+          "markedFringe": 216,
+          "fringeFound": 124
+        },
+        {
+          "id": "F04",
+          "variant": "dim28",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 145
+        }
+      ],
+      "summary": {
+        "frames": 30,
+        "skin": 87804,
+        "skinMisclassified": 212,
+        "fringe": 11379,
+        "fringeFound": 1673,
+        "belowTarget": 30
+      },
+      "admission": {
+        "engineeringStatus": "REJECTED",
+        "reasons": [
+          "MARKED_SKIN_PROPOSED_AS_HAIR",
+          "FRINGE_COVERAGE_BELOW_85_PERCENT",
+          "NO_INDEPENDENT_REVIEW",
+          "NO_PHYSICAL_SAFARI_TEST"
+        ],
+        "releaseAccepted": false
+      }
+    },
+    "wholeHead": {
+      "fitSamples": 17112,
+      "strictLogit": 27.291834841013056,
+      "calibration": [
+        {
+          "id": "N11",
+          "variant": "native",
+          "markedSkin": 2215,
+          "skinPredictedHair": 0,
+          "markedFringe": 513,
+          "fringeFound": 432
+        },
+        {
+          "id": "N11",
+          "variant": "jpeg45",
+          "markedSkin": 2215,
+          "skinPredictedHair": 0,
+          "markedFringe": 513,
+          "fringeFound": 485
+        },
+        {
+          "id": "N11",
+          "variant": "dim28",
+          "markedSkin": 2215,
+          "skinPredictedHair": 0,
+          "markedFringe": 513,
+          "fringeFound": 492
+        },
+        {
+          "id": "N14",
+          "variant": "native",
+          "markedSkin": 627,
+          "skinPredictedHair": 0,
+          "markedFringe": 402,
+          "fringeFound": 278
+        }
+      ],
+      "heldoutStrict": [
+        {
+          "id": "N02",
+          "variant": "native",
+          "markedSkin": 5990,
+          "skinPredictedHair": 26,
+          "markedFringe": 599,
+          "fringeFound": 297
+        },
+        {
+          "id": "N02",
+          "variant": "jpeg45",
+          "markedSkin": 5990,
+          "skinPredictedHair": 24,
+          "markedFringe": 599,
+          "fringeFound": 316
+        },
+        {
+          "id": "N02",
+          "variant": "dim28",
+          "markedSkin": 5990,
+          "skinPredictedHair": 10,
+          "markedFringe": 599,
+          "fringeFound": 302
+        },
+        {
+          "id": "N09",
+          "variant": "native",
+          "markedSkin": 8767,
+          "skinPredictedHair": 0,
+          "markedFringe": 968,
+          "fringeFound": 0
+        },
+        {
+          "id": "N09",
+          "variant": "jpeg45",
+          "markedSkin": 8767,
+          "skinPredictedHair": 0,
+          "markedFringe": 968,
+          "fringeFound": 0
+        },
+        {
+          "id": "N09",
+          "variant": "dim28",
+          "markedSkin": 8767,
+          "skinPredictedHair": 0,
+          "markedFringe": 968,
+          "fringeFound": 0
+        },
+        {
+          "id": "N10",
+          "variant": "native",
+          "markedSkin": 3296,
+          "skinPredictedHair": 0,
+          "markedFringe": 741,
+          "fringeFound": 418
+        },
+        {
+          "id": "N10",
+          "variant": "jpeg45",
+          "markedSkin": 3296,
+          "skinPredictedHair": 0,
+          "markedFringe": 741,
+          "fringeFound": 470
+        },
+        {
+          "id": "N10",
+          "variant": "dim28",
+          "markedSkin": 3296,
+          "skinPredictedHair": 0,
+          "markedFringe": 741,
+          "fringeFound": 438
+        },
+        {
+          "id": "N12",
+          "variant": "native",
+          "markedSkin": 4643,
+          "skinPredictedHair": 0,
+          "markedFringe": 703,
+          "fringeFound": 115
+        },
+        {
+          "id": "N12",
+          "variant": "jpeg45",
+          "markedSkin": 4643,
+          "skinPredictedHair": 0,
+          "markedFringe": 703,
+          "fringeFound": 131
+        },
+        {
+          "id": "N12",
+          "variant": "dim28",
+          "markedSkin": 4643,
+          "skinPredictedHair": 0,
+          "markedFringe": 703,
+          "fringeFound": 94
+        },
+        {
+          "id": "H02",
+          "variant": "native",
+          "markedSkin": 1301,
+          "skinPredictedHair": 36,
+          "markedFringe": 35,
+          "fringeFound": 35
+        },
+        {
+          "id": "H02",
+          "variant": "jpeg45",
+          "markedSkin": 1301,
+          "skinPredictedHair": 44,
+          "markedFringe": 35,
+          "fringeFound": 35
+        },
+        {
+          "id": "H02",
+          "variant": "dim28",
+          "markedSkin": 1301,
+          "skinPredictedHair": 39,
+          "markedFringe": 35,
+          "fringeFound": 35
+        },
+        {
+          "id": "H03",
+          "variant": "native",
+          "markedSkin": 409,
+          "skinPredictedHair": 55,
+          "markedFringe": 91,
+          "fringeFound": 88
+        },
+        {
+          "id": "H03",
+          "variant": "jpeg45",
+          "markedSkin": 409,
+          "skinPredictedHair": 39,
+          "markedFringe": 91,
+          "fringeFound": 88
+        },
+        {
+          "id": "H03",
+          "variant": "dim28",
+          "markedSkin": 409,
+          "skinPredictedHair": 65,
+          "markedFringe": 91,
+          "fringeFound": 86
+        },
+        {
+          "id": "H07",
+          "variant": "native",
+          "markedSkin": 1703,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 0
+        },
+        {
+          "id": "H07",
+          "variant": "jpeg45",
+          "markedSkin": 1703,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 3
+        },
+        {
+          "id": "H07",
+          "variant": "dim28",
+          "markedSkin": 1703,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 0
+        },
+        {
+          "id": "F01",
+          "variant": "native",
+          "markedSkin": 985,
+          "skinPredictedHair": 115,
+          "markedFringe": 104,
+          "fringeFound": 23
+        },
+        {
+          "id": "F01",
+          "variant": "jpeg45",
+          "markedSkin": 985,
+          "skinPredictedHair": 394,
+          "markedFringe": 104,
+          "fringeFound": 50
+        },
+        {
+          "id": "F01",
+          "variant": "dim28",
+          "markedSkin": 985,
+          "skinPredictedHair": 616,
+          "markedFringe": 104,
+          "fringeFound": 104
+        },
+        {
+          "id": "F03",
+          "variant": "native",
+          "markedSkin": 889,
+          "skinPredictedHair": 27,
+          "markedFringe": 232,
+          "fringeFound": 218
+        },
+        {
+          "id": "F03",
+          "variant": "jpeg45",
+          "markedSkin": 889,
+          "skinPredictedHair": 17,
+          "markedFringe": 232,
+          "fringeFound": 208
+        },
+        {
+          "id": "F03",
+          "variant": "dim28",
+          "markedSkin": 889,
+          "skinPredictedHair": 28,
+          "markedFringe": 232,
+          "fringeFound": 227
+        },
+        {
+          "id": "F04",
+          "variant": "native",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 101
+        },
+        {
+          "id": "F04",
+          "variant": "jpeg45",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 101
+        },
+        {
+          "id": "F04",
+          "variant": "dim28",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 101
+        }
+      ],
+      "diagnosticUncalibrated": [
+        {
+          "id": "N02",
+          "variant": "native",
+          "markedSkin": 5990,
+          "skinPredictedHair": 4247,
+          "markedFringe": 599,
+          "fringeFound": 599
+        },
+        {
+          "id": "N02",
+          "variant": "jpeg45",
+          "markedSkin": 5990,
+          "skinPredictedHair": 4151,
+          "markedFringe": 599,
+          "fringeFound": 599
+        },
+        {
+          "id": "N02",
+          "variant": "dim28",
+          "markedSkin": 5990,
+          "skinPredictedHair": 4014,
+          "markedFringe": 599,
+          "fringeFound": 599
+        },
+        {
+          "id": "N09",
+          "variant": "native",
+          "markedSkin": 8767,
+          "skinPredictedHair": 0,
+          "markedFringe": 968,
+          "fringeFound": 715
+        },
+        {
+          "id": "N09",
+          "variant": "jpeg45",
+          "markedSkin": 8767,
+          "skinPredictedHair": 0,
+          "markedFringe": 968,
+          "fringeFound": 582
+        },
+        {
+          "id": "N09",
+          "variant": "dim28",
+          "markedSkin": 8767,
+          "skinPredictedHair": 0,
+          "markedFringe": 968,
+          "fringeFound": 635
+        },
+        {
+          "id": "N10",
+          "variant": "native",
+          "markedSkin": 3296,
+          "skinPredictedHair": 2246,
+          "markedFringe": 741,
+          "fringeFound": 722
+        },
+        {
+          "id": "N10",
+          "variant": "jpeg45",
+          "markedSkin": 3296,
+          "skinPredictedHair": 2405,
+          "markedFringe": 741,
+          "fringeFound": 741
+        },
+        {
+          "id": "N10",
+          "variant": "dim28",
+          "markedSkin": 3296,
+          "skinPredictedHair": 2333,
+          "markedFringe": 741,
+          "fringeFound": 733
+        },
+        {
+          "id": "N12",
+          "variant": "native",
+          "markedSkin": 4643,
+          "skinPredictedHair": 10,
+          "markedFringe": 703,
+          "fringeFound": 703
+        },
+        {
+          "id": "N12",
+          "variant": "jpeg45",
+          "markedSkin": 4643,
+          "skinPredictedHair": 35,
+          "markedFringe": 703,
+          "fringeFound": 703
+        },
+        {
+          "id": "N12",
+          "variant": "dim28",
+          "markedSkin": 4643,
+          "skinPredictedHair": 4,
+          "markedFringe": 703,
+          "fringeFound": 703
+        },
+        {
+          "id": "H02",
+          "variant": "native",
+          "markedSkin": 1301,
+          "skinPredictedHair": 58,
+          "markedFringe": 35,
+          "fringeFound": 35
+        },
+        {
+          "id": "H02",
+          "variant": "jpeg45",
+          "markedSkin": 1301,
+          "skinPredictedHair": 73,
+          "markedFringe": 35,
+          "fringeFound": 35
+        },
+        {
+          "id": "H02",
+          "variant": "dim28",
+          "markedSkin": 1301,
+          "skinPredictedHair": 118,
+          "markedFringe": 35,
+          "fringeFound": 35
+        },
+        {
+          "id": "H03",
+          "variant": "native",
+          "markedSkin": 409,
+          "skinPredictedHair": 409,
+          "markedFringe": 91,
+          "fringeFound": 91
+        },
+        {
+          "id": "H03",
+          "variant": "jpeg45",
+          "markedSkin": 409,
+          "skinPredictedHair": 409,
+          "markedFringe": 91,
+          "fringeFound": 91
+        },
+        {
+          "id": "H03",
+          "variant": "dim28",
+          "markedSkin": 409,
+          "skinPredictedHair": 409,
+          "markedFringe": 91,
+          "fringeFound": 91
+        },
+        {
+          "id": "H07",
+          "variant": "native",
+          "markedSkin": 1703,
+          "skinPredictedHair": 222,
+          "markedFringe": 104,
+          "fringeFound": 104
+        },
+        {
+          "id": "H07",
+          "variant": "jpeg45",
+          "markedSkin": 1703,
+          "skinPredictedHair": 202,
+          "markedFringe": 104,
+          "fringeFound": 104
+        },
+        {
+          "id": "H07",
+          "variant": "dim28",
+          "markedSkin": 1703,
+          "skinPredictedHair": 76,
+          "markedFringe": 104,
+          "fringeFound": 104
+        },
+        {
+          "id": "F01",
+          "variant": "native",
+          "markedSkin": 985,
+          "skinPredictedHair": 279,
+          "markedFringe": 104,
+          "fringeFound": 104
+        },
+        {
+          "id": "F01",
+          "variant": "jpeg45",
+          "markedSkin": 985,
+          "skinPredictedHair": 394,
+          "markedFringe": 104,
+          "fringeFound": 104
+        },
+        {
+          "id": "F01",
+          "variant": "dim28",
+          "markedSkin": 985,
+          "skinPredictedHair": 823,
+          "markedFringe": 104,
+          "fringeFound": 104
+        },
+        {
+          "id": "F03",
+          "variant": "native",
+          "markedSkin": 889,
+          "skinPredictedHair": 293,
+          "markedFringe": 232,
+          "fringeFound": 232
+        },
+        {
+          "id": "F03",
+          "variant": "jpeg45",
+          "markedSkin": 889,
+          "skinPredictedHair": 272,
+          "markedFringe": 232,
+          "fringeFound": 232
+        },
+        {
+          "id": "F03",
+          "variant": "dim28",
+          "markedSkin": 889,
+          "skinPredictedHair": 274,
+          "markedFringe": 232,
+          "fringeFound": 232
+        },
+        {
+          "id": "F04",
+          "variant": "native",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 216
+        },
+        {
+          "id": "F04",
+          "variant": "jpeg45",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 216
+        },
+        {
+          "id": "F04",
+          "variant": "dim28",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 216
+        }
+      ],
+      "summary": {
+        "frames": 30,
+        "skin": 87804,
+        "skinMisclassified": 1535,
+        "fringe": 11379,
+        "fringeFound": 4084,
+        "belowTarget": 20
+      },
+      "admission": {
+        "engineeringStatus": "REJECTED",
+        "reasons": [
+          "MARKED_SKIN_PROPOSED_AS_HAIR",
+          "FRINGE_COVERAGE_BELOW_85_PERCENT",
+          "NO_INDEPENDENT_REVIEW",
+          "NO_PHYSICAL_SAFARI_TEST"
+        ],
+        "releaseAccepted": false
+      }
+    },
+    "fusion": {
+      "fitSamples": 17112,
+      "strictLogit": 26.47820775013059,
+      "calibration": [
+        {
+          "id": "N11",
+          "variant": "native",
+          "markedSkin": 2215,
+          "skinPredictedHair": 0,
+          "markedFringe": 513,
+          "fringeFound": 322
+        },
+        {
+          "id": "N11",
+          "variant": "jpeg45",
+          "markedSkin": 2215,
+          "skinPredictedHair": 0,
+          "markedFringe": 513,
+          "fringeFound": 357
+        },
+        {
+          "id": "N11",
+          "variant": "dim28",
+          "markedSkin": 2215,
+          "skinPredictedHair": 0,
+          "markedFringe": 513,
+          "fringeFound": 349
+        },
+        {
+          "id": "N14",
+          "variant": "native",
+          "markedSkin": 627,
+          "skinPredictedHair": 0,
+          "markedFringe": 402,
+          "fringeFound": 191
+        }
+      ],
+      "heldoutStrict": [
+        {
+          "id": "N02",
+          "variant": "native",
+          "markedSkin": 5990,
+          "skinPredictedHair": 22,
+          "markedFringe": 599,
+          "fringeFound": 111
+        },
+        {
+          "id": "N02",
+          "variant": "jpeg45",
+          "markedSkin": 5990,
+          "skinPredictedHair": 12,
+          "markedFringe": 599,
+          "fringeFound": 172
+        },
+        {
+          "id": "N02",
+          "variant": "dim28",
+          "markedSkin": 5990,
+          "skinPredictedHair": 1,
+          "markedFringe": 599,
+          "fringeFound": 64
+        },
+        {
+          "id": "N09",
+          "variant": "native",
+          "markedSkin": 8767,
+          "skinPredictedHair": 0,
+          "markedFringe": 968,
+          "fringeFound": 0
+        },
+        {
+          "id": "N09",
+          "variant": "jpeg45",
+          "markedSkin": 8767,
+          "skinPredictedHair": 0,
+          "markedFringe": 968,
+          "fringeFound": 0
+        },
+        {
+          "id": "N09",
+          "variant": "dim28",
+          "markedSkin": 8767,
+          "skinPredictedHair": 0,
+          "markedFringe": 968,
+          "fringeFound": 0
+        },
+        {
+          "id": "N10",
+          "variant": "native",
+          "markedSkin": 3296,
+          "skinPredictedHair": 0,
+          "markedFringe": 741,
+          "fringeFound": 74
+        },
+        {
+          "id": "N10",
+          "variant": "jpeg45",
+          "markedSkin": 3296,
+          "skinPredictedHair": 0,
+          "markedFringe": 741,
+          "fringeFound": 140
+        },
+        {
+          "id": "N10",
+          "variant": "dim28",
+          "markedSkin": 3296,
+          "skinPredictedHair": 0,
+          "markedFringe": 741,
+          "fringeFound": 69
+        },
+        {
+          "id": "N12",
+          "variant": "native",
+          "markedSkin": 4643,
+          "skinPredictedHair": 7,
+          "markedFringe": 703,
+          "fringeFound": 136
+        },
+        {
+          "id": "N12",
+          "variant": "jpeg45",
+          "markedSkin": 4643,
+          "skinPredictedHair": 5,
+          "markedFringe": 703,
+          "fringeFound": 139
+        },
+        {
+          "id": "N12",
+          "variant": "dim28",
+          "markedSkin": 4643,
+          "skinPredictedHair": 0,
+          "markedFringe": 703,
+          "fringeFound": 124
+        },
+        {
+          "id": "H02",
+          "variant": "native",
+          "markedSkin": 1301,
+          "skinPredictedHair": 0,
+          "markedFringe": 35,
+          "fringeFound": 15
+        },
+        {
+          "id": "H02",
+          "variant": "jpeg45",
+          "markedSkin": 1301,
+          "skinPredictedHair": 0,
+          "markedFringe": 35,
+          "fringeFound": 15
+        },
+        {
+          "id": "H02",
+          "variant": "dim28",
+          "markedSkin": 1301,
+          "skinPredictedHair": 0,
+          "markedFringe": 35,
+          "fringeFound": 15
+        },
+        {
+          "id": "H03",
+          "variant": "native",
+          "markedSkin": 409,
+          "skinPredictedHair": 8,
+          "markedFringe": 91,
+          "fringeFound": 55
+        },
+        {
+          "id": "H03",
+          "variant": "jpeg45",
+          "markedSkin": 409,
+          "skinPredictedHair": 0,
+          "markedFringe": 91,
+          "fringeFound": 55
+        },
+        {
+          "id": "H03",
+          "variant": "dim28",
+          "markedSkin": 409,
+          "skinPredictedHair": 11,
+          "markedFringe": 91,
+          "fringeFound": 59
+        },
+        {
+          "id": "H07",
+          "variant": "native",
+          "markedSkin": 1703,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 14
+        },
+        {
+          "id": "H07",
+          "variant": "jpeg45",
+          "markedSkin": 1703,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 9
+        },
+        {
+          "id": "H07",
+          "variant": "dim28",
+          "markedSkin": 1703,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 3
+        },
+        {
+          "id": "F01",
+          "variant": "native",
+          "markedSkin": 985,
+          "skinPredictedHair": 0,
+          "markedFringe": 104,
+          "fringeFound": 17
+        },
+        {
+          "id": "F01",
+          "variant": "jpeg45",
+          "markedSkin": 985,
+          "skinPredictedHair": 316,
+          "markedFringe": 104,
+          "fringeFound": 39
+        },
+        {
+          "id": "F01",
+          "variant": "dim28",
+          "markedSkin": 985,
+          "skinPredictedHair": 394,
+          "markedFringe": 104,
+          "fringeFound": 91
+        },
+        {
+          "id": "F03",
+          "variant": "native",
+          "markedSkin": 889,
+          "skinPredictedHair": 33,
+          "markedFringe": 232,
+          "fringeFound": 201
+        },
+        {
+          "id": "F03",
+          "variant": "jpeg45",
+          "markedSkin": 889,
+          "skinPredictedHair": 17,
+          "markedFringe": 232,
+          "fringeFound": 188
+        },
+        {
+          "id": "F03",
+          "variant": "dim28",
+          "markedSkin": 889,
+          "skinPredictedHair": 39,
+          "markedFringe": 232,
+          "fringeFound": 193
+        },
+        {
+          "id": "F04",
+          "variant": "native",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 214
+        },
+        {
+          "id": "F04",
+          "variant": "jpeg45",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 215
+        },
+        {
+          "id": "F04",
+          "variant": "dim28",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 194
+        }
+      ],
+      "diagnosticUncalibrated": [
+        {
+          "id": "N02",
+          "variant": "native",
+          "markedSkin": 5990,
+          "skinPredictedHair": 344,
+          "markedFringe": 599,
+          "fringeFound": 597
+        },
+        {
+          "id": "N02",
+          "variant": "jpeg45",
+          "markedSkin": 5990,
+          "skinPredictedHair": 330,
+          "markedFringe": 599,
+          "fringeFound": 596
+        },
+        {
+          "id": "N02",
+          "variant": "dim28",
+          "markedSkin": 5990,
+          "skinPredictedHair": 289,
+          "markedFringe": 599,
+          "fringeFound": 599
+        },
+        {
+          "id": "N09",
+          "variant": "native",
+          "markedSkin": 8767,
+          "skinPredictedHair": 0,
+          "markedFringe": 968,
+          "fringeFound": 666
+        },
+        {
+          "id": "N09",
+          "variant": "jpeg45",
+          "markedSkin": 8767,
+          "skinPredictedHair": 336,
+          "markedFringe": 968,
+          "fringeFound": 629
+        },
+        {
+          "id": "N09",
+          "variant": "dim28",
+          "markedSkin": 8767,
+          "skinPredictedHair": 0,
+          "markedFringe": 968,
+          "fringeFound": 654
+        },
+        {
+          "id": "N10",
+          "variant": "native",
+          "markedSkin": 3296,
+          "skinPredictedHair": 0,
+          "markedFringe": 741,
+          "fringeFound": 729
+        },
+        {
+          "id": "N10",
+          "variant": "jpeg45",
+          "markedSkin": 3296,
+          "skinPredictedHair": 0,
+          "markedFringe": 741,
+          "fringeFound": 734
+        },
+        {
+          "id": "N10",
+          "variant": "dim28",
+          "markedSkin": 3296,
+          "skinPredictedHair": 3,
+          "markedFringe": 741,
+          "fringeFound": 738
+        },
+        {
+          "id": "N12",
+          "variant": "native",
+          "markedSkin": 4643,
+          "skinPredictedHair": 120,
+          "markedFringe": 703,
+          "fringeFound": 666
+        },
+        {
+          "id": "N12",
+          "variant": "jpeg45",
+          "markedSkin": 4643,
+          "skinPredictedHair": 99,
+          "markedFringe": 703,
+          "fringeFound": 665
+        },
+        {
+          "id": "N12",
+          "variant": "dim28",
+          "markedSkin": 4643,
+          "skinPredictedHair": 78,
+          "markedFringe": 703,
+          "fringeFound": 693
+        },
+        {
+          "id": "H02",
+          "variant": "native",
+          "markedSkin": 1301,
+          "skinPredictedHair": 34,
+          "markedFringe": 35,
+          "fringeFound": 35
+        },
+        {
+          "id": "H02",
+          "variant": "jpeg45",
+          "markedSkin": 1301,
+          "skinPredictedHair": 47,
+          "markedFringe": 35,
+          "fringeFound": 35
+        },
+        {
+          "id": "H02",
+          "variant": "dim28",
+          "markedSkin": 1301,
+          "skinPredictedHair": 41,
+          "markedFringe": 35,
+          "fringeFound": 35
+        },
+        {
+          "id": "H03",
+          "variant": "native",
+          "markedSkin": 409,
+          "skinPredictedHair": 60,
+          "markedFringe": 91,
+          "fringeFound": 88
+        },
+        {
+          "id": "H03",
+          "variant": "jpeg45",
+          "markedSkin": 409,
+          "skinPredictedHair": 37,
+          "markedFringe": 91,
+          "fringeFound": 89
+        },
+        {
+          "id": "H03",
+          "variant": "dim28",
+          "markedSkin": 409,
+          "skinPredictedHair": 76,
+          "markedFringe": 91,
+          "fringeFound": 91
+        },
+        {
+          "id": "H07",
+          "variant": "native",
+          "markedSkin": 1703,
+          "skinPredictedHair": 306,
+          "markedFringe": 104,
+          "fringeFound": 104
+        },
+        {
+          "id": "H07",
+          "variant": "jpeg45",
+          "markedSkin": 1703,
+          "skinPredictedHair": 308,
+          "markedFringe": 104,
+          "fringeFound": 104
+        },
+        {
+          "id": "H07",
+          "variant": "dim28",
+          "markedSkin": 1703,
+          "skinPredictedHair": 214,
+          "markedFringe": 104,
+          "fringeFound": 104
+        },
+        {
+          "id": "F01",
+          "variant": "native",
+          "markedSkin": 985,
+          "skinPredictedHair": 205,
+          "markedFringe": 104,
+          "fringeFound": 104
+        },
+        {
+          "id": "F01",
+          "variant": "jpeg45",
+          "markedSkin": 985,
+          "skinPredictedHair": 394,
+          "markedFringe": 104,
+          "fringeFound": 104
+        },
+        {
+          "id": "F01",
+          "variant": "dim28",
+          "markedSkin": 985,
+          "skinPredictedHair": 962,
+          "markedFringe": 104,
+          "fringeFound": 104
+        },
+        {
+          "id": "F03",
+          "variant": "native",
+          "markedSkin": 889,
+          "skinPredictedHair": 121,
+          "markedFringe": 232,
+          "fringeFound": 232
+        },
+        {
+          "id": "F03",
+          "variant": "jpeg45",
+          "markedSkin": 889,
+          "skinPredictedHair": 105,
+          "markedFringe": 232,
+          "fringeFound": 232
+        },
+        {
+          "id": "F03",
+          "variant": "dim28",
+          "markedSkin": 889,
+          "skinPredictedHair": 144,
+          "markedFringe": 232,
+          "fringeFound": 232
+        },
+        {
+          "id": "F04",
+          "variant": "native",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 216
+        },
+        {
+          "id": "F04",
+          "variant": "jpeg45",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 216
+        },
+        {
+          "id": "F04",
+          "variant": "dim28",
+          "markedSkin": 1285,
+          "skinPredictedHair": 0,
+          "markedFringe": 216,
+          "fringeFound": 216
+        }
+      ],
+      "summary": {
+        "frames": 30,
+        "skin": 87804,
+        "skinMisclassified": 865,
+        "fringe": 11379,
+        "fringeFound": 2621,
+        "belowTarget": 25
+      },
+      "weightsSha256": "f4b611a32fe32c82724058d8c00e3b240de5e8c813e6be1ce7f9181ce15cdc32",
+      "admission": {
+        "engineeringStatus": "REJECTED",
+        "reasons": [
+          "MARKED_SKIN_PROPOSED_AS_HAIR",
+          "FRINGE_COVERAGE_BELOW_85_PERCENT",
+          "NO_INDEPENDENT_REVIEW",
+          "NO_PHYSICAL_SAFARI_TEST"
+        ],
+        "releaseAccepted": false
+      }
+    }
+  },
+  "date": "2026-12-09",
+  "version": "0.6",
+  "owner": "ABC Engineering",
+  "baseline": "8adf34b68cc6dd2a6aa55d200a9e5383dbf6bd2f",
+  "contextManifestSha256": "fa261a062d366f5a0e355a6dc703e70d5e4e3ff7825aad63a982e7d148d377de",
+  "validation": {
+    "nativePublicPortraits": 10,
+    "pairedTestFrames": 30,
+    "shippingAllowed": false
+  }
+}

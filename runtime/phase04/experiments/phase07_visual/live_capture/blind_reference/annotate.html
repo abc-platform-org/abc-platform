@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>ABC | نشانه‌گذاری مستقل مرز مو</title>
+<style>
+:root{color-scheme:dark;background:#1b1822;color:#fff4e8;font:16px/1.75 system-ui}main{max-width:70rem;margin:auto;padding:1rem}.tray{padding:1rem;border:1px solid #65536d;border-radius:1rem;margin:.8rem 0}fieldset{border:0;padding:0}label,button,select,input{font:inherit}label{display:block;margin:.4rem 0}button,select{min-height:44px;margin:.15rem}#viewport{overflow:auto;max-height:63vh}canvas{touch-action:none;image-rendering:pixelated;display:block;outline:1px solid #b37ab2}textarea{width:98%;min-height:7em;direction:ltr}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>مرز مو و پوست | بازبینی مستقل</h1>
+<p>فقط عکس اصلی دیده می‌شود. خروجی مدل یا نشانه‌های نفر دیگر اینجا قابل نمایش نیست. عکس‌های شخصی یا مشتری را وارد نکنید.</p>
+<section class="tray">
+<label>فایل راهنمای موارد ثابت <input id="cohort" type="file" accept="application/json,.json"></label>
+<label>مورد <select id="case" disabled></select></label>
+<label>عکس فریز‌شدهٔ همان مورد <input id="photo" type="file" accept="image/png,.png" disabled></label>
+<label>کد دعوتِ اختصاصی <input id="challenge" maxlength="64" dir="ltr" inputmode="text"></label>
+</section>
+<section id="workspace" class="tray" hidden>
+<fieldset id="classes">
+<label><input type="radio" name="label" value="1" checked> تار موی قابل تشخیص</label>
+<label><input type="radio" name="label" value="2"> پوست بدون تار</label>
+<label><input type="radio" name="label" value="3"> مرز یا پیکسل مبهم</label>
+<label><input type="radio" name="label" value="4"> خارج از موضوع</label>
+<label><input type="radio" name="label" value="0"> پاک‌کن</label>
+</fieldset>
+<label>ضخامت قلم <input id="size" type="range" min="1" max="12" value="1"></label>
+<label>بزرگ‌نمایی <select id="zoom"><option value="2">۲ برابر</option><option value="3" selected>۳ برابر</option><option value="6">۶ برابر</option></select></label>
+<label><input id="visible" type="checkbox" checked> نشانه‌ها روی تصویر دیده شوند</label>
+<div id="viewport"><canvas id="plot" aria-label="ناحیهٔ ثابت بازبینی" tabindex="0"></canvas></div>
+</section>
+<p id="status" role="status">ابتدا فایل موارد را باز کنید.</p>
+<button id="export" disabled>ساخت فایل نشانه‌ها</button><button id="wipe" type="button">پاک کردن نشست</button>
+<a id="save" download="blind-reference.json" hidden>ذخیرهٔ فایل نشانه‌ها</a><textarea id="out" readonly hidden aria-label="فقط دادهٔ نشانه‌ها"></textarea>
+<!-- ABC_REFERENCE_CODE -->
+</main></body></html>

@@ -1,0 +1,104 @@
+{
+  "id": "ABC-L07-CAMERA-COLOR-SWITCH-12",
+  "fixtures": {
+    "H07": {
+      "source": "https://commons.wikimedia.org/wiki/File:Smile_with_Freckles_(Unsplash).jpg",
+      "license": "CC0-1.0",
+      "attribution": "Gabriel Silv\u00e9rio",
+      "pngSha256": "6feee1ae0153e17c0bd38460adf84df9bd7ae820067ee0ab5d44eba21dc51322"
+    },
+    "D04": {
+      "sourceManifest": "internal_reference/cohort.v8.json"
+    }
+  },
+  "rows": {
+    "positive": {
+      "viewport": [
+        390,
+        844
+      ],
+      "capture_source": "BROWSER_FAKE_CAMERA_PUBLIC_FIXTURE",
+      "physical_iphone": false,
+      "requests": 0,
+      "storage": {
+        "local": 0,
+        "session": 0
+      },
+      "checks": "observe",
+      "targetSwitches": 3,
+      "details": {
+        "decision": "WITHHELD",
+        "reason": "QUALITY_VALIDATION_PENDING",
+        "leftProtected": true,
+        "corePixels": 46513,
+        "uncertainPixels": 5481,
+        "analysisExecuted": true,
+        "captureAccepted": true,
+        "recolorExecuted": true,
+        "releaseAccepted": false,
+        "privateReviewOnly": true
+      },
+      "fixtureId": "H07",
+      "clipSha256": "724008c8a21b7b7b5e9db5de1863625b33161e0c789801ee9b4cf53a2b12504e",
+      "buildSha256": "741fb13a349c745b58efd3e2ca680ac57ce9d09e00ad9e8f7ad245ffca67a8e7"
+    },
+    "negative": {
+      "viewport": [
+        390,
+        844
+      ],
+      "capture_source": "BROWSER_FAKE_CAMERA_PUBLIC_FIXTURE",
+      "physical_iphone": false,
+      "requests": 0,
+      "storage": {
+        "local": 0,
+        "session": 0
+      },
+      "checks": "retake",
+      "targetSwitches": 0,
+      "details": {
+        "decision": "WITHHELD",
+        "reason": "NO_RELIABLE_FACE",
+        "leftProtected": true,
+        "corePixels": 0,
+        "uncertainPixels": 0,
+        "analysisExecuted": true,
+        "captureAccepted": true,
+        "recolorExecuted": false,
+        "releaseAccepted": false
+      },
+      "fixtureId": "D04",
+      "clipSha256": "ee1269848047dccab10746693cb83809d62544428c0d7d9759e368a7e740e291",
+      "buildSha256": "741fb13a349c745b58efd3e2ca680ac57ce9d09e00ad9e8f7ad245ffca67a8e7"
+    },
+    "default": {
+      "viewport": [
+        390,
+        844
+      ],
+      "capture_source": "BROWSER_FAKE_CAMERA_PUBLIC_FIXTURE",
+      "physical_iphone": false,
+      "requests": 0,
+      "storage": {
+        "local": 0,
+        "session": 0
+      },
+      "checks": "intake-only",
+      "targetSwitches": 0,
+      "details": {
+        "decision": "WITHHELD",
+        "reason": "QUALITY_VALIDATION_PENDING",
+        "leftProtected": true,
+        "corePixels": 46513,
+        "uncertainPixels": 2526,
+        "analysisExecuted": true,
+        "captureAccepted": true,
+        "recolorExecuted": false,
+        "releaseAccepted": false
+      },
+      "fixtureId": "H07",
+      "clipSha256": "724008c8a21b7b7b5e9db5de1863625b33161e0c789801ee9b4cf53a2b12504e",
+      "buildSha256": "0c6e9c8e09ca416f1f0cd5255e6218a236fbea0d8106fe8ffa06b227b7d0ad50"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "annotation": "Single development annotator, sparse visual traces, no physical alpha and no independent sign-off",
+  "classes": ["not_scored","clean_skin","visible_contact_centerline","opaque_scalp","unresolved","protected_non_scalp"],
+  "cases": {
+    "E31": [
+      [1,"box","exposed cheek above swept strands", [348,155,365,166]],
+      [1,"box","uncovered upper forehead", [356,128,372,137]],
+      [2,"line","visible swept midface fiber", [[316,187],[337,185],[359,182],[379,179],[401,174]]],
+      [2,"line","visible lower midface fiber", [[329,193],[352,190],[373,184],[391,181]]],
+      [3,"box","known dark overhang below jaw", [349,229,371,237]],
+      [4,"line","edge of mixed lower bundle", [[326,202],[345,201],[370,195],[399,181]]],
+      [5,"line","nasal shadow, not scalp hair", [[340,157],[344,162],[345,167],[348,170]]]
+    ],
+    "E32": [
+      [1,"box","light forehead between the fringe and brow", [268,168,285,194]],
+      [1,"box","outer cheek inside temple", [461,192,473,212]],
+      [2,"line","left fine red fringe on the forehead", [[253,121],[251,131],[250,144],[248,150]]],
+      [2,"line","light wisp extending along diagonal fringe", [[302,139],[310,150],[318,157],[328,164]]],
+      [3,"box","confirmed scalp hair", [362,110,405,131]],
+      [4,"line","diffuse red at the fringe edge", [[285,128],[292,145],[309,165],[332,180]]],
+      [5,"line","strong eyebrow shadow, not scalp hair", [[294,218],[307,213],[324,209],[339,212]]]
+    ],
+    "E33": [
+      [1,"box","ordinary clear forehead skin", [315,178,340,186]],
+      [1,"box","upper forehead without visible fiber", [362,141,390,150]],
+      [3,"box","short opaque hair bulk", [324,101,369,116]],
+      [4,"line","mixed short frontal edge", [[296,136],[328,132],[360,130],[394,135],[420,141]]],
+      [5,"line","forehead fold one", [[277,168],[304,157],[345,152],[382,153],[414,159],[442,172]]],
+      [5,"line","forehead fold two", [[285,181],[320,172],[362,169],[409,173],[435,181]]],
+      [5,"line","eyebrow not scalp hair", [[279,204],[300,201],[323,203],[344,212]]]
+    ],
+    "E34": [
+      [1,"box","bright uncovered forehead left of the two crossing strands", [314,136,333,150]],
+      [1,"box","uncovered skin between crossing strands", [364,159,376,172]],
+      [2,"line","left-lifted strand over forehead", [[354,178],[357,166],[362,156],[370,147],[380,140],[393,134]]],
+      [2,"line","right strand over forehead", [[379,187],[386,176],[393,165],[400,155],[406,145],[409,140]]],
+      [3,"box","opaque dark hair mass", [269,226,290,243]],
+      [4,"line","partial light strip at contact edge", [[304,143],[317,153],[328,160],[345,166]]],
+      [5,"box","linear brick seam outside scalp", [447,101,469,105]]
+    ],
+    "E35": [
+      [1,"box","clear uncovered central forehead", [374,81,391,99]],
+      [1,"box","skin at cheek facing camera", [377,147,393,167]],
+      [3,"box","known brown scalp hair", [307,105,321,145]],
+      [4,"line","faint temple edge", [[363,78],[357,90],[352,105],[351,124],[350,141]]],
+      [5,"line","visible posterior temple shading", [[360,96],[358,110],[359,126],[361,141]]],
+      [5,"line","eyebrow not scalp hair", [[374,120],[381,115],[390,113]]]
+    ],
+    "E36": [
+      [1,"box","upper temple exposed skin", [351,226,363,240]],
+      [1,"box","uncovered skin along side of face", [348,269,359,281]],
+      [3,"box","scalp hair above the ear", [281,189,312,223]],
+      [4,"line","uncertain short side edge", [[345,212],[345,223],[339,239],[334,255]]],
+      [5,"line","short eyebrow shadow not scalp hair", [[364,251],[371,249],[380,251]]],
+      [5,"box","face mark out of scalp region", [334,293,340,301]]
+    ]
+  }
+}

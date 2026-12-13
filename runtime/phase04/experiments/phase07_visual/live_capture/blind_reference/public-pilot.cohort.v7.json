@@ -1,0 +1,139 @@
+{
+  "schema": "ABC-L07-BLIND-REVIEW-07",
+  "status": "FROZEN_PUBLIC_PILOT_AWAITING_INDEPENDENT_MARKS",
+  "provenanceNote": "New files by source and SHA against existing ABC working cohorts; subject identity disjointness is not claimed. Public licenses do not establish model consent for commercial rollout. No customer photo.",
+  "rasterProtocol": "EXIF transpose; RGB; Lanczos thumbnail 1280x1280; PNG without EXIF; pinned SHA256.",
+  "minimumCustomerPortraits": 10,
+  "cases": [
+    {
+      "id": "B02",
+      "page": "https://commons.wikimedia.org/wiki/File:William_Stitt_2017-03-19_%28Unsplash_vfc01uHpOyQ%29.jpg",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/0/0b/William_Stitt_2017-03-19_%28Unsplash_vfc01uHpOyQ%29.jpg",
+      "attribution": "William Stitt",
+      "photoLicense": "CC0-1.0",
+      "originalSha256": "d58eb1dfd96735ed80e778da22ab98c1bdc24b21ff5a5f3c9b02e66eebd77c84",
+      "photoSha256": "f0cc6522154e70650f59499cc5e07d2f692e46c6285fdaefe7f428074412c9ec",
+      "width": 853,
+      "height": 1280,
+      "detail": "Outdoor sun and curls",
+      "reviewUse": "LICENSED_PUBLIC_EVALUATION_ONLY",
+      "roi": {
+        "x": 265,
+        "y": 170,
+        "width": 430,
+        "height": 320
+      }
+    },
+    {
+      "id": "B04",
+      "page": "https://commons.wikimedia.org/wiki/File:Soft_Curls_%28Unsplash%29.jpg",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/7/74/Soft_Curls_%28Unsplash%29.jpg",
+      "attribution": "Roksolana Zasiadko",
+      "photoLicense": "CC0-1.0",
+      "originalSha256": "5fa8b63e7439e9a2fe48aa041fdf385ecee6fb3d32505dc86b729272728fb9dd",
+      "photoSha256": "fe7b306e567f420e3d4462ad8416ee695bdf54a39d31533c1220343e56e4761c",
+      "width": 853,
+      "height": 1280,
+      "detail": "Soft curls and side-lit forehead",
+      "reviewUse": "LICENSED_PUBLIC_EVALUATION_ONLY",
+      "roi": {
+        "x": 225,
+        "y": 145,
+        "width": 400,
+        "height": 345
+      }
+    },
+    {
+      "id": "B06",
+      "page": "https://commons.wikimedia.org/wiki/File:Close-up_of_woman%27s_face_%28Unsplash%29.jpg",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Close-up_of_woman%27s_face_%28Unsplash%29.jpg",
+      "attribution": "Pete Bellis",
+      "photoLicense": "CC0-1.0",
+      "originalSha256": "f589257160d9b0ee1ea6f20e1e05bc9ddb1c4b93300ca88cce9405ed9962ae6f",
+      "photoSha256": "2e3785a203176df988634eb610c894a2e841904b20560d097967c605d92fa55b",
+      "width": 1280,
+      "height": 851,
+      "detail": "Close-up side profile and loose light hair",
+      "reviewUse": "LICENSED_PUBLIC_EVALUATION_ONLY",
+      "roi": {
+        "x": 600,
+        "y": 0,
+        "width": 445,
+        "height": 270
+      }
+    },
+    {
+      "id": "B07",
+      "page": "https://commons.wikimedia.org/wiki/File:Woman_wearing_face_art_%28Unsplash%29.jpg",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/0/08/Woman_wearing_face_art_%28Unsplash%29.jpg",
+      "attribution": "Matheus Ferrero",
+      "photoLicense": "CC0-1.0",
+      "originalSha256": "2ddeae2c73733718a4e7bb741bab38848a510e2ad5ecbe4a6d307657a63d8a7e",
+      "photoSha256": "df6037bda468d2c308e52020c06a7547567c3ff97f49b219040be892cfe93977",
+      "width": 1280,
+      "height": 853,
+      "detail": "Blue curls, adornment and makeup",
+      "reviewUse": "LICENSED_PUBLIC_EVALUATION_ONLY",
+      "roi": {
+        "x": 410,
+        "y": 30,
+        "width": 470,
+        "height": 360
+      }
+    },
+    {
+      "id": "B09",
+      "page": "https://commons.wikimedia.org/wiki/File:Street_portrait_of_a_bearded_man_with_curly_hair%2C_S%C3%A3o_Paulo.jpg",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Street_portrait_of_a_bearded_man_with_curly_hair%2C_S%C3%A3o_Paulo.jpg",
+      "attribution": "Wilfredor",
+      "photoLicense": "CC0-1.0",
+      "originalSha256": "95ebef08095e8b574f2d9f218914bcb6a95496d2f76cb59c77a0a7f8cc963e93",
+      "photoSha256": "19ebcfe391bcf27a95c9c1f1a40716453747bd3cd29786f39e06482dc772067f",
+      "width": 1280,
+      "height": 850,
+      "detail": "Monochrome curly hair and beard distractor",
+      "reviewUse": "LICENSED_PUBLIC_EVALUATION_ONLY",
+      "roi": {
+        "x": 345,
+        "y": 90,
+        "width": 480,
+        "height": 290
+      }
+    },
+    {
+      "id": "B11",
+      "page": "https://commons.wikimedia.org/wiki/File:Unbottled_Secrets_%28Unsplash%29.jpg",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Unbottled_Secrets_%28Unsplash%29.jpg",
+      "attribution": "William Stitt",
+      "photoLicense": "CC0-1.0",
+      "originalSha256": "7dad442d9fd3159cd52e0e64ce503293f3b695519f95aba52f56c4b9867e4c54",
+      "photoSha256": "9e165c9bf464bda9898a1664c38ea26f2cc280b295e9fc3989360424d2dd2a47",
+      "width": 1280,
+      "height": 854,
+      "detail": "Monochrome dense curly outline and exposed forehead",
+      "reviewUse": "LICENSED_PUBLIC_EVALUATION_ONLY",
+      "roi": {
+        "x": 260,
+        "y": 55,
+        "width": 660,
+        "height": 250
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "B10",
+      "page": "https://commons.wikimedia.org/wiki/File:Man_Standing_Alone_%28Unsplash%29.jpg",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/1/10/Man_Standing_Alone_%28Unsplash%29.jpg",
+      "attribution": "Alex Holyoake",
+      "photoLicense": "CC0-1.0",
+      "originalSha256": "f87db715538b25737f6e68a44552b7855a3cd959491cdcda138d952cf4180c73",
+      "photoSha256": "e8ab0282b5cd477a6f9b5542fc1f385b6d4f0ff0efa9e1b56358659a5e8a66bb",
+      "width": 1280,
+      "height": 853,
+      "detail": "Distant portrait, withhold control",
+      "reviewUse": "LICENSED_PUBLIC_EVALUATION_ONLY",
+      "expected": "WITHHOLD_DISTANT"
+    }
+  ]
+}

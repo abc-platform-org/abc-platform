@@ -1,0 +1,212 @@
+{
+  "id": "ABC-L07-REAL-CONTACT-18-REPLAY",
+  "inputSha256": "89b9b215191afefc3070e1045a91d451efb1599597e7aacf382000cc8e929c54",
+  "independentReview": false,
+  "physicalIphone": false,
+  "routedInStudio": false,
+  "releaseAccepted": false,
+  "results": [
+    {
+      "id": "E01",
+      "expected": "withhold",
+      "status": "RETAKE_REQUIRED",
+      "participant": "INTERNAL_DEVELOPMENT",
+      "frozenCounts": {
+        "0": 308480,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      },
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "E02",
+      "expected": "withhold",
+      "status": "RETAKE_REQUIRED",
+      "participant": "INTERNAL_DEVELOPMENT",
+      "frozenCounts": {
+        "0": 273280,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      },
+      "reason": "NO_RELIABLE_FACE"
+    },
+    {
+      "id": "E03",
+      "expected": "portrait",
+      "status": "FROZEN_FIELDS",
+      "participant": "INTERNAL_DEVELOPMENT",
+      "frozenCounts": {
+        "0": 254971,
+        "1": 9400,
+        "2": 37,
+        "3": 3179,
+        "4": 5693
+      },
+      "diagnostic": {
+        "counts": {
+          "unmarked": 254971,
+          "bare": 9400,
+          "mixed": 37,
+          "opaque": 3179,
+          "uncertain": 5693
+        },
+        "matrix": {
+          "unmarked": {
+            "untouched": 223270,
+            "weak": 0,
+            "fractional": 11,
+            "opaque": 31690
+          },
+          "bare": {
+            "untouched": 9400,
+            "weak": 0,
+            "fractional": 0,
+            "opaque": 0
+          },
+          "mixed": {
+            "untouched": 36,
+            "weak": 0,
+            "fractional": 0,
+            "opaque": 1
+          },
+          "opaque": {
+            "untouched": 19,
+            "weak": 0,
+            "fractional": 0,
+            "opaque": 3160
+          },
+          "uncertain": {
+            "untouched": 3769,
+            "weak": 0,
+            "fractional": 14,
+            "opaque": 1910
+          }
+        },
+        "lockedMixed": 32,
+        "bareProposed": 0,
+        "opaqueMixed": 1,
+        "usableFractionalMixed": 0
+      }
+    },
+    {
+      "id": "E04",
+      "expected": "portrait",
+      "status": "FROZEN_FIELDS",
+      "participant": "INTERNAL_DEVELOPMENT",
+      "frozenCounts": {
+        "0": 267995,
+        "1": 1967,
+        "2": 50,
+        "3": 6660,
+        "4": 6848
+      },
+      "diagnostic": {
+        "counts": {
+          "unmarked": 267995,
+          "bare": 1967,
+          "mixed": 50,
+          "opaque": 6660,
+          "uncertain": 6848
+        },
+        "matrix": {
+          "unmarked": {
+            "untouched": 175582,
+            "weak": 0,
+            "fractional": 60,
+            "opaque": 92353
+          },
+          "bare": {
+            "untouched": 1946,
+            "weak": 0,
+            "fractional": 21,
+            "opaque": 0
+          },
+          "mixed": {
+            "untouched": 29,
+            "weak": 0,
+            "fractional": 4,
+            "opaque": 17
+          },
+          "opaque": {
+            "untouched": 504,
+            "weak": 0,
+            "fractional": 33,
+            "opaque": 6123
+          },
+          "uncertain": {
+            "untouched": 3030,
+            "weak": 0,
+            "fractional": 236,
+            "opaque": 3582
+          }
+        },
+        "lockedMixed": 16,
+        "bareProposed": 21,
+        "opaqueMixed": 17,
+        "usableFractionalMixed": 4
+      }
+    },
+    {
+      "id": "E05",
+      "expected": "portrait",
+      "status": "FROZEN_FIELDS",
+      "participant": "INTERNAL_DEVELOPMENT",
+      "frozenCounts": {
+        "0": 263876,
+        "1": 3508,
+        "2": 44,
+        "3": 2951,
+        "4": 2901
+      },
+      "diagnostic": {
+        "counts": {
+          "unmarked": 263876,
+          "bare": 3508,
+          "mixed": 44,
+          "opaque": 2951,
+          "uncertain": 2901
+        },
+        "matrix": {
+          "unmarked": {
+            "untouched": 231378,
+            "weak": 0,
+            "fractional": 7,
+            "opaque": 32491
+          },
+          "bare": {
+            "untouched": 3508,
+            "weak": 0,
+            "fractional": 0,
+            "opaque": 0
+          },
+          "mixed": {
+            "untouched": 44,
+            "weak": 0,
+            "fractional": 0,
+            "opaque": 0
+          },
+          "opaque": {
+            "untouched": 71,
+            "weak": 0,
+            "fractional": 0,
+            "opaque": 2880
+          },
+          "uncertain": {
+            "untouched": 2627,
+            "weak": 0,
+            "fractional": 19,
+            "opaque": 255
+          }
+        },
+        "lockedMixed": 32,
+        "bareProposed": 0,
+        "opaqueMixed": 0,
+        "usableFractionalMixed": 0
+      }
+    }
+  ]
+}

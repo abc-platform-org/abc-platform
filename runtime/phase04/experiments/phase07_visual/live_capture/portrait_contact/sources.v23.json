@@ -1,0 +1,90 @@
+{
+  "id": "ABC-L07-PORTRAIT-CONTACT-23",
+  "use": "INTERNAL_DEVELOPMENT_ONLY",
+  "cases": [
+    {
+      "id": "E31",
+      "partition": "design",
+      "author": "Timothy Paul Smith",
+      "title": "Woman with blowing hair (Unsplash).jpg",
+      "scenario": "contact and wind / hat",
+      "license": "CC0-1.0",
+      "evidence": "https://commons.wikimedia.org/wiki/File:Woman_with_blowing_hair_%28Unsplash%29.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Woman_with_blowing_hair_%28Unsplash%29.jpg",
+      "originalSha256": "8f19a7f27a3fab02f57adf77c50bf4f33d741d707243a3fd6bcb0f9f29fa118e",
+      "frameSha256": "f398c85cd1258eff52367056cd99d5dd8dc4a1d385a665b7d23ceebb03c5af44",
+      "width": 768,
+      "height": 512
+    },
+    {
+      "id": "E32",
+      "partition": "design",
+      "author": "Les Anderson",
+      "title": "Retro Bangs (Unsplash).jpg",
+      "scenario": "red fringe / forehead",
+      "license": "CC0-1.0",
+      "evidence": "https://commons.wikimedia.org/wiki/File:Retro_Bangs_%28Unsplash%29.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Retro_Bangs_%28Unsplash%29.jpg",
+      "originalSha256": "35e19f2b88c480ec2036aac5ce72a1e4e5859fc4d70442643fc90365d2a8f311",
+      "frameSha256": "69e7be77228ae60f2c63741d3e008d4db7c7cfce4a1ff6ebbb8e8056a51c0cca",
+      "width": 768,
+      "height": 488
+    },
+    {
+      "id": "E33",
+      "partition": "design",
+      "author": "William Stitt",
+      "title": "Portrait of a man (Unsplash).jpg",
+      "scenario": "short coarse hair / forehead folds",
+      "license": "CC0-1.0",
+      "evidence": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_man_%28Unsplash%29.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/91/Portrait_of_a_man_%28Unsplash%29.jpg",
+      "originalSha256": "f8554f1b886a222bd582661cc52c8c1c74c12154abf297025f833a77797e6a50",
+      "frameSha256": "71120c214324f9f4af84c3039746fda8ef87b8e1c414e7d5128597e645be6727",
+      "width": 768,
+      "height": 512
+    },
+    {
+      "id": "E34",
+      "partition": "challenge",
+      "author": "Illia Cherednychenko",
+      "title": "Man's face covered with hair (Unsplash).jpg",
+      "scenario": "dark crossing strands against a bright forehead",
+      "license": "CC0-1.0",
+      "evidence": "https://commons.wikimedia.org/wiki/File:Man%27s_face_covered_with_hair_%28Unsplash%29.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Man%27s_face_covered_with_hair_%28Unsplash%29.jpg",
+      "originalSha256": "01311679991516a8ed7c208bd8fb2ef9bacc39e5e6c872e2a33c4d675d4e1586",
+      "frameSha256": "3b46759a168a815a9b55059473757508708d251b82728a72eeacd04c253a2a18",
+      "width": 768,
+      "height": 512
+    },
+    {
+      "id": "E35",
+      "partition": "challenge",
+      "author": "Christopher Campbell",
+      "title": "Brunette woman portrait (Unsplash).jpg",
+      "scenario": "long dark fringe at temple / textured hedge",
+      "license": "CC0-1.0",
+      "evidence": "https://commons.wikimedia.org/wiki/File:Brunette_woman_portrait_%28Unsplash%29.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/1/16/Brunette_woman_portrait_%28Unsplash%29.jpg",
+      "originalSha256": "89e4749f0a1e13328657c80f638122cda5e42fb08cdc5211c5f26ed2110f7d20",
+      "frameSha256": "551b1ff7a771d7a913e6fff8411f8234df1c9772256e852c3b131a6fd805689b",
+      "width": 768,
+      "height": 512
+    },
+    {
+      "id": "E36",
+      "partition": "challenge",
+      "author": "Maksym Zakharyak",
+      "title": "Mainstream session (Unsplash).jpg",
+      "scenario": "short profile / shade, brow and face-background confusion",
+      "license": "CC0-1.0",
+      "evidence": "https://commons.wikimedia.org/wiki/File:Mainstream_session_%28Unsplash%29.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Mainstream_session_%28Unsplash%29.jpg",
+      "originalSha256": "eb73ec66ad62b5cfcbbeeac1332f104266729bff720133a606bf1b5800231ae1",
+      "frameSha256": "7e80fd6303524b32d008d2bdc017b45f349a10df3f57590c41b66cb81ec30b71",
+      "width": 768,
+      "height": 512
+    }
+  ]
+}

@@ -48,30 +48,8 @@ jobs:
   foundation:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: abc-integration-only-password
-          POSTGRES_DB: abc_phase04_ci
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d abc_phase04_ci"
-          --health-interval 5s --health-timeout 5s --health-retries 12
     env:
       ABC_ENV: LOCAL_INTEGRATION_ONLY
-      ABC_TEST_PG_ADMIN_DSN: postgresql://postgres:abc-integration-only-password@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_DSN: postgresql://abc_app:integration-only-abc-app@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_WORKER_DSN: postgresql://abc_worker:integration-only-abc-worker@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_ORCHESTRATOR_DSN: postgresql://abc_orchestrator:integration-only-abc-orchestrator@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_ANSWER_WORKER_DSN: postgresql://abc_answer_worker:integration-only-abc-answer-worker@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_ENG03_DSN: postgresql://abc_eng03_worker:integration-only-eng03-worker@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_PIPELINE_DSN: postgresql://abc_pipeline_worker:integration-only-pipeline-worker@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_ENG04_LOGIN_DSN: postgresql://abc_eng04_ci_login:integration-only-eng04-review-login@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_ENG05_LOGIN_DSN: postgresql://abc_eng05_ci_login:integration-only-eng05-physical-login@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_ENG06_LOGIN_DSN: postgresql://abc_eng06_ci_login:integration-only-eng06-review-login@127.0.0.1:5432/abc_phase04_ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -83,6 +61,8 @@ jobs:
         run: python -m pip install -r runtime/phase04/requirements.txt
       - name: Install strict disposable PDF byte verifier for ENG05 official source provenance
         run: python -m pip install pypdf==5.9.0
+      - name: Start isolated PostgreSQL16 with job-scoped ephemeral credentials
+        run: python runtime/phase04/tests/ci_pg_fixture.py start
       - name: Apply PostgreSQL migration with least-privilege runtime role
         run: python runtime/phase04/tests/bootstrap_postgres.py
       - name: Install audited Blueprint YAML parser
@@ -156,6 +136,17 @@ jobs:
         run: python -m compileall -q runtime/phase04/abc_foundation
       - name: Probe actual BAuA/BGW TRGS530 PDF bytes without archiving copyrighted full text
         run: python scripts/eng05_trgs530_pdf_byte_probe.py --probe --output /tmp/abc-eng05-trgs530-verification.json
+      - name: Checkout verified owner PQE candidate
+        uses: actions/checkout@v4
+        with:
+          repository: hypermindedd/Project-quallity-engine
+          ref: b6065ee7c613a3f3f4d67311718cdf14a9dd85ad
+          path: owner-pqe
+          persist-credentials: false
+      - name: Strict Issue 82 local synthetic replay through owner PQE
+        env:
+          PYTHONPATH: ${{ github.workspace }}/owner-pqe/src
+        run: python scripts/run_pqe_issue82.py pqe-issue82 owner-pqe
       - name: Execute integration, isolation, replay and persistence tests
         working-directory: runtime/phase04
         run: python -m unittest discover -s tests -v
@@ -165,14 +156,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_a1_*.py' -v
       - name: A1 prepare committed synthetic bridge rows for PostgreSQL service restart
         run: python runtime/phase04/tests/a1_postgres_restart_probe.py prepare
-      - name: A1 restart disposable PostgreSQL service container
-        run: |
-          docker restart "${{ job.services.postgres.id }}"
-          for i in $(seq 1 40); do
-            if pg_isready -h 127.0.0.1 -p 5432 -U postgres -d abc_phase04_ci; then break; fi
-            sleep 2
-          done
-          pg_isready -h 127.0.0.1 -p 5432 -U postgres -d abc_phase04_ci
+      - name: A1 restart owned disposable PostgreSQL CI container
+        run: python runtime/phase04/tests/ci_pg_fixture.py restart
       - name: A1 verify durable bridge and denied release after server restart
         run: |
           python runtime/phase04/tests/a1_postgres_restart_probe.py verify
@@ -228,3 +213,19 @@ jobs:
           assert 'verify_bearer' in api
           print('PASS: explicit loopback/local-only and fail-closed stubs')
           PY
+      - name: Reject leaked fixture credentials before PQE receipt upload
+        if: always()
+        id: issue82_artifact_audit
+        env:
+          ABC_ARTIFACT_PATHS: pqe-issue82/
+        run: python runtime/phase04/tests/ci_pg_fixture.py audit-artifacts
+      - name: Upload strict Issue82 PQE receipt
+        if: always() && steps.issue82_artifact_audit.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: abc-issue82-pqe-${{ github.run_id }}
+          path: pqe-issue82/
+          if-no-files-found: error
+      - name: Remove owned disposable PostgreSQL CI container
+        if: always()
+        run: python runtime/phase04/tests/ci_pg_fixture.py stop

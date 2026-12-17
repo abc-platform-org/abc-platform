@@ -23,30 +23,8 @@ jobs:
   synthetic-atomic-multi-process:
     runs-on: ubuntu-latest
     timeout-minutes: 22
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: abc-integration-only-password
-          POSTGRES_DB: abc_phase04_ci
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d abc_phase04_ci"
-          --health-interval 5s --health-timeout 5s --health-retries 12
     env:
       ABC_ENV: LOCAL_INTEGRATION_ONLY
-      ABC_TEST_PG_ADMIN_DSN: postgresql://postgres:abc-integration-only-password@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_DSN: postgresql://abc_app:integration-only-abc-app@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_WORKER_DSN: postgresql://abc_worker:integration-only-abc-worker@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_ORCHESTRATOR_DSN: postgresql://abc_orchestrator:integration-only-abc-orchestrator@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_ANSWER_WORKER_DSN: postgresql://abc_answer_worker:integration-only-abc-answer-worker@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_ENG03_DSN: postgresql://abc_eng03_worker:integration-only-eng03-worker@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_PIPELINE_DSN: postgresql://abc_pipeline_worker:integration-only-pipeline-worker@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_ENG04_LOGIN_DSN: postgresql://abc_eng04_ci_login:integration-only-eng04-review-login@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_ENG05_LOGIN_DSN: postgresql://abc_eng05_ci_login:integration-only-eng05-physical-login@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_ENG06_LOGIN_DSN: postgresql://abc_eng06_ci_login:integration-only-eng06-review-login@127.0.0.1:5432/abc_phase04_ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -54,6 +32,8 @@ jobs:
           python-version: '3.12'
       - name: Install pinned local test dependencies
         run: python -m pip install -r runtime/phase04/requirements.txt
+      - name: Start isolated PostgreSQL16 with job-scoped ephemeral credentials
+        run: python runtime/phase04/tests/ci_pg_fixture.py start
       - name: Bootstrap disposable physical SQL logins and all migrations 0001-0034
         shell: bash
         run: |
@@ -110,11 +90,21 @@ jobs:
           print(json.dumps(manifest,sort_keys=True))
           PY
           sha256sum a2/spiffe-atomic/bootstrap.log a2/spiffe-atomic/multi-instance.log a2/spiffe-atomic/private-mtls.log a2/spiffe-atomic/manifest.json > a2/spiffe-atomic/SHA256SUMS
-      - name: Upload strict synthetic-only security evidence
+      - name: Reject leaked fixture credentials before artifact upload
         if: always()
+        id: fixture_artifacts_1
+        env:
+          ABC_ARTIFACT_PATHS: |
+            a2/spiffe-atomic/
+        run: python runtime/phase04/tests/ci_pg_fixture.py audit-artifacts
+      - name: Upload strict synthetic-only security evidence
+        if: always() && steps.fixture_artifacts_1.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: a2-spiffe-atomic-${{ github.run_id }}
           path: a2/spiffe-atomic/
           retention-days: 30
           if-no-files-found: warn
+      - name: Remove owned disposable PostgreSQL CI container
+        if: always()
+        run: python runtime/phase04/tests/ci_pg_fixture.py stop

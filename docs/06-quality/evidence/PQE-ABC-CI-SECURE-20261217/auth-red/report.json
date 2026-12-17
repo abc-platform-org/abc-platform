@@ -1,0 +1,186 @@
+{
+  "schema": "pqe.report/v1",
+  "engine_version": "0.2.0",
+  "project": "abc-ci-secure",
+  "project_goal": "Scoped adversarial replay only; not release approval",
+  "language": "fa",
+  "commit": "1514700a77cd",
+  "started_at": "2026-12-17T09:35:23+00:00",
+  "finished_at": "2026-12-17T09:35:23+00:00",
+  "decision": {
+    "decision": "CONDITIONAL",
+    "reasons": [
+      "1 major (SEV1) finding(s)",
+      "check(s) failed: command.login_security"
+    ]
+  },
+  "goals": [],
+  "coverage": {
+    "GOAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "FUNCTIONAL": {
+      "state": "FAIL",
+      "checks": [
+        "command.login_security"
+      ]
+    },
+    "BUILD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ARCHITECTURE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "CODE_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "TEST_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_CONTRACT": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_ROBUSTNESS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "E2E_FLOW": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SECRETS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SAST": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_DEPENDENCIES": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_RUNTIME": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PERFORMANCE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "LOAD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_INTERACTION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_VISUAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_RESPONSIVE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ACCESSIBILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_LINKS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_SEO": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "MOBILE_STABILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PLATFORM_SECURITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "INTEGRITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "DOCUMENTATION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    }
+  },
+  "lifecycle": {
+    "new": 1,
+    "existing": 0,
+    "resolved_since_baseline": 0
+  },
+  "checks": [
+    {
+      "check_id": "command.login_security",
+      "title": "login_security",
+      "dimension": "FUNCTIONAL",
+      "status": "FAIL",
+      "summary": "exit code 1",
+      "findings": [
+        {
+          "check_id": "command.login_security",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Command failed: login_security",
+          "detail": "FF                                                                       [100%]\n=========================== short test summary info ============================\nFAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_live_login_probe_rejects_success_with_swapped_password\nFAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_login_probe_unrelated_network_error_cannot_satisfy_denial\n2 failed, 16 deselected in 0.14s",
+          "location": null,
+          "evidence": {
+            "key": "login_security",
+            "argv": [
+              "bash",
+              "-c",
+              "cd runtime/phase04 && python -m pytest -q --tb=no tests/test_ci_pg_fixture.py -k \"login_probe or live_login_probe\""
+            ]
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "82bbeedf881fa078"
+        }
+      ],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.login_security",
+          "file": ".",
+          "name": "login_security",
+          "status": "FAIL",
+          "duration_s": 0.6411076020003748,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-login_security.log"
+      ],
+      "duration_s": 0.641
+    }
+  ],
+  "fix_briefs": [],
+  "target": "all",
+  "totals": {
+    "checks": 1,
+    "findings": 1,
+    "by_severity": {
+      "SEV0": 0,
+      "SEV1": 1,
+      "SEV2": 0,
+      "SEV3": 0,
+      "INFO": 0
+    }
+  }
+}

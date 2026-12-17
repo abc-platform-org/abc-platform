@@ -5,6 +5,7 @@ The application's real staging validation is separately tested fail-closed;
 only the network-location check is injected for the ephemeral loopback database.
 """
 import os
+import secrets
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -12,19 +13,18 @@ from unittest.mock import patch
 
 import psycopg
 from psycopg import sql
+from psycopg.conninfo import make_conninfo
+from ci_pg_fixture import validate_fixture_env
 
 from abc_foundation import staging_migrate
 
-ADMIN=os.environ.get("ABC_TEST_PG_ADMIN_DSN")
-assert os.environ.get("ABC_ENV")=="LOCAL_INTEGRATION_ONLY" and ADMIN, "test-only database required"
-
-app_pass="disposable-test-app-"+("a"*40)
-worker_pass="disposable-test-worker-"+("b"*40)
-orchestrator_pass="disposable-test-orchestrator-"+("d"*40)
-answer_worker_pass="disposable-test-answer-worker-"+("e"*40)
-eng03_pass="disposable-test-eng03-"+("f"*40)
-pipeline_pass="disposable-test-pipeline-"+("g"*40)
-migration_pass="disposable-test-migrator-"+("c"*40)
+admin_cfg=validate_fixture_env(os.environ)["ADMIN_DSN"]
+ADMIN=make_conninfo(**admin_cfg)
+app_pass,worker_pass,orchestrator_pass,answer_worker_pass,eng03_pass,pipeline_pass,migration_pass=(
+    secrets.token_urlsafe(32) for _ in range(7))
+if os.environ.get("GITHUB_ACTIONS")=="true":
+    for value in (app_pass,worker_pass,orchestrator_pass,answer_worker_pass,eng03_pass,pipeline_pass,migration_pass):
+        print("::add-mask::"+value,flush=True)
 
 with psycopg.connect(ADMIN,autocommit=True) as con:
     con.execute(sql.SQL("""CREATE ROLE abc_staging_migrator LOGIN CREATEROLE
@@ -32,9 +32,9 @@ with psycopg.connect(ADMIN,autocommit=True) as con:
     con.execute("GRANT abc_app,abc_worker,abc_orchestrator,abc_answer_worker,abc_eng03_worker,abc_pipeline_worker TO abc_staging_migrator WITH ADMIN OPTION")
     con.execute("CREATE DATABASE abc_staging OWNER abc_staging_migrator")
 
-local=ADMIN.replace("postgres:abc-integration-only-password",
-                    "abc_staging_migrator:"+migration_pass).replace(
-                    "/abc_phase04_ci","/abc_staging")
+local=make_conninfo(**dict(admin_cfg,user="abc_staging_migrator",password=migration_pass,dbname="abc_staging"))
+if os.environ.get("GITHUB_ACTIONS")=="true":
+    print("::add-mask::"+local,flush=True)
 # Direct CI PG server has no managed TLS or private Render DNS. Treat only
 # local integration connection as a test substitute; real staging preflight
 # still rejects localhost, wrong DB/role and missing SSL.

@@ -1,0 +1,126 @@
+{
+  "abc_parent": "1514700a77cd4d0281d775576a8dc41419bfee81",
+  "pqe_commit": "b6065ee7c613a3f3f4d67311718cdf14a9dd85ad",
+  "tested_source": [
+    {
+      "path": ".github/workflows/a2-adr003-005-predeployment.yml",
+      "sha256": "50c4848eaf0e6241686923a4096c0e834f6d5534794873d13f62d5f614adc73e",
+      "git_blob": "b68e6195bebe47559a69642e58d4f2d4c378d564"
+    },
+    {
+      "path": ".github/workflows/a2-eng02-consent-five-engine.yml",
+      "sha256": "f2b0d3ab3c058d4753c48646bd6c09bd26fd7c5bd0a6d0c8a4a53b40654c2cfd",
+      "git_blob": "ec7033001621dfb5a2c6beb4a31150aaecee9b88"
+    },
+    {
+      "path": ".github/workflows/a2-g04b-postgres.yml",
+      "sha256": "c883ab8c1d2edb5236b044da07bf636b771e0cd1c79f64d5aa1604f412637a5c",
+      "git_blob": "a68eec0b6c703d8861530bfaa82a9441f688f1d1"
+    },
+    {
+      "path": ".github/workflows/a2-g06-resilience.yml",
+      "sha256": "eba64a76af96c8d87aa290d26d0911d4cf6c73c09313204d3ffb16e00b434d19",
+      "git_blob": "fd638f207fa2877f5325a7c8073e2a6ef61c866f"
+    },
+    {
+      "path": ".github/workflows/a2-scoped-engines.yml",
+      "sha256": "e83877306a629844fe90188d7a434f0506580cbfd84f983e487b44bedddaa2ac",
+      "git_blob": "d57842f85f5027cc81cc7a6f8f4b306451d8e9e4"
+    },
+    {
+      "path": ".github/workflows/a2-spiffe-atomic-pg.yml",
+      "sha256": "f7e670bc0fbdba2a19f5117d2b40352788362ab37bb08614bfd5c7f8c2d00799",
+      "git_blob": "0929f50df286eab4f5f5c9eea478272d81b0c0e7"
+    },
+    {
+      "path": ".github/workflows/phase04-combined-quality.yml",
+      "sha256": "d9ef4dfc41a42722661842fd87a5da0d5628162abc8bc2d4a2101d53115035c7",
+      "git_blob": "b31093c91d9ec1f97dbc1b78c6b3bf4b2c16b3cc"
+    },
+    {
+      "path": ".github/workflows/phase04-foundation.yml",
+      "sha256": "7cc36558bc0db775a11d563837f1a4d9754a7bdb37cc28e69a957ced3fcc0124",
+      "git_blob": "a6479be45305a24167e380d06fc1611f9dee2c93"
+    },
+    {
+      "path": "runtime/phase04/tests/bootstrap_postgres.py",
+      "sha256": "5da6108004a3dd6f8d55ae01dcadc7ea90ec08b0a2ddae6c58bfb182cc887d60",
+      "git_blob": "6905bab45dad2fbae14c00adb460df466eebb3a8"
+    },
+    {
+      "path": "runtime/phase04/tests/ci_pg_fixture.py",
+      "sha256": "9da0e99105e65988b352e0e78ec143536d12653edae683ea5eac4b9c889d7aa6",
+      "git_blob": "84c55c8e09f257bece1241727149c8bd2b5e9ba9"
+    },
+    {
+      "path": "runtime/phase04/tests/run_issue82_local.py",
+      "sha256": "d435009c1cc5f34d838148609e89b68bc50e5fb8368ce913e4fcdc96ceda57a2",
+      "git_blob": "d93878a1e54fdc21d61307cfefbb0ab3bd2ea902"
+    },
+    {
+      "path": "runtime/phase04/tests/test_ci_pg_fixture.py",
+      "sha256": "0398b5a1b5cca690d02049965f1b43122b2934ac43159895d7802c98e9eccc57",
+      "git_blob": "38a2bba800d9af7a62aa0f8329c1cafa0ecce164"
+    },
+    {
+      "path": "runtime/phase04/tests/verify_staging_migration_ci.py",
+      "sha256": "f84f731edd42970351a886193201f80fed8d59a19ba469f01dfac32419311acb",
+      "git_blob": "54465e1700aaff556a3ed2f470787a4ac0a601d9"
+    },
+    {
+      "path": "scripts/run_pqe_issue82.py",
+      "sha256": "22ac428bc6796ef0f72e890471f30fed08ec9317d6bae9df265680599fa7163c",
+      "git_blob": "b3a24c1ec230ba01ba87146d2455e1f5864d4143"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "README.md",
+      "sha256": "27fd60cb16a24f401101ac110bd5c817a71274e60eee4abb16f2c1af0e70c40c"
+    },
+    {
+      "path": "artifact-red/command-artifact_security.log",
+      "sha256": "7e908da4644f8d5176995b74f6e51917016a454c197d3276c422c0c8f7fea7d5"
+    },
+    {
+      "path": "artifact-red/report.json",
+      "sha256": "0a76a689b42426c2feb4af2724557006e79449fbd3e642bca6c13f85e27db552"
+    },
+    {
+      "path": "auth-red/command-login_security.log",
+      "sha256": "c85f23f2adc50da560c3a1c7ec18b17cee6919c43b9facec7f3dd79b0859986f"
+    },
+    {
+      "path": "auth-red/report.json",
+      "sha256": "60c263ec18fe609b487168aa72762b7613b22dd07f4e0a5f5879705023b5c832"
+    },
+    {
+      "path": "green/command-compile.log",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "green/command-fixture_security.log",
+      "sha256": "921524f0d2d2d7ed5bae63b3130bdb0abd90f51b462f3b28bf245052c83cdef8"
+    },
+    {
+      "path": "green/report.json",
+      "sha256": "5a4b1de5faaf22dc0ca36a47221cf46ae6e4aeb5051cd0b1cf1c37e1a1acfc29"
+    },
+    {
+      "path": "red/command-fixture_security.log",
+      "sha256": "ed3cb7a79e673d616dcc176b7ae5ae2ae3baddd8298879efccc124195ba3a786"
+    },
+    {
+      "path": "red/report.json",
+      "sha256": "794fdd2a920523b21f0f2113e5371c27c5cab5e8378b4e7b61639db69d74b80e"
+    },
+    {
+      "path": "strict-no-pg/command-strict_issue82.log",
+      "sha256": "c898cc5f618097b915810f3e61ab2ac2b390bb21256309eb878ceb0017c8f55e"
+    },
+    {
+      "path": "strict-no-pg/report.json",
+      "sha256": "b15d238fa0544b8c7afe19e8fc30cc6149962a2a1f7c505e1cbe602bc4a1ed34"
+    }
+  ]
+}

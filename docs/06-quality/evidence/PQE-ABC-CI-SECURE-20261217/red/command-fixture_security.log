@@ -1,0 +1,15 @@
+FFFFFFFFFFF                                                              [100%]
+=========================== short test summary info ============================
+FAILED tests/test_ci_pg_fixture.py::SourceCredentialTests::test_bootstrap_no_literal_login_password
+FAILED tests/test_ci_pg_fixture.py::SourceCredentialTests::test_no_literal_admin_password_replacement_in_migrator_probe
+FAILED tests/test_ci_pg_fixture.py::SourceCredentialTests::test_no_literal_database_credentials_in_workflows
+FAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_docker_arguments_loopback_and_secret_only_in_env
+FAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_malformed_or_foreign_container_not_restarted_or_removed
+FAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_mask_before_writing_and_never_emit_unmasked_values
+FAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_reject_hostaddr_and_options_and_service_overrides
+FAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_reject_non_loopback_endpoint_before_connect
+FAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_reject_wrong_database_role_port_missing_and_shared_values
+FAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_start_refuses_non_hosted_or_unowned_environment
+FAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_ten_roles_have_distinct_high_entropy_values
+11 failed in 0.23s
+

@@ -43,51 +43,14 @@ jobs:
           if [[ -f target/prototypes/abc-ai-studio-v2/index.html || -f target/prototypes/phase03/index.html ]]; then
             python -m playwright install --with-deps chromium
           fi
-      - name: Run PQE with disposable local fixtures
-        run: |
-          python - <<'PY'
-          import os
-          import secrets
-          import subprocess
-          import time
-          from pathlib import Path
-          from urllib.parse import urlsplit
-          import yaml
-
-          env = dict(os.environ, ABC_ENV='LOCAL_INTEGRATION_ONLY')
-          bootstrap = Path('target/runtime/phase04/tests/bootstrap_postgres.py')
-          started = False
-          try:
-              if bootstrap.is_file():
-                  existing = Path('target/.github/workflows/phase04-foundation.yml')
-                  fixtures = yaml.safe_load(existing.read_text())['jobs']['foundation']['env']
-                  password = secrets.token_hex(24)
-                  for key, value in fixtures.items():
-                      if not key.startswith('ABC_TEST_PG_') or key == 'ABC_TEST_PG_ADMIN_DSN':
-                          continue
-                      parsed = urlsplit(value)
-                      if (parsed.scheme, parsed.hostname, parsed.port, parsed.path) != ('postgresql', '127.0.0.1', 5432, '/abc_phase04_ci') or parsed.query or parsed.fragment:
-                          raise SystemExit('Expected a local synthetic PostgreSQL fixture')
-                      env[key] = value
-                      if parsed.password:
-                          print(f'::add-mask::{parsed.password}', flush=True)
-                  print(f'::add-mask::{password}', flush=True)
-                  env['ABC_TEST_PG_ADMIN_DSN'] = f'postgresql://postgres:{password}@127.0.0.1:5432/abc_phase04_ci'
-                  subprocess.run(['docker', 'run', '--detach', '--rm', '--name', 'abc-pqe-postgres', '--publish', '127.0.0.1:5432:5432', '--env', 'POSTGRES_PASSWORD', '--env', 'POSTGRES_DB=abc_phase04_ci', 'postgres:16'], env=dict(os.environ, POSTGRES_PASSWORD=password), check=True)
-                  started = True
-                  for _ in range(30):
-                      ready = subprocess.run(['docker', 'exec', 'abc-pqe-postgres', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'abc_phase04_ci'], capture_output=True)
-                      if ready.returncode == 0:
-                          break
-                      time.sleep(1)
-                  else:
-                      raise SystemExit('Synthetic PostgreSQL did not become ready')
-                  subprocess.run(['python', str(bootstrap)], env=env, check=True)
-              subprocess.run(['python', 'target/scripts/run_project_quality.py', 'target', 'pqe-report'], env=env, check=True)
-          finally:
-              if started:
-                  subprocess.run(['docker', 'stop', 'abc-pqe-postgres'], check=False)
-          PY
+      - name: Start scoped disposable PostgreSQL16
+        if: hashFiles('target/runtime/phase04/tests/bootstrap_postgres.py') != ''
+        run: python target/runtime/phase04/tests/ci_pg_fixture.py start
+      - name: Bootstrap disposable PostgreSQL16
+        if: hashFiles('target/runtime/phase04/tests/bootstrap_postgres.py') != ''
+        run: python target/runtime/phase04/tests/bootstrap_postgres.py
+      - name: Run pinned PQE with disposable local fixtures
+        run: python target/scripts/run_project_quality.py target pqe-report
       - name: Confirm exact commit and required PQE evidence
         env:
           EXPECTED_ABC_REVISION: ${{ github.event.pull_request.head.sha }}
@@ -137,8 +100,17 @@ jobs:
               with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as output:
                   output.write(text)
           PY
-      - uses: actions/upload-artifact@v4
+      - name: Reject fixture credential leak before artifact upload
         if: always()
+        id: fixture_artifact_audit
+        env:
+          ABC_ARTIFACT_PATHS: pqe-summary.md
+        run: python target/runtime/phase04/tests/ci_pg_fixture.py audit-artifacts
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.fixture_artifact_audit.outcome == 'success'
         with:
           name: abc-phase04-combined-pqe
           path: pqe-summary.md
+      - name: Remove owned disposable PostgreSQL CI container
+        if: always() && hashFiles('target/runtime/phase04/tests/ci_pg_fixture.py') != ''
+        run: python target/runtime/phase04/tests/ci_pg_fixture.py stop

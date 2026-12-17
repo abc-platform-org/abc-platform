@@ -1,0 +1,186 @@
+{
+  "schema": "pqe.report/v1",
+  "engine_version": "0.2.0",
+  "project": "abc-ci-secure",
+  "project_goal": "Scoped adversarial replay only; not release approval",
+  "language": "fa",
+  "commit": "1514700a77cd",
+  "started_at": "2026-12-17T09:28:19+00:00",
+  "finished_at": "2026-12-17T09:28:20+00:00",
+  "decision": {
+    "decision": "CONDITIONAL",
+    "reasons": [
+      "1 major (SEV1) finding(s)",
+      "check(s) failed: command.fixture_security"
+    ]
+  },
+  "goals": [],
+  "coverage": {
+    "GOAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "FUNCTIONAL": {
+      "state": "FAIL",
+      "checks": [
+        "command.fixture_security"
+      ]
+    },
+    "BUILD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ARCHITECTURE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "CODE_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "TEST_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_CONTRACT": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_ROBUSTNESS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "E2E_FLOW": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SECRETS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SAST": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_DEPENDENCIES": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_RUNTIME": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PERFORMANCE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "LOAD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_INTERACTION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_VISUAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_RESPONSIVE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ACCESSIBILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_LINKS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_SEO": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "MOBILE_STABILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PLATFORM_SECURITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "INTEGRITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "DOCUMENTATION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    }
+  },
+  "lifecycle": {
+    "new": 1,
+    "existing": 0,
+    "resolved_since_baseline": 0
+  },
+  "checks": [
+    {
+      "check_id": "command.fixture_security",
+      "title": "fixture_security",
+      "dimension": "FUNCTIONAL",
+      "status": "FAIL",
+      "summary": "exit code 1",
+      "findings": [
+        {
+          "check_id": "command.fixture_security",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Command failed: fixture_security",
+          "detail": "FFFFFFFFFFF                                                              [100%]\n=========================== short test summary info ============================\nFAILED tests/test_ci_pg_fixture.py::SourceCredentialTests::test_bootstrap_no_literal_login_password\nFAILED tests/test_ci_pg_fixture.py::SourceCredentialTests::test_no_literal_admin_password_replacement_in_migrator_probe\nFAILED tests/test_ci_pg_fixture.py::SourceCredentialTests::test_no_literal_database_credentials_in_workflows\nFAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_docker_arguments_loopback_and_secret_only_in_env\nFAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_malformed_or_foreign_container_not_restarted_or_removed\nFAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_mask_before_writing_and_never_emit_unmasked_values\nFAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_reject_hostaddr_and_options_and_service_overrides\nFAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_reject_non_loopback_endpoint_before_connect\nFAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_reject_wrong_database_role_port_missing_and_shared_values\nFAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_start_refuses_non_hosted_or_unowned_environment\nFAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_ten_roles_have_distinct_high_entropy_values\n11 failed in 0.23s",
+          "location": null,
+          "evidence": {
+            "key": "fixture_security",
+            "argv": [
+              "bash",
+              "-c",
+              "cd runtime/phase04 && python -m pytest -q --tb=no tests/test_ci_pg_fixture.py"
+            ]
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "6baceebe57a559bd"
+        }
+      ],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.fixture_security",
+          "file": ".",
+          "name": "fixture_security",
+          "status": "FAIL",
+          "duration_s": 0.9145559970002068,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-fixture_security.log"
+      ],
+      "duration_s": 0.915
+    }
+  ],
+  "fix_briefs": [],
+  "target": "all",
+  "totals": {
+    "checks": 1,
+    "findings": 1,
+    "by_severity": {
+      "SEV0": 0,
+      "SEV1": 1,
+      "SEV2": 0,
+      "SEV3": 0,
+      "INFO": 0
+    }
+  }
+}

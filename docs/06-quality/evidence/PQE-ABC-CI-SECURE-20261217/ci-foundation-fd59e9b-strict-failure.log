@@ -1,0 +1,64 @@
+test_issue82_eng06_correlated_boundary (unittest.loader._FailedTest.test_issue82_eng06_correlated_boundary) ... ERROR
+test_phase04_public_entry_recovery (unittest.loader._FailedTest.test_phase04_public_entry_recovery) ... ERROR
+test_issue82_redrive (unittest.loader._FailedTest.test_issue82_redrive) ... ERROR
+test_eng03_durable_pipeline (unittest.loader._FailedTest.test_eng03_durable_pipeline) ... ERROR
+
+======================================================================
+ERROR: test_issue82_eng06_correlated_boundary (unittest.loader._FailedTest.test_issue82_eng06_correlated_boundary)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_issue82_eng06_correlated_boundary
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/abc-platform/abc-platform/runtime/phase04/tests/test_issue82_eng06_correlated_boundary.py", line 23, in <module>
+    from abc_foundation.eng06_review_worker import SyntheticEng06ReviewWorker
+ModuleNotFoundError: No module named 'abc_foundation'
+
+
+======================================================================
+ERROR: test_phase04_public_entry_recovery (unittest.loader._FailedTest.test_phase04_public_entry_recovery)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_phase04_public_entry_recovery
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/abc-platform/abc-platform/runtime/phase04/tests/test_phase04_public_entry_recovery.py", line 22, in <module>
+    from abc_foundation.http_api import create_oidc_pg_http_server
+ModuleNotFoundError: No module named 'abc_foundation'
+
+
+======================================================================
+ERROR: test_issue82_redrive (unittest.loader._FailedTest.test_issue82_redrive)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_issue82_redrive
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/abc-platform/abc-platform/runtime/phase04/tests/test_issue82_redrive.py", line 10, in <module>
+    import test_issue82_eng06_correlated_boundary as lane
+  File "/home/runner/work/abc-platform/abc-platform/runtime/phase04/tests/test_issue82_eng06_correlated_boundary.py", line 23, in <module>
+    from abc_foundation.eng06_review_worker import SyntheticEng06ReviewWorker
+ModuleNotFoundError: No module named 'abc_foundation'
+
+
+======================================================================
+ERROR: test_eng03_durable_pipeline (unittest.loader._FailedTest.test_eng03_durable_pipeline)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_eng03_durable_pipeline
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/abc-platform/abc-platform/runtime/phase04/tests/test_eng03_durable_pipeline.py", line 16, in <module>
+    from abc_foundation.answer_index_consumer import AnswerIndexConsumer
+ModuleNotFoundError: No module named 'abc_foundation'
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+FAILED (errors=4)
+not all twelve local Issue #82 cases executed

@@ -67,6 +67,13 @@ def validate_fixture_env(env):
         raise ValueError("fixture roles must not share credentials")
     return values
 
+def require_local_dsns():
+    """One fail-closed validation entry point for all #82 fixture helpers."""
+    try:
+        return validate_fixture_env(os.environ)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from None
+
 def verify_login_pair(cfg, swapped_password, connect=psycopg.connect):
     def positive():
         with connect(**cfg,connect_timeout=4) as con:

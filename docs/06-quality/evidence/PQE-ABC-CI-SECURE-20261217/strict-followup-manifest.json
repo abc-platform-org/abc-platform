@@ -1,0 +1,102 @@
+{
+  "schema": "abc-ci-secure-strict-replay-followup-v1",
+  "recovery_parent": "fd59e9b2662fa96826aa329c311c461723ed1bde",
+  "parent_tree": "81a2df6ab6aa7b2448c832aa4d5af7e67042c489",
+  "pqe_exact_commit": "b6065ee7c613a3f3f4d67311718cdf14a9dd85ad",
+  "formal_phase_acceptance": false,
+  "database_replay_on_new_head": "PENDING",
+  "original_ci": {
+    "run_id": 50022465863,
+    "job_id": 154199140269,
+    "artifact_id": 17098664923,
+    "downloaded_zip_sha256": "f2776d4d492f08053fcbcb7d69a6a8f351653199ad3b0ce7128646a039a5153e",
+    "decision": "NO_GO",
+    "actual_test_cases_executed": 0,
+    "import_errors": 4
+  },
+  "tested_sources": [
+    {
+      "path": "runtime/phase04/tests/ci_pg_fixture.py",
+      "git_blob": "61de075893b835adf5a06ee6429f983b5335b02a",
+      "sha256": "7e4eadf19a8e7a95e3e6d94ccd25156d60553e5fa2bb26036d5fe4bc9f8d3380"
+    },
+    {
+      "path": "runtime/phase04/tests/issue82_redrive_fixture.py",
+      "git_blob": "57a9d404c86c894b5902e03b7c6bebfdae531519",
+      "sha256": "6ff1f7e877a47f18f1c2a315ce57c0645cb346065da07b3a20b649e93189aec2"
+    },
+    {
+      "path": "runtime/phase04/tests/run_issue82_local.py",
+      "git_blob": "e0b674d0c91f9bb5650113903a3f53d65ff4a1a4",
+      "sha256": "5bfe4ad9f6f6e7bc427142ca971d7e36f450ef77f3fbe07f0bb867452674951d"
+    },
+    {
+      "path": "runtime/phase04/tests/test_ci_pg_fixture.py",
+      "git_blob": "da709492b20541869de9997cc4d4161fe7f8d2ea",
+      "sha256": "9f3d30a2189b6824e0ec4f0399aa0f3b5577074c85d0b071292e8a20a3bceb97"
+    },
+    {
+      "path": "runtime/phase04/tests/test_issue82_redrive.py",
+      "git_blob": "d39c81ae077805fefbf6a98fb1cb234df9908b22",
+      "sha256": "e366d8cc8e41f219cc592e3e6ed7c139fef4e52b687cf1040fb40d00cccc6b1b"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "strict-import-red/command-strict_import_inventory.log",
+      "sha256": "ef36dc8842c7758321b35143d09604994e3a606f8656aecff25b9d6b3eb2e740"
+    },
+    {
+      "path": "strict-import-red/report.json",
+      "sha256": "70fa8b4509b4f822321b3236e779fc7d061168070cf6720e3c010ec46280ee9b"
+    },
+    {
+      "path": "strict-import-second-red/command-strict_import_inventory.log",
+      "sha256": "915600ee226826f6fb7eeb745fe55372f8b971e37ec6dff1b38e8b05f8ef0ff5"
+    },
+    {
+      "path": "strict-import-second-red/report.json",
+      "sha256": "9854b426fe620adbf93be50ceddbeed637c880463a55eefcf7be9fbf5e3bc776"
+    },
+    {
+      "path": "redrive-admin-red/command-exact_admin_guard.log",
+      "sha256": "06945d6940441eb2b00f1a285388c8590f26bb43d4462f7ea02ce1fa187906f5"
+    },
+    {
+      "path": "redrive-admin-red/report.json",
+      "sha256": "202ce206969ca18a994eb01d39390b3eb3d79aa1402fb0bff7da88687b364b13"
+    },
+    {
+      "path": "strict-import-green/command-compile.log",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "strict-import-green/command-fixture_security.log",
+      "sha256": "aa08d140ac15191ec3979d5dbe63eff7f5df8db50b62e44d61c181a8386c96f9"
+    },
+    {
+      "path": "strict-import-green/report.json",
+      "sha256": "2525f43b042528b4d65f41791d2057846f9808049639d11a434bbdff917ccece"
+    },
+    {
+      "path": "strict-no-pg-followup/command-strict_issue82.log",
+      "sha256": "fabc4020c5525021a5358125b6b468eb90cc3fba5c82455b097d1e7107217a9c"
+    },
+    {
+      "path": "strict-no-pg-followup/report.json",
+      "sha256": "2524b7cc6e60cc206c752b0a1ee2143a01de711e07bf9450582444b6d3f33681"
+    },
+    {
+      "path": "strict-unittest-green/command-fixture_ci_discovery.log",
+      "sha256": "cc7eeb44c2f61f62c8aad968813fd00acc0d6cd0f7b5395a49a337522851959e"
+    },
+    {
+      "path": "strict-unittest-green/report.json",
+      "sha256": "cecd5b274bd0c7a814d3d7f04da2b61b3cf703f61d1ae56c50fbf90a956bf642"
+    },
+    {
+      "path": "ci-foundation-fd59e9b-strict-failure.log",
+      "sha256": "0330b15c2430950c41b833694272eb1c87e8874b3c4a55bef8ab60b74e404a5a"
+    }
+  ]
+}

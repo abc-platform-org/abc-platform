@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import secrets
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -66,6 +67,32 @@ class SourceCredentialTests(unittest.TestCase):
         self.assertEqual(len(strict),1)
         self.assertNotIn("continue-on-error",strict[0])
 
+    def test_strict_suite_imports_all_twelve_with_owner_only_pythonpath(self):
+        # Actions executes a script from tests/ with PYTHONPATH pointing
+        # to the owner PQE checkout, without the ABC runtime directory.
+        runtime = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as temp:
+            script = r"""
+import importlib, os, runpy, subprocess, sys, unittest
+from pathlib import Path
+runner = Path(sys.argv[1])
+sys.path[0] = str(runner.parent)
+namespace = runpy.run_path(str(runner), run_name="strict_inventory_probe")
+loader = unittest.TestLoader()
+suite = loader.loadTestsFromNames(namespace["TEST_MODULES"])
+assert not loader.errors, loader.errors
+assert suite.countTestCases() == 12, suite.countTestCases()
+assert Path(importlib.import_module("abc_foundation").__file__).resolve().parent == runner.parent.parent / "abc_foundation"
+assert str(Path(sys.argv[2])) in os.environ["PYTHONPATH"].split(os.pathsep)
+subprocess.run([sys.executable, "-c", "import abc_foundation"], cwd=sys.argv[2], check=True)
+print("Twelve test identities resolved; fresh child imports ABC. No DB cases executed.")
+"""
+            env = dict(os.environ, PYTHONPATH=temp)
+            command = [sys.executable, "-c", script, str(runtime / "tests/run_issue82_local.py"), temp]
+            result = subprocess.run(command, cwd=runtime, env=env, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("Twelve test identities resolved", result.stdout)
+
     def test_bootstrap_no_literal_login_password(self):
         raw = Path(__file__).with_name("bootstrap_postgres.py").read_text()
         self.assertFalse(bool(re.search(r"(?i)\bPASSWORD[ \t]+['\"][^'\"\r\n]+['\"]", raw)),
@@ -93,6 +120,21 @@ class DisposableFixtureTests(unittest.TestCase):
         self.assertEqual(len({v["password"] for v in values.values()}), 10)
         self.assertTrue(all(len(v["password"]) >= 32 for v in values.values()))
         self.assertNotEqual(self.env, self.f.generate_fixture_env())
+
+    def test_redrive_guard_accepts_only_exact_validated_fixture_admin(self):
+        import issue82_redrive_fixture as operator
+        with patch.dict(os.environ, self.env, clear=True):
+            admin = self.env["ABC_TEST_PG_ADMIN_DSN"]
+            try:
+                operator._require_fixture_admin(admin)
+            except ValueError:
+                self.fail("validated exact fixture administrator was incorrectly denied")
+            for bad in (self.env["ABC_TEST_PG_DSN"], admin.replace("127.0.0.1", "example.invalid"), ""):
+                with self.assertRaises(ValueError):
+                    operator._require_fixture_admin(bad)
+        invalid = dict(self.env, ABC_TEST_PG_DSN="")
+        with patch.dict(os.environ, invalid, clear=True), self.assertRaises(SystemExit):
+            operator._require_fixture_admin(self.env["ABC_TEST_PG_ADMIN_DSN"])
 
     def test_reject_non_loopback_endpoint_before_connect(self):
         self.env["ABC_TEST_PG_ADMIN_DSN"] = self.env["ABC_TEST_PG_ADMIN_DSN"].replace("127.0.0.1", "example.invalid")

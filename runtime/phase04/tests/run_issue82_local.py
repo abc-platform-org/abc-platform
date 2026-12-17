@@ -1,9 +1,21 @@
 """Run the strict local Issue #82 trace/recovery suite and reject skips."""
 import os
+from pathlib import Path
 import sys
 import unittest
 
-from ci_pg_fixture import validate_fixture_env
+# The standalone script begins on tests/, while hosted CI's PYTHONPATH
+# points to the owner PQE source. Resolve ABC from the checkout, not cwd,
+# and preserve both import paths for the fresh worker processes.
+RUNTIME_ROOT = str(Path(__file__).resolve().parents[1])
+if RUNTIME_ROOT not in sys.path:
+    sys.path.insert(0, RUNTIME_ROOT)
+existing_pythonpath = os.environ.get("PYTHONPATH", "")
+os.environ["PYTHONPATH"] = os.pathsep.join(
+    [RUNTIME_ROOT] + [p for p in existing_pythonpath.split(os.pathsep) if p and p != RUNTIME_ROOT]
+)
+
+from ci_pg_fixture import require_local_dsns
 
 TEST_MODULES = (
     "test_issue82_eng06_correlated_boundary",
@@ -13,16 +25,15 @@ TEST_MODULES = (
 )
 
 
-def require_local_dsns():
-    try:
-        return validate_fixture_env(os.environ)
-    except ValueError as exc:
-        raise SystemExit(str(exc)) from None
-
-
 def main():
     require_local_dsns()
-    suite = unittest.defaultTestLoader.loadTestsFromNames(TEST_MODULES)
+    loader = unittest.TestLoader()
+    suite = loader.loadTestsFromNames(TEST_MODULES)
+    if loader.errors or suite.countTestCases() != 12:
+        print("strict Issue #82 inventory failed to resolve exactly twelve real tests", file=sys.stderr)
+        for error in loader.errors:
+            print(error, file=sys.stderr)
+        return 1
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     if result.testsRun != 12 or result.skipped:
         print("not all twelve local Issue #82 cases executed", file=sys.stderr)

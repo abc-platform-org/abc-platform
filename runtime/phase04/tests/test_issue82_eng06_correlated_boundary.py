@@ -83,7 +83,10 @@ class CorrelatedEng06HoldTests(unittest.TestCase):
         self.lane = signed_entry_lane()
         self.addCleanup(self.lane.doCleanups)
         self.lane.setUp()
-        self.correlation = str(uuid.uuid4())
+        # ENG01 signs the creation event with session_id as its correlation.
+        # Reuse that exact value for the fixture answer lane instead of
+        # starting a second trace at ENG02.
+        self.correlation = self.lane.sid
         self.link, _ = self.lane._verified_eng05_queue(
             correlation_id=self.correlation, separate_process=True)
         self.handoff = self.link["candidate"]["message"]["handoff_id"]
@@ -158,6 +161,91 @@ class CorrelatedEng06HoldTests(unittest.TestCase):
                 FROM abc.eng19_synthetic_outbox o WHERE o.handoff_id=%s""",
                 (self.lane.sid,self.handoff)).fetchone()
         self.assertEqual(row,("BLOCKED_PENDING_AUTHORITY",expected_jobs,expected_results,0))
+
+    def assert_entry_to_review_trace(self, *, final_count):
+        """Bind the signed API receipt to actual persisted artifacts on every edge."""
+        from abc_foundation.eng03_executor import _json_digest
+        from abc_foundation.eng19_review_consumer import _canonical_sha
+
+        scope=(self.lane.tenant,self.lane.branch,self.lane.sid)
+        with psycopg.connect(upstream.ADMIN, connect_timeout=4, row_factory=dict_row) as con:
+            entry=con.execute("""SELECT a.request_key,a.event_id::text,o.event_json
+                 FROM abc.eng01_create_audit a JOIN abc.outbox o ON o.event_id=a.event_id
+                 WHERE a.tenant_id=%s AND a.branch_id=%s AND a.session_id=%s""", scope).fetchall()
+            self.assertEqual(len(entry),1)
+            evt=entry[0]["event_json"]
+            self.assertEqual((entry[0]["request_key"],entry[0]["event_id"]),
+                             (self.lane.intent,self.lane.created["last_event_id"]))
+            self.assertEqual((evt["producer_engine_id"],evt["event_type"],
+                              evt["aggregate_version"],evt["correlation_id"]),
+                             ("ENG-01","SESSION_CREATED",0,self.correlation))
+            self.assertEqual((evt["tenant_id"],evt["branch_id"],evt["session_id"]),scope)
+            answers=con.execute("""SELECT a.aggregate_version,a.question_id,a.answer_id::text,
+                 e.evidence_id::text,e.evidence_json,trim(e.evidence_digest) AS digest,
+                 o.event_json,p.decision_id::text
+              FROM abc.eng02_answers a
+              JOIN abc.eng14_policy_audit p ON p.decision_id=a.policy_decision_id
+                   AND p.session_id=a.session_id AND p.tenant_id=a.tenant_id
+                   AND p.branch_id=a.branch_id AND p.aggregate_version=a.aggregate_version
+                   AND p.scope='QUESTION' AND p.decision='ALLOW'
+              JOIN abc.eng03_evidence_ledger e ON e.source_answer_id=a.answer_id
+                   AND e.session_id=a.session_id AND e.tenant_id=a.tenant_id
+                   AND e.branch_id=a.branch_id AND e.aggregate_version=a.aggregate_version
+                   AND e.policy_decision_id=p.decision_id
+              JOIN abc.eng03_input_jobs j ON j.job_id=e.source_job_id
+                   AND j.consumer_id=e.consumer_id AND j.source_event_id=e.source_event_id
+                   AND j.status='ACKED'
+              JOIN abc.outbox o ON o.event_id=e.source_event_id
+                   AND o.aggregate_id=a.session_id AND o.aggregate_version=a.aggregate_version
+              WHERE a.tenant_id=%s AND a.branch_id=%s AND a.session_id=%s
+                   AND e.consumer_id=%s ORDER BY a.aggregate_version""",
+                                (*scope,self.lane.consumer)).fetchall()
+            self.assertEqual([a["aggregate_version"] for a in answers],[1,2,3,4])
+            self.assertEqual(len({a["decision_id"] for a in answers}),4)
+            for a in answers:
+                o=a["event_json"]
+                self.assertEqual((o["tenant_id"],o["branch_id"],o["session_id"]),scope)
+                self.assertEqual((o["correlation_id"],o["producer_engine_id"],
+                                  o["event_type"],o["payload"]["answer_id"]),
+                                 (self.correlation,"ENG-02","ANSWER_RECORDED",a["answer_id"]))
+                self.assertEqual(_json_digest(a["evidence_json"]),a["digest"])
+            manifest=hashlib.sha256("|".join(sorted(f'{a["evidence_id"]}:{a["digest"]}'
+                                                  for a in answers)).encode()).hexdigest()
+            middle=con.execute("""SELECT i.correlation_id::text,i.message_sha256,
+                  e4.source_manifest_sha256,e4.output_sha256 AS analysis_hash,
+                  e4.output_bytes AS analysis,p.eng05_result_sha256 AS knowledge_hash,
+                  e5.output_bytes AS knowledge,h.artifact_sha256,
+                  h.status,h.from_engine,h.to_engine
+              FROM abc.eng19_review_inbox i
+              JOIN abc.eng05_ci_source_receipts p ON p.handoff_id=i.handoff_id
+              JOIN abc.eng04_ci_results e4 ON e4.job_id=p.eng04_job_id
+              JOIN abc.eng19_synthetic_results e5 ON e5.handoff_id=i.handoff_id
+              JOIN abc.eng19_synthetic_outbox h ON h.handoff_id=i.handoff_id
+              WHERE i.handoff_id=%s AND i.session_id=%s AND i.tenant_id=%s
+                AND i.branch_id=%s AND i.state_version=4
+                AND i.from_engine='ENG-04' AND i.to_engine='ENG-05'""",
+                                (self.handoff,self.lane.sid,self.lane.tenant,self.lane.branch)).fetchone()
+            self.assertIsNotNone(middle)
+            self.assertEqual((middle["correlation_id"],middle["message_sha256"],
+                              middle["source_manifest_sha256"]),
+                             (self.correlation,_canonical_sha(self.link["candidate"]["message"]),manifest))
+            self.assertEqual(hashlib.sha256(middle["analysis"]).hexdigest(),middle["analysis_hash"])
+            self.assertEqual(hashlib.sha256(middle["knowledge"]).hexdigest(),middle["knowledge_hash"])
+            self.assertEqual((middle["artifact_sha256"],middle["status"],
+                              middle["from_engine"],middle["to_engine"]),
+                             (middle["knowledge_hash"],"BLOCKED_PENDING_AUTHORITY","ENG-05","ENG-06"))
+            final=con.execute("""SELECT j.state_version,r.analysis_sha256,r.knowledge_sha256,
+                    r.output_sha256,r.output_bytes,r.status
+                 FROM abc.eng06_ci_results r JOIN abc.eng06_ci_jobs j USING(upstream_handoff)
+                 WHERE r.upstream_handoff=%s AND j.session_id=%s AND j.tenant_id=%s
+                   AND j.branch_id=%s AND r.engine_id='ENG-06'""",
+                               (self.handoff,self.lane.sid,self.lane.tenant,self.lane.branch)).fetchall()
+        self.assertEqual(len(final),final_count)
+        for r in final:
+            self.assertEqual((r["state_version"],r["analysis_sha256"],r["knowledge_sha256"],r["status"]),
+                             (4,middle["analysis_hash"],middle["knowledge_hash"],"BLOCKED_PROFESSIONAL_SOURCE"))
+            self.assertEqual(hashlib.sha256(r["output_bytes"]).hexdigest(),r["output_sha256"])
+            self.assertEqual(json.loads(r["output_bytes"])["decision"]["candidates"],[])
 
     def test_existing_artifact_yields_only_a_blocked_receipt_in_a_separate_process(self):
         self.seed_explicit_review()
@@ -264,6 +352,7 @@ class CorrelatedEng06HoldTests(unittest.TestCase):
                          ("ACKED",2,"BLOCKED_PROFESSIONAL_SOURCE",self.correlation))
         self.assertEqual(hashlib.sha256(payload).hexdigest(), digest)
         self.assertEqual(json.loads(payload)["decision"]["session_id"], self.lane.sid)
+        self.assert_entry_to_review_trace(final_count=1)
         path = public.ENDPOINT+"/"+self.lane.sid
         client = self.lane.client
         with client.serve() as api:
@@ -274,6 +363,35 @@ class CorrelatedEng06HoldTests(unittest.TestCase):
             self.assertEqual(client.call(api, public.ENDPOINT, self.lane.subject,
                 body=self.lane.payload, intent=self.lane.intent), (200,self.lane.created))
             self.assertEqual(client.call(api,path,self.lane.subject), (200,snapshot))
+
+    def test_withdrawal_during_worker_downtime_blocks_restarted_workers(self):
+        self.seed_explicit_review()
+        claim=self.crash_before_ack()
+        with psycopg.connect(upstream.ADMIN,connect_timeout=4) as con:
+            con.execute("""UPDATE abc.consent_evidence SET status='WITHDRAWN',
+                revoked_at=clock_timestamp() WHERE consent_id=%s""",(self.link["consent_id"],))
+        self.wait_for_real_expiry()
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            outcomes=list(pool.map(lambda _:self.child("06")["status"],range(3)))
+        self.assertEqual(outcomes,["NO_REVIEW_JOB"]*3)
+        with self.assertRaises(DomainError) as denied:
+            self.worker.ack(claim,self.worker.decide_blocked(claim))
+        self.assertEqual(denied.exception.code,"eng06_ack_fenced_or_denied")
+        self.assert_entry_to_review_trace(final_count=0)
+        self.assert_hold(expected_jobs=1,expected_results=0)
+
+    def test_new_checkpoint_during_worker_downtime_blocks_restarted_workers(self):
+        self.seed_explicit_review()
+        self.crash_before_ack()
+        path="/_foundation/v0/consultations/"+self.lane.sid+"/pause"
+        with self.lane.client.serve() as api:
+            status,checkpoint=self.lane.client.call(
+                api,path,self.lane.subject,body={},intent="issue82-downtime-pause",version=4)
+        self.assertEqual((status,checkpoint["state"],checkpoint["state_version"]),(200,"PAUSED",5))
+        self.wait_for_real_expiry()
+        self.assertEqual(self.child("06")["status"],"NO_REVIEW_JOB")
+        self.assert_entry_to_review_trace(final_count=0)
+        self.assert_hold(expected_jobs=1,expected_results=0)
 
     def test_three_process_crashes_dead_letter_without_downstream_or_silent_redrive(self):
         self.seed_explicit_review()

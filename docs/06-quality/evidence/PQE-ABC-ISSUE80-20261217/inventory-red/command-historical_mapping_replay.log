@@ -1,0 +1,15 @@
+
+Traceback (most recent call last):
+  File "/workspace/scratch/8afe6087e157/work/abc-issue80-current/scripts/build_issue80_handoff_crosswalk.py", line 192, in <module>
+    main()
+  File "/workspace/scratch/8afe6087e157/work/abc-issue80-current/scripts/build_issue80_handoff_crosswalk.py", line 182, in main
+    result=render()
+           ^^^^^^^^
+  File "/workspace/scratch/8afe6087e157/work/abc-issue80-current/scripts/build_issue80_handoff_crosswalk.py", line 175, in render
+    return json.dumps(build(),sort_keys=True,indent=2,ensure_ascii=False)+"\n"
+                      ^^^^^^^
+  File "/workspace/scratch/8afe6087e157/work/abc-issue80-current/scripts/build_issue80_handoff_crosswalk.py", line 134, in build
+    need(current-previous=={delta} and not previous-current,"review inventory delta must be adjudicated")
+  File "/workspace/scratch/8afe6087e157/work/abc-issue80-current/scripts/build_issue80_handoff_crosswalk.py", line 73, in need
+    raise ValueError(message)
+ValueError: review inventory delta must be adjudicated

@@ -16,7 +16,7 @@ from psycopg.conninfo import make_conninfo
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / "runtime/phase04"
 sys.path.insert(0, str(RUNTIME / "tests"))
-from ci_pg_fixture import validate_fixture_env, ROLE_BY_DSN
+from ci_pg_fixture import validate_fixture_env, ROLE_BY_DSN, require_server_loopback
 
 BASE = "abc_phase04_ci"
 CLONE = "abc_phase04_resume_ci"
@@ -27,6 +27,7 @@ def run():
     if any(cfg["host"] != "127.0.0.1" for cfg in values.values()):
         raise ValueError("resume SQL fixture requires explicit IPv4 loopback")
     admin = values["ADMIN_DSN"]
+    require_server_loopback(os.environ)
     with psycopg.connect(**admin, connect_timeout=4) as con:
         identity = con.execute(
             "SELECT current_database(),session_user,current_setting('server_version_num')"

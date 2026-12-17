@@ -51,6 +51,7 @@ jobs:
     timeout-minutes: 20
     env:
       ABC_ENV: LOCAL_INTEGRATION_ONLY
+      ABC_CI_SERVER_LOOPBACK: "1"
     steps:
       - uses: actions/checkout@v4
         with:

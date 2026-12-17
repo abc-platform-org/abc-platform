@@ -1,0 +1,6 @@
+FF                                                                       [100%]
+=========================== short test summary info ============================
+FAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_artifact_gate_rejects_raw_role_passwords_and_full_dsns_without_printing_them
+FAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_sanitized_command_preserves_exit_and_never_emits_fixture_credential
+2 failed, 11 deselected in 0.14s
+

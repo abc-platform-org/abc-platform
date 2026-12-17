@@ -2,12 +2,13 @@
 
 Not installed by production migrations, not an API, and not a worker privilege.
 """
+import os
 from pathlib import Path
 import uuid
 
 import psycopg
 
-from run_issue82_local import require_local_dsns
+from ci_pg_fixture import require_local_dsns
 
 
 TABLE = """
@@ -28,7 +29,10 @@ CREATE TABLE abc.issue82_ci_redrive (
 
 
 def _require_fixture_admin(admin):
-    if admin != require_local_dsns()["ADMIN_DSN"]:
+    require_local_dsns()
+    # Validate every env DSN before performing an exact string capability
+    # check. Never compare a raw DSN to a parsed dictionary.
+    if admin != os.environ["ABC_TEST_PG_ADMIN_DSN"]:
         raise ValueError("test administrator connection is required")
 
 

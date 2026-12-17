@@ -1,0 +1,20 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ SourceCredentialTests.test_strict_suite_imports_all_twelve_with_owner_only_pythonpath _
+runtime/phase04/tests/test_ci_pg_fixture.py:93: in test_strict_suite_imports_all_twelve_with_owner_only_pythonpath
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+E   AssertionError: 1 != 0 : Traceback (most recent call last):
+E     File "<string>", line 9, in <module>
+E   AssertionError: ['Failed to import test module: test_issue82_eng06_correlated_boundary\nTraceback (most recent call last):\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File "/workspace/scratch/8afe6087e157/work/abc-ci-secure-exact/runtime/phase04/tests/test_issue82_eng06_correlated_boundary.py", line 23, in <module>\n    from abc_foundation.eng06_review_worker import SyntheticEng06ReviewWorker\nModuleNotFoundError: No module named \'abc_foundation\'\n', 'Failed to import test module: test_phase04_public_entry_recovery\nTraceback (most recent call last):\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File "/workspace/scratch/8afe6087e157/work/abc-ci-secure-exact/runtime/phase04/tests/test_phase04_public_entry_recovery.py", line 22, in <module>\n    from abc_foundation.http_api import create_oidc_pg_http_server\nModuleNotFoundError: No module named \'abc_foundation\'\n', 'Failed to import test module: test_issue82_redrive\nTraceback (most recent call last):\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File "/workspace/scratch/8afe6087e157/work/abc-ci-secure-exact/runtime/phase04/tests/test_issue82_redrive.py", line 10, in <module>\n    import test_issue82_eng06_correlated_boundary as lane\n  File "/workspace/scratch/8afe6087e157/work/abc-ci-secure-exact/runtime/phase04/tests/test_issue82_eng06_correlated_boundary.py", line 23, in <module>\n    from abc_foundation.eng06_review_worker import SyntheticEng06ReviewWorker\nModuleNotFoundError: No module named \'abc_foundation\'\n', 'Failed to import test module: test_eng03_durable_pipeline\nTraceback (most recent call last):\n  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName\n    module = __import__(module_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File "/workspace/scratch/8afe6087e157/work/abc-ci-secure-exact/runtime/phase04/tests/test_eng03_durable_pipeline.py", line 16, in <module>\n    from abc_foundation.answer_index_consumer import AnswerIndexConsumer\nModuleNotFoundError: No module named \'abc_foundation\'\n']
+=============================== warnings summary ===============================
+../../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED runtime/phase04/tests/test_ci_pg_fixture.py::SourceCredentialTests::test_strict_suite_imports_all_twelve_with_owner_only_pythonpath
+1 failed, 19 deselected, 1 warning in 0.41s

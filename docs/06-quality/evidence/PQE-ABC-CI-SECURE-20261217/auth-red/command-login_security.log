@@ -1,0 +1,6 @@
+FF                                                                       [100%]
+=========================== short test summary info ============================
+FAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_live_login_probe_rejects_success_with_swapped_password
+FAILED tests/test_ci_pg_fixture.py::DisposableFixtureTests::test_login_probe_unrelated_network_error_cannot_satisfy_denial
+2 failed, 16 deselected in 0.14s
+

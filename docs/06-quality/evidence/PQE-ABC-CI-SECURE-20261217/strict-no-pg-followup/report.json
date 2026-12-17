@@ -1,0 +1,212 @@
+{
+  "schema": "pqe.report/v1",
+  "engine_version": "0.2.0",
+  "project": "ABC-ISSUE82",
+  "project_goal": "Strict local CI-only 12-case correlated synthetic workflow; not formal phase acceptance",
+  "language": "fa",
+  "commit": "fd59e9b2662f",
+  "started_at": "2026-12-17T13:29:27+00:00",
+  "finished_at": "2026-12-17T13:29:27+00:00",
+  "decision": {
+    "decision": "NO_GO",
+    "reasons": [
+      "hard-gate goal ISSUE82-CI-ONLY NOT_MET",
+      "1 major (SEV1) finding(s)",
+      "check(s) failed: command.strict_issue82"
+    ]
+  },
+  "goals": [
+    {
+      "goal_id": "ISSUE82-CI-ONLY",
+      "title": "Strict disposable PostgreSQL16 12-case replay",
+      "status": "NOT_MET",
+      "hard_gate": true,
+      "proposed": false,
+      "source": "",
+      "criteria": [
+        {
+          "kind": "check",
+          "reference": "command.strict_issue82",
+          "status": "FAIL",
+          "detail": "command.strict_issue82: exit code 1"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "GOAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "FUNCTIONAL": {
+      "state": "FAIL",
+      "checks": [
+        "command.strict_issue82"
+      ]
+    },
+    "BUILD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ARCHITECTURE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "CODE_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "TEST_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_CONTRACT": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_ROBUSTNESS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "E2E_FLOW": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SECRETS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SAST": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_DEPENDENCIES": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_RUNTIME": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PERFORMANCE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "LOAD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_INTERACTION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_VISUAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_RESPONSIVE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ACCESSIBILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_LINKS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_SEO": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "MOBILE_STABILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PLATFORM_SECURITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "INTEGRITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "DOCUMENTATION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    }
+  },
+  "lifecycle": {
+    "new": 1,
+    "existing": 0,
+    "resolved_since_baseline": 0
+  },
+  "checks": [
+    {
+      "check_id": "command.strict_issue82",
+      "title": "Twelve actual cases, no skips",
+      "dimension": "FUNCTIONAL",
+      "status": "FAIL",
+      "summary": "exit code 1",
+      "findings": [
+        {
+          "check_id": "command.strict_issue82",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Command failed: Twelve actual cases, no skips",
+          "detail": "fixture environment outside permitted local scope or libpq override",
+          "location": null,
+          "evidence": {
+            "key": "strict_issue82",
+            "argv": [
+              "/workspace/scratch/8afe6087e157/qa-venv/bin/python",
+              "tests/ci_pg_fixture.py",
+              "exec",
+              "--",
+              "/workspace/scratch/8afe6087e157/qa-venv/bin/python",
+              "tests/run_issue82_local.py"
+            ]
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "9e850ca5a1ba6cda"
+        }
+      ],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.strict_issue82",
+          "file": "runtime/phase04",
+          "name": "Twelve actual cases, no skips",
+          "status": "FAIL",
+          "duration_s": 0.24450424999986353,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-strict_issue82.log"
+      ],
+      "duration_s": 0.245
+    }
+  ],
+  "fix_briefs": [],
+  "target": "all",
+  "abc_exact_commit": "fd59e9b2662fa96826aa329c311c461723ed1bde",
+  "pqe_exact_commit": "b6065ee7c613a3f3f4d67311718cdf14a9dd85ad",
+  "acceptance_scope": "CI_ONLY_DISPOSABLE_PG16",
+  "formal_phase_acceptance": false,
+  "production_release_approved": false,
+  "totals": {
+    "checks": 1,
+    "findings": 1,
+    "by_severity": {
+      "SEV0": 0,
+      "SEV1": 1,
+      "SEV2": 0,
+      "SEV3": 0,
+      "INFO": 0
+    }
+  }
+}

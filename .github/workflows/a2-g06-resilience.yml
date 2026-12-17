@@ -13,25 +13,8 @@ jobs:
   g06-durable-resilience:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: abc-integration-only-password
-          POSTGRES_DB: abc_phase04_ci
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d abc_phase04_ci"
-          --health-interval 5s --health-timeout 5s --health-retries 12
     env:
       ABC_ENV: LOCAL_INTEGRATION_ONLY
-      ABC_TEST_PG_ADMIN_DSN: postgresql://postgres:abc-integration-only-password@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_DSN: postgresql://abc_app:integration-only-abc-app@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_ENG04_LOGIN_DSN: postgresql://abc_eng04_ci_login:integration-only-eng04-review-login@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_ENG05_LOGIN_DSN: postgresql://abc_eng05_ci_login:integration-only-eng05-physical-login@127.0.0.1:5432/abc_phase04_ci
-      ABC_TEST_PG_ENG06_LOGIN_DSN: postgresql://abc_eng06_ci_login:integration-only-eng06-review-login@127.0.0.1:5432/abc_phase04_ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,6 +22,8 @@ jobs:
           python-version: '3.12'
       - name: Install version-pinned local dependencies
         run: python -m pip install -r runtime/phase04/requirements.txt
+      - name: Start isolated PostgreSQL16 with job-scoped ephemeral credentials
+        run: python runtime/phase04/tests/ci_pg_fixture.py start
       - name: Bootstrap synthetic scoped PostgreSQL 16 and latest schema
         run: python runtime/phase04/tests/bootstrap_postgres.py
       - name: G06-01 through G06-06 actual worker crash, lease fencing, retry and revocation
@@ -58,14 +43,10 @@ jobs:
         run: |
           set -euo pipefail
           python runtime/phase04/tests/g06_postgres_restart_probe.py prepare
-      - name: G06-07 restart the actual PostgreSQL16 CI service container
-        shell: bash
+      - name: G06-07 restart the owned actual PostgreSQL16 CI container
         run: |
           set -euo pipefail
-          db="$(docker ps --filter ancestor=postgres:16 --format '{{.ID}}')"
-          test -n "$db"
-          test "$(printf '%s\n' "$db" | wc -l)" -eq 1
-          docker restart --time 2 "$db"
+          python runtime/phase04/tests/ci_pg_fixture.py restart
           echo 'real_pg16_service_restart=performed' | tee a2/g06/restart-execution.txt
       - name: G06-07 verify committed output survives reboot, reclaim stranded lease and prevent replay
         shell: bash
@@ -128,11 +109,21 @@ jobs:
           print(json.dumps(evidence,sort_keys=True))
           PY
           sha256sum a2/g06/*.log a2/g06/postgres-restart-state.json a2/g06/manifest.json > a2/g06/SHA256SUMS
-      - name: Upload G06 evidence, including failures
+      - name: Reject leaked fixture credentials before artifact upload
         if: always()
+        id: fixture_artifacts_1
+        env:
+          ABC_ARTIFACT_PATHS: |
+            a2/g06/
+        run: python runtime/phase04/tests/ci_pg_fixture.py audit-artifacts
+      - name: Upload G06 evidence, including failures
+        if: always() && steps.fixture_artifacts_1.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: a2-g06-${{ github.run_id }}
           path: a2/g06/
           if-no-files-found: warn
           retention-days: 30
+      - name: Remove owned disposable PostgreSQL CI container
+        if: always()
+        run: python runtime/phase04/tests/ci_pg_fixture.py stop

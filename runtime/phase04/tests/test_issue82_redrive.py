@@ -8,7 +8,7 @@ import psycopg
 
 import issue82_redrive_fixture as operator
 import test_issue82_eng06_correlated_boundary as lane
-from run_issue82_local import ROLE_BY_DSN, require_local_dsns
+from ci_pg_fixture import require_local_dsns
 
 
 @unittest.skipUnless(lane.WORKER_DSN and lane.upstream.ADMIN,

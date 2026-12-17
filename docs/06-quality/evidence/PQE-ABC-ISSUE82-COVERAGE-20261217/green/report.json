@@ -1,0 +1,234 @@
+{
+  "schema": "pqe.report/v1",
+  "engine_version": "0.2.0",
+  "project": "abc-stage2-exact",
+  "project_goal": "Scoped adversarial replay only; not release approval",
+  "language": "fa",
+  "commit": "ad08a0f05ce4",
+  "started_at": "2026-12-17T09:10:53+00:00",
+  "finished_at": "2026-12-17T09:10:54+00:00",
+  "decision": {
+    "decision": "CONDITIONAL",
+    "reasons": [
+      "1 major (SEV1) finding(s)",
+      "check(s) failed: command.strict_run"
+    ]
+  },
+  "goals": [],
+  "coverage": {
+    "GOAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "FUNCTIONAL": {
+      "state": "FAIL",
+      "checks": [
+        "command.coverage_inventory",
+        "command.compile",
+        "command.strict_run"
+      ]
+    },
+    "BUILD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ARCHITECTURE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "CODE_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "TEST_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_CONTRACT": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_ROBUSTNESS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "E2E_FLOW": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SECRETS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SAST": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_DEPENDENCIES": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_RUNTIME": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PERFORMANCE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "LOAD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_INTERACTION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_VISUAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_RESPONSIVE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ACCESSIBILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_LINKS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_SEO": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "MOBILE_STABILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PLATFORM_SECURITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "INTEGRITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "DOCUMENTATION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    }
+  },
+  "lifecycle": {
+    "new": 1,
+    "existing": 0,
+    "resolved_since_baseline": 0
+  },
+  "checks": [
+    {
+      "check_id": "command.coverage_inventory",
+      "title": "coverage_inventory",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.coverage_inventory",
+          "file": ".",
+          "name": "coverage_inventory",
+          "status": "PASS",
+          "duration_s": 0.3243416409995916,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-coverage_inventory.log"
+      ],
+      "duration_s": 0.324
+    },
+    {
+      "check_id": "command.compile",
+      "title": "compile",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.compile",
+          "file": ".",
+          "name": "compile",
+          "status": "PASS",
+          "duration_s": 0.04294159100027173,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-compile.log"
+      ],
+      "duration_s": 0.043
+    },
+    {
+      "check_id": "command.strict_run",
+      "title": "strict_run",
+      "dimension": "FUNCTIONAL",
+      "status": "FAIL",
+      "summary": "exit code 1",
+      "findings": [
+        {
+          "check_id": "command.strict_run",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Command failed: strict_run",
+          "detail": "missing or invalid fixture DSN: ABC_TEST_PG_ADMIN_DSN",
+          "location": null,
+          "evidence": {
+            "key": "strict_run",
+            "argv": [
+              "bash",
+              "-c",
+              "cd runtime/phase04 && python tests/run_issue82_local.py"
+            ]
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "9c95b557f052249f"
+        }
+      ],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.strict_run",
+          "file": ".",
+          "name": "strict_run",
+          "status": "FAIL",
+          "duration_s": 0.14396930599923508,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-strict_run.log"
+      ],
+      "duration_s": 0.144
+    }
+  ],
+  "fix_briefs": [],
+  "target": "all",
+  "totals": {
+    "checks": 3,
+    "findings": 1,
+    "by_severity": {
+      "SEV0": 0,
+      "SEV1": 1,
+      "SEV2": 0,
+      "SEV3": 0,
+      "INFO": 0
+    }
+  }
+}

@@ -1,0 +1,5 @@
+collected 9
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError: historic twelve-case coverage lost

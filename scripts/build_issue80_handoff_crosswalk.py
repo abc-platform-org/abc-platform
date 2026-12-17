@@ -8,7 +8,7 @@ from pathlib import Path
 from build_phase04_ownership_audit import build as build_inventory
 from build_phase04_ownership_audit import git
 
-BASE = "0701a4742f308bdfaea361333608b430159e6783"
+BASE = "9a5d7ee0f8d91411eaf4e9e40347e39b1a42b332"
 G = "governance/"
 T = "runtime/phase04/tests/"
 R = "runtime/phase04/abc_foundation/"

@@ -1,0 +1,44 @@
+{
+  "schema": "abc.wp01.pqe.summary.v1",
+  "date": "2026-12-18",
+  "source": {
+    "head": "21ccd9300d115187887bc22c75869914284946f2",
+    "tree": "d3efe12148b354d4cf2b99327e5aba082b2a70c1"
+  },
+  "owner_pqe_commit": "b6065ee7c613a3f3f4d67311718cdf14a9dd85ad",
+  "decision": "NO_GO",
+  "exit_code": 1,
+  "goals": [
+    {
+      "id": "WP01-SOURCE",
+      "status": "MET"
+    },
+    {
+      "id": "WP01-NO-LOSS",
+      "status": "NOT_MET"
+    },
+    {
+      "id": "WP01-TEST",
+      "status": "MET"
+    },
+    {
+      "id": "WP01-ROLLBACK",
+      "status": "MET"
+    }
+  ],
+  "adversarial": "9/9 rejected",
+  "pr_snapshot": {
+    "count": 167,
+    "ancestor": 146,
+    "exact": 1,
+    "diverged": 20,
+    "exact_direct_files": 3,
+    "unresolved": 17
+  },
+  "hashes": {
+    "report_sha256": "4013df44f073a264188d568c0a4a8e4c8ff13976de2b8825176381ee72e151fd",
+    "snapshot_sha256": "b30e0a6769bd95b8e755779cbfbe4b3c6957fd3e9f49a0c9fdb7cc2f4a2808cf",
+    "verifier_sha256": "0f0ded89f04c13f4534af9dbb72e17841e129e2eb0e8780713651b6e3c29c5e8"
+  },
+  "scope": "Summary of actual owner-PQE receipt admission. Raw artifacts not re-published. Same-tree hosted CI, no new full runtime run. No independent acceptance or release."
+}

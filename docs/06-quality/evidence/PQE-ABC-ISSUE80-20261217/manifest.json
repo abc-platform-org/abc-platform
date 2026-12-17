@@ -1,0 +1,92 @@
+{
+  "schema": "ABC-ISSUE80-REVIEW-PACKET-V2",
+  "source_commit": "cead1e8a26ccfe5b053b51c4f14eed7fe6dc86b9",
+  "source_tree": "0af2ae7a1240ed16e2be08add18a049e1acebdbb",
+  "historical_builder_commit": "42b8e150d10c5fc8796f650c070b5d571d356041",
+  "pqe_exact_commit": "b6065ee7c613a3f3f4d67311718cdf14a9dd85ad",
+  "scope": "REVIEW_PACKET_ONLY",
+  "architecture_approval": null,
+  "independent_security_approval": null,
+  "formal_phase_acceptance": false,
+  "source_files": [
+    {
+      "path": "scripts/build_issue80_handoff_crosswalk.py",
+      "sha256": "885e3830439814cda9bae234053fa5b446f135a65d028314cd0143ebf08b10bc",
+      "git_blob": "45db6f38632fa716b6ea24cdb0264723c76f93a9"
+    },
+    {
+      "path": "scripts/test_issue80_handoff_crosswalk.py",
+      "sha256": "95b4cac4ea3869fa53f0615f9d798a9f6de229086a863d16dd7f5ba06833bf64",
+      "git_blob": "e16c590e67d8e5b158e20bf846c6c64a2f1a9c54"
+    },
+    {
+      "path": "scripts/run_pqe_issue80.py",
+      "sha256": "96fbdbed2a8645fc2da10ddc57e0d478a60a47d4247fc89253b71c6673238160",
+      "git_blob": "669c0f39259f7f8f71ecaaddb446c7770bced004"
+    },
+    {
+      "path": "governance/abc_issue80_handoff_crosswalk.v2.review.json",
+      "sha256": "e08e1e32e63b44c8bc7e340d1af9ced9e68673723a4d7d56fc3575c9858cf734",
+      "git_blob": "c9d443b22bd0a7cbb363a759cfbd8f539ac9f235"
+    },
+    {
+      "path": ".github/workflows/issue80-review-crosswalk.yml",
+      "sha256": "a72115fb83e6d8da036c1e279104ba7e0ffb9b3e27b29b262545fd0e758713d2",
+      "git_blob": "f632d3770a667472ea4c3493393616ae6dae0a47"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "duplicate-red/command-duplicate_contracts.log",
+      "sha256": "de6a2197b8a6261e52880de02aefc803d504684707c9a9210e5c5f9a7ccd10a3"
+    },
+    {
+      "path": "duplicate-red/report.json",
+      "sha256": "a700ebe64edc44c8d6e1cbb95100fe0955140ac5cc412d28611e59f8fdc6c581"
+    },
+    {
+      "path": "green/command-compile.log",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "green/command-crosswalk_adversarial.log",
+      "sha256": "b3f2e74b3707b5cd2b41ca572259bdf4325988b41e5d891d50a38c19068dcdb9"
+    },
+    {
+      "path": "green/command-deterministic_crosswalk.log",
+      "sha256": "53f13fc40747d5e06ae2b1a3d778d0977d0f518217ad67f817c33cba56be932a"
+    },
+    {
+      "path": "green/report.json",
+      "sha256": "ba59e16a246a994796b9de0e8848e7b842f9223dda635529c3605d537cd966c7"
+    },
+    {
+      "path": "head-scope-red/command-head_source_fence.log",
+      "sha256": "0f2e9ccc826fea4eab3bc00917c70db49057e864f5ccd973e2e72646f514e845"
+    },
+    {
+      "path": "head-scope-red/report.json",
+      "sha256": "40128c35852f100701119ea69d6410d0c9004ebe3181c76ffd884f0089fd6bc7"
+    },
+    {
+      "path": "inventory-red/command-historical_mapping_replay.log",
+      "sha256": "643f4f4c511cff5bb4c5013b96476d085ef89bfe0eefe97a080a0ea230c39322"
+    },
+    {
+      "path": "inventory-red/report.json",
+      "sha256": "41f2645fc832f03b20215e130f1fe74d51be6bff92420890fdaca23e4f8ae4f0"
+    },
+    {
+      "path": "strict-green/command-review_crosswalk.log",
+      "sha256": "53f13fc40747d5e06ae2b1a3d778d0977d0f518217ad67f817c33cba56be932a"
+    },
+    {
+      "path": "strict-green/command-review_tests.log",
+      "sha256": "6159d0d32c4119c301e85ff1b07a31c3726718f4cc77b94b6b29beaebc66cef1"
+    },
+    {
+      "path": "strict-green/report.json",
+      "sha256": "4b84ef77d85e638efda276a8750347675f9f463515e6cd4372239b2ea9b013a4"
+    }
+  ]
+}

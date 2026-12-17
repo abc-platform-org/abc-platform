@@ -1,0 +1,47 @@
+name: ABC Issue 80 bounded review packet
+on:
+  pull_request:
+    paths:
+      - 'runtime/phase04/**'
+      - 'contracts/**'
+      - 'governance/**'
+      - 'docs/04-platform/API_IMPLEMENTATION_MATRIX.csv'
+      - 'scripts/build_phase04_ownership_audit.py'
+      - 'scripts/build_issue80_handoff_crosswalk.py'
+      - 'scripts/test_issue80_handoff_crosswalk.py'
+      - 'scripts/run_pqe_issue80.py'
+      - '.github/workflows/issue80-review-crosswalk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  crosswalk-review-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install ABC test dependencies
+        run: python -m pip install -r runtime/phase04/requirements.txt
+      - name: Checkout exact owner PQE
+        uses: actions/checkout@v4
+        with:
+          repository: hypermindedd/Project-quallity-engine
+          ref: b6065ee7c613a3f3f4d67311718cdf14a9dd85ad
+          path: owner-pqe
+          persist-credentials: false
+      - name: Run fail-closed review packet scope (not phase acceptance)
+        env:
+          PYTHONPATH: ${{ github.workspace }}/owner-pqe/src
+        run: python scripts/run_pqe_issue80.py pqe-issue80 owner-pqe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: abc-issue80-review-pqe-${{ github.run_id }}
+          path: pqe-issue80/
+          if-no-files-found: error

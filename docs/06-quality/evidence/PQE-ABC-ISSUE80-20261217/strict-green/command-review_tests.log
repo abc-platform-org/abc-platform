@@ -1,0 +1,25 @@
+
+test_all_current_modules_receive_explicit_review_disposition (test_issue80_handoff_crosswalk.CrosswalkTests.test_all_current_modules_receive_explicit_review_disposition) ... ok
+test_authorizing_schema_drift_is_denied (test_issue80_handoff_crosswalk.CrosswalkTests.test_authorizing_schema_drift_is_denied) ... ok
+test_changing_one_edge_owner_is_denied (test_issue80_handoff_crosswalk.CrosswalkTests.test_changing_one_edge_owner_is_denied) ... ok
+test_check_rejects_changed_reviewed_source_on_candidate_head (test_issue80_handoff_crosswalk.CrosswalkTests.test_check_rejects_changed_reviewed_source_on_candidate_head) ... ok
+test_duplicate_canonical_id_is_denied_even_if_last_row_is_valid (test_issue80_handoff_crosswalk.CrosswalkTests.test_duplicate_canonical_id_is_denied_even_if_last_row_is_valid) ... ok
+test_duplicate_handoff_is_denied_even_if_last_row_is_valid (test_issue80_handoff_crosswalk.CrosswalkTests.test_duplicate_handoff_is_denied_even_if_last_row_is_valid) ... ok
+test_duplicate_policy_gate_is_denied_even_if_last_row_is_valid (test_issue80_handoff_crosswalk.CrosswalkTests.test_duplicate_policy_gate_is_denied_even_if_last_row_is_valid) ... ok
+test_exact_tree_and_reproducible_document (test_issue80_handoff_crosswalk.CrosswalkTests.test_exact_tree_and_reproducible_document) ... ok
+test_guards_preserve_stops (test_issue80_handoff_crosswalk.CrosswalkTests.test_guards_preserve_stops) ... ok
+test_historical_approval_does_not_roll_forward (test_issue80_handoff_crosswalk.CrosswalkTests.test_historical_approval_does_not_roll_forward) ... ok
+test_invented_automation_transport_owner_is_denied (test_issue80_handoff_crosswalk.CrosswalkTests.test_invented_automation_transport_owner_is_denied) ... ok
+test_operational_adapter_is_denied (test_issue80_handoff_crosswalk.CrosswalkTests.test_operational_adapter_is_denied) ... ok
+test_removed_runtime_module_cannot_be_silently_adjudicated (test_issue80_handoff_crosswalk.CrosswalkTests.test_removed_runtime_module_cannot_be_silently_adjudicated) ... ok
+test_roles_and_legacy_transport_are_not_interchangeable (test_issue80_handoff_crosswalk.CrosswalkTests.test_roles_and_legacy_transport_are_not_interchangeable) ... ok
+test_unknown_added_module_cannot_be_silently_adjudicated (test_issue80_handoff_crosswalk.CrosswalkTests.test_unknown_added_module_cannot_be_silently_adjudicated) ... ok
+test_eng07_denies_blocked_review_only_and_version_mutations (test_engine_handoff_ownership_review.EngineHandoffOwnershipReviewTests.test_eng07_denies_blocked_review_only_and_version_mutations) ... ok
+test_proposed_owners_and_legacy_bindings_match_registries (test_engine_handoff_ownership_review.EngineHandoffOwnershipReviewTests.test_proposed_owners_and_legacy_bindings_match_registries) ... ok
+test_technical_plan_adapter_is_versioned_review_only (test_engine_handoff_ownership_review.EngineHandoffOwnershipReviewTests.test_technical_plan_adapter_is_versioned_review_only) ... ok
+test_three_declared_edges_pass_preflight_only (test_engine_handoff_ownership_review.EngineHandoffOwnershipReviewTests.test_three_declared_edges_pass_preflight_only) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 4.172s
+
+OK

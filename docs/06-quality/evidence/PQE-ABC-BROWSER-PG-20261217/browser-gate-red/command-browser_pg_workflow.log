@@ -1,0 +1,15 @@
+
+test_foundation_has_required_nonoptional_owner_pqe_browser_pg_replay (test_browser_pg_contract.BrowserPGWorkflowTests.test_foundation_has_required_nonoptional_owner_pqe_browser_pg_replay) ... FAIL
+
+======================================================================
+FAIL: test_foundation_has_required_nonoptional_owner_pqe_browser_pg_replay (test_browser_pg_contract.BrowserPGWorkflowTests.test_foundation_has_required_nonoptional_owner_pqe_browser_pg_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8afe6087e157/work/abc-browser-pg/scripts/test_browser_pg_contract.py", line 14, in test_foundation_has_required_nonoptional_owner_pqe_browser_pg_replay
+    self.assertEqual(len(browser), 1, "twelve Chromium/PG paths have no strict owner-PQE replay")
+AssertionError: 0 != 1 : twelve Chromium/PG paths have no strict owner-PQE replay
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (failures=1)

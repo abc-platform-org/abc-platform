@@ -1,0 +1,75 @@
+{
+  "schema": "ABC-BROWSER-PG-SKIP-REPLAY-v1",
+  "source_parent": "684646bce61e4b806585c44554dd5e9ac8981521",
+  "source_tree": "3d4ac9b0ba683ee7f7b9df676041735954536adf",
+  "previous_skips_job_id": 154343676198,
+  "previous_skips": 12,
+  "pqe_exact_commit": "b6065ee7c613a3f3f4d67311718cdf14a9dd85ad",
+  "scope": "CI_SYNTHETIC_CHROMIUM_PG16_ONLY",
+  "physical_device_acceptance": false,
+  "formal_phase_acceptance": false,
+  "strict_browser_pg_replay": "PENDING_REAL_CI",
+  "source_files": [
+    {
+      "path": "scripts/run_pqe_browser_pg.py",
+      "sha256": "1855f6ee530162d245f0df7911ff58932861c5fa0e3935d0bbd8a8e9d6ebfaf1",
+      "git_blob": "74453540ff784f8166365590b329a0b8c9ecaf78"
+    },
+    {
+      "path": "scripts/test_browser_pg_contract.py",
+      "sha256": "886bc2637860f8c94cd6fc29f26f8ac6ffc49dc224749d46e398db440fa37aac",
+      "git_blob": "6baf2d689ff3bb2de6f31d32139d42ac6eb1f554"
+    },
+    {
+      "path": ".github/workflows/phase04-foundation.yml",
+      "sha256": "35ed5911fd0bf31a52c181ec2ed3db8327ecbde53aadd5557b003e895a4e2515",
+      "git_blob": "a527528a6d4073acefd4d0ce22d34a1dbb51bbaf"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "browser-admission-green/command-browser_admission.log",
+      "sha256": "04e25ba2dd5379043c48e1ec5ddc03e10281e425775653930c3fc72403b91aae"
+    },
+    {
+      "path": "browser-admission-green/command-compile.log",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "browser-admission-green/report.json",
+      "sha256": "675c3ffd0b1a8cef4bf6c6d0f19a8f4b796675c7ac866dc6c28b9563694974ba"
+    },
+    {
+      "path": "browser-gate-red/command-browser_pg_workflow.log",
+      "sha256": "cb41d633282618b531f6093d3626be4afb68390cd3b93bbf7d906b193aa20933"
+    },
+    {
+      "path": "browser-gate-red/report.json",
+      "sha256": "d13f03932b5ace297556d1ee4aa3fa960009fd7799fca2b781a5a83850884093"
+    },
+    {
+      "path": "secure-regression-green/command-fixture_security.log",
+      "sha256": "156ab2a2797f21e92f0602076f4f1b41fb2451078a88f1ecdd8aa6c77a116ab3"
+    },
+    {
+      "path": "secure-regression-green/command-review_scope.log",
+      "sha256": "53f13fc40747d5e06ae2b1a3d778d0977d0f518217ad67f817c33cba56be932a"
+    },
+    {
+      "path": "secure-regression-green/report.json",
+      "sha256": "7647d2bd21deb6fd3fadd9c493b164c85283ca1265ef0b39730e8dffb39b4fad"
+    },
+    {
+      "path": "strict-no-pg/command-browser_admission.log",
+      "sha256": "826d7370f1e21d1852d9c9c0873640b956f7b304de8f070e05d3180bc8b26716"
+    },
+    {
+      "path": "strict-no-pg/command-browser_pg_replay.log",
+      "sha256": "fabc4020c5525021a5358125b6b468eb90cc3fba5c82455b097d1e7107217a9c"
+    },
+    {
+      "path": "strict-no-pg/report.json",
+      "sha256": "5ec277840dc7dc400a394b33b28b1177cb0adc06c22e5dcda71b13795a0ba495"
+    }
+  ]
+}

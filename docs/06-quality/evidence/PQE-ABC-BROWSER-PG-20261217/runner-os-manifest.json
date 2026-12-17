@@ -1,0 +1,50 @@
+{
+  "schema": "ABC-BROWSER-PG-RUNNER-COMPATIBILITY-v1",
+  "parent": "b18572660c63496b747e51e40db18e32f647f318",
+  "pqe_exact_commit": "b6065ee7c613a3f3f4d67311718cdf14a9dd85ad",
+  "failed_job_id": 154354011368,
+  "failed_run_id": 50067511157,
+  "strict_browser_cases_executed": 0,
+  "formal_phase_acceptance": false,
+  "actual_new_ci": "PENDING",
+  "source_files": [
+    {
+      "path": ".github/workflows/phase04-foundation.yml",
+      "sha256": "e05805454417a6c996485ec4df898df84e807055be53748e91f42ca5c3d48610"
+    },
+    {
+      "path": "scripts/test_browser_pg_contract.py",
+      "sha256": "26231a6160e33264bfad9bbaeeeebf8a00d4bf03be099e83a166713d6bfdd474"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "runner-os-red/command-browser_admission.log",
+      "sha256": "98753bea95250c828304a9dd49e2ca1cb88466d95990f8d1c15e34895cbe0e69"
+    },
+    {
+      "path": "runner-os-red/report.json",
+      "sha256": "fcb9a08716fed950afb5ef731aaa37a6029ef6697e15ec687bd94db8c5920aac"
+    },
+    {
+      "path": "runner-os-green/command-browser_admission.log",
+      "sha256": "afac06808fa48c87ab10a49d7e02942fc81b0f521447c22146c01d39efdab5e5"
+    },
+    {
+      "path": "runner-os-green/command-fixture_security.log",
+      "sha256": "1c289fbd5cd2ca10169a0efd7886317315d32b16d67e9c87ba78e6efc2b09312"
+    },
+    {
+      "path": "runner-os-green/command-review_scope.log",
+      "sha256": "53f13fc40747d5e06ae2b1a3d778d0977d0f518217ad67f817c33cba56be932a"
+    },
+    {
+      "path": "runner-os-green/report.json",
+      "sha256": "4db8d3b7109e4a7f25244727084ce43b153b0aef6fd0f8e5d0a1808ad7514d69"
+    },
+    {
+      "path": "ci-b185726-runner-failure.log",
+      "sha256": "83218657f7a13a657cf0bb5660cc19c2367ba85501798bd408c6174b22577ab7"
+    }
+  ]
+}

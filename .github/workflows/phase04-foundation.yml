@@ -46,7 +46,8 @@ permissions:
   contents: read
 jobs:
   foundation:
-    runs-on: ubuntu-latest
+    # Playwright 1.56 supports this runner's Chromium dependencies; avoid OS drift.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       ABC_ENV: LOCAL_INTEGRATION_ONLY

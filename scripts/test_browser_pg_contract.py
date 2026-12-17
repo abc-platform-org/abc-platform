@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class BrowserPGWorkflowTests(unittest.TestCase):
     def test_foundation_has_required_nonoptional_owner_pqe_browser_pg_replay(self):
         job = yaml.safe_load((ROOT / ".github/workflows/phase04-foundation.yml").read_text())["jobs"]["foundation"]
+        self.assertEqual(job["runs-on"],"ubuntu-24.04",
+                         "pinned Playwright 1.56.0 must not drift to unsupported Ubuntu 26.04")
         steps = job["steps"]
         browser = [i for i,s in enumerate(steps) if "scripts/run_pqe_browser_pg.py" in s.get("run","")]
         self.assertEqual(len(browser), 1, "twelve Chromium/PG paths have no strict owner-PQE replay")

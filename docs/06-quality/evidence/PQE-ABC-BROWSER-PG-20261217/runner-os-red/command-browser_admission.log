@@ -1,0 +1,22 @@
+
+test_actual_inventory_resolves_exactly_twelve_identities (test_browser_pg_contract.BrowserPGAdmissionTests.test_actual_inventory_resolves_exactly_twelve_identities) ... ok
+test_missing_browser_and_non_executable_refused (test_browser_pg_contract.BrowserPGAdmissionTests.test_missing_browser_and_non_executable_refused) ... ok
+test_missing_pg_not_admitted_even_with_browser_path (test_browser_pg_contract.BrowserPGAdmissionTests.test_missing_pg_not_admitted_even_with_browser_path) ... ok
+test_no_false_green_for_skip_failure_or_short_count (test_browser_pg_contract.BrowserPGAdmissionTests.test_no_false_green_for_skip_failure_or_short_count) ... ok
+test_foundation_has_required_nonoptional_owner_pqe_browser_pg_replay (test_browser_pg_contract.BrowserPGWorkflowTests.test_foundation_has_required_nonoptional_owner_pqe_browser_pg_replay) ... FAIL
+
+======================================================================
+FAIL: test_foundation_has_required_nonoptional_owner_pqe_browser_pg_replay (test_browser_pg_contract.BrowserPGWorkflowTests.test_foundation_has_required_nonoptional_owner_pqe_browser_pg_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/8afe6087e157/work/abc-browser-pg-exact/scripts/test_browser_pg_contract.py", line 15, in test_foundation_has_required_nonoptional_owner_pqe_browser_pg_replay
+    self.assertEqual(job["runs-on"],"ubuntu-24.04",
+AssertionError: 'ubuntu-latest' != 'ubuntu-24.04'
+- ubuntu-latest
++ ubuntu-24.04
+ : pinned Playwright 1.56.0 must not drift to unsupported Ubuntu 26.04
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.351s
+
+FAILED (failures=1)

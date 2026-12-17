@@ -224,12 +224,19 @@ export function createLiveCaptureSession({
     permit.job = job;
     phase = 'ANALYZING';
 
-    const timeout = setTimeout(() => {
+    // A timer cannot preempt synchronous work or a queued microtask. Enforce
+    // the same monotonic deadline at every receipt boundary as well.
+    const deadline = performance.now() + analysisTtlMs;
+    const expired = () => performance.now() >= deadline;
+    function expire() {
       if (active === permit) terminate('FINISHED','ANALYSIS_DEADLINE_EXCEEDED');
-    },analysisTtlMs);
+      return withheld('ANALYSIS_DEADLINE_EXCEEDED');
+    }
+    const timeout = setTimeout(expire,analysisTtlMs);
     try {
       const work = Promise.resolve().then(async () => {
         if (active !== permit || controller.signal.aborted) return withheld('STALE_OR_CANCELLED');
+        if (expired()) return expire();
         let raw;
         try {
           // Supply no filename, capture time, device identifier, consent token,
@@ -245,6 +252,10 @@ export function createLiveCaptureSession({
           eraseUnexpectedOutput(raw);
           return withheld('STALE_OR_CANCELLED');
         }
+        if (expired()) {
+          eraseUnexpectedOutput(raw);
+          return expire();
+        }
         const safe = normalizedAnalysis(raw,width*height);
         if (!safe) eraseUnexpectedOutput(raw);
         return safe || withheld('INVALID_ANALYSIS_OUTPUT');
@@ -252,7 +263,7 @@ export function createLiveCaptureSession({
       const result = await Promise.race([work,interrupted]);
       // If a newer permit starts between a success and resumption, do not
       // return even the old analytical result into the new consent session.
-      if (active === permit) return result;
+      if (active === permit) return expired() ? expire() : result;
       return withheld(active ? 'STALE_OR_CANCELLED' : permit.termination || 'STALE_OR_CANCELLED');
     } finally {
       clearTimeout(timeout);

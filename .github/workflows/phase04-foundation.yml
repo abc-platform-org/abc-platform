@@ -46,8 +46,9 @@ permissions:
   contents: read
 jobs:
   foundation:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Playwright 1.56 supports this runner's Chromium dependencies; avoid OS drift.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     env:
       ABC_ENV: LOCAL_INTEGRATION_ONLY
     steps:
@@ -147,6 +148,27 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/owner-pqe/src
         run: python scripts/run_pqe_issue82.py pqe-issue82 owner-pqe
+      - name: Install pinned Chromium for previously skipped browser and PG cases
+        id: browser_fixture
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python - <<'PYTHON'
+          import os
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              path = Path(p.chromium.executable_path)
+              if not path.is_absolute() or not path.is_file() or not os.access(path, os.X_OK):
+                  raise SystemExit("Chromium executable unavailable")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  print("executable="+str(path), file=output)
+          PYTHON
+      - name: Strict previously skipped Chromium and PostgreSQL16 cases through owner PQE
+        env:
+          ABC_CALENDAR_BROWSER: ${{ steps.browser_fixture.outputs.executable }}
+          PYTHONPATH: ${{ github.workspace }}/owner-pqe/src
+        run: python scripts/run_pqe_browser_pg.py pqe-browser-pg owner-pqe
       - name: Execute integration, isolation, replay and persistence tests
         working-directory: runtime/phase04
         run: python -m unittest discover -s tests -v
@@ -225,6 +247,19 @@ jobs:
         with:
           name: abc-issue82-pqe-${{ github.run_id }}
           path: pqe-issue82/
+          if-no-files-found: error
+      - name: Reject leaked fixture credentials before browser PG receipt upload
+        if: always() && hashFiles('pqe-browser-pg/report.json') != ''
+        id: browser_pg_artifact_audit
+        env:
+          ABC_ARTIFACT_PATHS: pqe-browser-pg/
+        run: python runtime/phase04/tests/ci_pg_fixture.py audit-artifacts
+      - name: Upload strict browser PG PQE receipt
+        if: always() && steps.browser_pg_artifact_audit.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: abc-browser-pg-pqe-${{ github.run_id }}
+          path: pqe-browser-pg/
           if-no-files-found: error
       - name: Remove owned disposable PostgreSQL CI container
         if: always()

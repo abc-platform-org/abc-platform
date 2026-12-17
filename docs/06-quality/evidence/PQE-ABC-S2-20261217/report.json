@@ -1,0 +1,185 @@
+{
+  "schema": "pqe.report/v1",
+  "engine_version": "0.2.0",
+  "project": "abc-stage2",
+  "project_goal": "Scoped adversarial replay only; not release approval",
+  "language": "fa",
+  "commit": "979c921f5693",
+  "started_at": "2026-12-17T08:59:01+00:00",
+  "finished_at": "2026-12-17T08:59:01+00:00",
+  "decision": {
+    "decision": "CONDITIONAL",
+    "reasons": [
+      "1 major (SEV1) finding(s)",
+      "check(s) failed: command.p04_integration_baseline_current"
+    ]
+  },
+  "goals": [],
+  "coverage": {
+    "GOAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "FUNCTIONAL": {
+      "state": "FAIL",
+      "checks": [
+        "command.p04_integration_baseline_current"
+      ]
+    },
+    "BUILD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ARCHITECTURE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "CODE_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "TEST_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_CONTRACT": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_ROBUSTNESS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "E2E_FLOW": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SECRETS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SAST": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_DEPENDENCIES": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_RUNTIME": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PERFORMANCE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "LOAD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_INTERACTION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_VISUAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_RESPONSIVE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ACCESSIBILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_LINKS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_SEO": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "MOBILE_STABILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PLATFORM_SECURITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "INTEGRITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "DOCUMENTATION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    }
+  },
+  "lifecycle": {
+    "new": 1,
+    "existing": 0,
+    "resolved_since_baseline": 0
+  },
+  "checks": [
+    {
+      "check_id": "command.p04_integration_baseline_current",
+      "title": "p04_integration_baseline_current",
+      "dimension": "FUNCTIONAL",
+      "status": "FAIL",
+      "summary": "exit code 1",
+      "findings": [
+        {
+          "check_id": "command.p04_integration_baseline_current",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Command failed: p04_integration_baseline_current",
+          "detail": "Phase 04 source paths contain uncommitted changes",
+          "location": null,
+          "evidence": {
+            "key": "p04_integration_baseline_current",
+            "argv": [
+              "python",
+              "scripts/validate_phase04_integration_baseline.py"
+            ]
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "2032058a442224e4"
+        }
+      ],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.p04_integration_baseline_current",
+          "file": ".",
+          "name": "p04_integration_baseline_current",
+          "status": "FAIL",
+          "duration_s": 0.06174003900014213,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-p04_integration_baseline_current.log"
+      ],
+      "duration_s": 0.062
+    }
+  ],
+  "fix_briefs": [],
+  "target": "all",
+  "totals": {
+    "checks": 1,
+    "findings": 1,
+    "by_severity": {
+      "SEV0": 0,
+      "SEV1": 1,
+      "SEV2": 0,
+      "SEV3": 0,
+      "INFO": 0
+    }
+  }
+}

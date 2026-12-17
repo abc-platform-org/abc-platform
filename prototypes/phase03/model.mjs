@@ -5,10 +5,12 @@ const error=(s,n)=>({...s,notice:n});
 export function reduce(s,a){
  let n=structuredClone(s); n.notice='';
  const terminal=['CLOSED','CLOSED_WITHOUT_DECISION','CANCELLED'].includes(s.state);
- if(a.type==='reset')return fresh();
+ // Job identities remain monotonic for the lifetime of this reducer. A reset
+ // is a new session, not permission to reuse an outstanding job identity.
+ if(a.type==='reset')return {...fresh(),job:s.job+1};
  if(a.type==='requestPrivacyReview'){n.privacyRequests=[...s.privacyRequests,{kind:'REQUEST_NOT_SENT',sourceState:s.state}];n.notice='درخواست حریم خصوصی فقط در حافظهٔ نمونه ثبت شد؛ برای ارسال واقعی به سامانهٔ احراز هویت و حقوق داده نیاز است.';return n;}
  if(a.type==='shared'){n.role='shared';n.privateScreen=false;return n;}
- if(a.type==='role'){if(a.role!=='specialist'||!a.privateScreen||!s.online||terminal)return error(s,'ورود نمایشی متخصص نیازمند نمایشگر خصوصی و جلسهٔ فعال است.');n.role='specialist';n.privateScreen=true;return n;}
+ if(a.type==='role'){if(a.role!=='specialist'||a.privateScreen!==true||!s.online||terminal)return error(s,'ورود نمایشی متخصص نیازمند نمایشگر خصوصی و جلسهٔ فعال است.');n.role='specialist';n.privateScreen=true;return n;}
  if(a.type==='offline'){n.online=!s.online;return n;}
  if(terminal)return error(s,'جلسه پایان یافته است؛ جلسهٔ تازه بسازید.');
  if(a.type==='revoke'){n.consent=false;n.pending=null;n.job++;n.selected=null;n.validated=null;n.looks=[];n.active=null;n.redo=[];n.favorite=[];n.role='shared';n.privateScreen=false;n.sop=false;n.feasible=false;n.qualified=false;n.state='SAFETY_BLOCKED';n.checkpoint=null;n.notice='رضایت پس گرفته شد؛ تصاویر و پردازش نمونه متوقف شدند.';return n;}
@@ -22,6 +24,7 @@ export function reduce(s,a){
  const allowed={consent:['CREATED'],textOnly:['CREATED'],service:['CONSENTED'],quality:['INPUTS_COLLECTING'],qa:['OPTIONS_READY','PREVIEW_REVIEW'],sop:['FEASIBILITY_REVIEW'],feasible:['FEASIBILITY_REVIEW'],qualified:['PLAN_DRAFTED','SPECIALIST_REVIEW'],locked:['PREVIEW_REVIEW']};
  if(!allowed[a.key]?.includes(s.state))return error(s,'این ورودی در مرحلهٔ فعلی قابل تغییر نیست.');
  if(['sop','feasible','qualified'].includes(a.key)&&(s.role!=='specialist'||!s.privateScreen))return error(s,'این تصمیم به محیط محافظت‌شدهٔ متخصص نیاز دارد.');
+ if(['consent','textOnly','sop','feasible','qualified','locked'].includes(a.key)&&typeof a.value!=='boolean')return error(s,'ورودی تأیید باید مقدار بولی معتبر داشته باشد.');
  if(a.key==='locked'&&a.value!==true)return error(s,'حفظ ناحیه‌های محافظت‌شده در این خدمت اجباری است.');
  n[a.key]=a.value;
  if(a.key==='textOnly'&&a.value===true)n.consent=false;
@@ -70,4 +73,4 @@ export function reduce(s,a){
  if(a.type==='receipt'){if(s.state!=='HANDOFF'||s.validated!==s.selected||s.role!=='specialist'||!s.privateScreen||!s.qualified||!s.sop)return error(s,'تحویل معتبر نیست.');n.receipt=true;return n;}
  return error(s,'عملیات ناشناخته است.');
 }
-export function projection(s){const base={state:s.state,selected:s.selected,looks:s.consent?s.looks:[],consent:s.consent};return s.role==='specialist'&&s.privateScreen?{...base,sop:s.sop,qualified:s.qualified,validated:s.validated}:base;}
+export function projection(s){const base={state:s.state,selected:s.selected,looks:s.consent?structuredClone(s.looks):[],consent:s.consent};return s.role==='specialist'&&s.privateScreen?{...base,sop:s.sop,qualified:s.qualified,validated:s.validated}:base;}

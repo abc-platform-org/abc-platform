@@ -25,11 +25,13 @@ def _iso(value):
         raise DomainError(400,"invalid_command_time")
     try:
         dt=datetime.fromisoformat(value.replace("Z","+00:00"))
-    except ValueError:
+        if dt.tzinfo is None or dt.utcoffset() is None:
+            raise ValueError("timezone_required")
+        return dt.astimezone(timezone.utc)
+    except (ValueError, OverflowError):
+        # A syntactically valid offset can put UTC outside datetime's range.
+        # Reject it at the typed-command boundary, before any state mutation.
         raise DomainError(400,"invalid_command_time") from None
-    if dt.tzinfo is None or dt.utcoffset() is None:
-        raise DomainError(400,"invalid_command_time")
-    return dt.astimezone(timezone.utc)
 
 
 def _uuid(value, field):

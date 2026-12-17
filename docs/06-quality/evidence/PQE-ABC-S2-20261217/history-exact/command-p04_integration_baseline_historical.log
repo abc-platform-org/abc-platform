@@ -1,0 +1,21 @@
+{
+  "audit_workflow_blob": "35e3f6e989c9edb09a2fa800f04e42e44df503bd",
+  "candidate_commit": "96a19c76b00e74656892fc08f6a3814a683e73d7",
+  "candidate_tree": "a6681a0e5dcf6b00f04a9a5d7730a75640801594",
+  "changed_historical_locks": {
+    "runtime/phase04/abc_foundation/eng14_transition_policy.py": {
+      "candidate_blob": "4bdd41ad05e6d090f9bcf9e1c5d0347f7b574cce",
+      "historical_blob": "8ec3909ff731a943e770e35aa5b62ade594b5da2"
+    }
+  },
+  "checked_working_tree_paths": [
+    "runtime",
+    "contracts",
+    "prototypes",
+    ".github/workflows"
+  ],
+  "historical_locks_verified": 17,
+  "historical_source_commit": "3cdb34df68da9a6c5c0be8c79a96627f71faaa99",
+  "scope": "SOURCE_PROVENANCE_ONLY"
+}
+

@@ -1,0 +1,84 @@
+prototypes/phase03/style.css | body text 11.59:1 PASS
+prototypes/phase03/style.css | supporting text 5.84:1 PASS
+prototypes/phase03/style.css | primary action 7.66:1 PASS
+prototypes/phase03/style.css | navigation selected 7.66:1 PASS
+prototypes/phase03/management.css | body text 11.59:1 PASS
+prototypes/phase03/management.css | supporting text 5.65:1 PASS
+prototypes/phase03/management.css | primary action 7.66:1 PASS
+prototypes/phase03/management.css | navigation selected 7.66:1 PASS
+✔ tests/phase03/contrast.test.mjs (91.447731ms)
+✔ all 18 canonical Salon OS module IDs are unique and stable (1.866626ms)
+✔ client and platform operator cannot view or navigate management modules (0.717179ms)
+✔ specialist is denied client directory, finance and management plan approval (0.156816ms)
+✔ manager cannot validate professional technical plan by title alone (0.147892ms)
+✔ reception has booking and consent-bound directory but no full team and settings (0.133431ms)
+✔ invalid module never reveals dataset (0.150637ms)
+✔ home KPIs cannot fabricate live revenue (0.236856ms)
+✔ search is role and state scoped, returns synthetic identifier only (0.192249ms)
+✔ blocked search leaves unauthorized role without query state (0.163976ms)
+✔ calendar detects booked staff time conflicts (0.402986ms)
+✔ calendar can only prepare tentative draft and cannot issue a receipt (0.189194ms)
+✔ booking draft is forbidden for specialist or client (0.127561ms)
+✔ role switch invalidates draft and prevents inherited permissions (0.16647ms)
+✔ only owner can switch branch and switching invalidates pending draft (0.105598ms)
+✔ unknown branch cannot be selected (0.102294ms)
+✔ service pack labels remain NOT_RELEASED for prototype (0.141112ms)
+✔ team qualification is never represented as verified (0.124998ms)
+✔ campaign is proposal-only with no execution outcome (0.093971ms)
+✔ synthetic data is not visible in an unauthorized projection (0.100962ms)
+✔ invalid simulated role cannot grant new authorization (0.181112ms)
+✔ no consent means no progression (2.641511ms)
+✔ text-only path allowed without media permission (0.240632ms)
+✔ unavailable service rejected (0.27942ms)
+✔ missing consultation answers block (0.457749ms)
+✔ input quality failure blocks (0.364408ms)
+✔ positive full synthetic journey requires exact approval and receipt (0.800954ms)
+✔ QA FAIL never publishes a selectable look (0.368263ms)
+✔ QA INDETERMINATE never publishes a selectable look (0.28588ms)
+✔ stale job cannot replace active job (1.431852ms)
+✔ revocation rejects queued results and clears projections (0.995898ms)
+✔ pause and resume preserve checkpoint (0.222394ms)
+✔ safety block is not recoverable with resume (0.176746ms)
+✔ offline mutations denied (0.278308ms)
+✔ recoverable failure resumes last good step (0.34591ms)
+✔ shared projection excludes private properties (0.27911ms)
+✔ role switch requires private handling (0.078378ms)
+✔ return to shared clears private projection (0.288964ms)
+✔ favorite is not selection or approval (0.220852ms)
+✔ new version preserves previous version immutably (0.287863ms)
+✔ closing without decision does not invent validation (0.261543ms)
+✔ terminal state cannot advance (0.176826ms)
+✔ generic set cannot grant protected authority (0.192639ms)
+✔ all declared happy transitions exist in accepted contract (11.530686ms)
+✔ pause during job clears pending and allows retry after resume (0.32613ms)
+✔ undo redo changes pointer without mutating versions (0.336946ms)
+✔ branching pins reviewed parent (0.303086ms)
+✔ proposed revision extension invalidates dependent approvals (0.277958ms)
+✔ shared mode cannot revise selected look (0.183756ms)
+✔ committed handoff cannot silently revise (0.15239ms)
+✔ preview requires a pending integer job and cannot be injected without generation (0.212289ms)
+✔ revocation clears derived look references and private view state (0.296175ms)
+✔ revision needs private mode and a validated selected look pointer (0.182495ms)
+✔ synthetic LookSpec retains typed mode, semantic palette, region and provenance (0.160421ms)
+✔ unsupported rear view cannot be inferred from a front-only fixture (0.190196ms)
+✔ invalid geometry or palette does not publish a preview (0.341934ms)
+✔ wrong service-region pair fails (0.140862ms)
+✔ mandatory protected face lock cannot be disabled through generic set (0.156566ms)
+✔ private decision cannot be altered by role flag lacking privacy boundary (0.154031ms)
+✔ private receipt cannot be granted without protected specialist view (0.180061ms)
+✔ privacy-review request remains available after closure and has no claim of remote delivery (0.160121ms)
+✔ invalid role identifier cannot activate specialist mode (0.13986ms)
+✔ text-only and image-consent choices are mutually exclusive in synthetic consultation (0.070436ms)
+✔ shared view cannot advance or confirm privileged handoff even after fake validation flags (0.188173ms)
+✔ result from discarded session cannot be accepted after reset and new job (1.724993ms)
+✔ truthy strings or objects cannot assert consent, private role or qualification (1.627998ms)
+✔ read-only shared projection cannot mutate the accepted look state (0.911881ms)
+ℹ tests 67
+ℹ suites 0
+ℹ pass 67
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 154.052441
+

@@ -1,0 +1,354 @@
+{
+  "schema": "pqe.report/v1",
+  "engine_version": "0.2.0",
+  "project": "abc-stage2",
+  "project_goal": "Scoped adversarial replay only; not release approval",
+  "language": "fa",
+  "commit": "979c921f5693",
+  "started_at": "2026-12-17T08:56:37+00:00",
+  "finished_at": "2026-12-17T08:56:46+00:00",
+  "decision": {
+    "decision": "CONDITIONAL",
+    "reasons": [
+      "2 major (SEV1) finding(s)",
+      "check(s) failed: command.p04_integration_baseline, command.p04_ownership"
+    ]
+  },
+  "goals": [],
+  "coverage": {
+    "GOAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "FUNCTIONAL": {
+      "state": "FAIL",
+      "checks": [
+        "command.eng01_boundary",
+        "command.eng01_chain",
+        "command.p04_readiness",
+        "command.p04_provider_fit",
+        "command.p04_contracts",
+        "command.p04_integration_baseline",
+        "command.p04_ownership"
+      ]
+    },
+    "BUILD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ARCHITECTURE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "CODE_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "TEST_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_CONTRACT": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_ROBUSTNESS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "E2E_FLOW": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SECRETS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SAST": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_DEPENDENCIES": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_RUNTIME": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PERFORMANCE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "LOAD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_INTERACTION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_VISUAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_RESPONSIVE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ACCESSIBILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_LINKS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_SEO": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "MOBILE_STABILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PLATFORM_SECURITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "INTEGRITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "DOCUMENTATION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    }
+  },
+  "lifecycle": {
+    "new": 2,
+    "existing": 0,
+    "resolved_since_baseline": 0
+  },
+  "checks": [
+    {
+      "check_id": "command.eng01_boundary",
+      "title": "eng01_boundary",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.eng01_boundary",
+          "file": ".",
+          "name": "eng01_boundary",
+          "status": "PASS",
+          "duration_s": 0.48549801400031356,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-eng01_boundary.log"
+      ],
+      "duration_s": 0.485
+    },
+    {
+      "check_id": "command.eng01_chain",
+      "title": "eng01_chain",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.eng01_chain",
+          "file": ".",
+          "name": "eng01_chain",
+          "status": "PASS",
+          "duration_s": 7.84366491999981,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-eng01_chain.log"
+      ],
+      "duration_s": 7.844
+    },
+    {
+      "check_id": "command.p04_readiness",
+      "title": "p04_readiness",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.p04_readiness",
+          "file": ".",
+          "name": "p04_readiness",
+          "status": "PASS",
+          "duration_s": 0.028315669000221533,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-p04_readiness.log"
+      ],
+      "duration_s": 0.028
+    },
+    {
+      "check_id": "command.p04_provider_fit",
+      "title": "p04_provider_fit",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.p04_provider_fit",
+          "file": ".",
+          "name": "p04_provider_fit",
+          "status": "PASS",
+          "duration_s": 0.04949896500011164,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-p04_provider_fit.log"
+      ],
+      "duration_s": 0.049
+    },
+    {
+      "check_id": "command.p04_contracts",
+      "title": "p04_contracts",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.p04_contracts",
+          "file": ".",
+          "name": "p04_contracts",
+          "status": "PASS",
+          "duration_s": 0.023830557999644952,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-p04_contracts.log"
+      ],
+      "duration_s": 0.024
+    },
+    {
+      "check_id": "command.p04_integration_baseline",
+      "title": "p04_integration_baseline",
+      "dimension": "FUNCTIONAL",
+      "status": "FAIL",
+      "summary": "exit code 1",
+      "findings": [
+        {
+          "check_id": "command.p04_integration_baseline",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Command failed: p04_integration_baseline",
+          "detail": "fatal: path 'governance/ABC_A2_SOURCE_BASELINE_CANDIDATE_20261110.json' exists on disk, but not in '7a41f9bc13c0e4ffdbe33561816eae3b86db1823'\nTraceback (most recent call last):\n  File \"/workspace/scratch/8afe6087e157/work/abc-stage2/scripts/validate_phase04_integration_baseline.py\", line 64, in <module>\n    print(json.dumps(verify(), indent=2, sort_keys=True))\n                     ^^^^^^^^\n  File \"/workspace/scratch/8afe6087e157/work/abc-stage2/scripts/validate_phase04_integration_baseline.py\", line 22, in verify\n    historical = json.loads(git(\"show\", f\"{HISTORICAL_PACKET_COMMIT}:{HISTORICAL_PACKET}\"))\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/8afe6087e157/work/abc-stage2/scripts/validate_phase04_integration_baseline.py\", line 18, in git\n    return subprocess.check_output([\"git\", *args], cwd=ROOT, text=True).strip()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 466, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', 'show', '7a41f9bc13c0e4ffdbe33561816eae3b86db1823:governance/ABC_A2_SOURCE_BASELINE_CANDIDATE_20261110.json']' returned non-zero exit status 128.",
+          "location": null,
+          "evidence": {
+            "key": "p04_integration_baseline",
+            "argv": [
+              "python",
+              "scripts/validate_phase04_integration_baseline.py"
+            ]
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "f73a7b8d171556e3"
+        }
+      ],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.p04_integration_baseline",
+          "file": ".",
+          "name": "p04_integration_baseline",
+          "status": "FAIL",
+          "duration_s": 0.03745771700005207,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-p04_integration_baseline.log"
+      ],
+      "duration_s": 0.037
+    },
+    {
+      "check_id": "command.p04_ownership",
+      "title": "p04_ownership",
+      "dimension": "FUNCTIONAL",
+      "status": "FAIL",
+      "summary": "exit code 1",
+      "findings": [
+        {
+          "check_id": "command.p04_ownership",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Command failed: p04_ownership",
+          "detail": "                    # being done in a join() on those threads.  communicate()\n                    # _after_ kill() is required to collect that and add it\n                    # to the exception.\n                    exc.stdout, exc.stderr = process.communicate()\n                else:\n                    # POSIX _communicate already populated the output so\n                    # far into the TimeoutExpired exception.\n                    process.wait()\n                raise\n            except:  # Including KeyboardInterrupt, communicate handled that.\n                process.kill()\n                # We don't call process.wait() as .__exit__ does that for us.\n                raise\n            retcode = process.poll()\n            if check and retcode:\n>               raise CalledProcessError(retcode, process.args,\n                                         output=stdout, stderr=stderr)\nE               subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/8afe6087e157/work/abc-stage2', 'ls-tree', '-r', '--name-only', 'c427d7b6285ee915d3f8fd044492762a5273a780']' returned non-zero exit status 128.\n\n/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:571: CalledProcessError\n=========================== short test summary info ============================\nERROR scripts/test_phase04_ownership_audit.py::OwnershipAuditTests::test_counts_and_immutability\nERROR scripts/test_phase04_ownership_audit.py::OwnershipAuditTests::test_drifts_fail_closed\nERROR scripts/test_phase04_ownership_audit.py::OwnershipAuditTests::test_legacy_transport_does_not_assign_eng19\nERROR scripts/test_phase04_ownership_audit.py::OwnershipAuditTests::test_scope_is_not_upgraded\nERROR scripts/test_phase04_ownership_gate_packet.py::OwnershipGatePacketTests::test_all_scoped_gates_open_with_reviewer\nERROR scripts/test_phase04_ownership_gate_packet.py::OwnershipGatePacketTests::test_all_tables_covered_without_ratification\nERROR scripts/test_phase04_ownership_gate_packet.py::OwnershipGatePacketTests::test_canonical_acceptance_blocked\nERROR scripts/test_phase04_ownership_gate_packet.py::OwnershipGatePacketTests::test_historical_gate_change_not_overwritten\nERROR scripts/test_phase04_ownership_gate_packet.py::OwnershipGatePacketTests::test_ledger_regeneration_is_deterministic\nERROR scripts/test_phase04_ownership_gate_packet.py::OwnershipGatePacketTests::test_lost_catalog_row_rejected\nERROR scripts/test_phase04_ownership_gate_packet.py::OwnershipGatePacketTests::test_no_pass_from_wrong_receipt_or_skip\nERROR scripts/test_phase04_shared_binding_map.py::SharedBindingMapTests::test_checked_in_ledger_is_deterministic\nERROR scripts/test_phase04_shared_binding_map.py::SharedBindingMapTests::test_covers_all_registered_surfaces\nERROR scripts/test_phase04_shared_binding_map.py::SharedBindingMapTests::test_event_rows_distinguish_declared_and_live_witness\nERROR scripts/test_phase04_shared_binding_map.py::SharedBindingMapTests::test_media_and_legacy_transport_are_not_released\nERROR scripts/test_phase04_shared_binding_map.py::SharedBindingMapTests::test_unknown_evidence_case_rejected\nERROR scripts/test_phase04_shared_binding_map.py::SharedBindingMapTests::test_unknown_protocol_or_event_producer_is_rejected\nERROR scripts/test_phase04_shared_binding_map.py::SharedBindingMapTests::test_unwired_edges_and_closed_release_are_preserved\n18 errors in 0.61s",
+          "location": null,
+          "evidence": {
+            "key": "p04_ownership",
+            "argv": [
+              "python",
+              "-m",
+              "pytest",
+              "-q",
+              "scripts/test_phase04_ownership_audit.py",
+              "scripts/test_phase04_ownership_gate_packet.py",
+              "scripts/test_phase04_shared_binding_map.py"
+            ]
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "6ad55d1b7038eaf5"
+        }
+      ],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.p04_ownership",
+          "file": ".",
+          "name": "p04_ownership",
+          "status": "FAIL",
+          "duration_s": 0.9865161650000118,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-p04_ownership.log"
+      ],
+      "duration_s": 0.987
+    }
+  ],
+  "fix_briefs": [],
+  "target": "all",
+  "totals": {
+    "checks": 7,
+    "findings": 2,
+    "by_severity": {
+      "SEV0": 0,
+      "SEV1": 2,
+      "SEV2": 0,
+      "SEV3": 0,
+      "INFO": 0
+    }
+  }
+}

@@ -136,6 +136,15 @@ class TypedGatewayTests(unittest.TestCase):
         self.deny("invalid_command_time",requested_at="2026-10-29T12:00:00")
         self.deny("invalid_command_time",deadline_at="tomorrow")
 
+    def test_utc_normalization_overflow_fails_closed_without_mutation(self):
+        for field in ("requested_at", "deadline_at"):
+            for stamp in ("0001-01-01T00:00:00+01:00",
+                          "9999-12-31T23:59:59-01:00"):
+                with self.subTest(field=field, stamp=stamp):
+                    self.deny("invalid_command_time", **{field: stamp})
+        self.assertEqual(self.store.calls, 0)
+        self.assertEqual(self.store.row["state_version"], 0)
+
     def test_invalid_uuid_scope_and_version_denied(self):
         self.deny("invalid_command_id",command_id="not-uuid")
         self.deny("invalid_correlation_id",correlation_id="not-uuid")

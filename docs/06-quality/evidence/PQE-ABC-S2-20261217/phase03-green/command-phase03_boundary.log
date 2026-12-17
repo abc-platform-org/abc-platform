@@ -1,0 +1,12 @@
+✔ result from discarded session cannot be accepted after reset and new job (2.307681ms)
+✔ truthy strings or objects cannot assert consent, private role or qualification (2.596295ms)
+✔ read-only shared projection cannot mutate the accepted look state (0.840073ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.019686
+

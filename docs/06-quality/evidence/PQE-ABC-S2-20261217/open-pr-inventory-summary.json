@@ -1,0 +1,37 @@
+{
+  "schema": "abc.pr_dependency_inventory/v1",
+  "source": "GitHub API open pulls, both pages",
+  "snapshot_date": "2026-12-17",
+  "candidate": "979c921f569374db11d8d420b0ddc0d7caaf7dfe",
+  "total": 162,
+  "draft": 155,
+  "dependency_unique": 157,
+  "dependency_ambiguous": 0,
+  "unlinked_base": 5,
+  "duplicate_head_groups": [],
+  "detected_cycle_nodes": [],
+  "scope": "Structural ref relationships only, no semantic equivalence/ready/merge decision.",
+  "unlinked_base_branches": [
+    {
+      "number": 21,
+      "base": "main"
+    },
+    {
+      "number": 23,
+      "base": "main"
+    },
+    {
+      "number": 93,
+      "base": "main"
+    },
+    {
+      "number": 130,
+      "base": "main"
+    },
+    {
+      "number": 219,
+      "base": "main"
+    }
+  ],
+  "base_sha_drift": 0
+}

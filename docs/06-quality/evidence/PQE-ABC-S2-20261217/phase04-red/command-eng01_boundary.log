@@ -1,0 +1,43 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ TypedGatewayTests.test_utc_normalization_overflow_fails_closed_without_mutation _
+
+self = <test_eng01_gateway.TypedGatewayTests testMethod=test_utc_normalization_overflow_fails_closed_without_mutation>
+
+    def test_utc_normalization_overflow_fails_closed_without_mutation(self):
+        for field in ("requested_at", "deadline_at"):
+            for stamp in ("0001-01-01T00:00:00+01:00",
+                          "9999-12-31T23:59:59-01:00"):
+                with self.subTest(field=field, stamp=stamp):
+>                   self.deny("invalid_command_time", **{field: stamp})
+
+tests/test_eng01_gateway.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_eng01_gateway.py:85: in deny
+    self.invoke(**changes)
+tests/test_eng01_gateway.py:81: in invoke
+    return self.g.execute(self.p,{**self.cmd,**changes})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+abc_foundation/eng01_gateway.py:80: in execute
+    requested=_iso(command["requested_at"])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _iso(value):
+        if not isinstance(value,str) or not value or len(value)>48:
+            raise DomainError(400,"invalid_command_time")
+        try:
+            dt=datetime.fromisoformat(value.replace("Z","+00:00"))
+        except ValueError:
+            raise DomainError(400,"invalid_command_time") from None
+        if dt.tzinfo is None or dt.utcoffset() is None:
+            raise DomainError(400,"invalid_command_time")
+>       return dt.astimezone(timezone.utc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       OverflowError: date value out of range
+
+abc_foundation/eng01_gateway.py:32: OverflowError
+=========================== short test summary info ============================
+FAILED tests/test_eng01_gateway.py::TypedGatewayTests::test_utc_normalization_overflow_fails_closed_without_mutation
+1 failed, 12 deselected in 0.13s
+

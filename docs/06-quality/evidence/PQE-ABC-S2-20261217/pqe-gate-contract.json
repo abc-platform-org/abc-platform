@@ -1,0 +1,321 @@
+{
+  "project": {
+    "name": "ABC",
+    "goal": "Phase 03/04 mandatory gate evidence review; no release authorization"
+  },
+  "pytest": {
+    "enabled": false
+  },
+  "commands": [
+    {
+      "id": "phase03_regression",
+      "title": "phase03_regression",
+      "argv": [
+        "bash",
+        "-c",
+        "node --test tests/phase03/*.test.mjs"
+      ],
+      "dimension": "FUNCTIONAL",
+      "timeout_s": 150
+    },
+    {
+      "id": "phase03_build",
+      "title": "phase03_build",
+      "argv": [
+        "python",
+        "scripts/build_phase03_review.py",
+        "--check"
+      ],
+      "dimension": "INTEGRITY",
+      "timeout_s": 150
+    },
+    {
+      "id": "phase03_integrity",
+      "title": "phase03_integrity",
+      "argv": [
+        "python",
+        "scripts/validate_phase03.py"
+      ],
+      "dimension": "INTEGRITY",
+      "timeout_s": 150
+    },
+    {
+      "id": "eng01_boundary",
+      "title": "eng01_boundary",
+      "argv": [
+        "bash",
+        "-c",
+        "cd runtime/phase04 && python -m pytest -q tests/test_eng01_gateway.py"
+      ],
+      "dimension": "FUNCTIONAL",
+      "timeout_s": 150
+    },
+    {
+      "id": "p04_contracts",
+      "title": "p04_contracts",
+      "argv": [
+        "python",
+        "scripts/validate_phase04.py"
+      ],
+      "dimension": "INTEGRITY",
+      "timeout_s": 150
+    },
+    {
+      "id": "p04_readiness",
+      "title": "p04_readiness",
+      "argv": [
+        "python",
+        "scripts/validate_phase04_readiness.py"
+      ],
+      "dimension": "INTEGRITY",
+      "timeout_s": 150
+    },
+    {
+      "id": "p04_provider_fit",
+      "title": "p04_provider_fit",
+      "argv": [
+        "python",
+        "scripts/validate_p04_provider_fit.py"
+      ],
+      "dimension": "INTEGRITY",
+      "timeout_s": 150
+    },
+    {
+      "id": "p04_ownership",
+      "title": "p04_ownership",
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "scripts/test_phase04_ownership_audit.py",
+        "scripts/test_phase04_ownership_gate_packet.py",
+        "scripts/test_phase04_shared_binding_map.py"
+      ],
+      "dimension": "INTEGRITY",
+      "timeout_s": 150
+    }
+  ],
+  "goals": [
+    {
+      "id": "P03-FORMAL-UX-EXIT",
+      "title": "Formal UX exit (tracking ID; actual gate requirements from GATE_03.md)",
+      "source": "docs/03-design/phase-03/GATE_03.md",
+      "hard_gate": true,
+      "criteria": [
+        {
+          "kind": "check",
+          "check": "command.phase03_regression"
+        },
+        {
+          "kind": "check",
+          "check": "command.phase03_build"
+        },
+        {
+          "kind": "check",
+          "check": "command.phase03_integrity"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P03-physical-tablet-phone"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P03-voiceover-nvda"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P03-paired-client-specialist"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P03-visual-reference-authority"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P03-closed-session-privacy"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P03-exact-head-ci-and-independent-review"
+        }
+      ]
+    },
+    {
+      "id": "P04-01",
+      "title": "CODE_CHAIN_AND_CONTRACT_FREEZE: PRs stacked and merged under independent review; contracts/v1 immutable; migration 0018 tested",
+      "source": "governance/phase04_readiness.v1.json",
+      "hard_gate": true,
+      "criteria": [
+        {
+          "kind": "check",
+          "check": "command.p04_contracts"
+        },
+        {
+          "kind": "check",
+          "check": "command.p04_ownership"
+        },
+        {
+          "kind": "check",
+          "check": "command.eng01_boundary"
+        },
+        {
+          "kind": "check",
+          "check": "verified.external.P04-01"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P04-01-independent-approval"
+        }
+      ]
+    },
+    {
+      "id": "P04-02",
+      "title": "OPERATOR_INFRA_AND_COST: Approved account provider private topology regional budget and service IDs",
+      "source": "governance/phase04_readiness.v1.json",
+      "hard_gate": true,
+      "criteria": [
+        {
+          "kind": "check",
+          "check": "command.p04_provider_fit"
+        },
+        {
+          "kind": "check",
+          "check": "verified.external.P04-02"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P04-02-independent-approval"
+        }
+      ]
+    },
+    {
+      "id": "P04-03",
+      "title": "EXTERNAL_MANAGED_PKI: External CA and JWKS private keys issued per engine; TLS1.3 exact SAN verified; rotation/revocation drill",
+      "source": "governance/phase04_readiness.v1.json",
+      "hard_gate": true,
+      "criteria": [
+        {
+          "kind": "check",
+          "check": "verified.external.P04-03"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P04-03-independent-approval"
+        }
+      ]
+    },
+    {
+      "id": "P04-04",
+      "title": "PHYSICAL_PG_CLIENTCERT: Real private Postgres16 hostssl clientcert enforce + verify-full client + TLS peer proof and PITR restoration",
+      "source": "governance/phase04_readiness.v1.json",
+      "hard_gate": true,
+      "criteria": [
+        {
+          "kind": "check",
+          "check": "verified.external.P04-04"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P04-04-independent-approval"
+        }
+      ]
+    },
+    {
+      "id": "P04-05",
+      "title": "WORKLOAD_IDENTITY_CUTOVER: ENG01/14 physical session_user binding, database RLS and consent revocation real proof",
+      "source": "governance/phase04_readiness.v1.json",
+      "hard_gate": true,
+      "criteria": [
+        {
+          "kind": "check",
+          "check": "verified.external.P04-05"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P04-05-independent-approval"
+        }
+      ]
+    },
+    {
+      "id": "P04-06",
+      "title": "PRIVATE_ENGINE_DEPLOYMENT: Private API + independently deployed ENG04/ENG05/ENG06 live IDs, no public ingress, restart/rollback isolation",
+      "source": "governance/phase04_readiness.v1.json",
+      "hard_gate": true,
+      "criteria": [
+        {
+          "kind": "check",
+          "check": "verified.external.P04-06"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P04-06-independent-approval"
+        }
+      ]
+    },
+    {
+      "id": "P04-07",
+      "title": "REAL_E2E_REPLAY_RESILIENCE: Real private mTLS ENG03\u2192ENG04/05/06 on synthetic, durable global JTI replay concurrency, DLQ and recovery",
+      "source": "governance/phase04_readiness.v1.json",
+      "hard_gate": true,
+      "criteria": [
+        {
+          "kind": "check",
+          "check": "verified.external.P04-07"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P04-07-independent-approval"
+        }
+      ]
+    },
+    {
+      "id": "P04-08",
+      "title": "PROFESSIONAL_PRIVACY_SECURITY: Qualified specialist SOP S1-S3, privacy DSR/DPIA, pentest, incident and independent signoff",
+      "source": "governance/phase04_readiness.v1.json",
+      "hard_gate": true,
+      "criteria": [
+        {
+          "kind": "check",
+          "check": "verified.external.P04-08"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P04-08-independent-approval"
+        }
+      ]
+    },
+    {
+      "id": "P04-09",
+      "title": "PERFORMANCE_SLO_OBSERVABILITY: Approved load manifest and measured p50/p95/p99, alerts/traces, failure drill, backup restore",
+      "source": "governance/phase04_readiness.v1.json",
+      "hard_gate": true,
+      "criteria": [
+        {
+          "kind": "check",
+          "check": "verified.external.P04-09"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P04-09-independent-approval"
+        }
+      ]
+    },
+    {
+      "id": "P04-10",
+      "title": "INDEPENDENT_PHASE_ACCEPTANCE: Exact commit and deployed artifact evidence manifest, separate operator security professional signoffs and audited release decision",
+      "source": "governance/phase04_readiness.v1.json",
+      "hard_gate": true,
+      "criteria": [
+        {
+          "kind": "check",
+          "check": "verified.external.P04-10"
+        },
+        {
+          "kind": "attestation",
+          "attestation": "P04-10-independent-approval"
+        }
+      ]
+    }
+  ]
+}

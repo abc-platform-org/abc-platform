@@ -1,0 +1,209 @@
+{
+  "schema": "pqe.report/v1",
+  "engine_version": "0.2.0",
+  "project": "abc-stage2",
+  "project_goal": "Scoped adversarial replay only; not release approval",
+  "language": "fa",
+  "commit": "979c921f5693",
+  "started_at": "2026-12-17T08:58:12+00:00",
+  "finished_at": "2026-12-17T08:58:18+00:00",
+  "decision": {
+    "decision": "CONDITIONAL",
+    "reasons": [
+      "1 major (SEV1) finding(s)",
+      "check(s) failed: command.p04_integration_baseline"
+    ]
+  },
+  "goals": [],
+  "coverage": {
+    "GOAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "FUNCTIONAL": {
+      "state": "FAIL",
+      "checks": [
+        "command.p04_integration_baseline",
+        "command.p04_ownership"
+      ]
+    },
+    "BUILD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ARCHITECTURE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "CODE_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "TEST_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_CONTRACT": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_ROBUSTNESS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "E2E_FLOW": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SECRETS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SAST": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_DEPENDENCIES": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_RUNTIME": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PERFORMANCE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "LOAD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_INTERACTION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_VISUAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_RESPONSIVE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ACCESSIBILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_LINKS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_SEO": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "MOBILE_STABILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PLATFORM_SECURITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "INTEGRITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "DOCUMENTATION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    }
+  },
+  "lifecycle": {
+    "new": 1,
+    "existing": 0,
+    "resolved_since_baseline": 0
+  },
+  "checks": [
+    {
+      "check_id": "command.p04_integration_baseline",
+      "title": "p04_integration_baseline",
+      "dimension": "FUNCTIONAL",
+      "status": "FAIL",
+      "summary": "exit code 1",
+      "findings": [
+        {
+          "check_id": "command.p04_integration_baseline",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Command failed: p04_integration_baseline",
+          "detail": "fatal: Not a valid commit name 3cdb34df68da9a6c5c0be8c79a96627f71faaa99\nTraceback (most recent call last):\n  File \"/workspace/scratch/8afe6087e157/work/abc-stage2/scripts/validate_phase04_integration_baseline.py\", line 64, in <module>\n    print(json.dumps(verify(), indent=2, sort_keys=True))\n                     ^^^^^^^^\n  File \"/workspace/scratch/8afe6087e157/work/abc-stage2/scripts/validate_phase04_integration_baseline.py\", line 24, in verify\n    subprocess.run(\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', 'merge-base', '--is-ancestor', '3cdb34df68da9a6c5c0be8c79a96627f71faaa99', '96a19c76b00e74656892fc08f6a3814a683e73d7']' returned non-zero exit status 128.",
+          "location": null,
+          "evidence": {
+            "key": "p04_integration_baseline",
+            "argv": [
+              "python",
+              "scripts/validate_phase04_integration_baseline.py"
+            ]
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "f73a7b8d171556e3"
+        }
+      ],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.p04_integration_baseline",
+          "file": ".",
+          "name": "p04_integration_baseline",
+          "status": "FAIL",
+          "duration_s": 0.05954723100012416,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-p04_integration_baseline.log"
+      ],
+      "duration_s": 0.06
+    },
+    {
+      "check_id": "command.p04_ownership",
+      "title": "p04_ownership",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.p04_ownership",
+          "file": ".",
+          "name": "p04_ownership",
+          "status": "PASS",
+          "duration_s": 6.1032057749998785,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-p04_ownership.log"
+      ],
+      "duration_s": 6.103
+    }
+  ],
+  "fix_briefs": [],
+  "target": "all",
+  "totals": {
+    "checks": 2,
+    "findings": 1,
+    "by_severity": {
+      "SEV0": 0,
+      "SEV1": 1,
+      "SEV2": 0,
+      "SEV3": 0,
+      "INFO": 0
+    }
+  }
+}

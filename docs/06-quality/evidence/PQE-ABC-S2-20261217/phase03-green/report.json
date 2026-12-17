@@ -1,0 +1,236 @@
+{
+  "schema": "pqe.report/v1",
+  "engine_version": "0.2.0",
+  "project": "abc-stage2",
+  "project_goal": "Scoped adversarial replay only; not release approval",
+  "language": "fa",
+  "commit": "979c921f5693",
+  "started_at": "2026-12-17T08:52:35+00:00",
+  "finished_at": "2026-12-17T08:52:36+00:00",
+  "decision": {
+    "decision": "GO",
+    "reasons": [
+      "no blocking findings; all hard-gate goals met"
+    ]
+  },
+  "goals": [],
+  "coverage": {
+    "GOAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "FUNCTIONAL": {
+      "state": "PASS",
+      "checks": [
+        "command.phase03_boundary",
+        "command.phase03_regression",
+        "command.phase03_build",
+        "command.phase03_integrity"
+      ]
+    },
+    "BUILD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ARCHITECTURE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "CODE_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "TEST_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_CONTRACT": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_ROBUSTNESS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "E2E_FLOW": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SECRETS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SAST": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_DEPENDENCIES": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_RUNTIME": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PERFORMANCE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "LOAD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_INTERACTION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_VISUAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_RESPONSIVE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ACCESSIBILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_LINKS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_SEO": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "MOBILE_STABILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PLATFORM_SECURITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "INTEGRITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "DOCUMENTATION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    }
+  },
+  "lifecycle": {
+    "new": 0,
+    "existing": 0,
+    "resolved_since_baseline": 0
+  },
+  "checks": [
+    {
+      "check_id": "command.phase03_boundary",
+      "title": "phase03_boundary",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.phase03_boundary",
+          "file": ".",
+          "name": "phase03_boundary",
+          "status": "PASS",
+          "duration_s": 0.2357519490001323,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-phase03_boundary.log"
+      ],
+      "duration_s": 0.236
+    },
+    {
+      "check_id": "command.phase03_regression",
+      "title": "phase03_regression",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.phase03_regression",
+          "file": ".",
+          "name": "phase03_regression",
+          "status": "PASS",
+          "duration_s": 0.24603655099963362,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-phase03_regression.log"
+      ],
+      "duration_s": 0.246
+    },
+    {
+      "check_id": "command.phase03_build",
+      "title": "phase03_build",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.phase03_build",
+          "file": ".",
+          "name": "phase03_build",
+          "status": "PASS",
+          "duration_s": 0.030551398000170593,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-phase03_build.log"
+      ],
+      "duration_s": 0.031
+    },
+    {
+      "check_id": "command.phase03_integrity",
+      "title": "phase03_integrity",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.phase03_integrity",
+          "file": ".",
+          "name": "phase03_integrity",
+          "status": "PASS",
+          "duration_s": 0.028279131000090274,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-phase03_integrity.log"
+      ],
+      "duration_s": 0.028
+    }
+  ],
+  "fix_briefs": [],
+  "target": "all",
+  "totals": {
+    "checks": 4,
+    "findings": 0,
+    "by_severity": {
+      "SEV0": 0,
+      "SEV1": 0,
+      "SEV2": 0,
+      "SEV3": 0,
+      "INFO": 0
+    }
+  }
+}

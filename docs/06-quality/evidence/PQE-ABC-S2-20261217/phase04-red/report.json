@@ -1,0 +1,186 @@
+{
+  "schema": "pqe.report/v1",
+  "engine_version": "0.2.0",
+  "project": "abc-stage2",
+  "project_goal": "Scoped adversarial replay only; not release approval",
+  "language": "fa",
+  "commit": "979c921f5693",
+  "started_at": "2026-12-17T08:56:07+00:00",
+  "finished_at": "2026-12-17T08:56:08+00:00",
+  "decision": {
+    "decision": "CONDITIONAL",
+    "reasons": [
+      "1 major (SEV1) finding(s)",
+      "check(s) failed: command.eng01_boundary"
+    ]
+  },
+  "goals": [],
+  "coverage": {
+    "GOAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "FUNCTIONAL": {
+      "state": "FAIL",
+      "checks": [
+        "command.eng01_boundary"
+      ]
+    },
+    "BUILD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ARCHITECTURE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "CODE_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "TEST_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_CONTRACT": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_ROBUSTNESS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "E2E_FLOW": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SECRETS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SAST": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_DEPENDENCIES": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_RUNTIME": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PERFORMANCE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "LOAD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_INTERACTION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_VISUAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_RESPONSIVE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ACCESSIBILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_LINKS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_SEO": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "MOBILE_STABILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PLATFORM_SECURITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "INTEGRITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "DOCUMENTATION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    }
+  },
+  "lifecycle": {
+    "new": 1,
+    "existing": 0,
+    "resolved_since_baseline": 0
+  },
+  "checks": [
+    {
+      "check_id": "command.eng01_boundary",
+      "title": "eng01_boundary",
+      "dimension": "FUNCTIONAL",
+      "status": "FAIL",
+      "summary": "exit code 1",
+      "findings": [
+        {
+          "check_id": "command.eng01_boundary",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Command failed: eng01_boundary",
+          "detail": "_ TypedGatewayTests.test_utc_normalization_overflow_fails_closed_without_mutation _\n\nself = <test_eng01_gateway.TypedGatewayTests testMethod=test_utc_normalization_overflow_fails_closed_without_mutation>\n\n    def test_utc_normalization_overflow_fails_closed_without_mutation(self):\n        for field in (\"requested_at\", \"deadline_at\"):\n            for stamp in (\"0001-01-01T00:00:00+01:00\",\n                          \"9999-12-31T23:59:59-01:00\"):\n                with self.subTest(field=field, stamp=stamp):\n>                   self.deny(\"invalid_command_time\", **{field: stamp})\n\ntests/test_eng01_gateway.py:144: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/test_eng01_gateway.py:85: in deny\n    self.invoke(**changes)\ntests/test_eng01_gateway.py:81: in invoke\n    return self.g.execute(self.p,{**self.cmd,**changes})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nabc_foundation/eng01_gateway.py:80: in execute\n    requested=_iso(command[\"requested_at\"])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def _iso(value):\n        if not isinstance(value,str) or not value or len(value)>48:\n            raise DomainError(400,\"invalid_command_time\")\n        try:\n            dt=datetime.fromisoformat(value.replace(\"Z\",\"+00:00\"))\n        except ValueError:\n            raise DomainError(400,\"invalid_command_time\") from None\n        if dt.tzinfo is None or dt.utcoffset() is None:\n            raise DomainError(400,\"invalid_command_time\")\n>       return dt.astimezone(timezone.utc)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       OverflowError: date value out of range\n\nabc_foundation/eng01_gateway.py:32: OverflowError\n=========================== short test summary info ============================\nFAILED tests/test_eng01_gateway.py::TypedGatewayTests::test_utc_normalization_overflow_fails_closed_without_mutation\n1 failed, 12 deselected in 0.13s",
+          "location": null,
+          "evidence": {
+            "key": "eng01_boundary",
+            "argv": [
+              "bash",
+              "-c",
+              "cd runtime/phase04 && python -m pytest -q tests/test_eng01_gateway.py -k utc_normalization_overflow"
+            ]
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "5169e3e7d7493fba"
+        }
+      ],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.eng01_boundary",
+          "file": ".",
+          "name": "eng01_boundary",
+          "status": "FAIL",
+          "duration_s": 0.7100138620003236,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-eng01_boundary.log"
+      ],
+      "duration_s": 0.71
+    }
+  ],
+  "fix_briefs": [],
+  "target": "all",
+  "totals": {
+    "checks": 1,
+    "findings": 1,
+    "by_severity": {
+      "SEV0": 0,
+      "SEV1": 1,
+      "SEV2": 0,
+      "SEV3": 0,
+      "INFO": 0
+    }
+  }
+}

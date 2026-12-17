@@ -1,0 +1,538 @@
+ss.sss......sssssssFEEEEEEEEEE........................................ss [  5%]
+ssssssssssssssssssssssssssssssss..............................ssssssssss [ 11%]
+ssssss.......................sssssssssssssssssssssssssssssssssssssssssss [ 17%]
+ss........sssssssssssssssss...............ssss..................ssssssss [ 23%]
+....ssssssssssssssss....................................sssssssssssssss. [ 28%]
+.............sssssssssssssssssssssssssssssssssssssssssss....sss......... [ 34%]
+..................................ss............s........ss.s..s........ [ 40%]
+.......sssss............ssssssssssss..sssssssssss................sssssss [ 46%]
+.....................sssssssssssssssssssssssssssssssssss................ [ 52%]
+........................................................................ [ 57%]
+.......ssssssss...........................................ssssss...sssss [ 63%]
+ssssssssssssssssssssssssssssssssssssss.................................. [ 69%]
+........................................................................ [ 75%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+.................................................ssss...........ssssssss [ 92%]
+sssssssss......................sssssssssssssssssssss..ss................ [ 98%]
+...................                                                      [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of ADRPredeploymentSQLTests.test_01_separate_worker_groups_are_nologin_noinherit_no_bypass _
+
+cls = <class 'test_a2_adr003_004_pg_roles.ADRPredeploymentSQLTests'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.dsn=os.environ["ABC_TEST_PG_ADMIN_DSN"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_a2_adr003_004_pg_roles.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+[host environment representation redacted]
+key = 'ABC_TEST_PG_ADMIN_DSN'
+
+>   ???
+E   KeyError: 'ABC_TEST_PG_ADMIN_DSN'
+
+<frozen os>:715: KeyError
+_ ERROR at setup of ADRPredeploymentSQLTests.test_02_force_rls_on_synthetic_sensitive_tables _
+
+cls = <class 'test_a2_adr003_004_pg_roles.ADRPredeploymentSQLTests'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.dsn=os.environ["ABC_TEST_PG_ADMIN_DSN"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_a2_adr003_004_pg_roles.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+[host environment representation redacted]
+key = 'ABC_TEST_PG_ADMIN_DSN'
+
+>   ???
+E   KeyError: 'ABC_TEST_PG_ADMIN_DSN'
+
+<frozen os>:715: KeyError
+_ ERROR at setup of ADRPredeploymentSQLTests.test_03_eng04_cannot_take_eng05_private_review_lease _
+
+cls = <class 'test_a2_adr003_004_pg_roles.ADRPredeploymentSQLTests'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.dsn=os.environ["ABC_TEST_PG_ADMIN_DSN"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_a2_adr003_004_pg_roles.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+[host environment representation redacted]
+key = 'ABC_TEST_PG_ADMIN_DSN'
+
+>   ???
+E   KeyError: 'ABC_TEST_PG_ADMIN_DSN'
+
+<frozen os>:715: KeyError
+_ ERROR at setup of ADRPredeploymentSQLTests.test_04_eng06_worker_lease_not_executable_by_eng04_or_eng05 _
+
+cls = <class 'test_a2_adr003_004_pg_roles.ADRPredeploymentSQLTests'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.dsn=os.environ["ABC_TEST_PG_ADMIN_DSN"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_a2_adr003_004_pg_roles.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+[host environment representation redacted]
+key = 'ABC_TEST_PG_ADMIN_DSN'
+
+>   ???
+E   KeyError: 'ABC_TEST_PG_ADMIN_DSN'
+
+<frozen os>:715: KeyError
+_ ERROR at setup of ADRPredeploymentSQLTests.test_05_old_unbound_eng14_g05_entrypoint_revoked _
+
+cls = <class 'test_a2_adr003_004_pg_roles.ADRPredeploymentSQLTests'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.dsn=os.environ["ABC_TEST_PG_ADMIN_DSN"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_a2_adr003_004_pg_roles.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+[host environment representation redacted]
+key = 'ABC_TEST_PG_ADMIN_DSN'
+
+>   ???
+E   KeyError: 'ABC_TEST_PG_ADMIN_DSN'
+
+<frozen os>:715: KeyError
+_ ERROR at setup of ADRPredeploymentSQLTests.test_06_replay_and_cert_registry_cannot_be_read_by_runtime_roles _
+
+cls = <class 'test_a2_adr003_004_pg_roles.ADRPredeploymentSQLTests'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.dsn=os.environ["ABC_TEST_PG_ADMIN_DSN"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_a2_adr003_004_pg_roles.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+[host environment representation redacted]
+key = 'ABC_TEST_PG_ADMIN_DSN'
+
+>   ???
+E   KeyError: 'ABC_TEST_PG_ADMIN_DSN'
+
+<frozen os>:715: KeyError
+_ ERROR at setup of ADRPredeploymentSQLTests.test_07_actual_wrong_role_read_eng06_results_is_denied _
+
+cls = <class 'test_a2_adr003_004_pg_roles.ADRPredeploymentSQLTests'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.dsn=os.environ["ABC_TEST_PG_ADMIN_DSN"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_a2_adr003_004_pg_roles.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+[host environment representation redacted]
+key = 'ABC_TEST_PG_ADMIN_DSN'
+
+>   ???
+E   KeyError: 'ABC_TEST_PG_ADMIN_DSN'
+
+<frozen os>:715: KeyError
+_ ERROR at setup of ADRPredeploymentSQLTests.test_08_actual_abc_app_cannot_read_operator_cert_grants _
+
+cls = <class 'test_a2_adr003_004_pg_roles.ADRPredeploymentSQLTests'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.dsn=os.environ["ABC_TEST_PG_ADMIN_DSN"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_a2_adr003_004_pg_roles.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+[host environment representation redacted]
+key = 'ABC_TEST_PG_ADMIN_DSN'
+
+>   ???
+E   KeyError: 'ABC_TEST_PG_ADMIN_DSN'
+
+<frozen os>:715: KeyError
+_ ERROR at setup of ADRPredeploymentSQLTests.test_09_operator_only_managed_tenant_mode_mutations _
+
+cls = <class 'test_a2_adr003_004_pg_roles.ADRPredeploymentSQLTests'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.dsn=os.environ["ABC_TEST_PG_ADMIN_DSN"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_a2_adr003_004_pg_roles.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+[host environment representation redacted]
+key = 'ABC_TEST_PG_ADMIN_DSN'
+
+>   ???
+E   KeyError: 'ABC_TEST_PG_ADMIN_DSN'
+
+<frozen os>:715: KeyError
+_ ERROR at setup of ADRPredeploymentSQLTests.test_10_runtime_roles_have_no_direct_insert_into_eng06_jobs _
+
+cls = <class 'test_a2_adr003_004_pg_roles.ADRPredeploymentSQLTests'>
+
+    @classmethod
+    def setUpClass(cls):
+>       cls.dsn=os.environ["ABC_TEST_PG_ADMIN_DSN"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_a2_adr003_004_pg_roles.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+[host environment representation redacted]
+key = 'ABC_TEST_PG_ADMIN_DSN'
+
+>   ???
+E   KeyError: 'ABC_TEST_PG_ADMIN_DSN'
+
+<frozen os>:715: KeyError
+=================================== FAILURES ===================================
+____ SixAdapterShadowTests.test_six_adapter_shadow_idempotency_and_rollback ____
+
+self = <test_a1_six_adapter_shadow.SixAdapterShadowTests testMethod=test_six_adapter_shadow_idempotency_and_rollback>
+
+    def test_six_adapter_shadow_idempotency_and_rollback(self):
+        self.assertEqual(len(IDS), 6)
+        self.assertEqual(os.environ.get("ABC_ENV"), "LOCAL_INTEGRATION_ONLY")
+>       dsn = os.environ["ABC_TEST_PG_ADMIN_DSN"]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_a1_six_adapter_shadow.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+[host environment representation redacted]
+key = 'ABC_TEST_PG_ADMIN_DSN'
+
+>   ???
+E   KeyError: 'ABC_TEST_PG_ADMIN_DSN'
+
+<frozen os>:715: KeyError
+=============================== warnings summary ===============================
+tests/test_eng_service_identity.py::ServiceIdentityTests::test_signature_forgery_and_algorithm_downgrade_denied
+  /workspace/scratch/8afe6087e157/qa-venv/lib/python3.12/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 13 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/test_oidc.py::OIDCTests::test_hs256_algorithm_confusion_denied
+  /workspace/scratch/8afe6087e157/qa-venv/lib/python3.12/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 9 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /workspace/scratch/8afe6087e157/evidence/abc-stage2-full-runtime/pytest-junit.xml -
+=========================== short test summary info ============================
+SKIPPED [9] ../../../../qa-venv/lib/python3.12/site-packages/_pytest/unittest.py:385: disposable PostgreSQL only
+SKIPPED [1] tests/test_a1_catalog_binding_acceptance.py:82: disposable PostgreSQL only
+SKIPPED [1] tests/test_a1_catalog_binding_acceptance.py:54: disposable PostgreSQL only
+SKIPPED [1] tests/test_a1_catalog_binding_acceptance.py:103: disposable PostgreSQL only
+SKIPPED [5] ../../../../qa-venv/lib/python3.12/site-packages/_pytest/unittest.py:385: disposable PostgreSQL CI only
+SKIPPED [14] ../../../../qa-venv/lib/python3.12/site-packages/_pytest/unittest.py:385: disposable local PostgreSQL 16 required
+SKIPPED [5] tests/test_eng06_pg_positive_e2e.py:151: disposable PostgreSQL only
+SKIPPED [5] tests/test_eng06_pg_positive_e2e.py:136: disposable PostgreSQL only
+SKIPPED [5] tests/test_eng06_pg_positive_e2e.py:112: disposable PostgreSQL only
+SKIPPED [5] tests/test_eng06_pg_positive_e2e.py:159: disposable PostgreSQL only
+SKIPPED [1] tests/test_a2_g06_durable_resilience.py:72: disposable PostgreSQL only
+SKIPPED [1] tests/test_a2_g06_durable_resilience.py:88: disposable PostgreSQL only
+SKIPPED [1] tests/test_a2_g06_durable_resilience.py:122: disposable PostgreSQL only
+SKIPPED [1] tests/test_a2_g06_durable_resilience.py:140: disposable PostgreSQL only
+SKIPPED [1] tests/test_a2_g06_durable_resilience.py:152: disposable PostgreSQL only
+SKIPPED [1] tests/test_a2_g06_durable_resilience.py:165: disposable PostgreSQL only
+SKIPPED [1] tests/test_a2_g06_durable_resilience.py:181: disposable PostgreSQL only
+SKIPPED [1] tests/test_a2_g06_durable_resilience.py:194: disposable PostgreSQL only
+SKIPPED [1] tests/test_a2_g06_durable_resilience.py:206: disposable PostgreSQL only
+SKIPPED [1] tests/test_a2_g06_durable_resilience.py:218: disposable PostgreSQL only
+SKIPPED [1] tests/test_a2_g06_durable_resilience.py:231: disposable PostgreSQL only
+SKIPPED [1] tests/test_a2_g06_durable_resilience.py:255: disposable PostgreSQL only
+SKIPPED [16] ../../../../qa-venv/lib/python3.12/site-packages/_pytest/unittest.py:385: requires disposable PostgreSQL 16 and physical CI logins
+SKIPPED [1] tests/test_answer_consumer_eng14.py:117: needs disposable PG16
+SKIPPED [1] tests/test_answer_consumer_eng14.py:175: needs disposable PG16
+SKIPPED [1] tests/test_answer_consumer_eng14.py:97: needs disposable PG16
+SKIPPED [1] tests/test_answer_consumer_eng14.py:161: needs disposable PG16
+SKIPPED [1] tests/test_answer_consumer_eng14.py:220: needs disposable PG16
+SKIPPED [1] tests/test_answer_consumer_eng14.py:230: needs disposable PG16
+SKIPPED [1] tests/test_answer_consumer_eng14.py:262: needs disposable PG16
+SKIPPED [1] tests/test_answer_consumer_eng14.py:189: needs disposable PG16
+SKIPPED [1] tests/test_answer_consumer_eng14.py:273: needs disposable PG16
+SKIPPED [1] tests/test_answer_consumer_eng14.py:205: needs disposable PG16
+SKIPPED [1] tests/test_answer_consumer_eng14.py:73: needs disposable PG16
+SKIPPED [1] tests/test_answer_consumer_eng14.py:148: needs disposable PG16
+SKIPPED [1] tests/test_answer_consumer_eng14.py:125: needs disposable PG16
+SKIPPED [1] tests/test_answer_consumer_eng14.py:252: needs disposable PG16
+SKIPPED [1] tests/test_answer_consumer_eng14.py:132: needs disposable PG16
+SKIPPED [1] tests/test_appointment_consultation.py:134: disposable PostgreSQL required
+SKIPPED [1] tests/test_appointment_consultation.py:51: disposable PostgreSQL required
+SKIPPED [1] tests/test_appointment_consultation.py:106: disposable PostgreSQL required
+SKIPPED [1] tests/test_appointment_consultation.py:86: disposable PostgreSQL required
+SKIPPED [1] tests/test_appointment_consultation.py:99: disposable PostgreSQL required
+SKIPPED [1] tests/test_appointment_consultation.py:68: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_agenda.py:83: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_agenda.py:33: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_agenda.py:72: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_agenda.py:130: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_agenda.py:98: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_agenda.py:110: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_agenda.py:51: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_booking_choices.py:41: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_booking_choices.py:116: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_booking_choices.py:57: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_booking_choices.py:67: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_booking_choices.py:101: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_booking_choices.py:94: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_booking_choices.py:79: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_clients.py:106: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_clients.py:143: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_clients.py:65: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_clients.py:89: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_clients.py:52: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_clients.py:100: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_clients.py:77: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_workspace.py:76: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_workspace.py:72: disposable PostgreSQL required
+SKIPPED [1] tests/test_calendar_workspace.py:47: disposable PostgreSQL required
+SKIPPED [1] tests/test_canonical_consent_preview.py:167: disposable PostgreSQL required
+SKIPPED [1] tests/test_canonical_consent_preview.py:70: disposable PostgreSQL required
+SKIPPED [1] tests/test_canonical_consent_preview.py:127: disposable PostgreSQL required
+SKIPPED [1] tests/test_canonical_consent_preview.py:108: disposable PostgreSQL required
+SKIPPED [1] tests/test_canonical_consent_preview.py:145: disposable PostgreSQL required
+SKIPPED [1] tests/test_client_registration.py:141: disposable PostgreSQL required
+SKIPPED [1] tests/test_client_registration.py:69: disposable PostgreSQL required
+SKIPPED [1] tests/test_client_registration.py:47: disposable PostgreSQL required
+SKIPPED [1] tests/test_client_registration.py:113: disposable PostgreSQL required
+SKIPPED [1] tests/test_client_registration.py:93: disposable PostgreSQL required
+SKIPPED [1] tests/test_client_registration.py:82: disposable PostgreSQL required
+SKIPPED [6] ../../../../qa-venv/lib/python3.12/site-packages/_pytest/unittest.py:385: CI-only PostgreSQL16 test fixture required
+SKIPPED [1] tests/test_eng01.py:238: requires CI disposable PostgreSQL
+SKIPPED [1] tests/test_eng01.py:228: requires CI disposable PostgreSQL
+SKIPPED [1] tests/test_eng01.py:258: requires CI disposable PostgreSQL
+SKIPPED [1] tests/test_eng01.py:248: requires CI disposable PostgreSQL
+SKIPPED [1] tests/test_eng01_pg_command.py:57: disposable PostgreSQL required
+SKIPPED [1] tests/test_eng01_pg_command.py:130: disposable PostgreSQL required
+SKIPPED [1] tests/test_eng01_pg_command.py:76: disposable PostgreSQL required
+SKIPPED [1] tests/test_eng01_pg_command.py:91: disposable PostgreSQL required
+SKIPPED [1] tests/test_eng01_pg_command.py:65: disposable PostgreSQL required
+SKIPPED [1] tests/test_eng01_pg_command.py:99: disposable PostgreSQL required
+SKIPPED [1] tests/test_eng01_pg_command.py:84: disposable PostgreSQL required
+SKIPPED [1] tests/test_eng01_pg_command.py:125: disposable PostgreSQL required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:112: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:116: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:119: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:123: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:127: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:133: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:138: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:143: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:151: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:158: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:166: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:173: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:179: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:184: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:196: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_capture_pg_gate.py:208: disposable PostgreSQL16 required
+SKIPPED [1] tests/test_eng02_signed_pg.py:275: disposable PG service required
+SKIPPED [1] tests/test_eng02_signed_pg.py:195: disposable PG service required
+SKIPPED [1] tests/test_eng02_signed_pg.py:236: disposable PG service required
+SKIPPED [1] tests/test_eng02_signed_pg.py:269: disposable PG service required
+SKIPPED [1] tests/test_eng02_signed_pg.py:180: disposable PG service required
+SKIPPED [1] tests/test_eng02_signed_pg.py:172: disposable PG service required
+SKIPPED [1] tests/test_eng02_signed_pg.py:212: disposable PG service required
+SKIPPED [1] tests/test_eng02_signed_pg.py:127: disposable PG service required
+SKIPPED [1] tests/test_eng02_signed_pg.py:258: disposable PG service required
+SKIPPED [1] tests/test_eng02_signed_pg.py:187: disposable PG service required
+SKIPPED [1] tests/test_eng02_signed_pg.py:311: disposable PG service required
+SKIPPED [1] tests/test_eng02_signed_pg.py:151: disposable PG service required
+SKIPPED [1] tests/test_eng02_signed_pg.py:206: disposable PG service required
+SKIPPED [1] tests/test_eng02_signed_pg.py:165: disposable PG service required
+SKIPPED [1] tests/test_eng02_signed_pg.py:221: disposable PG service required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:216: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:168: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:150: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:1078: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:1033: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:245: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:200: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:691: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:858: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:899: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:745: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:918: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:828: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:801: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:953: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:763: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:719: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:877: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:779: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:932: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:668: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:567: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:646: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:628: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:596: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:1002: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:972: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:436: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:1019: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:1054: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:259: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:1122: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:124: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:176: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:1150: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:1127: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:233: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:1088: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:1171: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:1133: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:524: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:189: disposable PG16 required
+SKIPPED [1] tests/test_eng03_durable_pipeline.py:1163: disposable PG16 required
+SKIPPED [3] ../../../../qa-venv/lib/python3.12/site-packages/_pytest/unittest.py:385: disposable PG CI environment only
+SKIPPED [1] ../../../../qa-venv/lib/python3.12/site-packages/_pytest/unittest.py:385: requires disposable CI PostgreSQL
+SKIPPED [2] ../../../../qa-venv/lib/python3.12/site-packages/_pytest/unittest.py:385: disposable PG CI fixture only
+SKIPPED [1] ../../../../qa-venv/lib/python3.12/site-packages/_pytest/unittest.py:385: ephemeral PostgreSQL only
+SKIPPED [3] ../../../../qa-venv/lib/python3.12/site-packages/_pytest/unittest.py:385: isolated CI PostgreSQL only
+SKIPPED [1] tests/test_eng06_fault_injection_acceptance.py:20: disposable PostgreSQL only
+SKIPPED [1] tests/test_eng06_fault_injection_acceptance.py:23: disposable PostgreSQL only
+SKIPPED [1] tests/test_eng06_fault_injection_acceptance.py:17: disposable PostgreSQL only
+SKIPPED [1] tests/test_eng06_fault_injection_acceptance.py:14: disposable PostgreSQL only
+SKIPPED [3] ../../../../qa-venv/lib/python3.12/site-packages/_pytest/unittest.py:385: PostgreSQL fixture missing
+SKIPPED [4] ../../../../qa-venv/lib/python3.12/site-packages/_pytest/unittest.py:385: disposable PostgreSQL and dedicated ENG06 login required
+SKIPPED [1] tests/test_eng14_transition_gate.py:167: PostgreSQL16 integration only
+SKIPPED [1] tests/test_eng14_transition_gate.py:193: PostgreSQL16 integration only
+SKIPPED [1] tests/test_eng14_transition_gate.py:143: PostgreSQL16 integration only
+SKIPPED [1] tests/test_eng14_transition_gate.py:131: PostgreSQL16 integration only
+SKIPPED [1] tests/test_eng14_transition_gate.py:156: PostgreSQL16 integration only
+SKIPPED [1] tests/test_eng14_transition_gate.py:116: PostgreSQL16 integration only
+SKIPPED [1] tests/test_eng14_transition_gate.py:106: PostgreSQL16 integration only
+SKIPPED [35] ../../../../qa-venv/lib/python3.12/site-packages/_pytest/unittest.py:385: disposable PostgreSQL16 integration fixture required
+SKIPPED [1] tests/test_issue82_eng06_correlated_boundary.py:162: disposable PostgreSQL required
+SKIPPED [1] tests/test_issue82_eng06_correlated_boundary.py:205: disposable PostgreSQL required
+SKIPPED [1] tests/test_issue82_eng06_correlated_boundary.py:192: disposable PostgreSQL required
+SKIPPED [1] tests/test_issue82_eng06_correlated_boundary.py:242: disposable PostgreSQL required
+SKIPPED [1] tests/test_issue82_eng06_correlated_boundary.py:278: disposable PostgreSQL required
+SKIPPED [1] tests/test_issue82_redrive.py:46: disposable PostgreSQL required
+SKIPPED [1] tests/test_issue82_redrive.py:87: disposable PostgreSQL required
+SKIPPED [1] tests/test_issue82_redrive.py:74: disposable PostgreSQL required
+SKIPPED [1] tests/test_oidc_pg_http.py:117: requires ephemeral PostgreSQL
+SKIPPED [1] tests/test_oidc_pg_http.py:100: requires ephemeral PostgreSQL
+SKIPPED [1] tests/test_oidc_pg_http.py:135: requires ephemeral PostgreSQL
+SKIPPED [1] tests/test_oidc_pg_http.py:107: requires ephemeral PostgreSQL
+SKIPPED [1] tests/test_oidc_pg_http.py:84: requires ephemeral PostgreSQL
+SKIPPED [1] tests/test_oidc_pg_http.py:93: requires ephemeral PostgreSQL
+SKIPPED [1] tests/test_pg_outbox.py:140: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_outbox.py:57: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_outbox.py:150: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_outbox.py:193: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_outbox.py:230: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_outbox.py:45: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_outbox.py:214: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_outbox.py:209: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_outbox.py:114: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_outbox.py:94: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_outbox.py:84: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_outbox.py:75: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_outbox.py:168: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_outbox.py:186: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_outbox.py:222: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_outbox.py:129: needs ephemeral PostgreSQL worker role
+SKIPPED [1] tests/test_pg_store.py:345: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:375: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:366: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:480: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:445: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:237: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:267: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:254: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:311: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:102: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:277: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:122: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:221: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:335: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:45: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:85: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:74: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:92: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:112: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:52: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:38: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:58: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:68: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:213: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:150: requires disposable Postgres service
+SKIPPED [1] tests/test_pg_store.py:393: requires disposable Postgres service
+SKIPPED [1] tests/test_phase04_public_entry_recovery.py:137: requires disposable PostgreSQL
+SKIPPED [4] ../../../../qa-venv/lib/python3.12/site-packages/_pytest/unittest.py:385: requires isolated CI PostgreSQL16
+SKIPPED [1] tests/test_salon_appointments_pg.py:169: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:176: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:222: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:233: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:313: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:265: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:216: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:114: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:276: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:206: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:245: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:127: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:151: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:185: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:197: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:143: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_salon_appointments_pg.py:160: requires disposable calendar-enabled PostgreSQL
+SKIPPED [1] tests/test_synthetic_capture_quality.py:125: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_capture_quality.py:68: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_capture_quality.py:94: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_capture_quality.py:113: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_consent_lab.py:192: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_consent_lab.py:174: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_consent_lab.py:95: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_consent_lab.py:120: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_consent_lab.py:145: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_original_custody.py:219: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_original_custody.py:204: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_original_custody.py:174: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_original_custody.py:102: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_original_custody.py:132: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_original_custody.py:150: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_private_preview.py:211: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_private_preview.py:113: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_private_preview.py:129: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_private_preview.py:194: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_private_preview.py:165: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_private_preview.py:180: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_studio_core.py:72: disposable PostgreSQL required
+SKIPPED [1] tests/test_synthetic_studio_core.py:100: disposable PostgreSQL required
+ERROR tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_01_separate_worker_groups_are_nologin_noinherit_no_bypass
+ERROR tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_02_force_rls_on_synthetic_sensitive_tables
+ERROR tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_03_eng04_cannot_take_eng05_private_review_lease
+ERROR tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_04_eng06_worker_lease_not_executable_by_eng04_or_eng05
+ERROR tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_05_old_unbound_eng14_g05_entrypoint_revoked
+ERROR tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_06_replay_and_cert_registry_cannot_be_read_by_runtime_roles
+ERROR tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_07_actual_wrong_role_read_eng06_results_is_denied
+ERROR tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_08_actual_abc_app_cannot_read_operator_cert_grants
+ERROR tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_09_operator_only_managed_tenant_mode_mutations
+ERROR tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_10_runtime_roles_have_no_direct_insert_into_eng06_jobs
+FAILED tests/test_a1_six_adapter_shadow.py::SixAdapterShadowTests::test_six_adapter_shadow_idempotency_and_rollback
+1 failed, 841 passed, 391 skipped, 2 warnings, 10 errors in 129.96s (0:02:09)
+

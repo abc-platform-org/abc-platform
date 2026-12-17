@@ -1,0 +1,390 @@
+{
+  "schema": "pqe.report/v1",
+  "engine_version": "0.2.0",
+  "project": "ABC",
+  "project_goal": "Full local runtime replay, no release authorization",
+  "language": "fa",
+  "commit": "979c921f5693",
+  "started_at": "2026-12-17T08:57:54+00:00",
+  "finished_at": "2026-12-17T09:00:05+00:00",
+  "decision": {
+    "decision": "NO_GO",
+    "reasons": [
+      "hard-gate goal P04-LOCAL-REGRESSION NOT_MET",
+      "11 major (SEV1) finding(s)",
+      "check(s) failed: functional.pytest"
+    ]
+  },
+  "goals": [
+    {
+      "goal_id": "P04-LOCAL-REGRESSION",
+      "title": "Local regression (no skipped test counts as acceptance)",
+      "status": "NOT_MET",
+      "hard_gate": true,
+      "proposed": false,
+      "source": "",
+      "criteria": [
+        {
+          "kind": "tests",
+          "reference": "*",
+          "status": "FAIL",
+          "detail": "tests/test_a1_six_adapter_shadow.py::SixAdapterShadowTests::test_six_adapter_shadow_idempotency_and_rollback, tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_01_separate_worker_groups_are_nologin_noinherit_no_bypass, tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_02_force_rls_on_synthetic_sensitive_tables, tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_03_eng04_cannot_take_eng05_private_review_lease, tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_04_eng06_worker_lease_not_executable_by_eng04_or_eng05"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P04-10-independent-release-acceptance",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "GOAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "FUNCTIONAL": {
+      "state": "FAIL",
+      "checks": [
+        "functional.pytest"
+      ]
+    },
+    "BUILD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ARCHITECTURE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "CODE_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "TEST_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_CONTRACT": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_ROBUSTNESS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "E2E_FLOW": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SECRETS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SAST": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_DEPENDENCIES": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_RUNTIME": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PERFORMANCE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "LOAD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_INTERACTION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_VISUAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_RESPONSIVE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ACCESSIBILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_LINKS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_SEO": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "MOBILE_STABILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PLATFORM_SECURITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "INTEGRITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "DOCUMENTATION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    }
+  },
+  "lifecycle": {
+    "new": 11,
+    "existing": 0,
+    "resolved_since_baseline": 0
+  },
+  "checks": [
+    {
+      "check_id": "functional.pytest",
+      "title": "Python test suite",
+      "dimension": "FUNCTIONAL",
+      "status": "FAIL",
+      "summary": "11 of 1243 tests failed",
+      "findings": [
+        {
+          "check_id": "functional.pytest",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Test failed: tests/test_a1_six_adapter_shadow.py::SixAdapterShadowTests::test_six_adapter_shadow_idempotency_and_rollback",
+          "detail": "KeyError: 'ABC_TEST_PG_ADMIN_DSN'",
+          "location": {
+            "path": "tests/test_a1_six_adapter_shadow.py",
+            "line": null
+          },
+          "evidence": {
+            "key": "tests/test_a1_six_adapter_shadow.py::SixAdapterShadowTests::test_six_adapter_shadow_idempotency_and_rollback"
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "23c0f60f43e53f9a"
+        },
+        {
+          "check_id": "functional.pytest",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Test failed: tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_01_separate_worker_groups_are_nologin_noinherit_no_bypass",
+          "detail": "failed on setup with \"KeyError: 'ABC_TEST_PG_ADMIN_DSN'\"",
+          "location": {
+            "path": "tests/test_a2_adr003_004_pg_roles.py",
+            "line": null
+          },
+          "evidence": {
+            "key": "tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_01_separate_worker_groups_are_nologin_noinherit_no_bypass"
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "8fe39edacbd3fdcb"
+        },
+        {
+          "check_id": "functional.pytest",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Test failed: tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_02_force_rls_on_synthetic_sensitive_tables",
+          "detail": "failed on setup with \"KeyError: 'ABC_TEST_PG_ADMIN_DSN'\"",
+          "location": {
+            "path": "tests/test_a2_adr003_004_pg_roles.py",
+            "line": null
+          },
+          "evidence": {
+            "key": "tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_02_force_rls_on_synthetic_sensitive_tables"
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "2e99ed2be0507335"
+        },
+        {
+          "check_id": "functional.pytest",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Test failed: tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_03_eng04_cannot_take_eng05_private_review_lease",
+          "detail": "failed on setup with \"KeyError: 'ABC_TEST_PG_ADMIN_DSN'\"",
+          "location": {
+            "path": "tests/test_a2_adr003_004_pg_roles.py",
+            "line": null
+          },
+          "evidence": {
+            "key": "tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_03_eng04_cannot_take_eng05_private_review_lease"
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "49efd6551eb52136"
+        },
+        {
+          "check_id": "functional.pytest",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Test failed: tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_04_eng06_worker_lease_not_executable_by_eng04_or_eng05",
+          "detail": "failed on setup with \"KeyError: 'ABC_TEST_PG_ADMIN_DSN'\"",
+          "location": {
+            "path": "tests/test_a2_adr003_004_pg_roles.py",
+            "line": null
+          },
+          "evidence": {
+            "key": "tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_04_eng06_worker_lease_not_executable_by_eng04_or_eng05"
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "d7c0c10107f71d6b"
+        },
+        {
+          "check_id": "functional.pytest",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Test failed: tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_05_old_unbound_eng14_g05_entrypoint_revoked",
+          "detail": "failed on setup with \"KeyError: 'ABC_TEST_PG_ADMIN_DSN'\"",
+          "location": {
+            "path": "tests/test_a2_adr003_004_pg_roles.py",
+            "line": null
+          },
+          "evidence": {
+            "key": "tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_05_old_unbound_eng14_g05_entrypoint_revoked"
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "ede34fcf9fd98e6c"
+        },
+        {
+          "check_id": "functional.pytest",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Test failed: tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_06_replay_and_cert_registry_cannot_be_read_by_runtime_roles",
+          "detail": "failed on setup with \"KeyError: 'ABC_TEST_PG_ADMIN_DSN'\"",
+          "location": {
+            "path": "tests/test_a2_adr003_004_pg_roles.py",
+            "line": null
+          },
+          "evidence": {
+            "key": "tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_06_replay_and_cert_registry_cannot_be_read_by_runtime_roles"
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "e88edc53f7370400"
+        },
+        {
+          "check_id": "functional.pytest",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Test failed: tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_07_actual_wrong_role_read_eng06_results_is_denied",
+          "detail": "failed on setup with \"KeyError: 'ABC_TEST_PG_ADMIN_DSN'\"",
+          "location": {
+            "path": "tests/test_a2_adr003_004_pg_roles.py",
+            "line": null
+          },
+          "evidence": {
+            "key": "tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_07_actual_wrong_role_read_eng06_results_is_denied"
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "e49dfbcbc6e934a2"
+        },
+        {
+          "check_id": "functional.pytest",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Test failed: tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_08_actual_abc_app_cannot_read_operator_cert_grants",
+          "detail": "failed on setup with \"KeyError: 'ABC_TEST_PG_ADMIN_DSN'\"",
+          "location": {
+            "path": "tests/test_a2_adr003_004_pg_roles.py",
+            "line": null
+          },
+          "evidence": {
+            "key": "tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_08_actual_abc_app_cannot_read_operator_cert_grants"
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "504911885fe8a004"
+        },
+        {
+          "check_id": "functional.pytest",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Test failed: tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_09_operator_only_managed_tenant_mode_mutations",
+          "detail": "failed on setup with \"KeyError: 'ABC_TEST_PG_ADMIN_DSN'\"",
+          "location": {
+            "path": "tests/test_a2_adr003_004_pg_roles.py",
+            "line": null
+          },
+          "evidence": {
+            "key": "tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_09_operator_only_managed_tenant_mode_mutations"
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "77edd8578e9072b2"
+        },
+        {
+          "check_id": "functional.pytest",
+          "dimension": "FUNCTIONAL",
+          "severity": "SEV1",
+          "title": "Test failed: tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_10_runtime_roles_have_no_direct_insert_into_eng06_jobs",
+          "detail": "failed on setup with \"KeyError: 'ABC_TEST_PG_ADMIN_DSN'\"",
+          "location": {
+            "path": "tests/test_a2_adr003_004_pg_roles.py",
+            "line": null
+          },
+          "evidence": {
+            "key": "tests/test_a2_adr003_004_pg_roles.py::ADRPredeploymentSQLTests::test_10_runtime_roles_have_no_direct_insert_into_eng06_jobs"
+          },
+          "suggestion": "",
+          "module": "",
+          "lifecycle": "NEW",
+          "fingerprint": "3ab4bee6871d0067"
+        }
+      ],
+      "metrics": {
+        "tests": 1243,
+        "passed": 841,
+        "failed": 11,
+        "skipped": 391
+      },
+      "artifacts": [
+        "pytest.log",
+        "pytest-junit.xml"
+      ],
+      "duration_s": 131.048,
+      "test_receipts": "test-receipts-*.csv (all 1243 rows)"
+    }
+  ],
+  "fix_briefs": [
+    "fix-briefs/unassigned.md"
+  ],
+  "target": "all",
+  "totals": {
+    "checks": 1,
+    "findings": 11,
+    "by_severity": {
+      "SEV0": 0,
+      "SEV1": 11,
+      "SEV2": 0,
+      "SEV3": 0,
+      "INFO": 0
+    }
+  },
+  "original_report_sha256": "c3cd643070f30fee839e6d5ef3855ff9e083b4dbe52d0652038d47b13edb918e",
+  "original_pytest_log_sha256": "975224eaff8f1e72809578c760e3705918509eb96926903592158ce14557bbbd",
+  "evidence_note": "Original report condensed by moving per-test receipts into five CSVs; host environment representation redacted. All outcomes preserved."
+}

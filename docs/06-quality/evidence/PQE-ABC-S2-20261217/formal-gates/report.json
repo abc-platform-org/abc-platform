@@ -1,0 +1,656 @@
+{
+  "schema": "pqe.report/v1",
+  "engine_version": "0.2.0",
+  "project": "ABC",
+  "project_goal": "Phase 03/04 mandatory gate evidence review; no release authorization",
+  "language": "fa",
+  "commit": "979c921f5693",
+  "started_at": "2026-12-17T08:59:24+00:00",
+  "finished_at": "2026-12-17T08:59:30+00:00",
+  "decision": {
+    "decision": "CONDITIONAL",
+    "reasons": [
+      "hard-gate goal P03-FORMAL-UX-EXIT PARTIAL",
+      "hard-gate goal P04-01 PARTIAL",
+      "hard-gate goal P04-02 PARTIAL",
+      "hard-gate goal P04-03 UNVERIFIED",
+      "hard-gate goal P04-04 UNVERIFIED",
+      "hard-gate goal P04-05 UNVERIFIED",
+      "hard-gate goal P04-06 UNVERIFIED",
+      "hard-gate goal P04-07 UNVERIFIED",
+      "hard-gate goal P04-08 UNVERIFIED",
+      "hard-gate goal P04-09 UNVERIFIED",
+      "hard-gate goal P04-10 UNVERIFIED"
+    ]
+  },
+  "goals": [
+    {
+      "goal_id": "P03-FORMAL-UX-EXIT",
+      "title": "Formal UX exit (tracking ID; actual gate requirements from GATE_03.md)",
+      "status": "PARTIAL",
+      "hard_gate": true,
+      "proposed": false,
+      "source": "docs/03-design/phase-03/GATE_03.md",
+      "criteria": [
+        {
+          "kind": "check",
+          "reference": "command.phase03_regression",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "kind": "check",
+          "reference": "command.phase03_build",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "kind": "check",
+          "reference": "command.phase03_integrity",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P03-physical-tablet-phone",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P03-voiceover-nvda",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P03-paired-client-specialist",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P03-visual-reference-authority",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P03-closed-session-privacy",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P03-exact-head-ci-and-independent-review",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        }
+      ]
+    },
+    {
+      "goal_id": "P04-01",
+      "title": "CODE_CHAIN_AND_CONTRACT_FREEZE: PRs stacked and merged under independent review; contracts/v1 immutable; migration 0018 tested",
+      "status": "PARTIAL",
+      "hard_gate": true,
+      "proposed": false,
+      "source": "governance/phase04_readiness.v1.json",
+      "criteria": [
+        {
+          "kind": "check",
+          "reference": "command.p04_contracts",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "kind": "check",
+          "reference": "command.p04_ownership",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "kind": "check",
+          "reference": "command.eng01_boundary",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "kind": "check",
+          "reference": "verified.external.P04-01",
+          "status": "SKIPPED",
+          "detail": "check did not run"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P04-01-independent-approval",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        }
+      ]
+    },
+    {
+      "goal_id": "P04-02",
+      "title": "OPERATOR_INFRA_AND_COST: Approved account provider private topology regional budget and service IDs",
+      "status": "PARTIAL",
+      "hard_gate": true,
+      "proposed": false,
+      "source": "governance/phase04_readiness.v1.json",
+      "criteria": [
+        {
+          "kind": "check",
+          "reference": "command.p04_provider_fit",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "kind": "check",
+          "reference": "verified.external.P04-02",
+          "status": "SKIPPED",
+          "detail": "check did not run"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P04-02-independent-approval",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        }
+      ]
+    },
+    {
+      "goal_id": "P04-03",
+      "title": "EXTERNAL_MANAGED_PKI: External CA and JWKS private keys issued per engine; TLS1.3 exact SAN verified; rotation/revocation drill",
+      "status": "UNVERIFIED",
+      "hard_gate": true,
+      "proposed": false,
+      "source": "governance/phase04_readiness.v1.json",
+      "criteria": [
+        {
+          "kind": "check",
+          "reference": "verified.external.P04-03",
+          "status": "SKIPPED",
+          "detail": "check did not run"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P04-03-independent-approval",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        }
+      ]
+    },
+    {
+      "goal_id": "P04-04",
+      "title": "PHYSICAL_PG_CLIENTCERT: Real private Postgres16 hostssl clientcert enforce + verify-full client + TLS peer proof and PITR restoration",
+      "status": "UNVERIFIED",
+      "hard_gate": true,
+      "proposed": false,
+      "source": "governance/phase04_readiness.v1.json",
+      "criteria": [
+        {
+          "kind": "check",
+          "reference": "verified.external.P04-04",
+          "status": "SKIPPED",
+          "detail": "check did not run"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P04-04-independent-approval",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        }
+      ]
+    },
+    {
+      "goal_id": "P04-05",
+      "title": "WORKLOAD_IDENTITY_CUTOVER: ENG01/14 physical session_user binding, database RLS and consent revocation real proof",
+      "status": "UNVERIFIED",
+      "hard_gate": true,
+      "proposed": false,
+      "source": "governance/phase04_readiness.v1.json",
+      "criteria": [
+        {
+          "kind": "check",
+          "reference": "verified.external.P04-05",
+          "status": "SKIPPED",
+          "detail": "check did not run"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P04-05-independent-approval",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        }
+      ]
+    },
+    {
+      "goal_id": "P04-06",
+      "title": "PRIVATE_ENGINE_DEPLOYMENT: Private API + independently deployed ENG04/ENG05/ENG06 live IDs, no public ingress, restart/rollback isolation",
+      "status": "UNVERIFIED",
+      "hard_gate": true,
+      "proposed": false,
+      "source": "governance/phase04_readiness.v1.json",
+      "criteria": [
+        {
+          "kind": "check",
+          "reference": "verified.external.P04-06",
+          "status": "SKIPPED",
+          "detail": "check did not run"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P04-06-independent-approval",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        }
+      ]
+    },
+    {
+      "goal_id": "P04-07",
+      "title": "REAL_E2E_REPLAY_RESILIENCE: Real private mTLS ENG03→ENG04/05/06 on synthetic, durable global JTI replay concurrency, DLQ and recovery",
+      "status": "UNVERIFIED",
+      "hard_gate": true,
+      "proposed": false,
+      "source": "governance/phase04_readiness.v1.json",
+      "criteria": [
+        {
+          "kind": "check",
+          "reference": "verified.external.P04-07",
+          "status": "SKIPPED",
+          "detail": "check did not run"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P04-07-independent-approval",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        }
+      ]
+    },
+    {
+      "goal_id": "P04-08",
+      "title": "PROFESSIONAL_PRIVACY_SECURITY: Qualified specialist SOP S1-S3, privacy DSR/DPIA, pentest, incident and independent signoff",
+      "status": "UNVERIFIED",
+      "hard_gate": true,
+      "proposed": false,
+      "source": "governance/phase04_readiness.v1.json",
+      "criteria": [
+        {
+          "kind": "check",
+          "reference": "verified.external.P04-08",
+          "status": "SKIPPED",
+          "detail": "check did not run"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P04-08-independent-approval",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        }
+      ]
+    },
+    {
+      "goal_id": "P04-09",
+      "title": "PERFORMANCE_SLO_OBSERVABILITY: Approved load manifest and measured p50/p95/p99, alerts/traces, failure drill, backup restore",
+      "status": "UNVERIFIED",
+      "hard_gate": true,
+      "proposed": false,
+      "source": "governance/phase04_readiness.v1.json",
+      "criteria": [
+        {
+          "kind": "check",
+          "reference": "verified.external.P04-09",
+          "status": "SKIPPED",
+          "detail": "check did not run"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P04-09-independent-approval",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        }
+      ]
+    },
+    {
+      "goal_id": "P04-10",
+      "title": "INDEPENDENT_PHASE_ACCEPTANCE: Exact commit and deployed artifact evidence manifest, separate operator security professional signoffs and audited release decision",
+      "status": "UNVERIFIED",
+      "hard_gate": true,
+      "proposed": false,
+      "source": "governance/phase04_readiness.v1.json",
+      "criteria": [
+        {
+          "kind": "check",
+          "reference": "verified.external.P04-10",
+          "status": "SKIPPED",
+          "detail": "check did not run"
+        },
+        {
+          "kind": "attestation",
+          "reference": "P04-10-independent-approval",
+          "status": "SKIPPED",
+          "detail": "no human attestation recorded"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "GOAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "FUNCTIONAL": {
+      "state": "PASS",
+      "checks": [
+        "command.phase03_regression",
+        "command.eng01_boundary"
+      ]
+    },
+    "BUILD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ARCHITECTURE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "CODE_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "TEST_QUALITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_CONTRACT": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "API_ROBUSTNESS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "E2E_FLOW": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SECRETS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_SAST": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_DEPENDENCIES": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "SECURITY_RUNTIME": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PERFORMANCE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "LOAD": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_INTERACTION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_VISUAL": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "UI_RESPONSIVE": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "ACCESSIBILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_LINKS": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "WEB_SEO": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "MOBILE_STABILITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "PLATFORM_SECURITY": {
+      "state": "NOT_COVERED",
+      "checks": []
+    },
+    "INTEGRITY": {
+      "state": "PASS",
+      "checks": [
+        "command.phase03_build",
+        "command.phase03_integrity",
+        "command.p04_contracts",
+        "command.p04_readiness",
+        "command.p04_provider_fit",
+        "command.p04_ownership"
+      ]
+    },
+    "DOCUMENTATION": {
+      "state": "NOT_COVERED",
+      "checks": []
+    }
+  },
+  "lifecycle": {
+    "new": 0,
+    "existing": 0,
+    "resolved_since_baseline": 0
+  },
+  "checks": [
+    {
+      "check_id": "command.phase03_regression",
+      "title": "phase03_regression",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.phase03_regression",
+          "file": ".",
+          "name": "phase03_regression",
+          "status": "PASS",
+          "duration_s": 0.2395228400000633,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-phase03_regression.log"
+      ],
+      "duration_s": 0.24
+    },
+    {
+      "check_id": "command.phase03_build",
+      "title": "phase03_build",
+      "dimension": "INTEGRITY",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.phase03_build",
+          "file": ".",
+          "name": "phase03_build",
+          "status": "PASS",
+          "duration_s": 0.027762239999901794,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-phase03_build.log"
+      ],
+      "duration_s": 0.028
+    },
+    {
+      "check_id": "command.phase03_integrity",
+      "title": "phase03_integrity",
+      "dimension": "INTEGRITY",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.phase03_integrity",
+          "file": ".",
+          "name": "phase03_integrity",
+          "status": "PASS",
+          "duration_s": 0.027874949999841192,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-phase03_integrity.log"
+      ],
+      "duration_s": 0.028
+    },
+    {
+      "check_id": "command.eng01_boundary",
+      "title": "eng01_boundary",
+      "dimension": "FUNCTIONAL",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.eng01_boundary",
+          "file": ".",
+          "name": "eng01_boundary",
+          "status": "PASS",
+          "duration_s": 0.5234412939998947,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-eng01_boundary.log"
+      ],
+      "duration_s": 0.523
+    },
+    {
+      "check_id": "command.p04_contracts",
+      "title": "p04_contracts",
+      "dimension": "INTEGRITY",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.p04_contracts",
+          "file": ".",
+          "name": "p04_contracts",
+          "status": "PASS",
+          "duration_s": 0.023303637000026356,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-p04_contracts.log"
+      ],
+      "duration_s": 0.023
+    },
+    {
+      "check_id": "command.p04_readiness",
+      "title": "p04_readiness",
+      "dimension": "INTEGRITY",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.p04_readiness",
+          "file": ".",
+          "name": "p04_readiness",
+          "status": "PASS",
+          "duration_s": 0.02328957999998238,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-p04_readiness.log"
+      ],
+      "duration_s": 0.023
+    },
+    {
+      "check_id": "command.p04_provider_fit",
+      "title": "p04_provider_fit",
+      "dimension": "INTEGRITY",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.p04_provider_fit",
+          "file": ".",
+          "name": "p04_provider_fit",
+          "status": "PASS",
+          "duration_s": 0.050356276000002254,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-p04_provider_fit.log"
+      ],
+      "duration_s": 0.05
+    },
+    {
+      "check_id": "command.p04_ownership",
+      "title": "p04_ownership",
+      "dimension": "INTEGRITY",
+      "status": "PASS",
+      "summary": "ok",
+      "findings": [],
+      "metrics": {},
+      "tests": [
+        {
+          "id": "command.p04_ownership",
+          "file": ".",
+          "name": "p04_ownership",
+          "status": "PASS",
+          "duration_s": 5.1055701880000015,
+          "message": ""
+        }
+      ],
+      "artifacts": [
+        "command-p04_ownership.log"
+      ],
+      "duration_s": 5.106
+    }
+  ],
+  "fix_briefs": [],
+  "target": "all",
+  "pqe_source_parent": "ce25b624b6fb8717285dc1502463a850967b859a",
+  "pqe_candidate_commit": "eafe224dff8137eec0c69de8a1849dbbb5525770",
+  "abc_source_parent": "979c921f569374db11d8d420b0ddc0d7caaf7dfe",
+  "abc_worktree_note": "candidate changes uncommitted at run; exact patched files hashed in evidence manifest",
+  "totals": {
+    "checks": 8,
+    "findings": 0,
+    "by_severity": {
+      "SEV0": 0,
+      "SEV1": 0,
+      "SEV2": 0,
+      "SEV3": 0,
+      "INFO": 0
+    }
+  }
+}

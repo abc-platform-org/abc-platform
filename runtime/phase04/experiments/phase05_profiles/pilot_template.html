@@ -7,55 +7,108 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>ABC | پیش‌نمایش آفلاین پایلوت کوتاهی</title>
   <style>
-    :root { color-scheme: dark; font: 16px/1.65 system-ui,sans-serif; background:#0c1424; color:#f7f8ff; }
-    body { margin:0; padding: clamp(16px,5vw,56px); }
-    main { margin:auto; max-width:650px; }
-    h1,h2 { line-height:1.35; margin:.4rem 0; }
-    .brand { font-weight:800; color:#91f2d1; }
-    .card { border:1px solid #50617d; border-radius:1rem; background:#182339; padding:clamp(12px,4vw,26px); margin:1rem 0; }
-    .source { color:#c8d8f7; font-size:.92rem; margin:.18rem 0; }
-    .pill { display:inline-block; color:#10192b; background:#ffd98b; border-radius:.4rem; padding:.12rem .55rem; font-weight:700; }
-    .action, select { border:1px solid #7c92ad; min-height:44px; border-radius:.5rem; padding:.4rem .7rem; color:#fff; background:#253651; font:inherit; }
-    .primary { background:#9bf0d2; color:#102723; font-weight:700; }
-    :focus-visible { outline:3px solid #ffd98b; outline-offset:3px; }
+    :root { color-scheme:light; --paper:#f4f3ed; --surface:#fffef9; --ink:#20362f; --muted:#586860; --accent:#275d47; --soft:#e4eee4; --line:#d8ded4; --edge:#68776f; --warning:#855319; --danger:#9b3737; --focus:#95620d;
+      font: 100%/1.75 Tahoma,Arial,sans-serif; background:var(--paper); color:var(--ink); }
+    *, *::before, *::after { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body { margin:0; }
+    main { width:min(100%, 88rem); margin:auto; padding:clamp(1rem,4vw,3rem); }
+    h1,h2,p { overflow-wrap:anywhere; }
+    h1,h2 { line-height:1.4; margin:0 0 .5rem; }
+    h1 { font-size:clamp(1.8rem,4.3vw,3.35rem); }
+    h2 { font-size:1.22rem; }
+    p { margin:.5rem 0; }
+    .brandline { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem; padding:0 0 .8rem; border-bottom:1px solid var(--line); }
+    .brand { color:var(--ink); font:700 1.55rem/1.2 Georgia,serif; letter-spacing:.12em; }
+    .brand span { font:700 .75rem/1.25 Arial,sans-serif; letter-spacing:.13em; margin-inline-start:.55rem; }
+    .pill { display:inline-block; border-radius:2rem; padding:.15rem .8rem; background:var(--soft); color:var(--accent); font-weight:700; font-size:.875rem; }
+    .hero { padding-block:clamp(1.15rem,4vw,2.75rem) 1rem; }
+    .hero p { max-width:42rem; color:var(--muted); }
+    .eyebrow { font-weight:700; color:var(--accent); font-size:.875rem; }
+    .workspace { display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); align-items:start; }
+    .card,.summary,.session { background:var(--surface); border:1px solid var(--line); border-radius:1.125rem; padding:clamp(1rem,3vw,1.8rem); min-width:0; }
+    .consult { border-block-start:4px solid var(--accent); }
+    .consult[data-tone="stop"] { border-block-start-color:var(--danger); }
+    .consult[data-tone="stop"] #state { color:var(--danger); }
+    .consult[data-tone="ready"] { background:#f8fbf6; }
+    .session { background:var(--soft); }
+    .source { color:var(--muted); font-size:.92rem; }
+    #question:not(:empty) { font-weight:700; font-size:clamp(1.12rem,3vw,1.5rem); margin-block:1rem .25rem; }
+    #stop-reasons { color:var(--danger); border-inline-start:3px solid var(--danger); padding:.35rem .7rem; background:#fbeeee; }
+    .controls { display:grid; grid-template-columns:minmax(0,1fr); gap:.63rem; margin-top:1rem; }
+    .controls:empty { display:none; }
+    .actions { display:flex; flex-wrap:wrap; gap:.65rem; }
+    .action, select { border:1px solid var(--edge); min-height:44px; min-width:44px; max-width:100%; border-radius:.6rem; padding:.52rem .86rem; color:var(--ink); background:var(--surface); font:inherit; }
+    .action { cursor:pointer; }
+    .action:disabled { cursor:default; opacity:.65; }
+    .controls .action { text-align:start; font-weight:700; }
+    .primary { background:var(--accent); color:white; border-color:var(--accent); font-weight:700; }
+    @media (hover:hover) { .controls .action:hover { background:var(--soft); } .primary:hover { background:var(--ink); } }
+    .actions .action { margin-block-start:.8rem; }
+    :focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
     ul { overflow-wrap:anywhere; padding-inline-start:1.25rem; }
-    .controls { display:flex; gap:.5rem; flex-wrap:wrap; }
-    select { display:block; width:100%; margin:.5rem 0; }
-    footer { color:#d0dbed; font-size:.9rem; overflow-wrap:anywhere; }
-    #state { scroll-margin-top: 1rem; }
+    #history { list-style:none; padding:0; margin:.4rem 0; }
+    #history li { padding:.6rem 0; border-bottom:1px solid var(--line); }
+    #history li strong,#history li small { display:block; }
+    #history li small { color:var(--muted); font-size:.875rem; }
+    #skipped:empty { display:none; }
+    #skipped:not(:empty) { padding:.5rem .7rem; background:var(--soft); border-radius:.5rem; }
+    details { margin-top:1rem; border-top:1px solid var(--line); padding-top:.5rem; }
+    summary { cursor:pointer; min-height:44px; display:list-item; padding-block:.35rem; font-weight:700; }
+    select { display:block; width:100%; margin:.45rem 0; }
+    footer { margin-top:1.5rem; padding-top:.85rem; border-top:1px solid var(--line); color:var(--muted); font-size:.875rem; overflow-wrap:anywhere; }
+    #state { scroll-margin-top:1rem; }
+    @media(min-width:64rem) { .workspace { grid-template-columns:minmax(11rem,.72fr) minmax(0,2fr) minmax(13rem,1fr); } .hero { max-width:56rem; } }
+    @media(max-width:63.99rem) { .session { grid-row:3; } }
+    @media(max-width:32rem) { .actions .action { width:100%; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; } }
   </style>
 </head>
 <body>
   <main>
-    <header>
-      <span class="brand" lang="en" dir="ltr">ABC / PHASE 05</span>
+    <div class="brandline">
+      <span class="brand" lang="en" dir="ltr">ABC <span>CONSULTATION STUDIO</span></span>
+      <span class="pill">فقط دادهٔ ساختگی</span>
+    </div>
+    <header class="hero">
+      <p class="eyebrow">استودیوی مشاورهٔ سالن</p>
       <h1>مشاورهٔ کوتاهی مردانه</h1>
-      <p><span class="pill">بازبینی با دادهٔ ساختگی</span></p>
-      <p>پیش‌نمایش غیرشیمیایی، بدون عکس یا اطلاعات مشتری. این نمونه توصیه یا مجوز انجام خدمت نمی‌دهد.</p>
-      <p class="source">بازبینی آموزشی با نقش شبیه‌سازی‌شدهٔ X؛ هیچ متخصص واقعی در این جلسه احراز هویت نشده است.</p>
+      <p>پرسش‌ها را یکی‌یکی مرور کنید. این دمو توصیه یا مجوز انجام خدمت نمی‌دهد.</p>
     </header>
-    <section class="card" aria-labelledby="state">
-      <h2 id="state" role="status" tabindex="-1"></h2>
-      <p id="explanation"></p>
-      <p id="stop-reasons" hidden></p>
-      <p id="question"></p>
-      <p id="response-source" class="source" hidden></p>
-      <div id="answers" class="controls"></div>
-      <button id="download-receipt" class="action" type="button" hidden>دانلود رسید بازبینی آزمایشی</button>
-      <button id="reset" class="action" type="button" hidden>شروع دوباره</button>
-      <noscript>برای اجرای آفلاین، این فایل را در مرورگری با جاوااسکریپت فعال باز کنید.</noscript>
-    </section>
-    <section id="history-card" class="card" aria-labelledby="history-title" hidden>
-      <h2 id="history-title">پاسخ‌های آزمایشی ثبت‌شده</h2>
-      <ul id="history"></ul>
-      <p id="skipped"></p>
-      <div id="conflict-box" hidden>
-        <label for="conflict">آزمایش یک پاسخ متناقض</label>
-        <select id="conflict"></select>
-        <button id="report" class="action" type="button">ثبت تعارض آزمایشی</button>
-      </div>
-    </section>
-    <footer>بدون اتصال، آپلود یا ذخیرهٔ داده. با تازه‌سازی، پیش‌نمایش از اول شروع می‌شود. <span id="version"></span></footer>
+    <div class="workspace">
+      <aside class="session" aria-labelledby="session-title">
+        <h2 id="session-title">دربارهٔ این جلسه</h2>
+        <p>کوتاهی غیرشیمیایی · بدون عکس یا اطلاعات مشتری</p>
+        <p class="source">نقش ارزیاب شبیه‌سازی شده است؛ هیچ متخصص واقعی در این جلسه احراز هویت نشده.</p>
+      </aside>
+      <section class="card consult" id="consult" aria-labelledby="state">
+        <h2 id="state" role="status" tabindex="-1">مشاوره بارگذاری نشده است</h2>
+        <p id="explanation">اگر سؤال‌ها ظاهر نشدند، صفحه را در مرورگر باز کنید؛ پیش‌نمایش فایل ممکن است تعاملی نباشد.</p>
+        <p id="stop-reasons" hidden></p>
+        <p id="question"></p>
+        <p id="response-source" class="source" hidden></p>
+        <div id="answers" class="controls"></div>
+        <div class="actions">
+          <button id="download-receipt" class="action primary" type="button" hidden>دانلود رسید بازبینی آزمایشی</button>
+          <button id="reset" class="action" type="button" hidden>شروع دوباره</button>
+        </div>
+      </section>
+      <section id="history-card" class="summary" aria-labelledby="history-title">
+        <h2 id="history-title">پاسخ‌های آزمایشی ثبت‌شده</h2>
+        <p id="history-empty" class="source">هنوز پاسخی ثبت نشده است.</p>
+        <ul id="history"></ul>
+        <p id="skipped"></p>
+        <details id="conflict-box" hidden>
+          <summary>ابزار آزمون تعارض</summary>
+          <label for="conflict">آزمایش یک پاسخ متناقض</label>
+          <select id="conflict"></select>
+          <button id="report" class="action" type="button">ثبت تعارض آزمایشی</button>
+        </details>
+      </section>
+    </div>
+    <footer>پاسخ‌ها بارگذاری یا ذخیره نمی‌شوند. با تازه‌سازی صفحه، آزمون از اول شروع می‌شود.
+      <span>نسخهٔ پروفایل: <bdi id="version" dir="ltr"></bdi></span>
+    </footer>
   </main>
   <script id="graph" type="application/json">__ABC_GRAPH__</script>
   <script>
@@ -108,21 +161,26 @@
         answers.replaceChildren(...Object.entries(step.answers).map(([value,target])=>{
           const button=document.createElement("button");
           button.type="button";
-          button.className="action primary";
+          button.className="action";
           button.dataset.value=value;
           button.textContent=values[value];
           button.addEventListener("click",()=>{key=target;render(true);});
           return button;
         }));
-        byId("history-card").hidden=!step.history.length;
+        byId("history-empty").hidden=Boolean(step.history.length);
+        byId("consult").dataset.tone=stopped?"stop":step.review_receipt?"ready":"question";
         byId("history").replaceChildren(...step.history.map(([field,value])=>{
           const item=document.createElement("li");
-          item.textContent=fieldLabel[field]+" : "+values[value]+" · "+sourceLabels[graph.field_sources[field]];
+          const label=document.createElement("strong"), source=document.createElement("small");
+          label.textContent=fieldLabel[field]+": "+values[value];
+          source.textContent=sourceLabels[graph.field_sources[field]];
+          item.append(label,source);
           return item;
         }));
         byId("skipped").textContent=step.stage==="REVIEW_INPUTS_COMPLETE" && step.skips.length
           ? "به‌دلیل مسیر انتخابی پرسیده نشد: "+step.skips.map(f=>fieldLabel[f]).join("، ") : "";
         byId("conflict-box").hidden=!Object.keys(step.conflicts).length;
+        byId("conflict-box").open=false;
         select.replaceChildren(new Option("انتخاب مثال متناقض",""),
           ...Object.keys(step.conflicts).map(choice=>{
             const [field,value]=choice.split("|");
@@ -151,7 +209,7 @@
         anchor.remove();
         setTimeout(()=>URL.revokeObjectURL(url),1000);
       });
-      byId("version").textContent="نسخهٔ پروفایل: "+graph.version;
+      byId("version").textContent=graph.version;
       render();
     })();
   </script>

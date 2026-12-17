@@ -120,15 +120,29 @@ def export_fixture_env(env, path, mask):
                 raise ValueError("invalid fixture command value")
             output.write(f"{key}={value}\n")
 
-def docker_start_spec(name, env):
+def docker_start_spec(name, env, *, server_loopback=False):
     values=validate_fixture_env(env)
     inherited={k:os.environ[k] for k in ("PATH","HOME","LANG") if k in os.environ}
     inherited["POSTGRES_PASSWORD"]=values["ADMIN_DSN"]["password"]
+    transport=(["--network","host"] if server_loopback else ["--publish","127.0.0.1:5432:5432"])
     args=["run","--detach","--name",name,"--label",LABEL+"="+name,
-          "--publish","127.0.0.1:5432:5432","--env","POSTGRES_PASSWORD",
+          *transport,"--env","POSTGRES_PASSWORD",
           "--env","POSTGRES_DB="+DB,"--env","POSTGRES_HOST_AUTH_METHOD=scram-sha-256",
           "--env","POSTGRES_INITDB_ARGS=--auth-host=scram-sha-256 --auth-local=scram-sha-256","postgres:16"]
+    if server_loopback:
+        # Solely the hosted, isolated Foundation runner: Docker DNAT would make
+        # inet_server_addr() the container bridge address and rightly fail #134.
+        # Bind the server itself to IPv4 loopback, never to 0.0.0.0 or ::.
+        args += ["postgres","-c","listen_addresses=127.0.0.1","-c","port=5432"]
     return args,inherited
+
+def require_server_loopback(env, connect=psycopg.connect):
+    cfg=validate_fixture_env(env)["ADMIN_DSN"]
+    with connect(**cfg,connect_timeout=4) as con:
+        row=con.execute("SELECT host(inet_server_addr()),host(inet_client_addr()),current_setting('listen_addresses'),current_database(),session_user").fetchone()
+        if row!=("127.0.0.1","127.0.0.1","127.0.0.1",DB,"postgres"):
+            raise ValueError("Foundation fixture server is not exclusively IPv4 loopback")
+
 
 def docker(args,*,env=None,allow_missing=False,allow_failure=False):
     # Explicit local socket; do not print command, Docker environment, or raw errors.
@@ -156,6 +170,10 @@ def wait_ready(name):
 
 def manage_fixture(action, env):
     name=ci_identity(env)
+    transport=env.get("ABC_CI_SERVER_LOOPBACK","")
+    if transport not in ("","1") or (transport=="1" and env.get("GITHUB_JOB")!="foundation"):
+        raise ValueError("server-loopback transport reserved for hosted Foundation job")
+    server_loopback=transport=="1"
     existing=owner(name)
     if existing is not None and existing != name:
         raise ValueError("CI fixture container ownership mismatch")
@@ -168,6 +186,8 @@ def manage_fixture(action, env):
             raise ValueError("owned CI fixture missing")
         docker(["restart","--time","2",name])
         wait_ready(name)
+        if server_loopback:
+            require_server_loopback(env)
         return
     if action!="start" or existing is not None:
         raise ValueError("CI fixture start requires fresh job container")
@@ -177,10 +197,12 @@ def manage_fixture(action, env):
             or not file.resolve().is_relative_to(temp) or not file.is_file() or file.is_symlink()):
         raise ValueError("invalid CI environment command file")
     values=generate_fixture_env()
-    args, childenv=docker_start_spec(name,values)
+    args, childenv=docker_start_spec(name,values,server_loopback=server_loopback)
     try:
         docker(args,env=childenv)
         wait_ready(name)
+        if server_loopback:
+            require_server_loopback(values)
         export_fixture_env(values,file,lambda value:print("::add-mask::"+value,flush=True))
     except BaseException:
         if owner(name)==name:

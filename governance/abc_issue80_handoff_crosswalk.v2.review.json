@@ -515,7 +515,7 @@
     "historical_inventory": "governance/abc_phase04_ownership_inventory.v1.review.json",
     "historical_source_commit": "fb70aa39bcc6e5cbd92d989aca6e06b7d4ae8a50",
     "module_rows_without_registry_or_review_binding": 75,
-    "reconstructed_inventory_sha256": "b3c419a49cd635bcb5115f3e3f50c7da3315427055605a25130db96a5b146f5f",
+    "reconstructed_inventory_sha256": "128cf15f6822c9f9178025aeeaaec659298a7907c9b404fa9d61b6e914f2df66",
     "retained_bytes_changed_count": 6,
     "retained_runtime_dispositions": [
       {
@@ -1512,7 +1512,7 @@
   "professional_plan_authorized": false,
   "runtime_dispatch_authorized": false,
   "schema_version": "abc.issue80.handoff-crosswalk.v2.review",
-  "source_commit": "cead1e8a26ccfe5b053b51c4f14eed7fe6dc86b9",
+  "source_commit": "9a5d7ee0f8d91411eaf4e9e40347e39b1a42b332",
   "source_files": {
     "contracts/review/engine19_handoff.v0.schema.json": "e15c81ac34f22ae39be1ed157a54eb4a88661181b8e8ab79460b8494a6923dc8",
     "governance/abc_engine_registry_19.v0.review.json": "0dde961f8ffb987f407f8c9d3d038a453fa5e6fcae949b6f8b718b15e0cef131",
@@ -1520,7 +1520,7 @@
     "governance/abc_v2_to_19_adapters.v0.review.json": "627467a68dfe77efd16b70e8f2d95dde8362d8c9222944ab88ed213e15d23637",
     "governance/abc_workflow_19.v0.review.json": "2470bca4f2397280fa3ab2572f07bc32f9534ea21470bd9609a9f0e6ef796602"
   },
-  "source_tree": "0af2ae7a1240ed16e2be08add18a049e1acebdbb",
+  "source_tree": "00eacf1413271daba20b0a4bae0cfc2e530fcf48",
   "status": "PROPOSED_FOR_EXACT_REVISION_REVIEW_NO_RUNTIME_AUTHORITY",
   "technical_plan_adapter": {
     "implicit_routing": false,

@@ -51,8 +51,11 @@ jobs:
     timeout-minutes: 20
     env:
       ABC_ENV: LOCAL_INTEGRATION_ONLY
+      ABC_CI_SERVER_LOOPBACK: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -169,6 +172,15 @@ jobs:
           ABC_CALENDAR_BROWSER: ${{ steps.browser_fixture.outputs.executable }}
           PYTHONPATH: ${{ github.workspace }}/owner-pqe/src
         run: python scripts/run_pqe_browser_pg.py pqe-browser-pg owner-pqe
+      - name: Replay WP01 recovered #131 and #134 functions through owner PQE
+        env:
+          ABC_CALENDAR_BROWSER: ${{ steps.browser_fixture.outputs.executable }}
+          PYTHONPATH: ${{ github.workspace }}/owner-pqe/src
+        run: python scripts/run_wp01_reconciliation.py pqe-wp01 owner-pqe
+      - name: Replay exact-source Issue80 review crosswalk without granting approval
+        run: |
+          python scripts/build_issue80_handoff_crosswalk.py --check
+          python -m unittest discover -s scripts -p 'test_issue80_handoff_crosswalk.py' -v
       - name: Execute integration, isolation, replay and persistence tests
         working-directory: runtime/phase04
         run: python -m unittest discover -s tests -v
@@ -260,6 +272,19 @@ jobs:
         with:
           name: abc-browser-pg-pqe-${{ github.run_id }}
           path: pqe-browser-pg/
+          if-no-files-found: error
+      - name: Reject leaked fixture credentials before WP01 receipt upload
+        if: always() && hashFiles('pqe-wp01/report.json') != ''
+        id: wp01_artifact_audit
+        env:
+          ABC_ARTIFACT_PATHS: pqe-wp01/
+        run: python runtime/phase04/tests/ci_pg_fixture.py audit-artifacts
+      - name: Upload recovered-function PQE receipt
+        if: always() && steps.wp01_artifact_audit.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: abc-wp01-reconciliation-${{ github.run_id }}
+          path: pqe-wp01/
           if-no-files-found: error
       - name: Remove owned disposable PostgreSQL CI container
         if: always()

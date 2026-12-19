@@ -258,6 +258,36 @@ class DisposableFixtureTests(unittest.TestCase):
         self.assertIn("postgres:16",args)
         self.assertIn("POSTGRES_HOST_AUTH_METHOD=scram-sha-256",args)
 
+    def test_foundation_server_loopback_is_explicit_and_not_published(self):
+        args, environ=self.f.docker_start_spec("abc-pg-1-1-foundation", self.env, server_loopback=True)
+        self.assertEqual(args[args.index("--network")+1],"host")
+        self.assertNotIn("--publish",args)
+        self.assertEqual(args[-5:],["postgres","-c","listen_addresses=127.0.0.1","-c","port=5432"])
+        self.assertNotIn(environ["POSTGRES_PASSWORD"]," ".join(args))
+
+    def test_postgres_address_guard_rejects_nat_and_wildcard(self):
+        class Conn:
+            def __init__(self,row): self.row=row
+            def __enter__(self): return self
+            def __exit__(self,*_): pass
+            def execute(self,_): return self
+            def fetchone(self): return self.row
+        for row in (
+            ("172.17.0.2","172.17.0.1","*",self.f.DB,"postgres"),
+            ("127.0.0.1","127.0.0.1","*",self.f.DB,"postgres"),
+            ("127.0.0.1","127.0.0.1","127.0.0.1","other","postgres"),
+        ):
+            with self.subTest(row=row), self.assertRaisesRegex(ValueError,"loopback"):
+                self.f.require_server_loopback(self.env,connect=lambda **_:Conn(row))
+        self.f.require_server_loopback(self.env,connect=lambda **_:Conn(("127.0.0.1","127.0.0.1","127.0.0.1",self.f.DB,"postgres")))
+
+    def test_server_loopback_transport_rejects_other_job(self):
+        env=dict(GITHUB_ACTIONS="true",RUNNER_ENVIRONMENT="github-hosted",GITHUB_RUN_ID="1",
+                 GITHUB_RUN_ATTEMPT="1",GITHUB_JOB="other",ABC_CI_SERVER_LOOPBACK="1")
+        with patch.object(self.f,"docker") as docker, self.assertRaisesRegex(ValueError,"Foundation"):
+            self.f.manage_fixture("start",env)
+        docker.assert_not_called()
+
     def test_malformed_or_foreign_container_not_restarted_or_removed(self):
         env={"GITHUB_ACTIONS":"true","RUNNER_ENVIRONMENT":"github-hosted","GITHUB_RUN_ID":"123",
              "GITHUB_RUN_ATTEMPT":"1","GITHUB_JOB":"foundation"}

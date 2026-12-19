@@ -4,8 +4,8 @@ This experiment follows [PR #110](https://github.com/abc-platform-org/abc-platfo
 and the frozen `PAUSED → CREATED` specialist edge in
 [the consultation state machine](../../../../contracts/v1/state-machines.json).
 It is deliberately **not** a runtime migration, workflow enablement, or architecture
-approval. Nothing in the normal HTTP server, deployment, migration or CI loaders
-imports this experiment. The baseline adapter still responds with
+approval. Nothing in the normal HTTP server, deployment or migration loaders
+imports this experiment. WP01 explicitly exercises it in isolated CI only. The baseline adapter still responds with
 `resume_requires_eng14_and_verified_consent`.
 
 ## What the candidate exercises
@@ -33,21 +33,21 @@ imports this experiment. The baseline adapter still responds with
 
 ## Reproduce
 
-Create a fresh, empty **UTF-8, loopback-only** PostgreSQL 16 database named
-`abc_phase04_resume_ci`. Use the repository's Foundation workflow fixture DSNs,
-with the local port and database name replaced in all values. Never point this
-experiment at existing or shared data. From the repository root, with Python
-dependencies from `runtime/phase04/requirements.txt` installed:
+Start the repository's isolated Foundation PostgreSQL 16 fixture and bootstrap
+the disposable base database using its original role DSNs. From the repository
+root, with the pinned runtime dependencies installed:
 
 ```sh
-export ABC_ENV=LOCAL_INTEGRATION_ONLY
+python runtime/phase04/tests/ci_pg_fixture.py start
 python runtime/phase04/tests/bootstrap_postgres.py
-cd runtime/phase04
-PYTHONPATH=. python experiments/consent_resume/run_acceptance.py
+python runtime/phase04/tests/ci_pg_fixture.py exec -- python scripts/run_wp01_resume_pg.py
+python runtime/phase04/tests/ci_pg_fixture.py stop
 ```
 
-The explicit test runner installs `fixture.sql` once; start with a new DB each
-time. It must fail, not skip, if the test DB is absent or the scope is wrong.
+The WP01 wrapper validates every scoped DSN and SCRAM, clones only the synthetic
+base into the dedicated resume database, executes 13 named cases without skips,
+then drops only its own clone. The base trigger is never altered. Missing,
+incorrect or already occupied fixtures fail closed. Never use shared data.
 
 ## Exit boundaries
 
@@ -62,3 +62,16 @@ independent approval. Before productionizing the candidate, require the exact-sc
 architecture review in [#80](https://github.com/abc-platform-org/abc-platform/issues/80),
 the correlated synthetic v3 test in [#82](https://github.com/abc-platform-org/abc-platform/issues/82),
 and all separate Phase 04 acceptance evidence. ENG-07 remains preflight-only.
+
+### Process handoff with committed answers
+
+The two additional tests use the real PostgreSQL ENG-02 writer and the same
+isolated consent broker. Use the Foundation fixture value for
+`ABC_TEST_PG_ORCHESTRATOR_DSN`, substituting the disposable database and port.
+One child process writes two answers and terminates, a fresh HTTP instance
+resumes the paused session, and a different child process writes or is denied
+the next answer. The test checks original answer IDs, aggregate versions,
+receipts and outbox counts. The restored checkpoint alone is not a pass.
+A withdrawn grant denies resume even after restart and a paused session
+rejects a new answer. Neither the fixture OIDC issuer nor the synthetic
+`hair-color` profile is a real haircut service.

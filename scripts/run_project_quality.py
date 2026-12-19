@@ -16,6 +16,7 @@ RUNTIME = "runtime/phase04"
 STUDIO = "prototypes/abc-ai-studio-v2"
 PHASE03 = "prototypes/phase03"
 HISTORICAL_A2_VALIDATORS = {
+    "validate_phase04_integration_baseline": "982b4171c19e4ab538818072da8074c9ef0aee41",
     "validate_a2_closure_packet_v1": "026e1fb174919278e3c2d73442be10b4f11675a4",
     "validate_a2_rebaseline_candidate": "7a41f9bc13c0e4ffdbe33561816eae3b86db1823",
 }
@@ -58,7 +59,7 @@ def build_contract(root):
     }
     config["commands"].extend(
         command(
-            f"historical_{name}",
+            name if name == "validate_phase04_integration_baseline" else f"historical_{name}",
             [sys.executable, str(Path(__file__).resolve()), str(root), "--historical-a2", name],
             "INTEGRITY",
         )

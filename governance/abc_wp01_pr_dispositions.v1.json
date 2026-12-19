@@ -1,0 +1,31 @@
+{
+  "divergent_pr_numbers": [
+    73,
+    75,
+    76,
+    93,
+    102,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    130,
+    131,
+    134,
+    135,
+    136,
+    164,
+    165,
+    219
+  ],
+  "historical_pr_count": 168,
+  "original_file_count": 108,
+  "pr75_distinct_sql": "HISTORICAL_ONLY_NOT_ACTIVATED",
+  "prior_candidate": "455f50354f2b433fa8c533f67a30a20d3c7c1025",
+  "private_ledger_sha256": "3a2b015bf69214d8ed0ffbb01dc81693b49dfe996a4b3799fd29565880f25803",
+  "review_status": "PENDING",
+  "schema": "abc.wp01.public-review-index.v1"
+}

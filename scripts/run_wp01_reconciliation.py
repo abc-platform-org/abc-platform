@@ -31,6 +31,10 @@ def run(out,engine_checkout):
     def command(name,argv,cwd=".",timeout=90):
         return {"id":name,"title":name,"argv":[sys.executable,*argv],"cwd":cwd,"dimension":"FUNCTIONAL","timeout_s":timeout}
     commands=[
+      command("phase04_historical_provenance",["scripts/run_project_quality.py",str(ROOT),"--historical-a2","validate_phase04_integration_baseline"]),
+      command("phase04_current_provenance",["scripts/validate_phase04_current_baseline.py"]),
+      command("pr_public_index",["scripts/wp01_review_gate.py","public-provenance"]),
+      command("independent_review_admission_negative_probes",["scripts/test_wp01_review_gate.py"]),
       command("checkpoint",["-m","experiments.phase05_profiles.checkpoint_acceptance"],"runtime/phase04"),
       command("resume_pg",[str(RUNTIME/"tests/ci_pg_fixture.py"),"exec","--",sys.executable,str(ROOT/"scripts/run_wp01_resume_pg.py")],timeout=180),
       command("pilot_graph",["-m","experiments.phase05_profiles.build_pilot_preview","--check"],"runtime/phase04"),

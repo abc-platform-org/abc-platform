@@ -1,0 +1,4415 @@
+{
+  "authority": "PROVENANCE_ONLY_REVIEW_REQUIRED",
+  "changes": [
+    {
+      "new_blob": "b68e6195bebe47559a69642e58d4f2d4c378d564",
+      "new_mode": "100644",
+      "old_blob": "873e263651caa18cb1300e45ef441e09656388bc",
+      "old_mode": "100644",
+      "path": ".github/workflows/a2-adr003-005-predeployment.yml",
+      "status": "M"
+    },
+    {
+      "new_blob": "ec7033001621dfb5a2c6beb4a31150aaecee9b88",
+      "new_mode": "100644",
+      "old_blob": "ff85d5fc563a6d8caa5e555f32abf6aa5282c234",
+      "old_mode": "100644",
+      "path": ".github/workflows/a2-eng02-consent-five-engine.yml",
+      "status": "M"
+    },
+    {
+      "new_blob": "a68eec0b6c703d8861530bfaa82a9441f688f1d1",
+      "new_mode": "100644",
+      "old_blob": "e8c584c1a8c62b9aa08957ee058152c68d521437",
+      "old_mode": "100644",
+      "path": ".github/workflows/a2-g04b-postgres.yml",
+      "status": "M"
+    },
+    {
+      "new_blob": "fd638f207fa2877f5325a7c8073e2a6ef61c866f",
+      "new_mode": "100644",
+      "old_blob": "97ffc531c106a33bd9c537055b161470af718eb2",
+      "old_mode": "100644",
+      "path": ".github/workflows/a2-g06-resilience.yml",
+      "status": "M"
+    },
+    {
+      "new_blob": "d57842f85f5027cc81cc7a6f8f4b306451d8e9e4",
+      "new_mode": "100644",
+      "old_blob": "5ba8ddd99039876fc2e308302e9ed44103456c42",
+      "old_mode": "100644",
+      "path": ".github/workflows/a2-scoped-engines.yml",
+      "status": "M"
+    },
+    {
+      "new_blob": "0929f50df286eab4f5f5c9eea478272d81b0c0e7",
+      "new_mode": "100644",
+      "old_blob": "808945a81562ccf29b01bc8619037620b13c1631",
+      "old_mode": "100644",
+      "path": ".github/workflows/a2-spiffe-atomic-pg.yml",
+      "status": "M"
+    },
+    {
+      "new_blob": "f632d3770a667472ea4c3493393616ae6dae0a47",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": ".github/workflows/issue80-review-crosswalk.yml",
+      "status": "A"
+    },
+    {
+      "new_blob": "7486cf89f701cc91ffb4504a2507574edef8f99d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": ".github/workflows/phase03-design-integrity.yml",
+      "status": "A"
+    },
+    {
+      "new_blob": "b31093c91d9ec1f97dbc1b78c6b3bf4b2c16b3cc",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": ".github/workflows/phase04-combined-quality.yml",
+      "status": "A"
+    },
+    {
+      "new_blob": "128d4ae26dbf4e8960fe093021e0ecd8f6bcbd82",
+      "new_mode": "100644",
+      "old_blob": "4e4d86ce12c9baec6dffbc436aad604bab8714b4",
+      "old_mode": "100644",
+      "path": ".github/workflows/phase04-foundation.yml",
+      "status": "M"
+    },
+    {
+      "new_blob": "87edbd3775b054f1ab3d8daacd4d893a56789d98",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": ".github/workflows/phase07-ios-probe.yml",
+      "status": "A"
+    },
+    {
+      "new_blob": "49b549fddc7f2bc71b720bd35ecd9b780dd11d75",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "contracts/phase03/revision-transition-addendum.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "913720cc31e626005553a1bb4208c1a79a740cfe",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "contracts/review/abc_calendar_agenda.v1.openapi.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "fd2ff2e18ea34ef6d750a4d183250b7cb195ca5b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "contracts/review/abc_calendar_booking_choices.v1.openapi.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "49b7405aaa50c26f7e2fad33c5662bc46a3e581a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "contracts/review/abc_calendar_clients.v1.openapi.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "216dd99c5e8cfac833bae7967b02b6547713a12a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "contracts/review/abc_synthetic_capture_quality.v1.schema.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "2c45802a55cd8052d7fd6f34261dc73126442b0b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "contracts/review/abc_synthetic_consent_lab.v1.schema.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "ae8ea9dc99d779fce4444790854525aa79a7f8de",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "contracts/review/abc_synthetic_original_receipt.v1.schema.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "61f9e025cd90e954d47fceaeb619b1e3169d3320",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "contracts/review/abc_synthetic_private_preview.v1.schema.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "6b5f57a8712012af6548d2ee6fb8f3923cf87d8a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/app.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "239f1e437598b51d11041ddfd65ea807deb29f64",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/index.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "4909667bfaf3dfc81abfb8e660780af8246c77f9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/management-model.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "f8236d1078d64795e0ab2083f2c1ba4f6c88e428",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/management.css",
+      "status": "A"
+    },
+    {
+      "new_blob": "b11b696c6d9f7bc42af8e6a4e69e2ac24ba7fece",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/management.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "ca7c5828858383534d995cf6957c635109847c38",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/management.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "6da157c89f557744f2b6bba24942f747b7327505",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/model.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "2eb4c722eb0e1f345d984147ecb0769f22295a6d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/README.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "32fde5437fd2d6dc3a5b875233adb32cefc409ca",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/check.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "c3a1040ee48e66fd0163d22dfea2646ace71da75",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/assets/m0.webp",
+      "status": "A"
+    },
+    {
+      "new_blob": "236b05659da1590e3147bed1557c947deb0bdd9b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/assets/m1.webp",
+      "status": "A"
+    },
+    {
+      "new_blob": "03a967e720356ff9a9a92e20acdb7890e57d4a7f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/assets/m2.webp",
+      "status": "A"
+    },
+    {
+      "new_blob": "33c99a0376b65c066bdad04eec00b2a99cb8aa94",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/assets/salon.webp",
+      "status": "A"
+    },
+    {
+      "new_blob": "453178974e8c43e1dc26d2c8bfd9d9b3373fb350",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/assets/w0.webp",
+      "status": "A"
+    },
+    {
+      "new_blob": "5522fb8beaf40e46422d72f8d86c323cdcb07e6f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/assets/w1.webp",
+      "status": "A"
+    },
+    {
+      "new_blob": "1a687d7214e75b099616b67a350625ab1871fe04",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/assets/w2.webp",
+      "status": "A"
+    },
+    {
+      "new_blob": "95bc14b2e6562d94a35e336c092cb03961e87867",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/calendar-agenda.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "0230c994dcab8d264f160f54a6d6a9d5b54b1d71",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/calendar-booking-picker.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "a847e2efe82f29acb321a2a9e956a26ce79d7f0c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/calendar-consultation.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "34bd967b3f72727dcbd1d47b496384cd8615b5e7",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/calendar-customer.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "8acdb2626695b29612033ce76c516b6b786c6acf",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/calendar-product.css",
+      "status": "A"
+    },
+    {
+      "new_blob": "7a082a90e01a6663b81348513249f216f8da0aa2",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/calendar-product.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "41c93bcc13fb68f7503fe1456177306626fd5339",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/capture-quality.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "037ef634d17503df7ed90cee554882930ae06a34",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/consent-lab.css",
+      "status": "A"
+    },
+    {
+      "new_blob": "9abcd3dba96da00f779f236523e6b0c66e1c6b73",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/consent-lab.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "5d4c682241c74234af3551b982fdc751d827feec",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/consent-lab.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "a64331af2509974423c232ef3d6fabf588c73ed1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/fixture-pulse.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "e52ae7698278884cbeb57d20131e6673e3687c90",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/index.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "d03bfe7b46ce460d65c00fcce599e46e24fc763e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/local-operations.css",
+      "status": "A"
+    },
+    {
+      "new_blob": "ce589303426c8ce7f7de3ed34af6896eec97bf92",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/local-operations.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "609af7c48017517954e7df7f92d32fe8e426def4",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/original-custody.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "af35d71d599d49eff0b8fa8ce129e3a54a77b7e0",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/private-preview.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "9d794211b2a644e463f2ed67e8faa9ec0357372e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/recovery/index.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "4e39c821c0b2577cafaadb2540dd2fbb4666f5af",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/recovery/recovery.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "582c084aa348ade291ae9fde7bb079eaaa4d6562",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/recovery/state.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "878c7a71bacd81d473e34a29777ea81f33ea80a0",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/refinement/index.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "1d234fdfb5c9f98a44447a1785f2359ec5e49c63",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/refinement/refinement.css",
+      "status": "A"
+    },
+    {
+      "new_blob": "d4701d4ea1b401905454228380973409a3ad422e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/refinement/refinement.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "9a62ab41d4aea9feab21073612fa2e383c8a8cf6",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/refinement/state.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "26b11ebedcf0bb4358628060111a7408dc1874bd",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/studio.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "90cda3fb1c3a08763a7ff56b0e24380306a17609",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/studio-workspace/style.css",
+      "status": "A"
+    },
+    {
+      "new_blob": "ba79ae3c40448afaa616221b9e314f4dfc97b12f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/tests/home-pulse.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "e77ecdd384dcde8389b913f7f91bd4e732445b2c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/tests/recovery.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "543e1e114de9d85a4489397dabc157dbafc0f9bc",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/reference-workspace/tests/refinement.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "81e8093c8861da6459c1beff4c1e4d65efbc4202",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/review-management.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "c7c717dd652aabf5ec8d4a95956a7eff89f6d14e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/review.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "8a642133c52f12afcd96171124c7e929eb1840a0",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/style.css",
+      "status": "A"
+    },
+    {
+      "new_blob": "bc279c68e6fe980ac5234e9587e80e58cb098ffd",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "prototypes/phase03/viewport-review.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "74284c35e0b7e22defc0e5ccf9537b13ad316e0b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/abc_foundation/appointment_consultation.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "55d52b6a018f818618d1a0e5941077cc378b174a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/abc_foundation/appointments_pg.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "9ef4a57aa40aca984ac5668c8110cad9b503ebbf",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/abc_foundation/calendar_agenda.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "35de1690ccc1cf1496a4fcacd26daf5049d48b1e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/abc_foundation/calendar_choices.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "48cc2ad5c801523d114afa81ac4d3c8513586355",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/abc_foundation/calendar_clients.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "aefc5bd7187f88022452d19c9ae708c51640b802",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/abc_foundation/calendar_workspace.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "b8bd9616dba70073a108849560606ed025091466",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/abc_foundation/client_registration.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "59043c688bee119a8331d601d90e535c1aa617e7",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/abc_foundation/consent_lab.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "2dfc1ace8459b59b6bfed53ca4ab0b80fc6d6b4e",
+      "new_mode": "100644",
+      "old_blob": "ed1ea5d0f4b785eafcecba82983b7ead042ed05a",
+      "old_mode": "100644",
+      "path": "runtime/phase04/abc_foundation/eng01_gateway.py",
+      "status": "M"
+    },
+    {
+      "new_blob": "686fd6807f0709924bb1dce4c55d7ea81b390b3a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/abc_foundation/eng02_conflict_review.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "8d73a0868a9f88e653d79ae1ca1c765760d28fee",
+      "new_mode": "100644",
+      "old_blob": "6d660dc84aa28d12ec92b17fe443ad9aca657f9d",
+      "old_mode": "100644",
+      "path": "runtime/phase04/abc_foundation/eng02_consultation.py",
+      "status": "M"
+    },
+    {
+      "new_blob": "c044a8cc14400b48cec0d2a6b8d3ea22efb0e8e8",
+      "new_mode": "100644",
+      "old_blob": "e5a8dc1a5ec21cc216a1a833049a8c8fafac1635",
+      "old_mode": "100644",
+      "path": "runtime/phase04/abc_foundation/eng14_policy.py",
+      "status": "M"
+    },
+    {
+      "new_blob": "c6cb0fdbb3e090864c7acf5cf2d3a00c1f3fc697",
+      "new_mode": "100644",
+      "old_blob": "34ca20f4fc3b24431a53a1d5ad44232752c4e402",
+      "old_mode": "100644",
+      "path": "runtime/phase04/abc_foundation/http_api.py",
+      "status": "M"
+    },
+    {
+      "new_blob": "30a22b1120880e0130a868919666c235090af28b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/abc_foundation/inward_feather.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "a469f963dd34d49a034f80c04a1030c06f288394",
+      "new_mode": "100644",
+      "old_blob": "6d0b305468d3c7a581c65090cdc6883ee9f9863d",
+      "old_mode": "100644",
+      "path": "runtime/phase04/abc_foundation/pg_store.py",
+      "status": "M"
+    },
+    {
+      "new_blob": "1d153ac63118862da5ae0f2651e9ab00237e5249",
+      "new_mode": "100644",
+      "old_blob": "12c96ace743cd891084740c8617fc9f7d2affb05",
+      "old_mode": "100644",
+      "path": "runtime/phase04/abc_foundation/server_oidc.py",
+      "status": "M"
+    },
+    {
+      "new_blob": "d3fa68aaea8ec0c7860409dd12627b9662aa8ae2",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/abc_foundation/synthetic_capture_quality.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "730ebdf0f8eb43625beaedc55314f4d4bf7d8442",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/abc_foundation/synthetic_original_custody.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "707b0c63b4562f21ab3ed7810f40e1c37175dcb3",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/abc_foundation/synthetic_preview_visual.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "4d9fc347dcbd93df2bf18041feb2ddbdd42983f8",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/abc_foundation/synthetic_private_preview.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "878c8807a2fe699d3334be0ceb5e9c67285090d2",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/consent_resume/README.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "67ee08d41dfa7dc3f4a48e018ec35f9f92aef04e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/consent_resume/fixture.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "149757b4380caf1a34fd39ceed4d09f53415865d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/consent_resume/run_acceptance.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "0f62dd75959466fa7bd1e27793d058a6ebfc0a11",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/loopback_recovery_baseline.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "77ff4461e5d65b2634a9210f6075068e87fbdcde",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase05_profiles/__init__.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "2648c667bd13c26fe6470e8e292d4779c4754934",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase05_profiles/abc-haircut-pilot.fa.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "ebb2a2c17def2db152684524b570203b370d8121",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase05_profiles/build_pilot_preview.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "2051bd33f7c29722c345321aef0251b8bd44fe52",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase05_profiles/checkpoint_acceptance.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "d18c26c84ff39388d5bed675df7f66dfe01bde42",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase05_profiles/golden_receipt.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "88b8c81c9f4529033c096f8a14e3d376cb8d0bf9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase05_profiles/pilot_template.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "b66cbfda896f7f3d8732437ea202d6d8d1b30e53",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase05_profiles/planner.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "c30644e161b42b4edb8173f64ea732e692bdb105",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase05_profiles/profiles.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "f53eff1ec386ce70cf2ea4949b673a83012c932b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase05_profiles/review_packet.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "ee8f3d6d054fdb147a677158f45d635b7a767a38",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase05_profiles/run_golden.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "7e94c26e54c93c733abec137b9fe09221c4f518e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase05_profiles/verify_pilot_browser.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "4238da99a363865c65b7310f092c254b1ad46bb7",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase06_review/__init__.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "c397180cd694ab95f1622a6cb369d9fdf30cc040",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase06_review/evidence_readiness.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "f8ea2e72d637a4086c5daf5e7a0ab9ca82ac1919",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase06_review/haircut_knowledge.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "bb13753e2309a31f13f266f901ba438d4dfd5f9e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase06_review/haircut_knowledge.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "96e0312e0c9d0f9c9b496347a59980fe27b736ee",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase06_review/offline_decision_trace.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "fb2f471a01f9b79503fc0e3a3fcf6b23c6ec2457",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase06_review/specialist_review_intake.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "484b1d42b9bec493c24a96305bc577f415f7f562",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase06_review/uk_reference_drift.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "8e0f1eb5f19cbe3b5119a95e354c574540dc17a6",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/__init__.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "7c8ee967df17c8940cda5a13a5d6b8900fdefbf4",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/device/build_probe.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "152cbf833b8f615833470ec52832b51aeccb3a48",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/device/build_safari_url.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "f5924dc6ec0b576696351d81f0bdd77585c609fb",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/device/probe.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "05773dc68d69cbeaaea1d3e1a8bb60242ba3a8f1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/device/probe.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "4dbc976312b5cea7c6dddf510580caef36d9c865",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/device/verify_browser.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "ee0a0a5b1bca707c467555d5022b15234e952d01",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/device_live/build.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "b21f6cb7852ec70b8ae6b238c9050d3ae8c72084",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/device_live/index.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "f3dd0b88c63f5aa9d360b6b5309f6374ac1d8a50",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/device_live/live.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "2f54737175a2dcd5ce850ee56fd67a26d335b69e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/device_live/runtime.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "8b762c61a8a51f5a6e09750fb837915a81b3a4a8",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/device_live/ui.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "580b5878b81012938c645f7469c1338b0f27c364",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/device_live/web_asset_lock.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "9d1d2cf5cc1a92f51afb7ac9289d6daef4a65c46",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/device_qualification/build.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "ad4df2ba31b50b02994336e3b072f1695a4d7f78",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/device_qualification/index.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "2832dce7f77eeeddbf167d251481cf5607bdbfcf",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/device_qualification/qualification.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "d99c174f7413a5a895432ea8c01b519388438dfc",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/device_qualification/qualification.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "adf28fe0d755a55bc5149cccfc5f37b99936a5ea",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/fixture_intake.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "64a543779bb2ff7161fb4539749d1254dd70c27c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/forehead-pilot.rehearsal.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "1a172bd3ae2cab6c29e7fbeb168bbf21814b966b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/forehead_pilot.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "d87400039dc749c364f24d1e535bb26fca1ff24a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/guided_hair_color.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "489bb0a102b0bf91dda15df0a89de2be3580bcd4",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/guided_hair_trials.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "b920d8af2e6d10f21838717c977030f0341f7ce9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/guided_hair_trials.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "f75f6b5ae2dcdc23570eea1b3421545c5f4d66f4",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/guided_hair_trials.synthetic.v2.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "7dfc6d4f971ec89e58927534eef184b1b844e1c9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/hairline_proxies.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "abe55e081add4bad283936cc45a17677200226dc",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/adaptive-ash.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "592c003bcb5ccaf38536752624f60493206340a9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/adaptive-tone.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "db63fb7e510f3a055c46225b1272974ee4db964b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/adaptive_tone_report.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "bc8e68ed45a943b20266cf8d364d15f58268f996",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/ash.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "562be95804919f0835ddc60e89a67907aaafac27",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/ash.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "254b139fdd2cecba4c496bb69df2f7275fe1fb14",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/compose_probe.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "ea57cb431257cc1070832ba7ba07ec301635a397",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/contour-stress.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "1b49e779ef1a81960252383774b457eb78382251",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/contour.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "5db4dbcecd44b0024d656d2fb6d37f8d3f63089c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/contour_acceptance.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "0968961dfc35ad45f3e3a3728c1b16bed14dfb4e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/contour_acceptance.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "3d199ea1f3876c20599caef516532adf84f8b74e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/contour_challenge.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "346c1c93db0c31fb8e755d0c0f1bd2b5c3061296",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/external-skin.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "1fe009e9283299344ef733f8e19b316a5ae3305e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/external_skin_challenge.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "9b0dd2c68188ec751516a53a593f46234ab90734",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/forehead_single_frame_probe.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "dd21ffb3a3fbc807b2940976204576c586894b7f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/model_lock.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "966deff26e07608a879930ab688cd69afb155967",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/portrait_benchmark.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "23dd30dc9767d25df942c274782f5042ce9f82b9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/portrait_presence_gate.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "13c464f07b0414d64d5b68b7f6b02dfab6cff1ef",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/promotion_gate.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "bf1fb37612b58a105446104ff1fcfdbb1980d716",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/protected_host.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "7a37c2721a4f4e33f59e1c7e7c8115b3a5abdc07",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/protected_host.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "db804a4aaa14231e5c16246aff95c82fd660cbb9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/protected_probe.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "e2cbf78544a3f2e221050bc3f88a2923c66faf29",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/protection.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "bd5fcb1dcee2604bc207dbe48c07ff4894a380b7",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/refined-contour.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "f019cf904d9e01ede45661ab466469e6cdcc1804",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/reviewed-acquisition.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "71a9b6a3f3bbd9eea5b0784a14012ce800693dec",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/reviewed_acquisition.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "99665bd69997ea04b8d29b88c87c85e12f10aecb",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/reviewed_acquisition.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "55735450f2eb2e1ac64fa8307bbb290883f71f65",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/reviewed_probe.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "3a9f848342be7c3114a527fdd19c563f30940b77",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/segmentation.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "c0d37281f187069c29608e537273dad65d0e1f22",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/segmentation_policy.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "f861ec738647086657d62574a71b7a053bab77da",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand-heldout.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "6d086a3feb6d4564e1a5b58cab549e3aee2c217c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand-layers.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "841f2fd4905fa51b9a7bf5b9775278ca0c48c4c9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand-review.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "9d15ea41235a738bfd2b9513470a1596286e48fe",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand-ridge.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "7ce55fc807ab8cf4a99937203c1170b6a657b910",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand_fixture.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "8ee61a8a6ed3a33a7fb54a8e310fdc421f0bba22",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand_heldout_challenge.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "ffc394a517ffd24ee9e7ccb0d3380281085861ce",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand_independent_set.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "4d70077ba5864da08f9f9f7e1d70ae5d0a3d4314",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand_learned.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "47e9b2871b76e1d235179a9353ef8cec17927d3b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand_replay.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "3a7a8c2cc8cd47dcda0a26add28d63dad4640310",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand_review_challenge.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "429e5b47dfa72c0da959b2329409e4dc2a858f7d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand_review_fixture.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "faefe6dec0ad5c16d0d4f560a723c3bb78f927ee",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand_review_probe.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "601b968aa3cfdc9be615df08593ea077e26d1011",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand_review_proof.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "809162637dd30debfbdc0b0d061fd78792e86668",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand_review_proof.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "e1040ecf381aad64f7acdf8f0cf8463331ca7273",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand_ridge.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "50880995c824f1d22dd96e783dfab48047e40a73",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand_single_frame_challenge.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "a18e0cd694b4855131d0534c663d07f276389c14",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand_witness.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "9e52e08bfda6a6030fac6cdf0872023945cd3bf2",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/strand_witness.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "61f37e237df94204fdeb5fef43a402b6c3740702",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/test_portrait_presence_gate.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "6e86fcfd1013140c5210c20c851507a69bd2a095",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/test_promotion_gate.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "378701d75a1d4ddeefc8b5e9d6690dea80b445e6",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/test_segmentation_policy.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "0696e82dc30aa2247ac39f2c5663795eeb765ab3",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/test_strand_heldout.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "dc3d71021b96a7afb706d3b0adf86fdca4954093",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/test_strand_ridge.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "ecec7c043fca971bd8f131e7e376ed0cffd6481b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/image_engine/validate_segmentation.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "759a063635d0a2f2aca564fb622654b1f1918405",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/ios_probe/ABCDeviceProbe.xcodeproj/project.pbxproj",
+      "status": "A"
+    },
+    {
+      "new_blob": "50c27d358b8488c243c2a574304cd06b12796253",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/ios_probe/ABCDeviceProbe.xcodeproj/xcshareddata/xcschemes/ABCDeviceProbe.xcscheme",
+      "status": "A"
+    },
+    {
+      "new_blob": "f926ba0c612acb766d0e6137cbb3496ab96b5746",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/ios_probe/App/ProbeApp.swift",
+      "status": "A"
+    },
+    {
+      "new_blob": "5f6ffaf3e08f8c2c1a5adb1dfced678d18c275fd",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/ios_probe/App/ProbeAssets/ABC-synthetic.jpg",
+      "status": "A"
+    },
+    {
+      "new_blob": "d7e29ff3fdae90403b28c40220a3b554769aa439",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/ios_probe/App/ProbeAssets/ABC-synthetic.png",
+      "status": "A"
+    },
+    {
+      "new_blob": "ac80520e555f8139910e421609b9fee05a1d9d8b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/ios_probe/App/ProbeAssets/probe.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "10a939702c0f1a5bf1e9cdeb82a2ce67339bbcf1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/ios_probe/README_FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "301f31245ee22a8dfa684e1a452b8f0e59c7b474",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/ios_probe/build.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "c6daca3dd594b3da6169655b1883753aebcc4500",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/ios_probe/probe.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "66c0c409247ace42d9291b9dc44bc5d87745fd54",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/ios_probe/verify_browser.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "d18f720820c1a36d45e6a75cee6056b8781b398e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/BOUNDARY-REPLAY-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "065d74ad3adf9f85e96dd5440fb88a339332b04c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/HEAD-CONTEXT-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "2e005bdf32cf0699b79f4b2ba78958b84e9eff60",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/PATCH-REPLAY-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "a0508ab176ae0ca8c10d874d342597ee9b56ca6c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "5e09c22bab129caa0fba83dc3508ce73d2cd0006",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/SKIN-FIELD-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "9df227928262f0194a9b27cfbbe71b01b91f1cc8",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/TARGET-COLOR-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "a660a876ec3e21ea59d50fb3cb1433b9f5f68c50",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/asset-lock.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "3037ffa8208afcc57e0de60912606d7231e26d78",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/blind_reference/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "bc857f1384260d33770fe65d32417dc342e0ff78",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/blind_reference/annotate.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "eed972d0a643488e7b81099ac874c5501a0bab47",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/blind_reference/annotation-shell.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "a3fd4f7a7964dbdec395736e67a86ba559c7a740",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/blind_reference/blind-rehearsal.v7.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "9316fa51291fc71e7985a43537bd0493c68c299a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/blind_reference/blind.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "421294281f8f7f7fb49e1a149f47c5bfbcf4c0c3",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/blind_reference/browser-smoke.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "ca04111a4edb95bdce38e39a7034b661caefe040",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/blind_reference/build-review.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "710b9b075e10b3fe72ca44a7b23834c093586dda",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/blind_reference/freeze-photo.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "6c637d44f549ef3db3c17e0c03e9053d0d682b90",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/blind_reference/public-pilot.cohort.v7.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "16d5320e8d54a675d0ef07242da02a5899d4c30e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/blind_reference/reference.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "001635991e670140817b9ea0ec2e6d0b7e41d3a0",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/blind_reference/review-cli.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "143003e793ee74733c8d94a97e73269073cf18f3",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/blind_reference/verify.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "6182953a1227a491ea760ec9ae2c1a8696e126eb",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/boundary-replay.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "490568abbcfc1c4d518c37424fe50651498a8520",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/boundary-replay.v3.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "95254b96d3b6c7c032b286dadbf540d8957b2059",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/boundary.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "4e057843e3ef4e4445cda5680b6510015f894e82",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/boundary.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "3b3cdf592920541902462b845924bb693254e442",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/build.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "94bc34f9043577b6c49ac9f89c9a7d6792f04eb6",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/camera-rehearsal.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "aa6a170ea717cfec94729775ca6abe28ad463548",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/camera-smoke.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "ba83f135d76bd1440b7d9c240c6dee21e85f2ec1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/cast_shadow_design/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "df6574f20f87810aed8d2e1a0cfe0e4c155665ab",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/cast_shadow_design/audit.v27.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "1dfd9122af4569365bf152c35c3b34f1132f6051",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/cast_shadow_design/generate.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "8247d7763aa512d162c3a582bfa38f4fa8b3177b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/cast_shadow_design/test_generate.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "9f0c8f6ff0f817bf8bf54e3e4852609449f3971c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/collect-head-context.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "f43f6d091a1ed69b9a288e7737fb3fb030456efc",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/contact_classifier/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "d1c8fc3b6aca8d6ab9b1c735998fdc0d68a52940",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/contact_classifier/classifier.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "752edf67d1b6322da4b8932e5a6747b63fb09556",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/contact_classifier/replay.v19.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "6ad2402417784d535b3dc319c7a3f64fe8d8a833",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/crop-evidence.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "04085b4aac046b14269ddb8c56d68d0c878b05e1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/deadline-adversarial.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "8770768617b8ec11d3a95abf9df14bb72863f1ef",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/fractional_edge/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "aa90f9b8d4b8105f9c58faeda638c38939ae822b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/fractional_edge/replay.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "531915587e5bdbfa65c830b7460568e38a3850df",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/fractional_edge/replay.v16.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "859095c6d5c15a4826ac211a53f25920ad5d8fd2",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/fractional_edge/solve.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "8b64d5c58c5c135806f00610600fe6e34feaf80d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/fractional_edge/test_solve.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "cb670e56e95508d10b439a9a2b792243c7b0b239",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/geodesic_reference/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "01831f45b4d5268105b394c5258baab9a229c007",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/geodesic_reference/contact-geodesic.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "7def013ae90c85fc53b67d8821352351add0703e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/geodesic_reference/geodesic.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "c314a5cd0b68e43b1fe4032fe2f70fd2d59296d3",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/geodesic_reference/mixed-spots.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "24102420c8ec9ff3a5620ad11dc234423f718cc2",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/geodesic_reference/mixed-spots.v9.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "3c526fc2fe270bfc19edbcb36da86168c2c489b5",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/geodesic_reference/replay.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "204217900c6c417743bdca25285a74dc90fa07fa",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/geodesic_reference/replay.v9.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "78a94c0981a9e43212021f383c5bce5f58ffe777",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/head-context-replay.v6.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "3e55579fc3472c1d8167fa4b189f877a83c0bbfc",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/head-context.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "6b0ca9d2bd3aee2ce45e3e180d49f6d11fc08fbc",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/head-context.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "a14597fe277cc618a0b10ba48ec150a13fb46a93",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/independent_photo_reference/PHYSICAL-REFERENCE-ADMISSION-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "10a79f09215912c7b6d6a55eecc5d23046763681",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/independent_photo_reference/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "b1cc704253e2a21ebdabe9140dfd1549936e1eb1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/independent_photo_reference/audit.v28.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "0c1249893ed20caffda4087f97e9b9ebe9e0adda",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/independent_photo_reference/export_frozen.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "8f4118f0e81dd73cd1a1316c2cef7c05b02092bd",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/independent_photo_reference/labels.v28.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "190967d3e1075024c093ced8d0aab3281339cc3e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/independent_photo_reference/replay.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "3cea362f0fccba966f25419daa7f59081210794b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/independent_photo_reference/sources.v28.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "15e2abfd8e30ef19d307d565eb6190e110557798",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/independent_photo_reference/test_reference.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "5a312aa12ad2296913a4af4a31dcdf33a97daf2e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/index.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "d21dc2ef29f36ab7ebff85ad0cc94cfb7dcb9e35",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/internal_reference/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "b9a4105f24049e89387822b24883975148f74b3d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/internal_reference/cohort.v8.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "c117704831059a650c80b84a6038a7e5a3d4a2ce",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/internal_reference/continuity.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "cb7c0079b228c9fc96ef57125fec9dc87c336892",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/internal_reference/freeze.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "a47402994e4330e9ed8dbf7aa77318a57c9855b5",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/internal_reference/replay.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "58f03ac5b8d8e756b484e9aafd9965efebdd97c6",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/internal_reference/replay.v8.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "07c4d486e3772cbd2ca0505420cd827bcf0a48ad",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/internal_reference/skin-veto.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "ac826d0ba78ddc24f0fcf5b4656cee4325f9a572",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/internal_reference/tonal-continuity.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "75d9680ac77f74f8989152135d13ae24d29b17bb",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/layer_truth/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "9c24a9474d3ec3e634d7422b8b24f1a6e6643666",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/layer_truth/benchmark.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "554f2f0074f73519d4832e6a5c19f520c00a0fc9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/layer_truth/replay.v14.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "184afa710b43d7a949bc89bb5ae301d09e86e991",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/matte.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "8ca2523d75ea894e98ca932a4824e39d3a539569",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/matte.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "ed7097272c8d1712a196a01460fa382616a87530",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/mirror_evidence/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "89a99a0e483467a685b2c8a7f712e492f7ed8c82",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/mirror_evidence/mirror.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "6c40531e797a06ae3df1e9dba2821e927ec5c38d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/mirror_evidence/mirror.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "2fa584912a9c837ae150bb1e8c064ad3b8bd3869",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/mirror_evidence/replay.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "cf0c7c7bc3998c999ed2ce3f877f9f522043fdb2",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/mirror_evidence/replay.v13.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "7e53c2a16be23c623f252616c37047be0fedc5d1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/native_head_context/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "f8cdf9cf236c3ca24e46f9ee8b6aac4d6fa857fe",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/native_head_context/context.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "c710b5694afd38b3627899b10f29057b0d5ef598",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/native_head_context/context.test.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "c02f6b918eb420a152039cbb935af7de13b91fed",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/native_head_context/export.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "325abce1f237514b2d7bdde5b21e9d669f7a60eb",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/native_head_context/replay.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "77596f52afc99146d7a7752e8bd3c9b304c22004",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/native_head_context/replay.v26.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "924354ca9d156d500cddad605f1e04412ea50dc3",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/native_head_context/test_replay.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "ff78cf03dc74fb5ca8f33a2985d21d45ae28b4c2",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/paired_contrast/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "0653144b0efc40e065e78f34935bf83a17f636b4",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/paired_contrast/replay.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "819e3a1ac8390cdffa890bf8d76db76ffcbedb64",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/paired_contrast/replay.v21.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "33a3a8d3a4351f33209571d4aea0f8ebd7fda75b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/paired_contrast/test_replay.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "aaa6e48ab0695f61777d14e8029fa8ea6d4c1849",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/paired_skin_design/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "abd0d629455608d4dfce708adb0d93209ef01805",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/paired_skin_design/audit.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "010998551496378b14a3f6cc9711e4ac4f7a18d1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/paired_skin_design/audit.v20.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "760e88bc503f461b206adede540f1d24ff68ad0c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/paired_skin_design/pack.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "0d604bc1926f091da1675c55bc6cfdd9b54a67e9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/paired_skin_design/pairs.v20.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "070291be6ab38bb8cdcb5199ba65476e94ca9476",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/paired_skin_design/sources.v20.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "82b660c7d56c8f336591104fa0e394b2e0b33004",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/paired_skin_design/test_pairs.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "641787276f9af436924b5b87a943349809f5e9a5",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/patch-admission.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "3f1eee36fbde5821eba91beb80bdd2ead17ac921",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/patch-replay.v5.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "976cf103b2fc177752800e36b23ae102231e3862",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/patch-strand.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "0eb2db3cfa5540a84561dc474ac6bdf83211100d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/patch-strand.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "d86043d1883599ec5a8ce2f4bef0eeb291f71a87",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/photo_adaptive/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "799dae96e3026ba67b0e71dc0f4f51e41851dec5",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/photo_adaptive/appearance.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "4910b0d7039b382f96754848371e8861644d85ee",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/photo_adaptive/decision.v10.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "5002775d34801f9c04a1595b087671412908459b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/photo_adaptive/inputs.v10.freeze.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "78e494188cae22aeb6a5d2af3139dbfd390316e9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/photo_adaptive/quality.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "5ebaa88c61d79776a3ce681570d60d6eee99c980",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/photo_adaptive/quality.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "f2c018c7fd65a04b278741e0dfb916af69ba6475",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/photo_adaptive/replay.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "f5add8b8c3b14d2a4a155320f266242991593557",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/photo_adaptive/replay.v10.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "7fb6483646765063a9b636f92541ef80e27c7389",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/portrait_contact/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "7fafa44687768a2107f1f92ef60bf8db6338919d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/portrait_contact/context.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "5d65851bcb85adfacde52ca91fd0b2bf1a65bcdb",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/portrait_contact/freeze.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "a98227df19957f6a41a584ea95e7222c5acecafc",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/portrait_contact/regions.v23.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "db2174db82f11dfa00fd70e739c6dfe6e047b40f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/portrait_contact/replay.v23.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "97acdbbabb17639e35a1d5f3e3b302e32b819914",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/portrait_contact/sources.v23.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "9a0aa2fe72a6ff8978fdfce43b49b29d045e6613",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/portrait_contact/test_context.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "82db4105d32ab8f0c489a2ef0528f03312fd77d9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/prelock/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "ddf95a47312206b4a6123002c4cf215bd4f856b2",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/prelock/contact.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "951dc7302f9aaabd2ea3de200b6836d2ad7ab879",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/prelock/replay.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "99e81f3bcc4f5083c73c53b2f2d107d33a959415",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/prelock/replay.v17.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "ccca821e2334cb0040e5aa99a0d81935614c1734",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/prelock/test_contact.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "7dc04232f92a26dd08ead458fcd60a98fe7f684b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/prepare-context-fixtures.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "3c934c39c707ad95d93351cdc8d87991e329dd19",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/private-review-rehearsal.v2.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "ffb12948f4f9d0e97a219e7277d0778f959cfd4e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/real_contact_reference/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "39af0331f786dafdcc402c70b4388b427020f751",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/real_contact_reference/freeze.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "7f9921d5bee7fcd5e718d3b9546a9e8e5168b494",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/real_contact_reference/regions.v18.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "567d547f902a42ba06988d36485495239f8c9a70",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/real_contact_reference/replay.v18.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "bb79a4b947e39870df7bed66a6a04b0345bfc6d5",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/real_contact_reference/score.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "3ddbf029cc776991a8e84a2e89a6cc04306335f9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/real_contact_reference/sources.v18.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "03c8bff52e4385774ce6c182e7b74b546c3b7793",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/real_contact_reference/test_reference.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "75ed6f9d59f2532fd41a212e5820e78a3a82e222",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/real_fiber_proxy/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "e294b53c491087e2558633df76513ed60d1b3eef",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/real_fiber_proxy/fetch.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "a8c2730c912906e38a388b4d86929e82e24ae7a6",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/real_fiber_proxy/portrait_transfer.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "f2f1412cfdc76f0c65c32ee2647a080406ec8ba8",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/real_fiber_proxy/replay.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "ebc0b52d74ab59dd8091e46b1d28f767ed51d05a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/real_fiber_proxy/replay.v22.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "5554deb08323efc855291864a21037bc9c916dfd",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/real_fiber_proxy/sources.v22.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "03a7603444179e6446b7203ac2b8e74ab4a47947",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/real_fiber_proxy/test_replay.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "d3ff57c5d417df98a231c6a1e87c32e90023677c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/real_fiber_proxy/transfer.v22.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "634997c7f30b5a628fa45a7e0e7ab85488fc5108",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/recognizer_ablation/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "0bca86b92d9d7f6da01f73094edbb92852dfba4d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/recognizer_ablation/export.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "f0c80f613af2c6d657405d4f763233e891ed989e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/recognizer_ablation/replay.v25.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "fd50c5a13ec8f957ae7b06d22bb8a2d0a08afdf3",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/recognizer_ablation/score_ablation.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "053023fff994548c7a0316d5d3e0e1664036b728",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/recognizer_ablation/test_ablation.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "e71a489517f7aebb4c60028b0682186cde0182f1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/replay-metrics.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "5adc6b97d714055574ef7800933a69d54797d474",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/segment_anything/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "c6f737c6b3c73b34a519fb1e4a391679b0d2919d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/segment_anything/export-evidence.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "667f9b03e2060896f126613c104a7243659545ff",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/segment_anything/replay.v15.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "7f0eec2d6897be66b8c30a869a1f5dc105842d27",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/segment_anything/slimsam.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "4b40409d933620286efe8c54daf66ca60d5439c3",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/session.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "73e13c44313c11856aacb3945914eba70951478f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/session.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "86560e349e590a520d04839bca0dd0b05ec484ed",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/shell.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "a58ac2f7dbf32b099e9598a948ad3f782a28ebb5",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/skin-field-replay.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "2a1bc85f43fd6d3b64d615d4c31eade2dba2e0c8",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/skin-field-replay.v4.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "a3e854898c1629cf44abd7ba6f80ff208ae07cbd",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/skin-field.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "ce4dbf7c22f4dff966edf4c966559cc43588a04c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/skin-field.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "1f900b8ed0c3e1083b4580f3c9dba837d762fdd4",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/strand.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "8ae2482ca9d5880a32b873d69bf2ead3c8c0e646",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/strand_segment/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "5f8edcbb08869c2bb6f2223fcadf9fee7d2605c4",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/strand_segment/replay.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "3cf2c9b961af98fafc3560ec956f2c05f2b5c2e9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/strand_segment/replay.v24.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "e18c450267d6fd9a7d1d51623908340754f474bb",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/strand_segment/segments.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "f2478922081a14875d9b2ce157556877af9172fc",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/strand_segment/sources.v24.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "bdd0809ece92014cdae3ffa451b97a1ad87d552b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/strand_segment/test_segments.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "affe7dd347c29220b40756380822a3ddc92557a0",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/strand_segment/traces.v24.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "95741d7e7b01fb5e79f24c2f034b45dec0d29ca7",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/target-color-camera.v12.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "42e35bf0f12bdf3405565ccc62ab9a748d25cd48",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/target-color-replay.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "5cec665b31f4c3152cf46d424a2c10894f6aca16",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/target-color-replay.v12.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "afc3b0846bfc1d7f7144086b27656d96db295f5f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/target-color.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "c0fce25f4d85922921a9a9381b7c644f6167b8b8",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/target-color.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "c1827b2f0c17d2ffe96331e0b80af1d82a0533cc",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/train-head-context.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "9425e9090f66795aadef238ae000035d7096c703",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/train-strand-model.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "9dfb9ee5e9903ef1105fdc29497ba93961dbcb7e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/vision.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "a4507f10d8bececac59a29c29da395efa898eb3a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/visual_gate/README-FA.md",
+      "status": "A"
+    },
+    {
+      "new_blob": "0705805361b49a4e3cc2dd430dde003625ebe402",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/visual_gate/alignment.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "9d3592d6fba707fc1960fbf689e3c24adbce31ad",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/visual_gate/blind-score.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "e3ecfc1aeccc935abeb316325d35a3ba84719b7e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/visual_gate/pixels.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "f21fbd57842a9d7d49be21b7ea794a9c33cd0663",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/visual_gate/replay.cjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "238359501995047d32ad9940b09afaddef09341a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/visual_gate/replay.v11.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "52125c8841c8ad96b91e98d97ef46ed6dc470436",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_capture/visual_gate/visual.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "2696c4802e18f69569fd646f230e66a18cd3748b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_device/build.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "399246d327a73131d4ea099e2cfe76f062609930",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_device/engine.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "094f53fbe14ed16b97e8495f38888fc9dc61691e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_device/index.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "5e21fbe5130839cf29b629c89611708022a9eb8e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_device/ui.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "08b75c16dcefe1618dd3f1361e565ed8f3ab61a3",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/live_device/verify_parity.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "afe13bbad30d1186d151c95fe8f122b0a2009b6f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/local_input/build.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "5465d813f1a44323b00e7c9417b1c940c809596a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/local_input/index.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "8468b6b24090e3ad1c5d9d84f26f48110b878f1f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/local_input/intake.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "d4581080523c225929be3f1522c33aaaccca1763",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/local_input/intake.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "898f754a5d515fe7d8b58e5ec7c7185a8a065440",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/local_input/ui.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "31ad0b1b48ca65d9eefa9f6ef4c022f32f42a562",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/local_input/verify_browser.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "2a8b4a68f587e725697b5d2b1d1ef09c6079e1f1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/locked_pixels.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "adccbf641715d2239f927eb712e71fed8b34b884",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/private_rehearsal/build.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "e0d73d5217a52674f0344c008bbb0b8389f11ebf",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/private_rehearsal/index.html",
+      "status": "A"
+    },
+    {
+      "new_blob": "2aab707bc67a6223243283a7c1561cd7a238522f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/private_rehearsal/session.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "1669f7b5399e38f0e782e37f745a330717716618",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/private_rehearsal/session.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "82072bc7b46dda4d19a8c832cbe58bd1c58a551b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/private_rehearsal/ui.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "c76f9f94f921765163f55efee6a3244c172ceb7c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/review_preflight.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "97da9716c05d97d92a66b5eed548c3d7ec45e62b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/review_preflight.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "e17288bf535262f130412f521f770587ee3ba6c0",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/soft_edge.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "dd6981aa9396f87a62572c96655d3f894428d00d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_calibration_measurement.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "2f81c315e6b7ef196ccd1b2336ca9574a5b6b7a1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_qualification.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "5908edd535048e44c51916c4664bdd071831ebca",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_qualification.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "a6fe4cf69ca1e5254993ec776cbfa05caeaea5b9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/build.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "e0ccb5ad73c3857b315d75b64ffb5dab1c2fb499",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/cohort.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "dd02a75cb482f251caff16f8eb306148923b428f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/cohort/curl.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "cf686b66cff9a0ef141397614075ea96bd625290",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/cohort/curl.webp",
+      "status": "A"
+    },
+    {
+      "new_blob": "ae606da356cb0d125cff1f9c57d026669f31f4bf",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/cohort/fringe.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "95a30b71b464d5d7c6119df6025fd1a4dc79d2fc",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/cohort/fringe.webp",
+      "status": "A"
+    },
+    {
+      "new_blob": "0bbd623ebc0f15fc5cc6b15af1a1a17facf2f258",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/cohort/light.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "98c54aaa0781035437a81addad2c32214b35c22a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/cohort/light.webp",
+      "status": "A"
+    },
+    {
+      "new_blob": "2cd970ffa2d8f9c565e27c7a1cac0bacb4f14de7",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/light-ash-qc.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "64114c3eec04929961130283302998ba87e4cb61",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/light-ash-qc.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "9ddf5aca3b717abe37ae302c9504c450ba27750e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/matte.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "410b4b3e5f319b2af0f72b811d0e4628712e524d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/portrait-fixture.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "34e6ffe382c2e84cde10a43f50a4bd4b31480eac",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/portrait.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "557596826a1a638f8370d989901046bde85336a8",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/portrait.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "336bde672fafdf1ae7a21e86c8fbfc154de2bf1f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/portrait.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "9e68c1d101c1bbb717412518e1a02099964e13a9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/qualification-report.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "eab654ce40935a98f2e28845e8fb31cc097b1629",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/qualification.synthetic.v031.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "c6e3a2dd74929dfafeaf0fcb6050bb0a63e5ba41",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/qualification.synthetic.v032.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "a38f3705f87c5e77c3e1c85bfb0267940156f768",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/qualification.synthetic.v033.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "e754220bf0e98ad54d1a95ac42a10d0f77a44744",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/qualification.synthetic.v034.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "e0e640ed1a7f1bbff2fa586a19edf279627d0cad",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/qualification.synthetic.v035.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "5aeccbfa23f816d3c7b892e4b552097e1b9a099a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/qualification.synthetic.v036.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "bb9d896917e95e6f3fb1237e80615773acc5ca2b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/trial.css",
+      "status": "A"
+    },
+    {
+      "new_blob": "8094d255fe9313dc7e9cfc017fa5456e86fc5854",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/trial.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "6ae47d943fd620a6cc929974b1910d00d11cbf4d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/trial.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "dae6161a6c27a46a6ea6064fa49d97a36372506f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/visual-guard.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "c06e2430f6741ed8feb4ab3849e02ef87aad5af3",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/studio_safari/visual-guard.test.mjs",
+      "status": "A"
+    },
+    {
+      "new_blob": "62f5a58fd7c84f21780972cb7c23f1924cf58fc2",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/test_forehead_pilot.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "4dd050dde7e2193911fc26bbdbe66d9e1d9e8d75",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/trial_intake.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "1c85b70f3f15247dc859d1a135da8a882aef8e23",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/trial_intake.synthetic.v1.json",
+      "status": "A"
+    },
+    {
+      "new_blob": "b3012d7e5bc1878c372acd0cb733abaab03ce9ba",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase07_visual/visual_fixture_flow.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "7b83db4996b7ca42920a1844c52993dad2521de3",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase08_history/__init__.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "40c7484164d8c08cfdbec78c01eff4943528c22f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase08_history/look_history.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "5ef2c9215d98561826814ba46e780b958a8c2bb3",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase08_history/selective_refinement.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "8c3cdfd3a4c9c168f3a54bc8c08b75a0e830c6b0",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase09_review/__init__.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "d42139df9ee0044b6f0d7d483ad93a77bc5c9c25",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase09_review/bound_session_review.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "487eb2b9f280653e373e8eb3a28dbbae272384fa",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase09_review/plan_preflight.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "9005b342ececb89d3faeb2c5f3249aa5a3ab7395",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase09_review/prerequisite_review.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "6a8c046590ed9b7c44811965527397a449fcafb2",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase09_review/rehearse_lifecycle.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "e18b1e273f801bba1c3c163b82d724f07ab40bc1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase09_review/review_lifecycle.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "997f08ac82398fc0f21c469f0c699277967ba65d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/__init__.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "2ac557360c886544bb435076949cca0b32a3fa63",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/actions.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "dd575939d074a9df159f75eb3ac740666f1e847c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/branch_policy.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "83f78ed2cfdc8bc9fc6764918d386a79d905246a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/business_pulse.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "45458ac952bee1a5a97977e10f887b3d9a60fdda",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/commerce.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "c7157bb0dd25067eeee4db9e77cab864d6f82bf7",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/commerce.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "e9d82d6aecdd685d0b8761a55d94b7657f24fe77",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/engagement.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "c7d98c24bdca9184dfa8f4752d15f13ca3823093",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/engagement.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "aaed2b27c3249845706c85de18e886392cd295f1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/export_pulse_snapshot.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "2edd1403ab2f213ef1531b017bce6fe8d722ab76",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/fixtures.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "17f6c025a968edfb3739bf6f961811c50977d7ff",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/insight.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "7bec30f5b59d8f5ad23fbe452677faec9d101d9a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/internal_action.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "478c9d46b8dfdaa3e069ce8a471d6409d62bb93a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/material_reservations.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "58b27b9d8b1ba39c9e6a9e7c78b8ccf519810555",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/product_acceptance.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "f710d5950e93280a9afc5b733337b28b5bcc49f5",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/rehearse.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "94a0e331c7a48008036cdc69b34570082fb42f5a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/rehearse_actions.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "d5d8994abef5563af2878a2af488159740f90c90",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/rehearse_commerce.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "962d5b5fb76c5924613f58fc5f9a7320a984779d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/rehearse_exit_paths.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "bdaa70eb81dd4ee89a1fa1a99ff0be5acbfb4bc8",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/rehearse_materials.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "c535f4e097ccc0baefa0ac4c032d0f1a48a3c8f5",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/rehearse_phase10.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "8e45e809b74efaaf1f2e08a43aebee17f5d0612c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/rehearse_visits.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "c8e745e495accc277bc2d36a832a43bf938d0933",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/scheduling.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "7450dd03b5ebe2704cf9b8be40966840b4075737",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/serve_product_acceptance.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "04f3a95eee19c4240ef38824b36ac7aa54c79887",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/settlement.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "278a935d92c46cc042c53393a91bb6744cb8af5b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/studio_search.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "5be33cb89c4c5e2d0f655466e5846b2b7fc3dfc9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/visit.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "ab17f820f790f806c971ac80bcf6684dd00ade02",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/phase10_salon/visits.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "41106c1edda75be7901c09dd5d71ab1db31b3230",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/experiments/postgres_logical_restore.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "15bffd005aa19f5fd535c58e7be614a3b9c8e5a7",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/salon_migrations/0001_appointment_core.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "34fa747e4d14a52e24e9b74f03685d2c019a89b7",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/salon_migrations/0002_branch_calendar_read.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "04401d688c6073e622e5d0ed1abccbe37804bdff",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/salon_migrations/0003_booking_choices.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "097871a89530400d293a390c53ddb4b9786a63e6",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/salon_migrations/0004_client_workspace.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "e40d843dc9b02f27d0c57a26cdb570a7e4d35afb",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/salon_migrations/0005_client_registration.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "47cc68490367e5e3565eadd8d7e83a922f74dea4",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/salon_migrations/0006_appointment_consultation.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "c9e9913c3f3b10eb4db968c427abb5619de9383b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/salon_migrations/0007_synthetic_consent_lab.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "4b26dde9ece252ba407d4b28fc426854e32d060b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/salon_migrations/0008_canonical_consent_preview.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "2b7303755878cafc567755a73a579edc49249e5f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/salon_migrations/0009_synthetic_original_custody.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "6fc2441af4c05eb7e1b072dabbd6852d3c23dc48",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/salon_migrations/0010_synthetic_private_preview.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "e51474fbaccdb71f8d0396368cb58300d875047c",
+      "new_mode": "100644",
+      "old_blob": "ccb6680af8b6d970cc6117cce061138b2bb97b0b",
+      "old_mode": "100644",
+      "path": "runtime/phase04/studio_preview/__main__.py",
+      "status": "M"
+    },
+    {
+      "new_blob": "b80b747b653316fec23cccb929269f582e90ac0b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/studio_preview/answer-review.js",
+      "status": "A"
+    },
+    {
+      "new_blob": "3f32ce2706e56b662a814c67426d26f791857766",
+      "new_mode": "100644",
+      "old_blob": "01a4a14b6e86688735d0f3270eef32450347cc2a",
+      "old_mode": "100644",
+      "path": "runtime/phase04/studio_preview/index.html",
+      "status": "M"
+    },
+    {
+      "new_blob": "1a7bef4593c4300638ae66817556519dbff30357",
+      "new_mode": "100644",
+      "old_blob": "1c09d3303bcc64bd7a6d0f9e8a5eb166e37c93ba",
+      "old_mode": "100644",
+      "path": "runtime/phase04/studio_preview/questions.js",
+      "status": "M"
+    },
+    {
+      "new_blob": "7f5f050a15be277118a7b7514e34388725ae233c",
+      "new_mode": "100644",
+      "old_blob": "39ebb849e7e67591ab17cb53bb513fee33d9d1b5",
+      "old_mode": "100644",
+      "path": "runtime/phase04/studio_preview/questions.py",
+      "status": "M"
+    },
+    {
+      "new_blob": "bad6b67b8f32bb5df4c06c2ed9d9047dc83b3af8",
+      "new_mode": "100644",
+      "old_blob": "0a79cc67b3db302e60db4bc7248dfb417b78e4db",
+      "old_mode": "100644",
+      "path": "runtime/phase04/studio_preview/verify_browser.py",
+      "status": "M"
+    },
+    {
+      "new_blob": "6905bab45dad2fbae14c00adb460df466eebb3a8",
+      "new_mode": "100644",
+      "old_blob": "65bdd21d2ab6d6620d947d743bbcb5c8fc4de3d6",
+      "old_mode": "100644",
+      "path": "runtime/phase04/tests/bootstrap_postgres.py",
+      "status": "M"
+    },
+    {
+      "new_blob": "8a855187391d1abcbc8cc3074248e01653cfd5d3",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/check_phase10_product_browser.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "fc7aca27826f1984a77936d05d5b4e23cdc45874",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/ci_pg_fixture.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "57a9d404c86c894b5902e03b7c6bebfdae531519",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/issue82_redrive_fixture.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "732373947b0f8f9f0dc19b2e82731dae39d2738e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/issue82_redrive_fixture.sql",
+      "status": "A"
+    },
+    {
+      "new_blob": "e0b674d0c91f9bb5650113903a3f53d65ff4a1a4",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/run_issue82_local.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "05a17bc79e8776e745d4e4dbc9d7672e71816e1d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_a1_catalog_binding_acceptance.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "b413b5f15f9bb6f23b56e6db3821dd3ea31ab249",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_appointment_consultation.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "8058a561c62df26921aa0730fa31cc76abb3e729",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_calendar_agenda.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "784352bc7f8ff6523c07da5f21f48511992458b1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_calendar_booking_choices.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "44e9c50abaef1e6ef402e5a39727ef4213afe48e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_calendar_clients.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "48f5f072027a3a3853644e47e18be344addc524c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_calendar_workspace.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "941bcb2d21ec42557f1e5153994fcc48f7cbd717",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_canonical_consent_preview.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "227679df017be4d41c5e340514c87f4a5adda04b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_ci_pg_fixture.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "ef1b4e19e3c06e58469e4c295529181a3fe70674",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_client_registration.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "0803cfbc1e3e78973aaa226c0d4b715d7f17f122",
+      "new_mode": "100644",
+      "old_blob": "3762be96b3e1d87bfda897beec9bcc3cbfb9f74a",
+      "old_mode": "100644",
+      "path": "runtime/phase04/tests/test_eng01_gateway.py",
+      "status": "M"
+    },
+    {
+      "new_blob": "94db157d1652035e0c85cabf919d83223844006c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_eng02_answer_conflicts.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "72ed3f0844628fd939392073a8cbe57ed114d5ae",
+      "new_mode": "100644",
+      "old_blob": "f1347b4d3689aae40d504d81ca5774517cac6c08",
+      "old_mode": "100644",
+      "path": "runtime/phase04/tests/test_eng02_consultation.py",
+      "status": "M"
+    },
+    {
+      "new_blob": "9768dbf3c13e62e8c3d51c0b3779a3608c37c66e",
+      "new_mode": "100644",
+      "old_blob": "2e706280897e29d12e2648400e2bde7832c7d3f0",
+      "old_mode": "100644",
+      "path": "runtime/phase04/tests/test_eng03_durable_pipeline.py",
+      "status": "M"
+    },
+    {
+      "new_blob": "2dc63b9b40fedeaf00301d6710a4db66c70c758f",
+      "new_mode": "100644",
+      "old_blob": "6dd192220997b6648c388a27249f8c2180951e78",
+      "old_mode": "100644",
+      "path": "runtime/phase04/tests/test_eng05_first_source_acceptance.py",
+      "status": "M"
+    },
+    {
+      "new_blob": "3823d65060f33b7309e6f275196da87d897a0019",
+      "new_mode": "100644",
+      "old_blob": "a260d3d1cf2d8f847e2ea4246696e9e65b44ad34",
+      "old_mode": "100644",
+      "path": "runtime/phase04/tests/test_eng05_trgs530_pdf_probe.py",
+      "status": "M"
+    },
+    {
+      "new_blob": "39046314ac0b8ce1f7b5665152c35effdce4cfba",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_engine_handoff_ownership_review.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "839e121d97fc7538507a59fd05367475816b4a38",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_guided_hair_color.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "143b6537286dbec82b63975bdd40836c20d76be9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_issue82_eng06_correlated_boundary.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "d39c81ae077805fefbf6a98fb1cb234df9908b22",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_issue82_redrive.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "50fb76f04afd15c66f1d1644c65f7e44f460ebda",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_live_capture_contract.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "e025ff1b1355993bb2a4b3017c2ef846f65c2f87",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_live_device_color.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "d022cf07dc52656a8a3e7dd53657d993f8b12898",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_loopback_recovery_baseline.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "f916c0cc9976f8fc6f679e1053c2110759736f3d",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase04_public_entry_recovery.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "4e9198653297a7b0d8ffed6da5f41ff4ab9442a0",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase05_golden_profile_review.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "ef4e1a23a7976e10c5f1f5a1fa959bc77178768b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase05_pilot_preview.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "2e782b413afbf85cb6d287f3e896a0c0e4fc8fd7",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase05_review_packet.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "f39b88ced1c2144a5ec006b7bc33e88f3b8beb72",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase06_evidence_readiness.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "44ee27f9eabdcad585347be22a3611d3865e5830",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase06_haircut_knowledge.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "232f4d59898c8aa9d6b0726a701422df1f597ab8",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase06_offline_decision_trace.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "d9e6a14b030edc9267ba570ea2f018ee89b89dc9",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase06_specialist_review_intake.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "51739769778750af7c0aa44b54522c801e0331ce",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase06_tehran_dry_run.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "b11acb70ae99328657dcf9106176377757980134",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase06_uk_reference_drift.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "3092602ca29480d4e16f9076c4ab1eeb7747222f",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase07_fixture_intake.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "2b9349c842d8081c6dab4de800bbb7bdd7888ab1",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase07_hairline_proxies.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "ee4eddb6b03cf8b3379028a72573d1070ea37fa6",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase07_locked_pixels.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "b0d97e1c930c932ef18a1c3e812c5dae9bad8e16",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase07_soft_edge.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "8934907cb072c77dc3a05c8cf8d9faa1e5f4e19c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase07_visual_fixture_flow.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "b33d138ca7580ccc67dfff42116e0bf4f9b8c542",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase08_look_history.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "f06a12ae3a09185fa35b68c08cc638f5ea1f44ba",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase08_selective_refinement.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "696151d1de3d5b14ca902eea6f7ee976ab347d43",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase09_bound_session_review.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "8fd144541405ff60dfd3916f3f35828e6ce3c6de",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase09_plan_preflight.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "3d745611e769fb718bd41c91090777bbcb2b8bd0",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase09_prerequisite_review.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "6979622ad6208dd9970cfbd3ae7eab12083acb3a",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase09_review_lifecycle.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "b0c0f86c82d473ea9ba38aa52452d82db35854af",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase10_booking_insight.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "3805f01f37c20eccf7873c71fa9d6848b7c6f3bd",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase10_branch_policy.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "2b4f013c639c688f4b16a6df52041f33a9ae365c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase10_exit_review.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "4c1b4b506304ce6e524b74b6f3eb4ef6d02fd5d3",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase10_fixture_actions.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "73f75c8d78a7d2b44a803c01a3ad34c2c47d7121",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase10_fixture_commerce.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "f8f655cb50f87fabc812fa16f6fea4dc21abac31",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase10_fixture_engagement.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "809b0010fbfa318a64f73c7d69ad83abbc80ea27",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase10_fixture_exit_paths.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "d43e87c2a30379cca0fdb47e923c98490494fd94",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase10_fixture_materials.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "996ab2cc83402b3db1cb530dacf767725054e9fa",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase10_fixture_visits.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "c037bff2c4b204dfea9de48183e581e48bc7758b",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase10_product_acceptance.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "f70e194daecec91856b41f5488597c9f240cf3ea",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_phase10_salon_core.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "3d027e51718817c94c32a870e3134822c1a2e45c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_review_preflight.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "9b40f233815c90a170552ad7e9443cf397f60021",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_salon_appointments_pg.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "79746701cc52783a59c310ad66e2a9b2bfbc0c4e",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_studio_qualification.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "4517e26c0ef2c7c833c20f065c24dfc587ff0c14",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_synthetic_capture_quality.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "c21d6495586e81ab83a4ef283da1ec67c7f91e6c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_synthetic_consent_lab.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "4b18cfcb1d918881f7f487288104222c85426560",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_synthetic_original_custody.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "883c628e01a458a58f39ffbe0d3f5c813e7c4408",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_synthetic_private_preview.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "8df714e38eb1fd52abf787cf89e789dd82296e1c",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_synthetic_studio_core.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "da012447676100309b24bcce34d427e77631cfe5",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "old_mode": "000000",
+      "path": "runtime/phase04/tests/test_trial_intake.py",
+      "status": "A"
+    },
+    {
+      "new_blob": "54465e1700aaff556a3ed2f470787a4ac0a601d9",
+      "new_mode": "100644",
+      "old_blob": "b9a351484711a3c6e071e7dc989e726b512342ba",
+      "old_mode": "100644",
+      "path": "runtime/phase04/tests/verify_staging_migration_ci.py",
+      "status": "M"
+    }
+  ],
+  "historical_audit_commit": "982b4171c19e4ab538818072da8074c9ef0aee41",
+  "historical_baseline": "96a19c76b00e74656892fc08f6a3814a683e73d7",
+  "reconciled_source_commit": "455f50354f2b433fa8c533f67a30a20d3c7c1025",
+  "schema": "abc.wp01.phase04-source-delta.v1",
+  "scope": [
+    "runtime",
+    "contracts",
+    "prototypes",
+    ".github/workflows"
+  ]
+}
